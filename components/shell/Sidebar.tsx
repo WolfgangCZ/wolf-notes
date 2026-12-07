@@ -17,6 +17,7 @@ import {
   ArrowDown,
   FolderPlus,
   UserRound,
+  Music,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -228,6 +229,7 @@ export default function Sidebar({
         {navItem(href.search(), <Search />, tr("Search", "Hledat"), route.kind === "search" || route.kind === "tag")}
         {navItem(href.encounters(), <Swords />, tr("Combat tracker", "Boj (iniciativa)"), route.kind === "encounters" || route.kind === "encounter")}
         {navItem(href.generators(), <Sparkles />, tr("NPCs & generators", "Postavy a generátory"), route.kind === "generators")}
+        {navItem(href.music(), <Music />, tr("Music", "Hudba"), route.kind === "music")}
       </nav>
 
       <div className="mt-4 flex items-center px-4 pb-1">

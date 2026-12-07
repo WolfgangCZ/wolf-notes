@@ -8,6 +8,8 @@ import DiceRoller from "@/components/dnd/DiceRoller";
 import EncountersView from "@/components/dnd/EncountersView";
 import EncounterTracker from "@/components/dnd/EncounterTracker";
 import GeneratorsView from "@/components/dnd/generators/GeneratorsView";
+import MiniPlayer from "@/components/music/MiniPlayer";
+import MusicView from "@/components/music/MusicView";
 import PwaRegister from "@/components/PwaRegister";
 import QuickSwitcher from "@/components/QuickSwitcher";
 import { DialogHost } from "@/components/ui/Dialog";
@@ -194,6 +196,7 @@ export default function AppShell() {
             <View route={route} />
           )}
         </div>
+        <MiniPlayer hidden={route.kind === "music"} />
       </main>
 
       <QuickSwitcher open={switcher} onClose={() => setSwitcher(false)} />
@@ -229,6 +232,8 @@ function View({ route }: { route: Route }) {
       return <EncounterTracker key={route.id} id={route.id} />;
     case "generators":
       return <GeneratorsView />;
+    case "music":
+      return <MusicView />;
   }
 }
 
@@ -266,6 +271,8 @@ function topBar(
       return { title: tr("Encounter", "Střetnutí"), back: href.encounters() };
     case "generators":
       return { title: tr("NPCs & generators", "Postavy a generátory"), back: null };
+    case "music":
+      return { title: tr("Music", "Hudba"), back: null };
     default:
       return { title: "Wolf Notes", back: null };
   }

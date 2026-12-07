@@ -20,6 +20,11 @@ A OneNote replacement with D&D tools, hosted online with automatic backups.
     party presets, live sync between devices, keeps the screen awake.
   - **Dice roller** (floating button, `Alt+R`): `2d6+3`, `1d20+5 adv`, `4d6kh3`, `1d6!` (exploding), history.
     Type `{1d20+5}` in a note to make a clickable dice chip.
+  - **Music** – upload your own files (MP3, M4A/AAC, OGG, Opus, WAV, FLAC, WebM; max 50 MB each) or add
+    YouTube links (no storage used). Playlists, tags (`#combat`, `#tavern`, `#forest`…) with one-tap filtering,
+    shuffle/repeat, a mini player that keeps playing while you move around the app. Uploaded files are downloaded
+    once per device and then play offline (saves the free plan's monthly download limit). YouTube plays in a
+    small visible video window and stops when a phone/tablet screen locks (YouTube's rule).
   - **Templates:** NPC, Location, Quest, Session log, Player character, Monster, Shop, Faction, Magic item.
 
 ## Guests

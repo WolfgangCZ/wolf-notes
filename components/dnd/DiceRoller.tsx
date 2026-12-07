@@ -12,7 +12,7 @@ const DICE = [4, 6, 8, 10, 12, 20, 100];
 const TOAST_MS = 4000;
 
 /** Bottom offset shared by the button, the toast and the desktop popover (honours --dice-offset on :root). */
-const OFFSET = "calc(env(safe-area-inset-bottom) + var(--dice-offset, 0px))";
+const OFFSET = "calc(env(safe-area-inset-bottom) + var(--dice-offset, 0px) + var(--player-h, 0px))";
 
 function loadHistory(): RollResult[] {
   if (typeof window === "undefined") return [];

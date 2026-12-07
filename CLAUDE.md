@@ -20,6 +20,10 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   sign out via `signOutAndLeave()` (deletes a guest's sandbox). E-mail sign-ups are rejected by the
   `hook_before_user_created` auth hook (`disable_signup` must stay **false**, or anonymous sign-in breaks too).
   Backups/`last_change()` cover only `backup_user_ids()` (non-guest accounts).
+- Music: `lib/music/` – `library.ts` (`useMusic`: tracks/playlists/tags, uploads to private bucket `audio`, device
+  cache "wolf-audio" via Cache Storage), `player.ts` (`usePlayer`: one queue, engines "audio" + "yt"),
+  `youtube.ts` (IFrame API; iframe lives in `<YouTubeDock>` mounted in `app/(app)/layout.tsx` outside `LangRoot`).
+  UI in `components/music/`. Audio files are not in the nightly file backup (only their rows in pg_dump).
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
 
 ## Languages (EN + CS)

@@ -31,7 +31,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(`${VERSION}-`)).map((k) => caches.delete(k))))
+      // "wolf-audio" = music downloaded by the app (lib/music/library.ts) – never wipe it on updates
+      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(`${VERSION}-`) && k !== "wolf-audio").map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

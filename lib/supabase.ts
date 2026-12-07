@@ -45,6 +45,8 @@ export async function signOutAndLeave() {
   } catch {
     /* still leave */
   }
+  // music downloaded to this device belongs to the signed-out user
+  if (typeof caches !== "undefined") await caches.delete("wolf-audio").catch(() => false);
   try {
     await sb.auth.signOut({ scope: "local" });
   } catch {

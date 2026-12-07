@@ -1,6 +1,6 @@
 "use client";
 
-import { BookPlus, Clock, FolderPlus, Pin, Plus, Sparkles, Swords } from "lucide-react";
+import { BookPlus, Clock, FolderPlus, Music, Pin, Plus, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
@@ -75,6 +75,15 @@ export function HomeView() {
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{tr("NPCs & generators", "Postavy a generátory")}</span>
             <span className="block text-sm text-muted">{tr("NPCs, taverns, loot, encounters – 14th-century Bohemia", "NPC, krčmy, kořist, střetnutí – Čechy 14. stol.")}</span>
+          </span>
+        </Link>
+        <Link href={href.music()} className="card flex items-center gap-3 p-4 hover:border-accent">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <Music size={20} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{tr("Music", "Hudba")}</span>
+            <span className="block text-sm text-muted">{tr("Your own music and ambience for the table", "Vlastní hudba a atmosféra ke stolu")}</span>
           </span>
         </Link>
       </div>

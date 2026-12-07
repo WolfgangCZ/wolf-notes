@@ -127,3 +127,37 @@ export interface CombatantPreset {
   created_at: string;
   updated_at: string;
 }
+
+/**
+ * Music track: an uploaded audio file (bucket "audio", path "<uid>/<uuid>.<ext>") or a YouTube video link.
+ * See supabase/migrations/0005_music.sql.
+ */
+export interface Track {
+  id: string;
+  user_id: string;
+  kind: "file" | "youtube";
+  title: string;
+  /** file tracks */
+  path: string | null;
+  /** youtube tracks (11-char video id) */
+  youtube_id: string | null;
+  /** mood / scene tags: combat, tavern, forest, ... (user content, not translated) */
+  tags: string[];
+  mime: string | null;
+  size: number | null;
+  /** seconds */
+  duration: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+/** Ordered list of track ids (a track can be in several playlists). */
+export interface Playlist {
+  id: string;
+  user_id: string;
+  title: string;
+  track_ids: string[];
+  position: number;
+  created_at: string;
+  updated_at: string;
+}
