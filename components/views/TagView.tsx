@@ -15,10 +15,11 @@ import {
   pageCrumb,
   relTime,
   tagCounts,
+  useLivePages,
 } from "./view-utils";
 
 export default function TagView({ tag }: { tag: string }) {
-  const pages = useTree((s) => s.pages);
+  const pages = useLivePages();
   const loaded = useTree((s) => s.loaded);
   const norm = tag.replace(/^#/, "").toLowerCase();
 

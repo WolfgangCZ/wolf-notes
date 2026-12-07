@@ -312,7 +312,7 @@ export default function EncountersView() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         {/* encounters */}
-        <section>
+        <section className="min-w-0">
           {encounters === null ? (
             <div className="space-y-2">
               {[0, 1, 2].map((i) => (
@@ -377,7 +377,7 @@ export default function EncountersView() {
         </section>
 
         {/* party & saved monsters */}
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <section className="card overflow-hidden">
             <div className="flex items-center gap-2 border-b border-line py-1 pl-4 pr-1">
               <Users size={16} className="text-accent" />

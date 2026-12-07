@@ -41,6 +41,8 @@ function check<T>(res: { data: T | null; error: { message: string } | null }): T
   return res.data as T;
 }
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 const sameBatch = (a: string | null, b: string | null) =>
   !!a && !!b && Math.abs(new Date(a).getTime() - new Date(b).getTime()) <= SAME_BATCH_MS;
 
@@ -286,7 +288,11 @@ export default function TrashView() {
               key={n.id}
               icon={<BookOpen size={18} />}
               title={n.title || "Untitled notebook"}
-              detail={`${liveSections.filter((s) => s.notebook_id === n.id).length + data.sections.filter((s) => s.notebook_id === n.id).length} sections`}
+              detail={plural(
+                liveSections.filter((s) => s.notebook_id === n.id).length +
+                  data.sections.filter((s) => s.notebook_id === n.id).length,
+                "section",
+              )}
               deletedAt={n.deleted_at!}
               busy={busy}
               id={n.id}
@@ -351,7 +357,7 @@ export default function TrashView() {
               key={e.id}
               icon={<Swords size={18} />}
               title={e.title || "Encounter"}
-              detail={`${Array.isArray(e.combatants) ? e.combatants.length : 0} combatants`}
+              detail={plural(Array.isArray(e.combatants) ? e.combatants.length : 0, "combatant")}
               deletedAt={e.deleted_at}
               busy={busy}
               id={e.id}

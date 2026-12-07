@@ -1,0 +1,212 @@
+"use client";
+
+import clsx from "clsx";
+import {
+  Beer,
+  CloudSun,
+  Copy,
+  Dices,
+  DoorOpen,
+  FilePlus2,
+  Gem,
+  type LucideIcon,
+  MessagesSquare,
+  Map as MapIcon,
+  ScrollText,
+  Store,
+  Trees,
+  Users,
+} from "lucide-react";
+import { useRef, useState } from "react";
+import { toast } from "@/components/ui/toast";
+import { pick } from "@/lib/gen/random";
+import { generatorsFor } from "@/lib/gen/tables";
+import { generatorToDoc, generatorToText } from "@/lib/gen/to-doc";
+import type { GeneratorDef, GenKind, GenLine, GenResult, GenSetting } from "@/lib/gen/types";
+import { DiceText } from "./DiceText";
+import { SavePageDialog } from "./SaveDialogs";
+import { copyText } from "./storage";
+
+const ICONS: Record<GenKind, LucideIcon> = {
+  names: Users,
+  tavern: Beer,
+  shop: Store,
+  rumor: MessagesSquare,
+  trinket: Gem,
+  loot: Gem,
+  encounter: Trees,
+  weather: CloudSun,
+  quest: ScrollText,
+  room: DoorOpen,
+};
+
+const RANDOM = "";
+
+function runWith(def: GeneratorDef, option: string): GenResult {
+  const values = def.option?.values ?? [];
+  const opt = option === RANDOM ? (values.length ? pick(values).id : undefined) : option;
+  return def.run(opt);
+}
+
+const TONE_CLASS: Record<NonNullable<GenLine["tone"]>, string> = {
+  info: "bg-accent-soft/60 border-accent/20",
+  danger: "bg-danger-soft border-danger/25",
+  warning: "bg-warn-soft border-warn/25",
+  note: "bg-surface-2 border-line",
+};
+
+function ResultLine({ line, label }: { line: GenLine; label: string }) {
+  const body = (
+    <>
+      {line.text !== undefined && (
+        <p className="leading-relaxed [overflow-wrap:anywhere]">
+          {line.label && <b>{line.label}: </b>}
+          <DiceText text={line.text} label={line.label ? `${label}: ${line.label}` : label} />
+        </p>
+      )}
+      {line.text === undefined && line.label && line.items?.length ? <p className="font-semibold">{line.label}</p> : null}
+      {!!line.items?.length && (
+        <ul className="mt-1 list-disc space-y-1 pl-5 leading-relaxed [overflow-wrap:anywhere]">
+          {line.items.map((it, i) => (
+            <li key={i}>
+              <DiceText text={it} label={line.label ? `${label}: ${line.label}` : label} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+  if (line.tone) return <div className={clsx("rounded-lg border px-3 py-2", TONE_CLASS[line.tone])}>{body}</div>;
+  return <div>{body}</div>;
+}
+
+function ResultPanel({
+  result,
+  onReroll,
+  onSave,
+  onClose,
+}: {
+  result: GenResult;
+  onReroll: () => void;
+  onSave: () => void;
+  onClose: () => void;
+}) {
+  const copy = async () => toast((await copyText(generatorToText(result))) ? "Zkopírováno do schránky" : "Kopírování se nepodařilo", "info");
+  return (
+    <section className="card overflow-hidden" aria-live="polite">
+      <div className="border-b border-line px-3 py-2.5">
+        <div className="flex items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-lg font-bold leading-tight [overflow-wrap:anywhere]">{result.title}</h2>
+            {result.subtitle && <p className="mt-0.5 text-sm text-muted">{result.subtitle}</p>}
+          </div>
+          <button type="button" className="btn-ghost h-10 shrink-0 text-muted lg:hidden" onClick={onClose}>
+            Zavřít
+          </button>
+        </div>
+      </div>
+      <div className="space-y-2.5 p-3 text-sm">
+        {result.lines.map((l, i) => (
+          <ResultLine key={i} line={l} label={result.title} />
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-2 border-t border-line p-3">
+        <button className="btn-primary h-11 px-1" onClick={onReroll}>
+          <Dices size={17} /> Přehodit
+        </button>
+        <button className="btn-outline h-11 px-1" onClick={() => void copy()}>
+          <Copy size={16} /> Kopírovat
+        </button>
+        <button className="btn-outline h-11 px-1" onClick={onSave}>
+          <FilePlus2 size={16} /> <span className="truncate">Uložit</span>
+        </button>
+      </div>
+    </section>
+  );
+}
+
+export default function QuickTables({ setting }: { setting: GenSetting }) {
+  const defs = generatorsFor(setting);
+  const [options, setOptions] = useState<Partial<Record<GenKind, string>>>({});
+  const [current, setCurrent] = useState<{ def: GeneratorDef; option: string; result: GenResult } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const run = (def: GeneratorDef) => {
+    const option = options[def.kind] ?? RANDOM;
+    try {
+      setCurrent({ def, option, result: runWith(def, option) });
+    } catch (e) {
+      toast(`Generátor selhal: ${(e as Error).message}`, "error");
+      return;
+    }
+    // phones: the panel sits above the grid – bring it into view
+    requestAnimationFrame(() => {
+      if (window.innerWidth < 1024) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-start">
+      <div ref={panelRef} className={clsx("min-w-0 scroll-mt-4 lg:order-2 lg:sticky lg:top-4", !current && "hidden lg:block")}>
+        {current ? (
+          <ResultPanel
+            result={current.result}
+            onReroll={() => setCurrent({ ...current, result: runWith(current.def, current.option) })}
+            onSave={() => setSaving(true)}
+            onClose={() => setCurrent(null)}
+          />
+        ) : (
+          <div className="card flex flex-col items-center gap-2 p-8 text-center text-sm text-muted">
+            <MapIcon size={36} className="text-faint" />
+            Vyber tabulku vlevo a klepni na ni. Výsledek se objeví tady.
+          </div>
+        )}
+      </div>
+
+      <ul className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:order-1">
+        {defs.map((def) => {
+          const Icon = ICONS[def.kind];
+          const active = current?.def.kind === def.kind;
+          return (
+            <li key={def.kind} className={clsx("card flex flex-col overflow-hidden", active && "border-accent")}>
+              <button type="button" onClick={() => run(def)} className="flex min-h-16 flex-1 items-start gap-3 px-3 py-2.5 text-left hover:bg-surface-2 active:bg-surface-3">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                  <Icon size={18} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{def.title}</span>
+                  <span className="block text-xs leading-snug text-muted">{def.description}</span>
+                </span>
+                <Dices size={18} className="mt-1 shrink-0 text-faint" />
+              </button>
+              {def.option && (
+                <div className="border-t border-line px-3 py-2">
+                  <label className="flex items-center gap-2">
+                    <span className="shrink-0 text-xs font-medium text-muted">{def.option.label}</span>
+                    <select
+                      className="input h-10 min-w-0 flex-1"
+                      value={options[def.kind] ?? RANDOM}
+                      onChange={(e) => setOptions((o) => ({ ...o, [def.kind]: e.target.value }))}
+                    >
+                      <option value={RANDOM}>Náhodně</option>
+                      {def.option.values.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {saving && current && (
+        <SavePageDialog initialTitle={current.result.title} build={() => generatorToDoc(current.result)} onClose={() => setSaving(false)} />
+      )}
+    </div>
+  );
+}

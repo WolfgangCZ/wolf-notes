@@ -9,6 +9,7 @@ import { promptText } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
 import { isValidFormula, rollAndAnnounce } from "@/lib/dice";
 import { useEditorUI } from "../bridge";
+import { useTap } from "../useTap";
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
@@ -109,6 +110,8 @@ function DiceView({ node, selected, editor, updateAttributes }: NodeViewProps) {
     timer.current = setTimeout(() => setFlash(null), 2500);
   };
 
+  const tap = useTap(() => doRoll());
+
   const edit = async () => {
     const f = await askDiceFormula(formula);
     if (f && f !== formula) updateAttributes({ formula: f });
@@ -124,10 +127,8 @@ function DiceView({ node, selected, editor, updateAttributes }: NodeViewProps) {
         suppressContentEditableWarning
         className={clsx("dice-chip", selected && "is-selected")}
         title={`Roll ${formula}`}
-        onClick={(e) => {
-          e.preventDefault();
-          doRoll();
-        }}
+        onPointerDown={tap.onPointerDown}
+        onClick={tap.onClick}
         onDoubleClick={(e) => {
           if (!editable) return;
           e.preventDefault();

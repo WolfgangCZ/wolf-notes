@@ -33,19 +33,22 @@ export const PLACEHOLDER = "Type / for commands, [[ to link a page…";
 /** Ctrl/Cmd-click opens links while editing; Mod-K edits the link. */
 const LinkHelpers = Extension.create({
   name: "wolfLinkHelpers",
-  addKeyboardShortcuts() {
-    return {
-      "Mod-k": () => {
-        void editLink(this.editor);
-        return true;
-      },
-    };
-  },
   addProseMirrorPlugins() {
+    const editor = this.editor;
     return [
       new Plugin({
         key: new PluginKey("wolfLinkClick"),
         props: {
+          handleKeyDown: (view, event) => {
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k") {
+              // keep the app-wide Ctrl+K (quick switcher) from also firing
+              event.preventDefault();
+              event.stopPropagation();
+              if (view.editable) void editLink(editor);
+              return true;
+            }
+            return false;
+          },
           handleDOMEvents: {
             click: (view, event) => {
               const a = (event.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -59,6 +62,25 @@ const LinkHelpers = Extension.create({
               return false;
             },
           },
+        },
+      }),
+    ];
+  },
+});
+
+/** Keeps an empty paragraph at the end of the doc so the caret can always get below a table/image/callout. */
+const TrailingParagraph = Extension.create({
+  name: "wolfTrailingParagraph",
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: new PluginKey("wolfTrailingParagraph"),
+        appendTransaction: (_trs, _old, state) => {
+          const last = state.doc.lastChild;
+          if (!last || (last.isTextblock && last.type.name !== "codeBlock")) return null;
+          const para = state.schema.nodes.paragraph;
+          if (!para) return null;
+          return state.tr.insert(state.doc.content.size, para.create()).setMeta("addToHistory", false);
         },
       }),
     ];
@@ -83,7 +105,8 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
     Subscript,
     Superscript,
     TextAlign.configure({ types: ["heading", "paragraph"] }),
-    Link.configure({
+    // not inclusive: typing right after a link must not extend it (TipTap makes it inclusive with autolink)
+    Link.extend({ inclusive: () => false }).configure({
       openOnClick: false,
       autolink: true,
       linkOnPaste: true,
@@ -118,5 +141,6 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
     SlashCommand.configure({ bridge }),
     PageSuggest.configure({ bridge }),
     LinkHelpers,
+    TrailingParagraph,
   ];
 }

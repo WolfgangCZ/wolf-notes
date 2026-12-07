@@ -10,6 +10,7 @@ import {
   Plus,
   Search,
   Settings,
+  Sparkles,
   Swords,
   Trash2,
   ArrowUp,
@@ -212,6 +213,7 @@ export default function Sidebar({
         {navItem(href.home(), <Home />, "Home", route.kind === "home")}
         {navItem(href.search(), <Search />, "Search", route.kind === "search" || route.kind === "tag")}
         {navItem(href.encounters(), <Swords />, "Combat tracker", route.kind === "encounters" || route.kind === "encounter")}
+        {navItem(href.generators(), <Sparkles />, "Postavy a generátory", route.kind === "generators")}
       </nav>
 
       <div className="mt-4 flex items-center px-4 pb-1">

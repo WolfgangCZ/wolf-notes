@@ -1,3 +1,44 @@
 # Wolf Notes
 
-Online notebook (OneNote replacement) with D&D tools. Next.js + Supabase, hosted on Vercel.
+A OneNote replacement with D&D tools, hosted online with automatic backups.
+
+**App:** https://wolf-notes.vercel.app (installable on phone/tablet: Share → *Add to Home Screen* on iOS, menu → *Install app* on Android)
+
+## Features
+
+- **Notebooks › Sections › Pages** (+ sub-pages), colors, pinning, move between sections.
+- **Editor:** headings, bold/italic/underline/strike, text & highlight colors, checklists, bullet/numbered lists,
+  tables, callouts, quotes, code, links, alignment. Type `/` for the command menu.
+- **Cross references:** type `[[` to link a page (or create a new one). Links follow renames; every page shows
+  *Linked from* backlinks.
+- **Pictures:** paste, drag & drop, upload or take a photo with the phone camera. Big photos are shrunk automatically.
+- **#tags** anywhere in text; tap a tag to see all pages with it.
+- **Search** across all text (`Ctrl+K` quick switcher, Search page).
+- **D&D:**
+  - **Combat tracker** – initiative, round & turn counter, HP/temp HP with damage/heal pad, death saves,
+    concentration DC, conditions with durations that tick down, hidden monsters + player view, undo, log,
+    party presets, live sync between devices, keeps the screen awake.
+  - **Dice roller** (floating button, `Alt+R`): `2d6+3`, `1d20+5 adv`, `4d6kh3`, `1d6!` (exploding), history.
+    Type `{1d20+5}` in a note to make a clickable dice chip.
+  - **Templates:** NPC, Location, Quest, Session log, Player character, Monster, Shop, Faction, Magic item.
+
+## Backups (4 layers)
+
+1. **Page history** – a snapshot every ~10 minutes of editing; *History* button on each page to view/restore.
+2. **Trash** – deleted things stay restorable for 30 days.
+3. **Nightly off-site backup** – GitHub Action in the private repo
+   [`WolfgangCZ/wolf-notes-backup`](https://github.com/WolfgangCZ/wolf-notes-backup) at ~03:17 every night:
+   database dump, every page as Markdown (readable on GitHub), all images. Every night is a git commit,
+   so you can go back to any day. Skips in seconds when nothing changed (cheap on Actions minutes).
+   See `RESTORE.md` there for disaster recovery.
+4. **Export everything** – *Settings → Export everything (ZIP)*: Markdown + images + raw JSON.
+
+Unsaved edits are also kept on the device (local draft) until the server confirms the save.
+
+## Tech
+
+Next.js 16 (client-side app) · React 19 · Tailwind 4 · TipTap 2 · Supabase (Auth, Postgres + RLS, Storage, Realtime) · Vercel.
+
+- `supabase/migrations/` – database schema (applied to project `wsydtelgzlqnmadtiuze`).
+- `scripts/backup/` + `lib/export/` – used by the nightly backup workflow (`backup-repo/` is the backup repo's content).
+- Local dev: `npm install`, create `.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`, then `npm run dev`.

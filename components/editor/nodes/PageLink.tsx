@@ -7,6 +7,7 @@ import { FileText, Loader } from "lucide-react";
 import { href } from "@/lib/nav";
 import { pageTitle, useTree } from "@/lib/store";
 import { useBridge } from "../bridge";
+import { useTap } from "../useTap";
 
 /** Temporary pageId used while a page is being created from the picker. Never saved. */
 export const PENDING_PREFIX = "pending:";
@@ -90,6 +91,14 @@ function PageLinkView({ node, selected }: NodeViewProps) {
   const missing = !pending && (!pageId || (loaded && !page));
   const title = page ? pageTitle(page) : label || "Untitled";
   const url = href.page(pageId);
+  const tap = useTap((m) => {
+    if (m.ctrlKey || m.metaKey || m.shiftKey) {
+      window.open(url, "_blank", "noopener");
+      return;
+    }
+    if (bridge) bridge.navigate(url);
+    else window.location.href = url;
+  }, !missing && !pending);
 
   return (
     <NodeViewWrapper as="span" className="page-link-wrap">
@@ -100,17 +109,8 @@ function PageLinkView({ node, selected }: NodeViewProps) {
         suppressContentEditableWarning
         className={clsx("page-link", missing && "is-missing", pending && "is-pending", selected && "is-selected")}
         title={missing ? "This page no longer exists" : title}
-        onClick={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (missing || pending) return;
-          if (e.ctrlKey || e.metaKey || e.shiftKey) {
-            window.open(url, "_blank", "noopener");
-            return;
-          }
-          if (bridge) bridge.navigate(url);
-          else window.location.href = url;
-        }}
+        onPointerDown={tap.onPointerDown}
+        onClick={tap.onClick}
         onAuxClick={(e) => {
           if (e.button === 1 && !missing && !pending) {
             e.preventDefault();

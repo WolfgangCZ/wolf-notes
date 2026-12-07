@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { href } from "@/lib/nav";
-import { pageTitle, useTree } from "@/lib/store";
-import { Highlighted, SEARCH_EVENT, fuzzyScore, pageCrumb, recentPages } from "./views/view-utils";
+import { pageTitle } from "@/lib/store";
+import { Highlighted, SEARCH_EVENT, fuzzyScore, pageCrumb, recentPages, useLivePages } from "./views/view-utils";
 
 interface Item {
   key: string;
@@ -29,7 +29,7 @@ export default function QuickSwitcher({ open, onClose }: { open: boolean; onClos
 
 function Palette({ onClose }: { onClose: () => void }) {
   const router = useRouter();
-  const pages = useTree((s) => s.pages);
+  const pages = useLivePages();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);

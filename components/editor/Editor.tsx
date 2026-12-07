@@ -107,8 +107,8 @@ export default function Editor({ pageId, content, onChange, editable = true, onR
     shouldRerenderOnTransaction: false,
     editorProps: {
       attributes: { class: "wolf-prose", spellcheck: "true", "aria-label": "Page content" },
-      scrollThreshold: { top: 90, bottom: 110, left: 0, right: 0 },
-      scrollMargin: { top: 90, bottom: 110, left: 0, right: 0 },
+      scrollThreshold: { top: 90, bottom: 24, left: 0, right: 0 },
+      scrollMargin: { top: 90, bottom: 24, left: 0, right: 0 },
     },
     onUpdate: ({ editor: ed }) => {
       if (init.error) return; // never overwrite a document we could not load
@@ -170,6 +170,14 @@ export default function Editor({ pageId, content, onChange, editable = true, onR
       root.style.setProperty("--dice-offset", "0px");
     };
   }, [mobileBar, barH, inset]);
+
+  // keep the caret clear of the sticky toolbar (desktop) / docked toolbar + keyboard (phone)
+  useEffect(() => {
+    if (!editor || editor.isDestroyed) return;
+    const bottom = isPhone ? 110 : 24;
+    const m = { top: isPhone ? 24 : 90, bottom, left: 0, right: 0 };
+    editor.setOptions({ editorProps: { ...editor.options.editorProps, scrollMargin: m, scrollThreshold: m } });
+  }, [editor, isPhone]);
 
   const ui: EditorUI = useMemo(
     () => ({ isPhone, dockBottom: inset + (mobileBar ? barH : 0), editable: canEdit }),

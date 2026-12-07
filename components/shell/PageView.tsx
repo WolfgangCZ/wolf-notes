@@ -187,7 +187,7 @@ class PageSaver {
 export default function PageView({ id }: { id: string }) {
   const router = useRouter();
   const [page, setPage] = useState<Page | null>(null);
-  const [state, setState] = useState<"loading" | "ready" | "missing" | "trashed" | "error">("loading");
+  const [state, setState] = useState<"loading" | "ready" | "missing" | "trashed" | "parentTrashed" | "error">("loading");
   const [loadErr, setLoadErr] = useState("");
   const [initial, setInitial] = useState<{ title: string; content: JSONContent } | null>(null);
   const [title, setTitle] = useState("");
@@ -227,6 +227,11 @@ export default function PageView({ id }: { id: string }) {
       setPage(row);
       if (row.deleted_at) {
         setState("trashed");
+        return;
+      }
+      const tree = useTree.getState();
+      if (tree.loaded && !tree.loadError && !tree.sections.some((x) => x.id === row.section_id)) {
+        setState("parentTrashed");
         return;
       }
       const draft = readDraft(id);
@@ -358,6 +363,17 @@ export default function PageView({ id }: { id: string }) {
         {loadErr && <p className="mt-1 text-sm text-muted">{loadErr}</p>}
         <Link href={href.home()} className="btn-outline mt-4">
           Go home
+        </Link>
+      </div>
+    );
+
+  if (state === "parentTrashed")
+    return (
+      <div className="mx-auto max-w-md px-4 py-16 text-center">
+        <Trash2 className="mx-auto mb-3 text-muted" />
+        <p className="font-medium">“{pageTitle(page)}” is inside a deleted section or notebook.</p>
+        <Link href={href.trash()} className="btn-primary mt-4">
+          <RotateCcw size={16} /> Open trash to restore it
         </Link>
       </div>
     );

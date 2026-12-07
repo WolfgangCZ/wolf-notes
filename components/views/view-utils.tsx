@@ -3,7 +3,7 @@
 import clsx from "clsx";
 import { FileText } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, useMemo } from "react";
 import { href } from "@/lib/nav";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { PageMeta } from "@/lib/types";
@@ -13,7 +13,10 @@ export function ViewContainer({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-4 md:px-8 md:pt-8">{children}</div>;
 }
 
-/** Simple header row: icon + title (+ subtitle) on the left, actions on the right. */
+/**
+ * Simple header row: icon + title (+ subtitle) on the left, actions on the right.
+ * Below `lg` the shell's top bar already shows the title, so only subtitle + actions are rendered there.
+ */
 export function ViewHeader({
   title,
   icon,
@@ -26,12 +29,12 @@ export function ViewHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div className={clsx("mb-5 flex flex-wrap items-center gap-x-3 gap-y-2", !subtitle && !actions && "hidden lg:flex")}>
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
-        {icon && <span className="shrink-0 text-accent">{icon}</span>}
+        {icon && <span className="hidden shrink-0 text-accent lg:inline">{icon}</span>}
         <div className="min-w-0">
-          <h1 className="truncate text-xl font-semibold text-fg md:text-2xl">{title}</h1>
-          {subtitle && <p className="truncate text-sm text-muted">{subtitle}</p>}
+          <h1 className="hidden truncate text-2xl font-semibold text-fg lg:block">{title}</h1>
+          {subtitle && <p className="text-sm text-muted lg:truncate">{subtitle}</p>}
         </div>
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -164,7 +167,7 @@ export function Highlighted({ text, indices }: { text: string; indices: number[]
     if (!buf) return;
     out.push(
       inMark ? (
-        <mark key={key} className="rounded-sm bg-accent-soft text-fg">
+        <mark key={key} className="rounded-sm bg-accent/20 text-fg">
           {buf}
         </mark>
       ) : (
@@ -201,7 +204,7 @@ export function tagCounts(pages: PageMeta[]): { tag: string; count: number }[] {
 }
 
 /** Tailwind classes for <mark> inside dangerouslySetInnerHTML snippets. */
-export const MARK_CLASSES = "[&_mark]:rounded-sm [&_mark]:bg-accent-soft [&_mark]:px-0.5 [&_mark]:text-fg";
+export const MARK_CLASSES = "[&_mark]:rounded-sm [&_mark]:bg-accent/20 [&_mark]:text-fg";
 
 /** Tappable page row: icon, title, breadcrumb, optional snippet + date. */
 export function PageRow({
@@ -286,4 +289,19 @@ export function TagCloud({ tags, current }: { tags: { tag: string; count: number
       ))}
     </div>
   );
+}
+
+/**
+ * Pages whose section and notebook are live. The tree can still contain pages/sections of a trashed
+ * notebook or section (only the trashed row itself gets deleted_at), so views listing pages use this.
+ */
+export function useLivePages(): PageMeta[] {
+  const pages = useTree((s) => s.pages);
+  const sections = useTree((s) => s.sections);
+  const notebooks = useTree((s) => s.notebooks);
+  return useMemo(() => {
+    const nb = new Set(notebooks.map((n) => n.id));
+    const sec = new Set(sections.filter((s) => nb.has(s.notebook_id)).map((s) => s.id));
+    return pages.filter((p) => sec.has(p.section_id));
+  }, [pages, sections, notebooks]);
 }

@@ -597,7 +597,7 @@ export default function EncounterTracker({ id }: { id: string }) {
 
       <div className="grid flex-1 content-start gap-3 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         {/* right column on tablets / desktop, top on phones */}
-        <aside className="space-y-3 lg:sticky lg:top-2 lg:order-2">
+        <aside className="min-w-0 space-y-3 lg:sticky lg:top-2 lg:order-2">
           {roundCard}
           <div className="hidden lg:block">
             <LogPanel enc={enc} onClear={() => update((e) => ({ ...e, log: [] }))} />
@@ -678,6 +678,21 @@ export default function EncounterTracker({ id }: { id: string }) {
 
       {/* thumb-reachable turn controls */}
       <div className="sticky bottom-0 z-20 -mx-3 mt-3 border-t border-line bg-bg/95 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 backdrop-blur sm:-mx-4 sm:px-4">
+        {/* round / turn stays visible on phones & portrait tablets while the list scrolls */}
+        {started && (
+          <div className="mx-auto mb-2 flex max-w-3xl items-center gap-2 text-sm lg:hidden" aria-live="polite">
+            <span className="shrink-0 rounded-md bg-accent px-2 py-0.5 text-xs font-bold text-accent-fg tabular-nums">
+              Round {enc.round}
+            </span>
+            <span className="min-w-0 truncate font-semibold">{activeName}</span>
+            {upNext && <span className="min-w-0 truncate text-muted">→ {upNext.name}</span>}
+            {showTimer && (
+              <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs text-muted tabular-nums">
+                <Timer size={12} /> {formatClock(turnSecs)}
+              </span>
+            )}
+          </div>
+        )}
         <div className="mx-auto flex max-w-3xl items-center gap-2 pr-16">
           <button
             className="icon-btn size-14 shrink-0 rounded-xl border border-line bg-surface"

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import DiceRoller from "@/components/dnd/DiceRoller";
 import EncountersView from "@/components/dnd/EncountersView";
 import EncounterTracker from "@/components/dnd/EncounterTracker";
+import GeneratorsView from "@/components/dnd/generators/GeneratorsView";
 import PwaRegister from "@/components/PwaRegister";
 import QuickSwitcher from "@/components/QuickSwitcher";
 import { DialogHost } from "@/components/ui/Dialog";
@@ -92,6 +93,7 @@ export default function AppShell() {
   const createPage = useCreatePage();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       const mod = e.ctrlKey || e.metaKey;
       if (mod && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -223,6 +225,8 @@ function View({ route }: { route: Route }) {
       return <EncountersView />;
     case "encounter":
       return <EncounterTracker key={route.id} id={route.id} />;
+    case "generators":
+      return <GeneratorsView />;
   }
 }
 
@@ -258,6 +262,8 @@ function topBar(
       return { title: "Combat tracker", back: null };
     case "encounter":
       return { title: "Encounter", back: href.encounters() };
+    case "generators":
+      return { title: "Postavy a generátory", back: null };
     default:
       return { title: "Wolf Notes", back: null };
   }

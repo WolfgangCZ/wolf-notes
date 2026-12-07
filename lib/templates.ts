@@ -34,7 +34,7 @@ const p = (...parts: Inline[]): JSONContent => {
 };
 const h = (level: 1 | 2 | 3, text: string): JSONContent => ({ type: "heading", attrs: { level }, content: [txt(text)] });
 /** "Label: " in bold followed by an (often empty) value */
-const field = (label: string, ...value: Inline[]) => p(b(`${label}: `), ...value);
+const field = (label: string, ...value: Inline[]) => p(b(`${label}:`), " ", ...value);
 const bullets = (...items: (Inline | Inline[])[]): JSONContent => ({
   type: "bulletList",
   content: items.map((it) => ({ type: "listItem", content: [p(...(Array.isArray(it) ? it : [it]))] })),
@@ -99,9 +99,9 @@ export const TEMPLATES: PageTemplate[] = [
       field("Location"),
       field("Attitude to party", i("friendly / indifferent / hostile")),
       h(2, "At a glance"),
-      bullets([b("Look: ")], [b("Voice & mannerism: ")], [b("Catchphrase: ")]),
+      bullets([b("Look:"), " "], [b("Voice & mannerism:"), " "], [b("Catchphrase:"), " "]),
       h(2, "Motivation"),
-      bullets([b("Wants: ")], [b("Fears: ")], [b("Will trade / offer: ")]),
+      bullets([b("Wants:"), " "], [b("Fears:"), " "], [b("Will trade / offer:"), " "]),
       callout("danger", p(b("Secret: "), i("What they hide and what happens if it comes out."))),
       h(2, "What the party knows"),
       bullets(""),
@@ -158,9 +158,9 @@ export const TEMPLATES: PageTemplate[] = [
       h(2, "Objectives"),
       tasks("Objective 1", "Objective 2", "Optional: bonus objective"),
       h(2, "Stakes"),
-      bullets([b("If they succeed: ")], [b("If they fail / ignore it: ")]),
+      bullets([b("If they succeed:"), " "], [b("If they fail / ignore it:"), " "]),
       h(2, "Rewards"),
-      bullets([b("Gold: ")], [b("Items: ")], [b("Favors / reputation: ")]),
+      bullets([b("Gold:"), " "], [b("Items:"), " "], [b("Favors / reputation:"), " "]),
       callout("warning", p(b("Twist: "), i("The complication the party doesn't see coming."))),
       h(2, "Progress log"),
       bullets(""),

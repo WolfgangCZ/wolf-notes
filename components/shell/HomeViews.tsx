@@ -1,6 +1,6 @@
 "use client";
 
-import { BookPlus, Clock, FolderPlus, Pin, Plus, Swords } from "lucide-react";
+import { BookPlus, Clock, FolderPlus, Pin, Plus, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
@@ -10,12 +10,13 @@ import { href } from "@/lib/nav";
 import { pageTitle, pagePath, useTree } from "@/lib/store";
 import { colorFor, relTime } from "./colors";
 import PageList from "./PageList";
+import { useLivePages } from "@/components/views/view-utils";
 
 export function HomeView() {
   const router = useRouter();
   const notebooks = useTree((s) => s.notebooks);
   const sections = useTree((s) => s.sections);
-  const pages = useTree((s) => s.pages);
+  const pages = useLivePages();
   const recent = useMemo(() => [...pages].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 12), [pages]);
   const pinned = useMemo(() => pages.filter((p) => p.pinned).slice(0, 12), [pages]);
 
@@ -45,7 +46,7 @@ export function HomeView() {
               <div className="p-3">
                 <div className="truncate font-semibold">{nb.title}</div>
                 <div className="text-xs text-muted">
-                  {secs.length} sections · {count} pages
+                  {secs.length} section{secs.length === 1 ? "" : "s"} · {count} page{count === 1 ? "" : "s"}
                 </div>
               </div>
             </Link>
@@ -56,15 +57,26 @@ export function HomeView() {
         </button>
       </div>
 
-      <Link href={href.encounters()} className="card mb-8 flex items-center gap-3 p-4 hover:border-accent">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-          <Swords size={20} />
-        </span>
-        <span className="flex-1">
-          <span className="block font-semibold">Combat tracker</span>
-          <span className="block text-sm text-muted">Initiative, rounds, HP and conditions</span>
-        </span>
-      </Link>
+      <div className="mb-8 grid gap-3 sm:grid-cols-2">
+        <Link href={href.encounters()} className="card flex items-center gap-3 p-4 hover:border-accent">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <Swords size={20} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Combat tracker</span>
+            <span className="block text-sm text-muted">Initiative, rounds, HP and conditions</span>
+          </span>
+        </Link>
+        <Link href={href.generators()} className="card flex items-center gap-3 p-4 hover:border-accent">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <Sparkles size={20} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Postavy a generátory</span>
+            <span className="block text-sm text-muted">NPC, krčmy, kořist, střetnutí – Čechy 14. stol.</span>
+          </span>
+        </Link>
+      </div>
 
       {pinned.length > 0 && <PageGrid title="Pinned" icon={<Pin size={14} />} pages={pinned} />}
       {recent.length > 0 && <PageGrid title="Recently edited" icon={<Clock size={14} />} pages={recent} />}
@@ -115,8 +127,12 @@ export function NotebookView({ id }: { id: string }) {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 md:px-8 md:py-10">
       <div className="mb-6 flex items-center gap-3">
-        <span className="h-8 w-2 rounded-full" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
-        <h1 className="flex-1 truncate text-2xl font-bold">{nb.title}</h1>
+        <span className="hidden h-8 w-2 rounded-full lg:block" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
+        {/* Phones/tablets show the notebook title in the top bar already. */}
+        <h1 className="hidden flex-1 truncate text-2xl font-bold lg:block">{nb.title}</h1>
+        <span className="flex-1 text-sm text-muted lg:hidden">
+          {sections.length} section{sections.length === 1 ? "" : "s"}
+        </span>
         <button className="btn-primary" onClick={newSection}>
           <FolderPlus size={16} /> Section
         </button>
@@ -131,7 +147,7 @@ export function NotebookView({ id }: { id: string }) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{s.title}</span>
                 <span className="block text-xs text-muted">
-                  {ps.length} pages{last ? ` · ${relTime(last)}` : ""}
+                  {ps.length} page{ps.length === 1 ? "" : "s"}{last ? ` · ${relTime(last)}` : ""}
                 </span>
               </span>
             </Link>

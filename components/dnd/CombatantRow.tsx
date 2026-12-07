@@ -101,6 +101,8 @@ function InitBox({ c, editable, onCommit }: { c: Combatant; editable: boolean; o
 function HpBar({ c, onClick, playerView }: { c: Combatant; onClick?: () => void; playerView: boolean }) {
   const masked = playerView && !c.isPlayer;
   const state = healthState(c);
+  // defeated is already shown under the name
+  if (masked && state === "defeated") return <div className="h-2 flex-1" />;
   if (masked)
     return (
       <div className="flex h-10 flex-1 items-center gap-2">

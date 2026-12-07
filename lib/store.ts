@@ -67,10 +67,16 @@ export const useTree = create<TreeState>((set, get) => ({
         sb.from("sections").select("*").is("deleted_at", null),
         sb.from("pages").select(PAGE_META_COLUMNS).is("deleted_at", null),
       ]);
+      // Hide children of trashed parents (sections of a trashed notebook, pages of a trashed section).
+      const notebooks = (check(nb) as Notebook[]).sort(byPos);
+      const nbIds = new Set(notebooks.map((n) => n.id));
+      const sections = (check(sc) as Section[]).filter((s) => nbIds.has(s.notebook_id)).sort(byPos);
+      const secIds = new Set(sections.map((s) => s.id));
+      const pages = (check(pg) as PageMeta[]).filter((p) => secIds.has(p.section_id)).sort(byPos);
       set({
-        notebooks: check(nb).sort(byPos),
-        sections: check(sc).sort(byPos),
-        pages: (check(pg) as PageMeta[]).sort(byPos),
+        notebooks,
+        sections,
+        pages,
         loaded: true,
         loadError: null,
       });

@@ -13,7 +13,8 @@ export type Route =
   | { kind: "trash" }
   | { kind: "settings" }
   | { kind: "encounters" }
-  | { kind: "encounter"; id: string };
+  | { kind: "encounter"; id: string }
+  | { kind: "generators" };
 
 export const href = {
   home: () => "/",
@@ -26,6 +27,7 @@ export const href = {
   settings: () => "/settings",
   encounters: () => "/encounters",
   encounter: (id: string) => `/encounters/${id}`,
+  generators: () => "/generators",
 };
 
 export function parseRoute(pathname: string): Route {
@@ -45,6 +47,8 @@ export function parseRoute(pathname: string): Route {
       return { kind: "trash" };
     case "settings":
       return { kind: "settings" };
+    case "generators":
+      return { kind: "generators" };
     case "encounters":
       return b ? { kind: "encounter", id: b } : { kind: "encounters" };
     default:

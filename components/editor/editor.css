@@ -301,7 +301,7 @@
 }
 
 /* selection / cursors */
-.wolf-editor .wolf-prose .ProseMirror-selectednode:not(.wolf-image-node):not(.page-link-wrap):not(.dice-wrap) {
+.wolf-editor .wolf-prose .ProseMirror-selectednode:not(.react-renderer) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
@@ -688,6 +688,13 @@
   background: var(--surface);
 }
 .wolf-toolbar.is-desktop {
+  background: var(--bg);
+}
+.wolf-toolbar.is-desktop .wolf-toolbar-scroll {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.wolf-toolbar.is-desktop {
   position: sticky;
   top: 0;
   z-index: 20;
@@ -1018,4 +1025,10 @@
   max-height: none;
   margin: auto;
   cursor: zoom-out;
+}
+
+@media (max-width: 480px) {
+  .wolf-editor .wolf-image-tools .wolf-sep {
+    display: none;
+  }
 }

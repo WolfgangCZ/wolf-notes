@@ -73,6 +73,8 @@ class EncounterSync {
   private channel: RealtimeChannel | null = null;
   private disposed = false;
   private wasSubscribed = false;
+  private token: string | null = null;
+  private keepalive: Promise<void> | null = null;
 
   constructor(
     private id: string,
@@ -97,6 +99,7 @@ class EncounterSync {
 
   start() {
     this.emit();
+    this.refreshToken();
     void this.load();
     this.subscribe();
     window.addEventListener("online", this.onOnline);
@@ -121,14 +124,84 @@ class EncounterSync {
 
   private onVisibility = () => {
     if (document.visibilityState === "hidden") {
-      if (this.dirty) void this.flush();
-    } else if (this.dirty) this.schedule(0);
-    else void this.refetch();
+      // the tab may be frozen or killed right after this (phone locked, app switched)
+      if (this.dirty) this.flushKeepalive();
+    } else {
+      const resume = () => {
+        if (this.dirty) this.schedule(0);
+        else void this.refetch();
+      };
+      // wait for a keepalive save sent while hidden, or we'd re-send stale state over newer remote edits
+      if (this.keepalive) void this.keepalive.then(resume);
+      else resume();
+    }
   };
 
   private onPageHide = () => {
-    if (this.dirty) void this.flush();
+    if (this.dirty) this.flushKeepalive();
   };
+
+  /** Cache the access token so an unload-time save can be sent synchronously. */
+  private refreshToken() {
+    void supabase()
+      .auth.getSession()
+      .then(({ data }) => {
+        this.token = data.session?.access_token ?? null;
+      })
+      .catch(() => {});
+  }
+
+  /**
+   * Save that survives page unload: a normal supabase-js request is cancelled when the page goes away,
+   * a `keepalive` fetch is not. Falls back to a normal flush when it can't be used.
+   */
+  private flushKeepalive() {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!this.enc || !this.token || !url || !key) {
+      void this.flush();
+      return;
+    }
+    const payload = pick(this.enc);
+    const body = JSON.stringify(payload);
+    if (body.length > 60000) {
+      void this.flush(); // keepalive bodies are limited to 64 KB
+      return;
+    }
+    this.sent.push(canon(payload));
+    if (this.sent.length > MAX_SENT) this.sent.shift();
+    const ver = this.ver;
+    try {
+      const req = fetch(`${url}/rest/v1/encounters?id=eq.${encodeURIComponent(this.id)}`, {
+        method: "PATCH",
+        keepalive: true,
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${this.token}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body,
+      })
+        .then((res) => {
+          if (!res.ok) return;
+          this.savedVer = Math.max(this.savedVer, ver);
+          if (!this.dirty && !this.saving) {
+            this.status = "synced";
+            this.error = null;
+            this.emit();
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (this.keepalive === req) this.keepalive = null;
+        });
+      this.keepalive = req;
+    } catch {
+      void this.flush();
+    }
+    // stays dirty until it succeeds: if it fails and the page survives, the normal save retries on resume
+  }
 
   async load() {
     try {
@@ -220,6 +293,7 @@ class EncounterSync {
     this.enc = next;
     this.ver++;
     this.schedule();
+    this.refreshToken(); // keep the unload-time save's token fresh (cheap: session is cached)
     this.emit();
   }
 
@@ -267,6 +341,7 @@ class EncounterSync {
       if (error) throw new Error(error.message);
       if (!data) throw new Error("Encounter not found (deleted?)");
       this.savedVer = Math.max(this.savedVer, ver);
+      this.refreshToken();
       if (this.enc) this.enc = { ...this.enc, updated_at: (data as { updated_at: string }).updated_at };
       this.error = null;
       this.status = this.dirty ? "saving" : "synced";

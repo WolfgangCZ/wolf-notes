@@ -25,7 +25,7 @@ import { toast } from "@/components/ui/toast";
 import { useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import { type ThemePref, getThemePref, setThemePref, subscribeThemePref } from "@/lib/theme";
-import { ViewContainer, ViewHeader, tagCounts } from "./view-utils";
+import { ViewContainer, ViewHeader, tagCounts, useLivePages } from "./view-utils";
 
 // ------------------------------------------------------------------ external stores
 
@@ -96,7 +96,7 @@ function AppearanceCard() {
             onClick={() => setThemePref(t.value)}
             className={clsx(
               "flex h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors",
-              pref === t.value ? "bg-surface text-fg shadow-pop" : "text-muted hover:text-fg",
+              pref === t.value ? "bg-surface text-fg shadow-pop ring-1 ring-line" : "text-muted hover:text-fg",
             )}
           >
             {t.icon}
@@ -275,7 +275,7 @@ function AccountCard() {
         </button>
       </div>
 
-      <form onSubmit={changePassword} className="mt-5 border-t border-line pt-4">
+      <form onSubmit={changePassword} noValidate className="mt-5 border-t border-line pt-4">
         <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-fg">
           <KeyRound size={15} className="text-muted" /> Change password
         </p>
@@ -375,9 +375,10 @@ function InstallCard() {
 // ------------------------------------------------------------------ storage stats
 
 function StorageCard() {
-  const notebooks = useTree((s) => s.notebooks.length);
-  const sections = useTree((s) => s.sections.length);
-  const pages = useTree((s) => s.pages);
+  const notebookIds = useTree((s) => s.notebooks);
+  const notebooks = notebookIds.length;
+  const sections = useTree((s) => s.sections.filter((x) => notebookIds.some((n) => n.id === x.notebook_id)).length);
+  const pages = useLivePages();
   const tags = useMemo(() => tagCounts(pages).length, [pages]);
   const stats = [
     { label: "Notebooks", value: notebooks },

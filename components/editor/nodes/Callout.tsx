@@ -135,7 +135,10 @@ function CalloutView({ node, editor, updateAttributes, getPos }: NodeViewProps) 
             ...CALLOUT_VARIANTS.map((x) => ({
               label: x.label + (x.value === variant ? "  ✓" : ""),
               icon: <x.Icon />,
-              onSelect: () => updateAttributes({ variant: x.value }),
+              onSelect: () => {
+                updateAttributes({ variant: x.value });
+                editor.commands.focus();
+              },
             })),
             "separator" as const,
             { label: "Remove callout", icon: <X />, danger: true, onSelect: unwrap },

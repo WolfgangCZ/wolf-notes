@@ -4,7 +4,7 @@ import { Clock, Hash, LoaderCircle, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { href } from "@/lib/nav";
-import { pageTitle, useTree } from "@/lib/store";
+import { pageTitle } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import {
   Highlighted,
@@ -20,6 +20,7 @@ import {
   relTime,
   sanitizeSnippet,
   tagCounts,
+  useLivePages,
 } from "./view-utils";
 
 interface SearchRow {
@@ -56,7 +57,7 @@ function syncUrl(q: string) {
 
 export default function SearchView() {
   const router = useRouter();
-  const pages = useTree((s) => s.pages);
+  const pages = useLivePages();
   const [q, setQ] = useState(initialQuery);
   const [result, setResult] = useState<SearchResult | null>(null);
   const [sel, setSel] = useState(0);
@@ -154,7 +155,8 @@ export default function SearchView() {
         <Search size={20} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-faint" />
         <input
           ref={inputRef}
-          type="search"
+          type="text"
+          inputMode="search"
           enterKeyHint="search"
           autoFocus
           autoComplete="off"
