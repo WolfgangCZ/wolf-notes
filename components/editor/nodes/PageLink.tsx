@@ -1,0 +1,127 @@
+"use client";
+
+import { mergeAttributes, Node } from "@tiptap/core";
+import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
+import clsx from "clsx";
+import { FileText, Loader } from "lucide-react";
+import { href } from "@/lib/nav";
+import { pageTitle, useTree } from "@/lib/store";
+import { useBridge } from "../bridge";
+
+/** Temporary pageId used while a page is being created from the picker. Never saved. */
+export const PENDING_PREFIX = "pending:";
+
+declare module "@tiptap/core" {
+  interface Commands<ReturnType> {
+    pageLink: {
+      /** Insert a cross reference to a page. */
+      insertPageLink: (attrs: { pageId: string; label: string }) => ReturnType;
+    };
+  }
+}
+
+/**
+ * Cross reference to another page: inline atom `{ type: "pageLink", attrs: { pageId, label } }`.
+ * `label` is the title at insert time (fallback); the view always shows the current title.
+ */
+export const PageLink = Node.create({
+  name: "pageLink",
+  group: "inline",
+  inline: true,
+  atom: true,
+  selectable: true,
+  draggable: false,
+
+  addAttributes() {
+    return {
+      pageId: {
+        default: null,
+        parseHTML: (el) => el.getAttribute("data-page-id"),
+        renderHTML: (a) => ({ "data-page-id": a.pageId }),
+      },
+      label: {
+        default: "",
+        parseHTML: (el) => el.getAttribute("data-label") ?? el.textContent ?? "",
+        renderHTML: (a) => ({ "data-label": a.label }),
+      },
+    };
+  },
+
+  parseHTML() {
+    return [{ tag: "a[data-page-link]" }, { tag: "span[data-page-link]" }];
+  },
+
+  renderHTML({ node, HTMLAttributes }) {
+    return [
+      "a",
+      mergeAttributes({ "data-page-link": "", href: href.page(String(node.attrs.pageId ?? "")), class: "page-link" }, HTMLAttributes),
+      String(node.attrs.label || "Untitled"),
+    ];
+  },
+
+  renderText({ node }) {
+    return String(node.attrs.label || "Untitled");
+  },
+
+  addCommands() {
+    return {
+      insertPageLink:
+        (attrs) =>
+        ({ commands }) =>
+          commands.insertContent([
+            { type: this.name, attrs },
+            { type: "text", text: " " },
+          ]),
+    };
+  },
+
+  addNodeView() {
+    return ReactNodeViewRenderer(PageLinkView);
+  },
+});
+
+function PageLinkView({ node, selected }: NodeViewProps) {
+  const pageId = String(node.attrs.pageId ?? "");
+  const label = String(node.attrs.label ?? "");
+  const page = useTree((s) => (pageId ? s.pages.find((p) => p.id === pageId) : undefined));
+  const loaded = useTree((s) => s.loaded);
+  const bridge = useBridge();
+  const pending = pageId.startsWith(PENDING_PREFIX);
+  const missing = !pending && (!pageId || (loaded && !page));
+  const title = page ? pageTitle(page) : label || "Untitled";
+  const url = href.page(pageId);
+
+  return (
+    <NodeViewWrapper as="span" className="page-link-wrap">
+      <a
+        href={missing || pending ? undefined : url}
+        draggable={false}
+        contentEditable={false}
+        suppressContentEditableWarning
+        className={clsx("page-link", missing && "is-missing", pending && "is-pending", selected && "is-selected")}
+        title={missing ? "This page no longer exists" : title}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (missing || pending) return;
+          if (e.ctrlKey || e.metaKey || e.shiftKey) {
+            window.open(url, "_blank", "noopener");
+            return;
+          }
+          if (bridge) bridge.navigate(url);
+          else window.location.href = url;
+        }}
+        onAuxClick={(e) => {
+          if (e.button === 1 && !missing && !pending) {
+            e.preventDefault();
+            window.open(url, "_blank", "noopener");
+          }
+        }}
+      >
+        {pending ? <Loader size={13} className="animate-spin" /> : <FileText size={13} />}
+        <span className="page-link-text">{title}</span>
+        {missing && <span className="page-link-missing">missing page</span>}
+      </a>
+    </NodeViewWrapper>
+  );
+}

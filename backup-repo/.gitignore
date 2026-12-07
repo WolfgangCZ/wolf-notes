@@ -1,0 +1,8 @@
+# public app repo checked out by the workflow (only the backup scripts)
+/app/
+# temp files of an interrupted run
+*.tmp-*
+*.tmp
+node_modules/
+.DS_Store
+Thumbs.db

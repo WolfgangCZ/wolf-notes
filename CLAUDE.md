@@ -1,0 +1,32 @@
+@AGENTS.md
+
+# Wolf Notes — conventions
+
+OneNote-style notes app (notebooks › sections › pages) with D&D tools. Single user.
+Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase (auth, Postgres, Storage) + zustand.
+
+## Architecture
+- **Fully client-side app.** All data access goes through `supabase()` from `lib/supabase.ts` with RLS
+  (every table has `user_id default auth.uid()` + policy `user_id = auth.uid()`). No API routes, no server actions.
+- Routing: `app/(app)/layout.tsx` renders `<AppShell>` (client); `app/(app)/[[...slug]]/page.tsx` returns null.
+  AppShell reads the URL via `useRoute()` (`lib/nav.ts`) and renders the right view. Build links with `href.*`.
+- Global tree state (notebooks, sections, page metadata – no content) lives in `useTree` (`lib/store.ts`).
+- Schema: `supabase/migrations/*.sql`. Types: `lib/types.ts`.
+- Pages store TipTap JSON in `pages.content`; on save the client fills `content_text`, `link_ids`, `tags`,
+  `image_paths` via `analyzeDoc()` (`lib/doc-utils.ts`). Node conventions are documented there.
+- Images: private bucket `images`, path `<uid>/<uuid>.<ext>`. Upload with `uploadImage()`, display with
+  `imageUrl(path)` (batched signed URLs) from `lib/images.ts`. Documents store the `path`, never a signed URL.
+- Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
+
+## UI rules
+- Mobile first: must work on phones (≥360px) and tablets, touch targets ≥ 36px, no hover-only actions
+  (hover actions must also be reachable via a tap / "⋯" menu).
+- Colors: only semantic tokens from `app/globals.css` (`bg-surface`, `bg-surface-2`, `text-fg`, `text-muted`,
+  `border-line`, `bg-accent`, `text-danger`, ...). Dark mode = `.dark` on `<html>`; never hardcode chrome colors.
+- Shared classes: `btn-primary`, `btn-ghost`, `btn-outline`, `btn-danger`, `icon-btn`, `input`, `card`, `chip`.
+- Icons: `lucide-react`. Class merging: `clsx`.
+- No new npm dependencies without a strong reason.
+
+## Commands
+- `npm run dev`, `npm run build`, `npx tsc --noEmit`, `npm run lint`
+- Secrets live in `secrets.env` / `.env.local` (gitignored). Never commit them.
