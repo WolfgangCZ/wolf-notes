@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.vercel/
+dist/
+.env*
+!.env.example
+secrets.env
+backups/
+*.log
