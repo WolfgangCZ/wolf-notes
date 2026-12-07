@@ -112,13 +112,25 @@ async function lastChange() {
   return v == null ? null : String(v);
 }
 
-/** @param {string} table @param {string} pk @returns {Promise<Record<string, any>[]>} */
-async function fetchTable(table, pk) {
+/** Ids of real (non-guest) accounts – guest sandboxes are not backed up. @returns {Promise<string[]>} */
+async function ownerIds() {
+  const v = await json("/rest/v1/rpc/backup_user_ids", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (!Array.isArray(v)) throw new Error("backup_user_ids: unexpected response");
+  return v.map((x) => String(typeof x === "object" && x ? Object.values(x)[0] : x));
+}
+
+/** @param {string} table @param {string} pk @param {string[]} owners @returns {Promise<Record<string, any>[]>} */
+async function fetchTable(table, pk, owners) {
+  const filter = `&user_id=in.(${owners.join(",")})`;
   /** @type {Record<string, any>[]} */
   const rows = [];
   // keep paging until an empty page (works whatever the server's max-rows setting is)
   for (;;) {
-    const page = await json(`/rest/v1/${table}?select=*&order=${pk}.asc&limit=${PAGE_SIZE}&offset=${rows.length}`);
+    const page = await json(`/rest/v1/${table}?select=*${filter}&order=${pk}.asc&limit=${PAGE_SIZE}&offset=${rows.length}`);
     if (!Array.isArray(page)) throw new Error(`${table}: unexpected response`);
     if (!page.length) break;
     for (const r of page) {
@@ -245,8 +257,10 @@ async function main() {
   // ---- tables
   /** @type {Record<string, Record<string, any>[]>} */
   const data = {};
+  const owners = await ownerIds();
+  if (!owners.length) throw new Error("no owner accounts found");
   for (const [table, pk] of TABLES) {
-    data[table] = await fetchTable(table, pk);
+    data[table] = await fetchTable(table, pk, owners);
     await writeOut(`data/${table}.json`, JSON.stringify(data[table], null, 2) + "\n");
     console.log(`  data/${table}.json: ${data[table].length} rows`);
   }
@@ -263,7 +277,7 @@ async function main() {
   console.log(`  notes/: ${pageCount} pages`);
 
   // ---- images (incremental, never deleted)
-  const objects = await listObjects();
+  const objects = (await Promise.all(owners.map((uid) => listObjects(uid)))).flat();
   objects.sort((a, b) => (a.name < b.name ? -1 : 1));
   await writeOut("data/storage_images.json", JSON.stringify(objects, null, 2) + "\n");
   const missing = [];

@@ -18,7 +18,7 @@ import TagView from "@/components/views/TagView";
 import TrashView from "@/components/views/TrashView";
 import { href, useRoute, type Route } from "@/lib/nav";
 import { pageTitle, useTree } from "@/lib/store";
-import { supabase } from "@/lib/supabase";
+import { supabase, useAccount } from "@/lib/supabase";
 import { applyTheme } from "@/lib/theme";
 import { HomeView, NotebookView, SectionView } from "./shell/HomeViews";
 import PageList, { useCreatePage } from "./shell/PageList";
@@ -47,6 +47,7 @@ export default function AppShell() {
         setAuth("out");
         router.replace("/login");
       } else {
+        useAccount.setState({ guest: !!data.session.user.is_anonymous });
         setAuth("in");
         lastLoad.current = Date.now();
         useTree.getState().loadTree();

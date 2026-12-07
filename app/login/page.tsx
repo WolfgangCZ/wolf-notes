@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Loader2 } from "lucide-react";
+import { Loader2, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { type Lang, tr, useLang, useLangStore } from "@/lib/i18n";
@@ -16,7 +16,7 @@ export default function LoginPage() {
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"password" | "guest" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,13 +31,27 @@ export default function LoginPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
+    setBusy("password");
     setError(null);
     const { error } = await supabase().auth.signInWithPassword({ email: email.trim(), password });
-    setBusy(false);
+    setBusy(null);
     if (error)
       setError(
         error.message === "Invalid login credentials" ? tr("Wrong email or password.", "Nesprávný e-mail nebo heslo.") : error.message,
+      );
+    else router.replace("/");
+  }
+
+  async function continueAsGuest() {
+    setBusy("guest");
+    setError(null);
+    const { error } = await supabase().auth.signInAnonymously();
+    setBusy(null);
+    if (error)
+      setError(
+        error.status === 429
+          ? tr("Too many guest sign-ins right now. Try again later.", "Příliš mnoho přihlášení hostů. Zkuste to později.")
+          : error.message,
       );
     else router.replace("/");
   }
@@ -110,9 +124,24 @@ export default function LoginPage() {
           required
         />
         {error && <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
-        <button className="btn-primary h-11 w-full" disabled={busy}>
-          {busy && <Loader2 size={16} className="animate-spin" />} {tr("Sign in", "Přihlásit se")}
+        <button className="btn-primary h-11 w-full" disabled={!!busy}>
+          {busy === "password" && <Loader2 size={16} className="animate-spin" />} {tr("Sign in", "Přihlásit se")}
         </button>
+        <div className="my-5 flex items-center gap-3 text-xs text-faint">
+          <span className="h-px flex-1 bg-line" />
+          {tr("or", "nebo")}
+          <span className="h-px flex-1 bg-line" />
+        </div>
+        <button type="button" className="btn-outline h-11 w-full" disabled={!!busy} onClick={continueAsGuest}>
+          {busy === "guest" ? <Loader2 size={16} className="animate-spin" /> : <UserRound size={16} />}{" "}
+          {tr("Continue as guest", "Pokračovat jako host")}
+        </button>
+        <p className="mt-2 text-center text-xs text-muted">
+          {tr(
+            "Try it out in your own empty sandbox. Guest notes aren’t backed up.",
+            "Vyzkoušejte si to ve vlastním prázdném sandboxu. Poznámky hostů se nezálohují.",
+          )}
+        </p>
       </form>
     </main>
   );

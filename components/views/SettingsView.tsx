@@ -23,7 +23,8 @@ import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } fr
 import { INSTALL_PROMPT_EVENT } from "@/components/PwaRegister";
 import { toast } from "@/components/ui/toast";
 import { useTree } from "@/lib/store";
-import { supabase } from "@/lib/supabase";
+import { signOutAndLeave, supabase, useAccount } from "@/lib/supabase";
+import { confirmAction } from "@/components/ui/Dialog";
 import { type ThemePref, getThemePref, setThemePref, subscribeThemePref } from "@/lib/theme";
 import { ViewContainer, ViewHeader, tagCounts, useLivePages } from "./view-utils";
 import { type Lang, tr, useLang, useLangStore } from "@/lib/i18n";
@@ -195,6 +196,7 @@ function ExportCard() {
 const BACKUP_REPO = "https://github.com/WolfgangCZ/wolf-notes-backup";
 
 function BackupsCard() {
+  const guest = useAccount((s) => s.guest);
   const items: { icon: ReactNode; title: string; text: ReactNode }[] = [
     {
       icon: <History size={16} />,
@@ -238,7 +240,7 @@ function BackupsCard() {
   return (
     <Card icon={<ShieldCheck size={18} />} title={tr("Backups", "Zálohy")}>
       <ul className="flex flex-col gap-3">
-        {items.map((it) => (
+        {(guest ? items.slice(0, 2) : items).map((it) => (
           <li key={it.title} className="flex gap-3">
             <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
               {it.icon}
@@ -263,6 +265,7 @@ function AccountCard() {
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const guest = useAccount((s) => s.guest);
 
   useEffect(() => {
     let cancelled = false;
@@ -297,15 +300,20 @@ function AccountCard() {
   };
 
   const signOut = async () => {
+    if (
+      guest &&
+      !(await confirmAction(tr("Leave guest mode?", "Ukončit režim hosta?"), {
+        message: tr(
+          "Signing out deletes this guest sandbox with all its notes and images for good.",
+          "Odhlášení trvale smaže tento sandbox hosta se všemi poznámkami a obrázky.",
+        ),
+        okLabel: tr("Delete and sign out", "Smazat a odhlásit"),
+        danger: true,
+      }))
+    )
+      return;
     setSigningOut(true);
-    try {
-      await supabase().auth.signOut();
-    } catch {
-      /* still leave */
-    }
-    // Full reload on purpose: drops all in-memory state of the signed-out user.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    location.href = "/login";
+    await signOutAndLeave();
   };
 
   return (
@@ -313,7 +321,9 @@ function AccountCard() {
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-xs text-muted">{tr("Signed in as", "Přihlášeno jako")}</p>
-          <p className="truncate font-medium text-fg">{email === null ? "…" : email || tr("Unknown", "Neznámý")}</p>
+          <p className="truncate font-medium text-fg">
+            {guest ? tr("Guest", "Host") : email === null ? "…" : email || tr("Unknown", "Neznámý")}
+          </p>
         </div>
         <button className="btn-outline" onClick={signOut} disabled={signingOut}>
           {signingOut ? <LoaderCircle size={16} className="animate-spin" /> : <LogOut size={16} />}
@@ -321,6 +331,8 @@ function AccountCard() {
         </button>
       </div>
 
+      {guest && <GuestNotice className="mt-4" />}
+      {!guest && (
       <form onSubmit={changePassword} noValidate className="mt-5 border-t border-line pt-4">
         <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-fg">
           <KeyRound size={15} className="text-muted" /> {tr("Change password", "Změnit heslo")}
@@ -358,7 +370,22 @@ function AccountCard() {
           <span className="text-xs text-faint">{tr("At least 8 characters.", "Alespoň 8 znaků.")}</span>
         </div>
       </form>
+      )}
     </Card>
+  );
+}
+
+export function GuestNotice({ className }: { className?: string }) {
+  return (
+    <div className={clsx("rounded-lg bg-accent-soft px-3 py-2 text-sm text-fg", className)}>
+      <p className="font-medium">{tr("You’re using a guest sandbox", "Používáte sandbox hosta")}</p>
+      <p className="mt-0.5 text-muted">
+        {tr(
+          "Your notes are private and belong only to this browser. They are not backed up and are deleted when you sign out or after 30 days without use.",
+          "Vaše poznámky jsou soukromé a patří jen tomuto prohlížeči. Nezálohují se a smažou se při odhlášení nebo po 30 dnech nepoužívání.",
+        )}
+      </p>
+    </div>
   );
 }
 

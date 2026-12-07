@@ -16,6 +16,7 @@ import {
   ArrowUp,
   ArrowDown,
   FolderPlus,
+  UserRound,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -28,6 +29,7 @@ import { Menu, type MenuEntry } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
 import { itemColors, colorFor, moveInList } from "./colors";
 import { tr } from "@/lib/i18n";
+import { useAccount } from "@/lib/supabase";
 
 const EXPANDED_KEY = "wolf.expandedNotebooks";
 
@@ -175,6 +177,7 @@ export default function Sidebar({
     },
   ];
 
+  const guest = useAccount((s) => s.guest);
   const [colorPicker, setColorPicker] = useState<((c: string) => Promise<void>) | null>(null);
   const pickColor = (apply: (c: string) => Promise<void>) => setColorPicker(() => apply);
 
@@ -198,6 +201,16 @@ export default function Sidebar({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icon.svg" alt="" className="size-7 rounded-lg" />
         <span className="flex-1 font-semibold">Wolf Notes</span>
+        {guest && (
+          <Link
+            href={href.settings()}
+            onClick={onNavigate}
+            title={tr("Guest sandbox – not backed up", "Sandbox hosta – nezálohuje se")}
+            className="chip flex h-9 items-center gap-1 text-xs"
+          >
+            <UserRound size={13} /> {tr("Guest", "Host")}
+          </Link>
+        )}
       </div>
       <button
         onClick={() => {

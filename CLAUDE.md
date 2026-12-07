@@ -16,6 +16,10 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   `image_paths` via `analyzeDoc()` (`lib/doc-utils.ts`). Node conventions are documented there.
 - Images: private bucket `images`, path `<uid>/<uuid>.<ext>`. Upload with `uploadImage()`, display with
   `imageUrl(path)` (batched signed URLs) from `lib/images.ts`. Documents store the `path`, never a signed URL.
+- Guests = Supabase anonymous users (own sandbox via the same RLS). `useAccount().guest` in `lib/supabase.ts`;
+  sign out via `signOutAndLeave()` (deletes a guest's sandbox). E-mail sign-ups are rejected by the
+  `hook_before_user_created` auth hook (`disable_signup` must stay **false**, or anonymous sign-in breaks too).
+  Backups/`last_change()` cover only `backup_user_ids()` (non-guest accounts).
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
 
 ## Languages (EN + CS)

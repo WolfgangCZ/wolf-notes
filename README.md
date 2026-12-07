@@ -22,6 +22,13 @@ A OneNote replacement with D&D tools, hosted online with automatic backups.
     Type `{1d20+5}` in a note to make a clickable dice chip.
   - **Templates:** NPC, Location, Quest, Session log, Player character, Monster, Shop, Faction, Magic item.
 
+## Guests
+
+*Continue as guest* on the login screen gives anyone their own empty, private sandbox (Supabase anonymous
+sign-in; the same row-level security keeps it apart from your notes). Guest data is **not** backed up, is deleted
+when the guest signs out, and is purged after 30 days without use. Normal e-mail sign-ups stay blocked
+(auth hook in `supabase/migrations/0004_guest_users.sql`).
+
 ## Backups (4 layers)
 
 1. **Page history** – a snapshot every ~10 minutes of editing; *History* button on each page to view/restore.
