@@ -18,6 +18,7 @@ import {
   ListTodo,
   type LucideIcon,
   Minus,
+  Music,
   OctagonAlert,
   Pilcrow,
   Quote,
@@ -31,6 +32,7 @@ import { locale, tr } from "@/lib/i18n";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { EditorBridge } from "./bridge";
 import { askDiceFormula } from "./nodes/DiceRoll";
+import { insertMusic } from "./nodes/MusicChip";
 import { PENDING_PREFIX } from "./nodes/PageLink";
 
 // ------------------------------------------------------------------ shared actions
@@ -177,6 +179,17 @@ export function slashItems(): SlashItem[] {
         void insertDice(editor);
       },
       ["e.g. 2d6+3", "např. 2d6+3"],
+    ),
+    item(
+      "music",
+      ["Music", "Hudba"],
+      "music song playlist ambience sound play hudba pisen zvuk atmosfera prehrat",
+      Music,
+      ({ editor, range }) => {
+        editor.chain().focus().deleteRange(range).run();
+        void insertMusic(editor);
+      },
+      ["Play button for a playlist or tag", "Tlačítko pro playlist nebo štítek"],
     ),
     item(
       "pagelink",

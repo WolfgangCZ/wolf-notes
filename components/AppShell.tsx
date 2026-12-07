@@ -9,6 +9,7 @@ import EncountersView from "@/components/dnd/EncountersView";
 import EncounterTracker from "@/components/dnd/EncounterTracker";
 import GeneratorsView from "@/components/dnd/generators/GeneratorsView";
 import MiniPlayer from "@/components/music/MiniPlayer";
+import { MusicPickerHost } from "@/components/music/MusicPicker";
 import MusicView from "@/components/music/MusicView";
 import PwaRegister from "@/components/PwaRegister";
 import QuickSwitcher from "@/components/QuickSwitcher";
@@ -202,6 +203,7 @@ export default function AppShell() {
       <QuickSwitcher open={switcher} onClose={() => setSwitcher(false)} />
       <DiceRoller />
       <DialogHost />
+      <MusicPickerHost />
       <ToastHost />
       <PwaRegister />
     </div>

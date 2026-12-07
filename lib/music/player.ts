@@ -35,7 +35,8 @@ interface PlayerState {
   shuffle: boolean;
   volume: number;
 
-  play: (trackIds: string[], startIndex?: number, source?: string | null) => void;
+  /** `shuffle` overrides the shuffle preference for building this queue only */
+  play: (trackIds: string[], startIndex?: number, source?: string | null, shuffle?: boolean) => void;
   toggle: () => void;
   next: (auto?: boolean) => void;
   prev: () => void;
@@ -179,6 +180,48 @@ const kindOf = (t: Track | undefined): EngineKind => (t?.kind === "youtube" ? "y
 
 /** Load the YouTube player in advance so the first tap can start sound immediately (mobile browsers). */
 export const prepareYouTube = () => ytEngine.prepare();
+/** Unlock audio inside a tap handler before awaiting anything (iOS). */
+export const primeAudio = () => audioEngine.unlock();
+
+// ------------------------------------------------------------------ music references (note chips)
+
+/** What a "musicChip" in a note points at. */
+export interface MusicRef {
+  kind: "playlist" | "tag" | "track";
+  /** playlist id, tag text or track id */
+  ref: string;
+  label: string;
+}
+
+/** Track ids + queue source for a reference; null if it no longer exists / is empty. */
+export function resolveMusicRef(r: Pick<MusicRef, "kind" | "ref">): { ids: string[]; source: string; shuffle?: boolean } | null {
+  const { tracks, playlists } = useMusic.getState();
+  if (r.kind === "playlist") {
+    const pl = playlists.find((p) => p.id === r.ref);
+    const ids = pl?.track_ids.filter((id) => tracks.some((t) => t.id === id)) ?? [];
+    return ids.length ? { ids, source: r.ref } : null;
+  }
+  if (r.kind === "tag") {
+    const ids = tracks
+      .filter((t) => t.tags.includes(r.ref))
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map((t) => t.id);
+    return ids.length ? { ids, source: `tag:${r.ref}`, shuffle: true } : null;
+  }
+  return tracks.some((t) => t.id === r.ref) ? { ids: [r.ref], source: `track:${r.ref}` } : null;
+}
+
+/** Tap on a music chip: start it, or pause/resume if it is what's already playing. Returns false if not found. */
+export async function playMusicRef(r: Pick<MusicRef, "kind" | "ref">): Promise<boolean> {
+  primeAudio();
+  await useMusic.getState().load();
+  const res = resolveMusicRef(r);
+  if (!res) return false;
+  const p = usePlayer.getState();
+  if (p.source === res.source && p.queue.length) p.toggle();
+  else p.play(res.ids, 0, res.source, res.shuffle);
+  return true;
+}
 
 const trackById = (id: string | undefined) => (id ? useMusic.getState().tracks.find((t) => t.id === id) : undefined);
 const currentTrack = (): Track | undefined => {
@@ -230,12 +273,13 @@ export const usePlayer = create<PlayerState>((set, get) => ({
   error: null,
   ...loadPrefs(),
 
-  play: (trackIds, startIndex = 0, source = null) => {
+  play: (trackIds, startIndex = 0, source = null, shuffle) => {
     if (!trackIds.length) return;
-    const start = Math.min(Math.max(0, startIndex), trackIds.length - 1);
+    const doShuffle = shuffle ?? get().shuffle;
+    const start = doShuffle && shuffle ? Math.floor(Math.random() * trackIds.length) : Math.min(Math.max(0, startIndex), trackIds.length - 1);
     const first = trackIds[start];
     prime(trackById(first));
-    const queue = get().shuffle ? [first, ...shuffled(trackIds.filter((_, i) => i !== start))] : [...trackIds];
+    const queue = doShuffle ? [first, ...shuffled(trackIds.filter((_, i) => i !== start))] : [...trackIds];
     set({ queue, baseQueue: [...trackIds], index: queue.indexOf(first), source });
     void loadCurrent(true);
   },

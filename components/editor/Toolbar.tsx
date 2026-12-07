@@ -28,6 +28,7 @@ import {
   ListTodo,
   type LucideIcon,
   Minus,
+  Music,
   Plus,
   Quote,
   Redo2,
@@ -46,6 +47,7 @@ import { type MenuEntry, MenuPopover } from "@/components/ui/Menu";
 import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink, insertDice, openPagePicker, todayText } from "./commands";
+import { insertMusic } from "./nodes/MusicChip";
 import { Floating } from "./Floating";
 import { highlightColors, textColors } from "./palette";
 
@@ -201,6 +203,7 @@ export function Toolbar({
       { label: tr("Checklist", "Zaškrtávací seznam"), icon: <ListTodo />, onSelect: () => c().toggleTaskList().run() },
       { label: tr("Callout", "Poznámkový box"), icon: <Info />, onSelect: () => c().setCallout("info").run() },
       { label: tr("Dice roll", "Hod kostkou"), icon: <Dices />, onSelect: () => void insertDice(editor) },
+      { label: tr("Music", "Hudba"), icon: <Music />, onSelect: () => void insertMusic(editor) },
       { label: tr("Divider", "Oddělovač"), icon: <Minus />, onSelect: () => c().setHorizontalRule().run() },
       { label: tr("Today's date", "Dnešní datum"), icon: <Calendar />, onSelect: () => c().insertContent(todayText() + " ").run() },
     ],

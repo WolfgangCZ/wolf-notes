@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Dices, ImageIcon } from "lucide-react";
+import { Dices, ImageIcon, Music } from "lucide-react";
 import Link from "next/link";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { imageUrl } from "@/lib/images";
@@ -126,6 +126,13 @@ function Node({ node: n }: { node: JSONContent }): ReactNode {
         <span className="text-accent">{label}</span>
       );
     }
+    case "musicChip":
+      return (
+        <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 text-sm text-accent">
+          <Music size={13} />
+          {str(n.attrs?.label)}
+        </span>
+      );
     case "diceRoll":
       return (
         <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-1.5 font-mono text-sm text-accent">

@@ -25,6 +25,8 @@ A OneNote replacement with D&D tools, hosted online with automatic backups.
     shuffle/repeat, a mini player that keeps playing while you move around the app. Uploaded files are downloaded
     once per device and then play offline (saves the free plan's monthly download limit). YouTube plays in a
     small visible video window and stops when a phone/tablet screen locks (YouTube's rule).
+    In a note, type `/music` (or *+ → Music*) to insert a play button for a playlist, a tag or a track –
+    tap it during the session to start/pause the music for that scene.
   - **Templates:** NPC, Location, Quest, Session log, Player character, Monster, Shop, Faction, Magic item.
 
 ## Guests

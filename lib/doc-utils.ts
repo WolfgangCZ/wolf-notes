@@ -9,6 +9,7 @@ import type { JSONContent } from "./types";
  *  - image:                       { type: "image", attrs: { path, src?, alt, width? } }
  *                                   `path` = storage path in bucket "images" ("<uid>/<uuid>.webp")
  *  - dice roll:                   { type: "diceRoll", attrs: { formula } }        (inline atom)
+ *  - music button:                { type: "musicChip", attrs: { kind: "playlist"|"tag"|"track", ref, label } } (inline atom)
  *  - tags are plain text "#word" (letters, digits, - and _), detected from text.
  */
 export interface DocInfo {
@@ -47,6 +48,9 @@ export function analyzeDoc(doc: JSONContent | null | undefined): DocInfo {
     } else if (n.type === "image") {
       const p = n.attrs?.path as string | undefined;
       if (p) images.add(p);
+    } else if (n.type === "musicChip") {
+      // searchable, but a "#tag" chip must not become a page tag
+      parts.push(`♪ ${String(n.attrs?.label ?? "").replace(/^#/, "")}`);
     } else if (n.type === "diceRoll") {
       parts.push(String(n.attrs?.formula ?? ""));
     } else if (n.type === "statBlock" && n.attrs) {

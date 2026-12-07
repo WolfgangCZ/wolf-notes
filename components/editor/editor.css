@@ -375,6 +375,39 @@
   cursor: progress;
 }
 
+/* ------------------------------------------------------------------ music chip */
+.wolf-editor .music-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0 0.55em;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.7;
+  cursor: pointer;
+  vertical-align: baseline;
+  user-select: none;
+}
+.wolf-editor .music-chip:hover {
+  border-color: var(--accent);
+}
+.wolf-editor .music-chip:active {
+  transform: scale(0.96);
+}
+.wolf-editor .music-chip.is-active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.wolf-editor .music-chip.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 /* ------------------------------------------------------------------ dice */
 .wolf-editor .dice-wrap {
   white-space: nowrap;
