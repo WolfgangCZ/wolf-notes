@@ -1,0 +1,175 @@
+{
+  "$doc": "Shop name words per shop kind (kind = id from tables/shop-kinds.json).",
+  "items": [
+    {
+      "kind": "general",
+      "nouns": [
+        "Sundries",
+        "Provisions",
+        "Goods & Gear",
+        "Supply",
+        "Mercantile"
+      ],
+      "titles": [
+        "Crossroads",
+        "Lantern",
+        "Packmule",
+        "Gatehouse",
+        "Hearthside"
+      ]
+    },
+    {
+      "kind": "smith",
+      "nouns": [
+        "Forge",
+        "Smithy",
+        "Anvil",
+        "Ironworks",
+        "Steelyard"
+      ],
+      "titles": [
+        "Red Hammer",
+        "Cinder",
+        "Black Tongs",
+        "Glowing Coal",
+        "Bellows"
+      ]
+    },
+    {
+      "kind": "alchemist",
+      "nouns": [
+        "Apothecary",
+        "Remedies",
+        "Tinctures",
+        "Elixirs",
+        "Distillery"
+      ],
+      "titles": [
+        "Green Bottle",
+        "Bubbling Flask",
+        "Mortar & Pestle",
+        "Nightshade",
+        "Seven Herbs"
+      ]
+    },
+    {
+      "kind": "magic",
+      "nouns": [
+        "Curios Arcane",
+        "Wonders",
+        "Enchantments",
+        "Arcanum",
+        "Emporium"
+      ],
+      "titles": [
+        "Gilded Sigil",
+        "Moonlit Orb",
+        "Whispering Wand",
+        "Starfall",
+        "Twisted Rune"
+      ]
+    },
+    {
+      "kind": "tailor",
+      "nouns": [
+        "Tailoring",
+        "Threads",
+        "Garments",
+        "Outfitters",
+        "Haberdashery"
+      ],
+      "titles": [
+        "Silver Needle",
+        "Velvet Spool",
+        "Fine Stitch",
+        "Peacock",
+        "Bolt & Bobbin"
+      ]
+    },
+    {
+      "kind": "books",
+      "nouns": [
+        "Books",
+        "Scrolls & Maps",
+        "Scriptorium",
+        "Folios",
+        "Booksellers"
+      ],
+      "titles": [
+        "Dusty Quill",
+        "Inkwell",
+        "Lamplight",
+        "Open Tome",
+        "Owl's Library"
+      ]
+    },
+    {
+      "kind": "fletcher",
+      "nouns": [
+        "Bows",
+        "Fletchery",
+        "Archery Supply",
+        "Bowyer",
+        "Arrows"
+      ],
+      "titles": [
+        "Straight Shaft",
+        "Grey Goose",
+        "Yew Tree",
+        "Hawkfeather",
+        "True Aim"
+      ]
+    },
+    {
+      "kind": "jeweler",
+      "nouns": [
+        "Jewels",
+        "Gems & Settings",
+        "Goldsmith",
+        "Lapidary",
+        "Fine Jewelry"
+      ],
+      "titles": [
+        "Glittering Eye",
+        "Opal",
+        "Gilded Ring",
+        "Diamond Dust",
+        "Sapphire Swan"
+      ]
+    },
+    {
+      "kind": "stable",
+      "nouns": [
+        "Stables",
+        "Livery",
+        "Mounts",
+        "Carriage Yard",
+        "Horse Trader"
+      ],
+      "titles": [
+        "Spotted Mare",
+        "Iron Shoe",
+        "Hayloft",
+        "Galloping Colt",
+        "Old Saddle"
+      ]
+    },
+    {
+      "kind": "curio",
+      "nouns": [
+        "Oddities",
+        "Curiosities",
+        "Bric-a-Brac",
+        "Collectibles",
+        "Peculiarities"
+      ],
+      "titles": [
+        "Crooked Shelf",
+        "Magpie",
+        "Thousand Drawers",
+        "Lost & Found",
+        "Odd Duck"
+      ]
+    }
+  ]
+}

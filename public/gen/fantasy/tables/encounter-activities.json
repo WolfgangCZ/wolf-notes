@@ -1,0 +1,27 @@
+{
+  "$doc": "What the creatures are doing.",
+  "items": [
+    "eating a fresh kill",
+    "arguing among themselves",
+    "setting up an ambush",
+    "fleeing from something worse",
+    "sleeping, poorly guarded",
+    "hunting the same quarry as the party",
+    "lost and confused",
+    "guarding a captive",
+    "searching for a lost item",
+    "performing a strange ritual",
+    "tending their wounded",
+    "trading with a traveler",
+    "building a crude shelter",
+    "burying their dead",
+    "following the party's tracks",
+    "drinking from a stream",
+    "waiting for a signal",
+    "marking territory",
+    "squabbling over loot",
+    "moving camp",
+    "trying to cross an obstacle",
+    "watching from a distance, curious"
+  ]
+}

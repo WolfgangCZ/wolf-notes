@@ -21,9 +21,11 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Menu } from "@/components/ui/Menu";
+import { tr } from "@/lib/i18n";
 import { pageTitle, usePage } from "@/lib/store";
 import type { Combatant, Condition } from "@/lib/types";
-import { healthState, isDefeated, isDying } from "./encounter-logic";
+import { conditionLabel } from "./conditions";
+import { type HealthState, healthState, isDefeated, isDying } from "./encounter-logic";
 
 export interface RowActions {
   hp: (id: string) => void;
@@ -43,7 +45,13 @@ export interface RowActions {
   openPage: (pageId: string) => void;
 }
 
-const HEALTH_LABEL = { healthy: "Healthy", bloodied: "Bloodied", defeated: "Defeated", unknown: "Unknown" } as const;
+const healthLabel = (s: HealthState): string =>
+  ({
+    healthy: tr("Healthy", "Zdravý"),
+    bloodied: tr("Bloodied", "Zraněný"),
+    defeated: tr("Defeated", "Poražený"),
+    unknown: tr("Unknown", "Neznámý"),
+  })[s];
 
 function InitBox({ c, editable, onCommit }: { c: Combatant; editable: boolean; onCommit: (v: number | null) => void }) {
   const [editing, setEditing] = useState(false);
@@ -56,7 +64,7 @@ function InitBox({ c, editable, onCommit }: { c: Combatant; editable: boolean; o
         className="h-12 w-12 shrink-0 rounded-xl border-2 border-accent bg-surface text-center text-lg font-bold tabular-nums outline-none"
         inputMode="numeric"
         value={val}
-        aria-label="Initiative"
+        aria-label={tr("Initiative", "Iniciativa")}
         onChange={(e) => setVal(e.target.value.replace(/[^\d-]/g, "").slice(0, 3))}
         onFocus={(e) => e.target.select()}
         onBlur={() => {
@@ -86,8 +94,8 @@ function InitBox({ c, editable, onCommit }: { c: Combatant; editable: boolean; o
         missing ? "border-2 border-dashed border-warn bg-warn-soft text-warn" : "bg-surface-2 text-fg",
         editable && "active:scale-95",
       )}
-      title={editable ? "Tap to edit initiative" : "Initiative"}
-      aria-label={`Initiative ${c.initiative ?? "not set"}`}
+      title={editable ? tr("Tap to edit initiative", "Klepnutím upravíte iniciativu") : tr("Initiative", "Iniciativa")}
+      aria-label={tr(`Initiative ${c.initiative ?? "not set"}`, `Iniciativa ${c.initiative ?? "nezadána"}`)}
     >
       {c.initiative ?? "?"}
       <span className="mt-0.5 text-[10px] font-medium text-muted">
@@ -114,7 +122,7 @@ function HpBar({ c, onClick, playerView }: { c: Combatant; onClick?: () => void;
             state === "defeated" && "bg-danger-soft text-danger",
           )}
         >
-          {HEALTH_LABEL[state]}
+          {healthLabel(state)}
         </span>
       </div>
     );
@@ -131,7 +139,10 @@ function HpBar({ c, onClick, playerView }: { c: Combatant; onClick?: () => void;
       onClick={onClick}
       disabled={!onClick}
       className="flex h-10 min-w-0 flex-1 items-center gap-3 rounded-lg text-left active:opacity-80"
-      aria-label={`HP ${c.hp ?? "unknown"} of ${c.maxHp ?? "unknown"}${c.tempHp ? `, ${c.tempHp} temporary` : ""}. Tap to change.`}
+      aria-label={tr(
+        `HP ${c.hp ?? "unknown"} of ${c.maxHp ?? "unknown"}${c.tempHp ? `, ${c.tempHp} temporary` : ""}. Tap to change.`,
+        `Životy ${c.hp ?? "neznámé"} z ${c.maxHp ?? "neznámých"}${c.tempHp ? `, dočasné ${c.tempHp}` : ""}. Klepnutím změníte.`,
+      )}
     >
       <HeartPulse size={16} className={clsx("shrink-0", ratio <= 0.25 ? "text-danger" : "text-muted")} />
       <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-surface-3">
@@ -151,7 +162,7 @@ function HpBar({ c, onClick, playerView }: { c: Combatant; onClick?: () => void;
       </div>
       <span className="shrink-0 text-sm tabular-nums">
         {c.hp === null ? (
-          <span className="text-faint">Set HP</span>
+          <span className="text-faint">{tr("Set HP", "Zadat životy")}</span>
         ) : (
           <>
             <b className="text-base">{c.hp}</b>
@@ -179,7 +190,7 @@ function DeathSaves({ c, onSet, readOnly }: { c: Combatant; onSet: (k: "success"
             disabled={readOnly}
             onClick={() => onSet(kind, ds[kind] === i + 1 ? i : i + 1)}
             className="flex size-10 items-center justify-center"
-            aria-label={`${kind === "success" ? "Success" : "Failure"} ${i + 1}`}
+            aria-label={`${kind === "success" ? tr("Success", "Úspěch") : tr("Failure", "Neúspěch")} ${i + 1}`}
           >
             <span
               className={clsx(
@@ -203,7 +214,11 @@ function DeathSaves({ c, onSet, readOnly }: { c: Combatant; onSet: (k: "success"
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-3 rounded-lg bg-surface-2 px-2">
       <span className={clsx("text-xs font-semibold", dead ? "text-danger" : stable ? "text-success" : "text-muted")}>
-        {dead ? "Dead" : stable ? "Stable" : "Death saves"}
+        {dead
+          ? tr("Dead", "Mrtvý")
+          : stable
+            ? tr("Stable", "Stabilizovaný")
+            : tr("Death saves", "Záchranné hody proti smrti")}
       </span>
       {row("success")}
       {row("fail")}
@@ -218,9 +233,12 @@ function CondChip({ cond, onClick }: { cond: Condition; onClick: () => void }) {
       onClick={onClick}
       className="inline-flex h-9 items-center gap-1.5 rounded-full border border-warn/40 bg-warn-soft px-3 text-sm font-medium text-warn"
     >
-      {cond.name}
+      {conditionLabel(cond.name)}
       {cond.rounds !== null && (
-        <span className="rounded-full bg-warn px-1.5 text-[11px] font-bold leading-4 text-white tabular-nums" title="Rounds left">
+        <span
+          className="rounded-full bg-warn px-1.5 text-[11px] font-bold leading-4 text-white tabular-nums"
+          title={tr("Rounds left", "Zbývající kola")}
+        >
           {cond.rounds}
         </span>
       )}
@@ -268,15 +286,15 @@ export default function CombatantRow({
           <div className="flex items-center gap-1.5">
             {c.color && <span className="size-3 shrink-0 rounded-full" style={{ background: c.color }} aria-hidden />}
             <span className={clsx("truncate font-semibold", defeated && "line-through decoration-2")}>{c.name}</span>
-            {c.isPlayer && <User size={13} className="shrink-0 text-accent" aria-label="Player" />}
-            {c.hidden && dm && <EyeOff size={13} className="shrink-0 text-muted" aria-label="Hidden" />}
+            {c.isPlayer && <User size={13} className="shrink-0 text-accent" aria-label={tr("Player", "Hráč")} />}
+            {c.hidden && dm && <EyeOff size={13} className="shrink-0 text-muted" aria-label={tr("Hidden", "Skrytý")} />}
           </div>
           <div className="flex min-w-0 items-center gap-2 text-xs text-muted">
             {active ? (
-              <span className="font-semibold text-accent">▶ Current turn</span>
+              <span className="font-semibold text-accent">▶ {tr("Current turn", "Na tahu")}</span>
             ) : defeated ? (
               <span className="inline-flex items-center gap-1 font-semibold text-danger">
-                <Skull size={12} /> Defeated
+                <Skull size={12} /> {tr("Defeated", "Poražený")}
               </span>
             ) : null}
             {page && (
@@ -292,7 +310,10 @@ export default function CombatantRow({
           </div>
         </div>
         {showAc && (
-          <div className="relative flex size-10 shrink-0 items-center justify-center text-muted" title="Armor class">
+          <div
+            className="relative flex size-10 shrink-0 items-center justify-center text-muted"
+            title={tr("Armor class", "Obranné číslo")}
+          >
             <Shield size={38} strokeWidth={1.25} className="absolute" />
             <span className="relative text-sm font-bold text-fg tabular-nums">{c.ac}</span>
           </div>
@@ -302,14 +323,23 @@ export default function CombatantRow({
             type="button"
             className={clsx("icon-btn size-10", c.hidden && "text-warn")}
             onClick={() => act.toggleHidden(c.id)}
-            aria-label={c.hidden ? "Reveal to players" : "Hide from players"}
-            title={c.hidden ? "Hidden from players — tap to reveal" : "Visible to players — tap to hide"}
+            aria-label={c.hidden ? tr("Reveal to players", "Odhalit hráčům") : tr("Hide from players", "Skrýt před hráči")}
+            title={
+              c.hidden
+                ? tr("Hidden from players — tap to reveal", "Skrytý před hráči — klepnutím odhalíte")
+                : tr("Visible to players — tap to hide", "Viditelný pro hráče — klepnutím skryjete")
+            }
           >
             {c.hidden ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         )}
         {defeated && dm && (
-          <button type="button" className="icon-btn size-10 text-danger" onClick={() => act.remove(c.id)} aria-label="Remove">
+          <button
+            type="button"
+            className="icon-btn size-10 text-danger"
+            onClick={() => act.remove(c.id)}
+            aria-label={tr("Remove", "Odebrat")}
+          >
             <Trash2 size={18} />
           </button>
         )}
@@ -317,24 +347,41 @@ export default function CombatantRow({
           <Menu
             className="icon-btn size-10"
             items={[
-              { label: "Edit…", icon: <Pencil />, onSelect: () => act.edit(c.id) },
-              { label: "Damage / heal…", icon: <HeartPulse />, onSelect: () => act.hp(c.id) },
-              { label: "Add condition…", icon: <Sparkles />, onSelect: () => act.addCondition(c.id) },
+              { label: tr("Edit…", "Upravit…"), icon: <Pencil />, onSelect: () => act.edit(c.id) },
+              { label: tr("Damage / heal…", "Zranění / léčení…"), icon: <HeartPulse />, onSelect: () => act.hp(c.id) },
+              { label: tr("Add condition…", "Přidat stav…"), icon: <Sparkles />, onSelect: () => act.addCondition(c.id) },
               {
-                label: c.concentration ? "End concentration" : "Concentrating",
+                label: c.concentration ? tr("End concentration", "Ukončit soustředění") : tr("Concentrating", "Soustředí se"),
                 icon: <span className="text-sm leading-none">◎</span>,
                 onSelect: () => act.toggleConcentration(c.id),
               },
-              { label: `Roll initiative (d20${c.initMod >= 0 ? "+" : ""}${c.initMod})`, icon: <Dices />, onSelect: () => act.rollInit(c.id) },
-              { label: c.hidden ? "Reveal to players" : "Hide from players", icon: c.hidden ? <Eye /> : <EyeOff />, onSelect: () => act.toggleHidden(c.id) },
-              { label: "Move up (tie)", icon: <ArrowUp />, onSelect: () => act.move(c.id, -1), hidden: !canUp },
-              { label: "Move down (tie)", icon: <ArrowDown />, onSelect: () => act.move(c.id, 1), hidden: !canDown },
+              {
+                label: `${tr("Roll initiative", "Hodit iniciativu")} (d20${c.initMod >= 0 ? "+" : ""}${c.initMod})`,
+                icon: <Dices />,
+                onSelect: () => act.rollInit(c.id),
+              },
+              {
+                label: c.hidden ? tr("Reveal to players", "Odhalit hráčům") : tr("Hide from players", "Skrýt před hráči"),
+                icon: c.hidden ? <Eye /> : <EyeOff />,
+                onSelect: () => act.toggleHidden(c.id),
+              },
+              { label: tr("Move up (tie)", "Posunout výš (shoda)"), icon: <ArrowUp />, onSelect: () => act.move(c.id, -1), hidden: !canUp },
+              { label: tr("Move down (tie)", "Posunout níž (shoda)"), icon: <ArrowDown />, onSelect: () => act.move(c.id, 1), hidden: !canDown },
               "separator",
-              { label: "Duplicate", icon: <Copy />, onSelect: () => act.duplicate(c.id) },
-              { label: c.isPlayer ? "Save to party" : "Save to monsters", icon: <BookmarkPlus />, onSelect: () => act.savePreset(c.id) },
-              { label: "Open linked page", icon: <FileText />, onSelect: () => c.pageId && act.openPage(c.pageId), hidden: !page },
+              { label: tr("Duplicate", "Duplikovat"), icon: <Copy />, onSelect: () => act.duplicate(c.id) },
+              {
+                label: c.isPlayer ? tr("Save to party", "Uložit do družiny") : tr("Save to monsters", "Uložit mezi nestvůry"),
+                icon: <BookmarkPlus />,
+                onSelect: () => act.savePreset(c.id),
+              },
+              {
+                label: tr("Open linked page", "Otevřít propojenou stránku"),
+                icon: <FileText />,
+                onSelect: () => c.pageId && act.openPage(c.pageId),
+                hidden: !page,
+              },
               "separator",
-              { label: "Remove", icon: <Trash2 />, danger: true, onSelect: () => act.remove(c.id) },
+              { label: tr("Remove", "Odebrat"), icon: <Trash2 />, danger: true, onSelect: () => act.remove(c.id) },
             ]}
           />
         )}
@@ -347,8 +394,8 @@ export default function CombatantRow({
             type="button"
             className="icon-btn size-10 shrink-0"
             onClick={() => act.addCondition(c.id)}
-            aria-label="Add condition"
-            title="Add condition / concentration"
+            aria-label={tr("Add condition", "Přidat stav")}
+            title={tr("Add condition / concentration", "Přidat stav / soustředění")}
           >
             <Sparkles size={17} />
           </button>
@@ -365,7 +412,7 @@ export default function CombatantRow({
               onClick={() => act.concentrationInfo(c.id)}
               className="inline-flex h-9 items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft px-3 text-sm font-medium text-accent"
             >
-              ◎ Concentrating
+              ◎ {tr("Concentrating", "Soustředí se")}
             </button>
           )}
           {c.conditions.map((cond) => (
@@ -376,7 +423,7 @@ export default function CombatantRow({
               type="button"
               onClick={() => act.addCondition(c.id)}
               className="inline-flex h-9 w-10 items-center justify-center rounded-full border border-dashed border-line text-muted hover:bg-surface-2"
-              aria-label="Add condition"
+              aria-label={tr("Add condition", "Přidat stav")}
             >
               <Plus size={14} />
             </button>

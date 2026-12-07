@@ -1,0 +1,125 @@
+{
+  "$doc": "How they treat others: trait + a one-line tip for the DM.",
+  "items": [
+    {
+      "trait": "Warm",
+      "tip": "Offer the party food or a seat before they ask for anything."
+    },
+    {
+      "trait": "Suspicious",
+      "tip": "Answer questions with questions until someone proves their good faith."
+    },
+    {
+      "trait": "Blunt",
+      "tip": "Say exactly what you think, including unflattering opinions of the party."
+    },
+    {
+      "trait": "Flirtatious",
+      "tip": "Compliment the most charismatic character and ignore the rest a little."
+    },
+    {
+      "trait": "Arrogant",
+      "tip": "Remind the party how important you are; make them earn your attention."
+    },
+    {
+      "trait": "Nervous",
+      "tip": "Agree too quickly, then backpedal; flinch at sudden movements."
+    },
+    {
+      "trait": "Curious",
+      "tip": "Ask about their gear, scars and stories; trade information for gossip."
+    },
+    {
+      "trait": "Hostile",
+      "tip": "Keep it short and cold; the party needs leverage or a gift to get anywhere."
+    },
+    {
+      "trait": "Honest",
+      "tip": "Never lie, but feel free to refuse to answer."
+    },
+    {
+      "trait": "Greedy",
+      "tip": "Put a price on everything, including directions."
+    },
+    {
+      "trait": "Polite but distant",
+      "tip": "Perfect manners, zero warmth — formal titles only."
+    },
+    {
+      "trait": "Chatty",
+      "tip": "Ramble about irrelevant gossip; bury one useful clue in the middle."
+    },
+    {
+      "trait": "Melancholy",
+      "tip": "Sigh, drift off, and mention a loss; kindness unlocks real help."
+    },
+    {
+      "trait": "Boastful",
+      "tip": "Exaggerate every deed; a successful Insight check reveals the truth is smaller."
+    },
+    {
+      "trait": "Fearful",
+      "tip": "Plead for protection; offer more than you have in exchange for safety."
+    },
+    {
+      "trait": "Officious",
+      "tip": "Insist on forms, fees and proper procedure; bend only for a superior's name."
+    },
+    {
+      "trait": "Cheerful",
+      "tip": "Find the bright side of everything, even obvious danger."
+    },
+    {
+      "trait": "Manipulative",
+      "tip": "Steer the conversation toward a favor the party didn't plan to do."
+    },
+    {
+      "trait": "Rude",
+      "tip": "Insult their clothes, their smell, their horse — but give accurate answers."
+    },
+    {
+      "trait": "Distracted",
+      "tip": "Keep doing your work while talking; they have to repeat questions."
+    },
+    {
+      "trait": "Respectful",
+      "tip": "Address the party as equals; expect the same in return or turn cold."
+    },
+    {
+      "trait": "Paranoid",
+      "tip": "Whisper, check windows, and assume the party is being followed."
+    },
+    {
+      "trait": "Generous",
+      "tip": "Give a small gift unasked; feel betrayed if it is mocked."
+    },
+    {
+      "trait": "Condescending",
+      "tip": "Explain simple things slowly; reward anyone who out-smarts you."
+    },
+    {
+      "trait": "Hot-tempered",
+      "tip": "Escalate fast, calm down just as fast; an apology goes a long way."
+    },
+    {
+      "trait": "Secretive",
+      "tip": "Answer only exactly what was asked, nothing more."
+    },
+    {
+      "trait": "Pious",
+      "tip": "Judge the party by their faith and manners; a prayer or donation opens doors."
+    },
+    {
+      "trait": "Mischievous",
+      "tip": "Play a harmless prank or tell one deliberate fib, then laugh it off."
+    },
+    {
+      "trait": "Weary",
+      "tip": "Everything is too much effort; make the party do the legwork."
+    },
+    {
+      "trait": "Idealistic",
+      "tip": "Try to recruit the party to a noble cause they didn't ask about."
+    }
+  ]
+}

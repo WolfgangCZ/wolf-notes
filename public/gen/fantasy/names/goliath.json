@@ -1,0 +1,88 @@
+{
+  "$doc": "Names (goliath): first.m/f/n = curated first names (n = neutral), plus: nick, clan.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Akaru",
+        "Elonak",
+        "Gavakthi",
+        "Ithrakan",
+        "Kelothu",
+        "Lo-Vash",
+        "Manuko",
+        "Mavari",
+        "Thoruki",
+        "Vemaku",
+        "Pakethi",
+        "Thaluk"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Gaela-Ru",
+        "Kaoni",
+        "Nelaku",
+        "Oruma",
+        "Pavaki",
+        "Thurivi",
+        "Vaniku",
+        "Kalluva",
+        "Ilavu",
+        "Uthiri",
+        "Sefaku",
+        "Ma-Lani"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Kavak",
+        "Tarun",
+        "Ulaki",
+        "Naro",
+        "Eskel",
+        "Ruva"
+      ]
+    },
+    {
+      "key": "nick",
+      "values": [
+        "Avalanche-Grin",
+        "Cloudclimber",
+        "Snowstrider",
+        "Stonereader",
+        "Ridgebreaker",
+        "Goatfriend",
+        "Highcall",
+        "Icebiter",
+        "Thunderstep",
+        "Cairnbuilder",
+        "Eaglespeaker",
+        "Rockhewer",
+        "Peakwalker",
+        "Windlistener",
+        "Boulderhug",
+        "Frostblink",
+        "Tallshadow",
+        "Starcounter"
+      ]
+    },
+    {
+      "key": "clan",
+      "values": [
+        "Akalavanu",
+        "Eruthigala",
+        "Kathunaro",
+        "Molavethi",
+        "Nuvakai-Lo",
+        "Ogathuli",
+        "Seluvaga",
+        "Thalakani",
+        "Uvelothi",
+        "Vaanu-Keth"
+      ]
+    }
+  ]
+}

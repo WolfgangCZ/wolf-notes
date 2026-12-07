@@ -1,16 +1,13 @@
 /** Quick random tables for both settings. */
-import { bohemiaGenerators } from "./bohemia/tables";
-import { fantasyGenerators } from "./fantasy/tables";
+import { getRuntime } from "./runtime";
 import type { GenKind, GenResult, GeneratorDef, GenSetting } from "./types";
 
 export type { GenKind, GenLine, GenResult, GeneratorDef } from "./types";
 
-export const GENERATORS: Record<GenSetting, GeneratorDef[]> = { bohemia: bohemiaGenerators, fantasy: fantasyGenerators };
-
-export const generatorsFor = (setting: GenSetting): GeneratorDef[] => GENERATORS[setting];
+export const generatorsFor = (setting: GenSetting): GeneratorDef[] => getRuntime(setting).generators;
 
 export function getGenerator(setting: GenSetting, kind: GenKind): GeneratorDef | undefined {
-  return GENERATORS[setting].find((g) => g.kind === kind);
+  return getRuntime(setting).generators.find((g) => g.kind === kind);
 }
 
 /** Run a generator; unknown kinds throw. */

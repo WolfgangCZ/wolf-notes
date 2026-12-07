@@ -17,6 +17,7 @@ import {
   tagCounts,
   useLivePages,
 } from "./view-utils";
+import { plural, tr } from "@/lib/i18n";
 
 export default function TagView({ tag }: { tag: string }) {
   const pages = useLivePages();
@@ -41,17 +42,17 @@ export default function TagView({ tag }: { tag: string }) {
       <ViewHeader
         icon={<Hash size={22} />}
         title={norm}
-        subtitle={loaded ? `${tagged.length} page${tagged.length === 1 ? "" : "s"}` : "Loading…"}
+        subtitle={loaded ? plural(tagged.length, ["page", "pages"], ["stránka", "stránky", "stránek"]) : tr("Loading…", "Načítání…")}
         actions={
           <Link href={`${href.search()}?q=${encodeURIComponent(norm)}`} className="btn-outline">
-            <Search size={16} /> Search text
+            <Search size={16} /> {tr("Search text", "Hledat v textu")}
           </Link>
         }
       />
 
       {loaded && tagged.length === 0 ? (
         <div className="card px-4 py-8 text-center text-sm text-muted">
-          No pages are tagged <span className="font-medium text-fg">#{norm}</span>.
+          {tr("No pages are tagged", "Žádná stránka nemá štítek")} <span className="font-medium text-fg">#{norm}</span>.
         </div>
       ) : (
         <div className="flex flex-col gap-0.5">
@@ -70,13 +71,13 @@ export default function TagView({ tag }: { tag: string }) {
 
       {related.length > 0 && (
         <>
-          <SectionTitle>Used together</SectionTitle>
+          <SectionTitle>{tr("Used together", "Používané společně")}</SectionTitle>
           <TagCloud tags={related} />
         </>
       )}
       {others.length > 0 && (
         <>
-          <SectionTitle>Other tags</SectionTitle>
+          <SectionTitle>{tr("Other tags", "Další štítky")}</SectionTitle>
           <TagCloud tags={others} />
         </>
       )}

@@ -1,0 +1,41 @@
+{
+  "$doc": "Pranostiky podle období (key = id období).",
+  "items": [
+    {
+      "key": "jaro",
+      "values": [
+        "Na svatého Řehoře čáp letí přes moře.",
+        "Březen — za kamna vlezem.",
+        "Duben — ještě tam budem.",
+        "Studený máj — v stodole ráj."
+      ]
+    },
+    {
+      "key": "leto",
+      "values": [
+        "Medardova kápě — čtyřicet dní kape.",
+        "Svatá Markéta hodila srp do žita.",
+        "Na svatého Vavřince zralé hrušky do hrnce.",
+        "Jak je v létě horko, bude v zimě krutě."
+      ]
+    },
+    {
+      "key": "podzim",
+      "values": [
+        "Svatý Václav — s pluhem do pole konec.",
+        "Na svatého Havla zima už se valí.",
+        "Svatý Martin přijíždí na bílém koni.",
+        "Na svatého Ondřeje — kdo nemá peřinu, ten se nezahřeje."
+      ]
+    },
+    {
+      "key": "zima",
+      "values": [
+        "Na Nový rok o slepičí krok.",
+        "Na Tři krále o skok dále.",
+        "Na Hromnice o hodinu více.",
+        "Svatý Matěj ledy láme, a nemá-li je, tak je udělá."
+      ]
+    }
+  ]
+}

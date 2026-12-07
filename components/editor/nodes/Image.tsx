@@ -8,6 +8,7 @@ import clsx from "clsx";
 import { AlignCenter, AlignLeft, AlignRight, ImageOff, LoaderCircle, Maximize2, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { imageUrl } from "@/lib/images";
+import { tr } from "@/lib/i18n";
 import { useBridge, useEditorUI } from "../bridge";
 import { imageFiles, insertImageFiles, uploadDataUrlImages } from "../uploads";
 
@@ -223,7 +224,7 @@ function ImageView({ node, selected, updateAttributes, deleteNode }: NodeViewPro
           {failed && !shownUrl ? (
             <div className="wolf-image-error">
               <ImageOff size={22} />
-              <span>Image unavailable</span>
+              <span>{tr("Image unavailable", "Obrázek není k dispozici")}</span>
             </div>
           ) : (
             <>
@@ -249,11 +250,11 @@ function ImageView({ node, selected, updateAttributes, deleteNode }: NodeViewPro
           {uploading && (
             <div className="wolf-image-uploading">
               <LoaderCircle size={16} className="animate-spin" />
-              <span>Uploading…</span>
+              <span>{tr("Uploading…", "Nahrávám…")}</span>
             </div>
           )}
           {selected && editable && (
-            <span className="wolf-image-handle" onPointerDown={onResizeDown} title="Drag to resize" aria-hidden />
+            <span className="wolf-image-handle" onPointerDown={onResizeDown} title={tr("Drag to resize", "Tažením změníte velikost")} aria-hidden />
           )}
           {dragW != null && <span className="wolf-image-size">{dragW}%</span>}
         </div>
@@ -273,31 +274,31 @@ function ImageView({ node, selected, updateAttributes, deleteNode }: NodeViewPro
           <span className="wolf-sep" />
           {(
             [
-              ["left", AlignLeft],
-              ["center", AlignCenter],
-              ["right", AlignRight],
+              ["left", AlignLeft, tr("Align left", "Zarovnat doleva")],
+              ["center", AlignCenter, tr("Align center", "Zarovnat na střed")],
+              ["right", AlignRight, tr("Align right", "Zarovnat doprava")],
             ] as const
-          ).map(([a, Icon]) => (
+          ).map(([a, Icon, label]) => (
             <button
               key={a}
               type="button"
               className={clsx("wolf-chip-btn", align === a && "is-active")}
-              title={`Align ${a}`}
-              aria-label={`Align ${a}`}
+              title={label}
+              aria-label={label}
               onClick={() => updateAttributes({ align: a })}
             >
               <Icon size={16} />
             </button>
           ))}
           <span className="wolf-sep" />
-          <button type="button" className="wolf-chip-btn" title="View full size" aria-label="View full size" onClick={openViewer}>
+          <button type="button" className="wolf-chip-btn" title={tr("View full size", "Zobrazit v plné velikosti")} aria-label={tr("View full size", "Zobrazit v plné velikosti")} onClick={openViewer}>
             <Maximize2 size={16} />
           </button>
           <button
             type="button"
             className="wolf-chip-btn is-danger"
-            title="Delete image"
-            aria-label="Delete image"
+            title={tr("Delete image", "Smazat obrázek")}
+            aria-label={tr("Delete image", "Smazat obrázek")}
             onClick={() => deleteNode()}
           >
             <Trash2 size={16} />

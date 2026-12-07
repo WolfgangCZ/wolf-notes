@@ -1,0 +1,53 @@
+{
+  "$doc": "Signature dishes with a price text.",
+  "items": [
+    {
+      "text": "Mutton stew with barley and black bread",
+      "price": "4 cp"
+    },
+    {
+      "text": "Roast boar with honey-glazed turnips",
+      "price": "6 sp"
+    },
+    {
+      "text": "Eel pie with too much pepper",
+      "price": "8 cp"
+    },
+    {
+      "text": "Mushroom and leek pottage",
+      "price": "3 cp"
+    },
+    {
+      "text": "Smoked trout on rye",
+      "price": "5 cp"
+    },
+    {
+      "text": "Venison sausages with mustard",
+      "price": "1 sp"
+    },
+    {
+      "text": "Cheese wheel slices with pickled onions",
+      "price": "4 cp"
+    },
+    {
+      "text": "Spiced lentil soup from the southern road",
+      "price": "3 cp"
+    },
+    {
+      "text": "Whole roast chicken stuffed with apples",
+      "price": "8 sp"
+    },
+    {
+      "text": "Dwarven stone-baked flatbread with lard",
+      "price": "2 cp"
+    },
+    {
+      "text": "Crab boil with garlic butter",
+      "price": "5 sp"
+    },
+    {
+      "text": "Halfling seven-layer pie",
+      "price": "1 sp"
+    }
+  ]
+}

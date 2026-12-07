@@ -1,0 +1,125 @@
+{
+  "$doc": "Magic items per band (SRD items).",
+  "items": [
+    {
+      "band": "cr0-4",
+      "text": "Potion of healing (2d4+2)"
+    },
+    {
+      "band": "cr0-4",
+      "text": "Potion of climbing"
+    },
+    {
+      "band": "cr0-4",
+      "text": "Spell scroll (cantrip)"
+    },
+    {
+      "band": "cr0-4",
+      "text": "+1 ammunition (10)"
+    },
+    {
+      "band": "cr0-4",
+      "text": "Driftglobe"
+    },
+    {
+      "band": "cr0-4",
+      "text": "Potion of animal friendship"
+    },
+    {
+      "band": "cr5-10",
+      "text": "Potion of greater healing (4d4+4)"
+    },
+    {
+      "band": "cr5-10",
+      "text": "+1 weapon"
+    },
+    {
+      "band": "cr5-10",
+      "text": "Bag of holding"
+    },
+    {
+      "band": "cr5-10",
+      "text": "Cloak of protection"
+    },
+    {
+      "band": "cr5-10",
+      "text": "Boots of elvenkind"
+    },
+    {
+      "band": "cr5-10",
+      "text": "Wand of magic missiles"
+    },
+    {
+      "band": "cr5-10",
+      "text": "+1 shield"
+    },
+    {
+      "band": "cr5-10",
+      "text": "Gloves of thievery"
+    },
+    {
+      "band": "cr11-16",
+      "text": "Potion of superior healing (8d4+8)"
+    },
+    {
+      "band": "cr11-16",
+      "text": "+2 weapon"
+    },
+    {
+      "band": "cr11-16",
+      "text": "Ring of protection"
+    },
+    {
+      "band": "cr11-16",
+      "text": "Flame tongue"
+    },
+    {
+      "band": "cr11-16",
+      "text": "Cloak of displacement"
+    },
+    {
+      "band": "cr11-16",
+      "text": "+1 armor"
+    },
+    {
+      "band": "cr11-16",
+      "text": "Wand of fireballs"
+    },
+    {
+      "band": "cr11-16",
+      "text": "Boots of speed"
+    },
+    {
+      "band": "cr17+",
+      "text": "Potion of supreme healing (10d4+20)"
+    },
+    {
+      "band": "cr17+",
+      "text": "+3 weapon"
+    },
+    {
+      "band": "cr17+",
+      "text": "Ring of spell storing"
+    },
+    {
+      "band": "cr17+",
+      "text": "Staff of power"
+    },
+    {
+      "band": "cr17+",
+      "text": "Belt of giant strength"
+    },
+    {
+      "band": "cr17+",
+      "text": "+2 armor"
+    },
+    {
+      "band": "cr17+",
+      "text": "Cloak of invisibility"
+    },
+    {
+      "band": "cr17+",
+      "text": "Manual of bodily health"
+    }
+  ]
+}

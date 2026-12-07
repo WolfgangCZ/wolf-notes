@@ -1,0 +1,395 @@
+{
+  "$doc": "Příjmení a přízviska (m = mužský, f = ženský tvar). type: trade = podle řemesla, trait = podle vlastnosti, noun = přezdívka, patronym = po otci.",
+  "items": [
+    {
+      "type": "trade",
+      "m": "Kovář",
+      "f": "Kovářka"
+    },
+    {
+      "type": "trade",
+      "m": "Švec",
+      "f": "Ševcová"
+    },
+    {
+      "type": "trade",
+      "m": "Řezník",
+      "f": "Řezníková"
+    },
+    {
+      "type": "trade",
+      "m": "Mlynář",
+      "f": "Mlynářka"
+    },
+    {
+      "type": "trade",
+      "m": "Tesař",
+      "f": "Tesařka"
+    },
+    {
+      "type": "trade",
+      "m": "Kolář",
+      "f": "Kolářka"
+    },
+    {
+      "type": "trade",
+      "m": "Krejčí",
+      "f": "Krejčová"
+    },
+    {
+      "type": "trade",
+      "m": "Pekař",
+      "f": "Pekařka"
+    },
+    {
+      "type": "trade",
+      "m": "Sladovník",
+      "f": "Sladovnice"
+    },
+    {
+      "type": "trade",
+      "m": "Bednář",
+      "f": "Bednářka"
+    },
+    {
+      "type": "trade",
+      "m": "Hrnčíř",
+      "f": "Hrnčířka"
+    },
+    {
+      "type": "trade",
+      "m": "Rybář",
+      "f": "Rybářka"
+    },
+    {
+      "type": "trade",
+      "m": "Tkadlec",
+      "f": "Tkadlena"
+    },
+    {
+      "type": "trade",
+      "m": "Kožešník",
+      "f": "Kožešnice"
+    },
+    {
+      "type": "trade",
+      "m": "Uhlíř",
+      "f": "Uhlířka"
+    },
+    {
+      "type": "trade",
+      "m": "Sedlář",
+      "f": "Sedlářka"
+    },
+    {
+      "type": "trade",
+      "m": "Provazník",
+      "f": "Provaznice"
+    },
+    {
+      "type": "trade",
+      "m": "Kramář",
+      "f": "Kramářka"
+    },
+    {
+      "type": "trade",
+      "m": "Voskář",
+      "f": "Voskářka"
+    },
+    {
+      "type": "trade",
+      "m": "Zedník",
+      "f": "Zedníková"
+    },
+    {
+      "type": "trade",
+      "m": "Sládek",
+      "f": "Sládková"
+    },
+    {
+      "type": "trade",
+      "m": "Ovčák",
+      "f": "Ovčačka"
+    },
+    {
+      "type": "trade",
+      "m": "Bečvář",
+      "f": "Bečvářka"
+    },
+    {
+      "type": "trade",
+      "m": "Koželuh",
+      "f": "Koželužka"
+    },
+    {
+      "type": "trait",
+      "m": "Malý",
+      "f": "Malá"
+    },
+    {
+      "type": "trait",
+      "m": "Kulhavý",
+      "f": "Kulhavá"
+    },
+    {
+      "type": "trait",
+      "m": "Ryšavý",
+      "f": "Ryšavá"
+    },
+    {
+      "type": "trait",
+      "m": "Černý",
+      "f": "Černá"
+    },
+    {
+      "type": "trait",
+      "m": "Bílý",
+      "f": "Bílá"
+    },
+    {
+      "type": "trait",
+      "m": "Dlouhý",
+      "f": "Dlouhá"
+    },
+    {
+      "type": "trait",
+      "m": "Hrbatý",
+      "f": "Hrbatá"
+    },
+    {
+      "type": "trait",
+      "m": "Veselý",
+      "f": "Veselá"
+    },
+    {
+      "type": "trait",
+      "m": "Tlustý",
+      "f": "Tlustá"
+    },
+    {
+      "type": "trait",
+      "m": "Starý",
+      "f": "Stará"
+    },
+    {
+      "type": "trait",
+      "m": "Mladý",
+      "f": "Mladá"
+    },
+    {
+      "type": "trait",
+      "m": "Chromý",
+      "f": "Chromá"
+    },
+    {
+      "type": "trait",
+      "m": "Šilhavý",
+      "f": "Šilhavá"
+    },
+    {
+      "type": "trait",
+      "m": "Hlučný",
+      "f": "Hlučná"
+    },
+    {
+      "type": "trait",
+      "m": "Kudrnatý",
+      "f": "Kudrnatá"
+    },
+    {
+      "type": "trait",
+      "m": "Bradatý",
+      "f": "Bradatá"
+    },
+    {
+      "type": "trait",
+      "m": "Lysý",
+      "f": "Lysá"
+    },
+    {
+      "type": "trait",
+      "m": "Krátký",
+      "f": "Krátká"
+    },
+    {
+      "type": "trait",
+      "m": "Smutný",
+      "f": "Smutná"
+    },
+    {
+      "type": "trait",
+      "m": "Pobožný",
+      "f": "Pobožná"
+    },
+    {
+      "type": "noun",
+      "m": "Kohout",
+      "f": "Kohoutová"
+    },
+    {
+      "type": "noun",
+      "m": "Vrabec",
+      "f": "Vrabcová"
+    },
+    {
+      "type": "noun",
+      "m": "Sýkora",
+      "f": "Sýkorová"
+    },
+    {
+      "type": "noun",
+      "m": "Zajíc",
+      "f": "Zajícová"
+    },
+    {
+      "type": "noun",
+      "m": "Vlk",
+      "f": "Vlková"
+    },
+    {
+      "type": "noun",
+      "m": "Kos",
+      "f": "Kosová"
+    },
+    {
+      "type": "noun",
+      "m": "Beran",
+      "f": "Beranová"
+    },
+    {
+      "type": "noun",
+      "m": "Kozel",
+      "f": "Kozlová"
+    },
+    {
+      "type": "noun",
+      "m": "Holub",
+      "f": "Holubová"
+    },
+    {
+      "type": "noun",
+      "m": "Brabec",
+      "f": "Brabcová"
+    },
+    {
+      "type": "noun",
+      "m": "Liška",
+      "f": "Lišková"
+    },
+    {
+      "type": "noun",
+      "m": "Medvěd",
+      "f": "Medvědová"
+    },
+    {
+      "type": "noun",
+      "m": "Hrách",
+      "f": "Hrachová"
+    },
+    {
+      "type": "noun",
+      "m": "Kotrba",
+      "f": "Kotrbová"
+    },
+    {
+      "type": "noun",
+      "m": "Bouda",
+      "f": "Boudová"
+    },
+    {
+      "type": "noun",
+      "m": "Pecka",
+      "f": "Pecková"
+    },
+    {
+      "type": "noun",
+      "m": "Vodička",
+      "f": "Vodičková"
+    },
+    {
+      "type": "noun",
+      "m": "Kubíček",
+      "f": "Kubíčková"
+    },
+    {
+      "type": "noun",
+      "m": "Šafář",
+      "f": "Šafářka"
+    },
+    {
+      "type": "noun",
+      "m": "Kalous",
+      "f": "Kalousová"
+    },
+    {
+      "type": "patronym",
+      "m": "Petrův",
+      "f": "Petrova"
+    },
+    {
+      "type": "patronym",
+      "m": "Marešův",
+      "f": "Marešova"
+    },
+    {
+      "type": "patronym",
+      "m": "Ondřejův",
+      "f": "Ondřejova"
+    },
+    {
+      "type": "patronym",
+      "m": "Havlův",
+      "f": "Havlova"
+    },
+    {
+      "type": "patronym",
+      "m": "Martinův",
+      "f": "Martinova"
+    },
+    {
+      "type": "patronym",
+      "m": "Pavlův",
+      "f": "Pavlova"
+    },
+    {
+      "type": "patronym",
+      "m": "Jakubův",
+      "f": "Jakubova"
+    },
+    {
+      "type": "patronym",
+      "m": "Bartošův",
+      "f": "Bartošova"
+    },
+    {
+      "type": "patronym",
+      "m": "Vavřincův",
+      "f": "Vavřincova"
+    },
+    {
+      "type": "patronym",
+      "m": "Štěpánův",
+      "f": "Štěpánova"
+    },
+    {
+      "type": "patronym",
+      "m": "Benešův",
+      "f": "Benešova"
+    },
+    {
+      "type": "patronym",
+      "m": "Kunešův",
+      "f": "Kunešova"
+    },
+    {
+      "type": "patronym",
+      "m": "Machův",
+      "f": "Machova"
+    },
+    {
+      "type": "patronym",
+      "m": "Mikulášův",
+      "f": "Mikulášova"
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "$doc": "Stavy / původ postav. ages = věkové rozmezí pro kategorie (young/adult/middle/old/venerable), weight = četnost, abilityBonus = bonusy k vlastnostem (str/dex/con/int/wis/cha), occupationBias = preferované kategorie povolání (váhy).",
+  "items": [
+    {
+      "id": "slechta",
+      "label": "Šlechta",
+      "weight": 6,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "cha": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Urozený původ: výhoda na ověření Charismatu (Přesvědčování) vůči poddaným a měšťanům, kteří znají jeho rod."
+      ],
+      "senses": "",
+      "languages": "čeština, němčina, trochu latiny",
+      "occupationBias": {
+        "dvur": 6,
+        "valka": 3,
+        "cirkev": 1
+      }
+    },
+    {
+      "id": "duchovenstvo",
+      "label": "Duchovenstvo",
+      "weight": 6,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "wis": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Duchovní stav: podléhá jen církevnímu soudu a prostí lidé chovají k duchovním úctu."
+      ],
+      "senses": "",
+      "languages": "čeština, latina",
+      "occupationBias": {
+        "cirkev": 10,
+        "uceni": 2
+      }
+    },
+    {
+      "id": "mestane",
+      "label": "Měšťané",
+      "weight": 14,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "int": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Městské právo: zná cechovní zvyklosti, ví, za kým jít na radnici, a ve městě najde nocleh i dlužníka."
+      ],
+      "senses": "",
+      "languages": "čeština, němčina",
+      "occupationBias": {
+        "mesto": 8,
+        "uceni": 1,
+        "podsveti": 1
+      }
+    },
+    {
+      "id": "poddani",
+      "label": "Poddaní (sedláci)",
+      "weight": 18,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "con": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Tvrdá práce: výhoda na záchranné hody proti vyčerpání."
+      ],
+      "senses": "",
+      "languages": "čeština",
+      "occupationBias": {
+        "venkov": 8,
+        "cesty": 2,
+        "valka": 1
+      }
+    },
+    {
+      "id": "haviri",
+      "label": "Havíři",
+      "weight": 5,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "str": 1,
+        "con": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Zvyklý na tmu: výhoda na ověření Moudrosti (Vnímání) v šeru dolů a štol."
+      ],
+      "senses": "",
+      "languages": "čeština, havířská němčina",
+      "occupationBias": {
+        "mesto": 6,
+        "venkov": 1
+      }
+    },
+    {
+      "id": "nemci",
+      "label": "Němci z měst",
+      "weight": 7,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "int": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Německé právo: domluví se s měšťany a kupci od Míšně až po Norimberk."
+      ],
+      "senses": "",
+      "languages": "němčina, čeština",
+      "occupationBias": {
+        "mesto": 8,
+        "uceni": 1
+      }
+    },
+    {
+      "id": "zide",
+      "label": "Židé",
+      "weight": 3,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "int": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Židovská obec: má zastání u starších obce a přístup k úvěru i ke zprávám z ciziny."
+      ],
+      "senses": "",
+      "languages": "čeština, hebrejština, němčina",
+      "occupationBias": {
+        "mesto": 6,
+        "uceni": 3
+      }
+    },
+    {
+      "id": "cizinci",
+      "label": "Cizinci",
+      "weight": 3,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "int": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Cizí kraje: zná obchodní cesty a dvory za hranicemi, ale místní cizincům nedůvěřují."
+      ],
+      "senses": "",
+      "languages": "italština, latina, čeština (lámaně)",
+      "occupationBias": {
+        "mesto": 4,
+        "dvur": 2,
+        "uceni": 2,
+        "valka": 1
+      }
+    },
+    {
+      "id": "lapkove",
+      "label": "Lapkové a žoldnéři",
+      "weight": 5,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "dex": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Ostřílenost: výhoda na hod na iniciativu při přepadení ze zálohy."
+      ],
+      "senses": "",
+      "languages": "čeština, trochu němčiny",
+      "occupationBias": {
+        "podsveti": 6,
+        "valka": 5,
+        "cesty": 2
+      }
+    },
+    {
+      "id": "potulni",
+      "label": "Potulní lidé",
+      "weight": 5,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "cha": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Znalec cest: ví, kde se dá přespat, kde dávají najíst a kde si dát pozor."
+      ],
+      "senses": "",
+      "languages": "čeština, němčina, pár slov latiny",
+      "occupationBias": {
+        "cesty": 6,
+        "uceni": 1,
+        "podsveti": 1
+      }
+    }
+  ]
+}

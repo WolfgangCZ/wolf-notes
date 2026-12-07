@@ -1,0 +1,90 @@
+{
+  "$doc": "Přezdívky: outlaw = lapkové („řečený Sekyra“), miner = havíři, vagrant = potulní lidé.",
+  "items": [
+    {
+      "key": "outlawM",
+      "values": [
+        "Sekyra",
+        "Oko",
+        "Kudla",
+        "Krkavec",
+        "Zubatý",
+        "Rezatý",
+        "Pazour",
+        "Sršeň",
+        "Klacek",
+        "Smola",
+        "Bezucho",
+        "Kosa",
+        "Medvěd",
+        "Jednooký",
+        "Černý",
+        "Kopáč",
+        "Švihák",
+        "Mlátek",
+        "Ohař",
+        "Vlčák"
+      ]
+    },
+    {
+      "key": "outlawF",
+      "values": [
+        "Vrána",
+        "Kudla",
+        "Liška",
+        "Straka",
+        "Jehla",
+        "Kosa",
+        "Sekyrka",
+        "Zubatá",
+        "Kočka"
+      ]
+    },
+    {
+      "key": "miner",
+      "values": [
+        "Krtek",
+        "Kahan",
+        "Želízko",
+        "Kladivo",
+        "Perlík",
+        "Šachta",
+        "Rumpál",
+        "Čakan",
+        "Hlubina",
+        "Klín"
+      ]
+    },
+    {
+      "key": "vagrantM",
+      "values": [
+        "Píšťala",
+        "Kotrmelec",
+        "Loutna",
+        "Tulák",
+        "Šumař",
+        "Bubeník",
+        "Medvědář",
+        "Žák",
+        "Poutník",
+        "Vandrák",
+        "Mastičkář",
+        "Bosák",
+        "Dudák"
+      ]
+    },
+    {
+      "key": "vagrantF",
+      "values": [
+        "Kejklířka",
+        "Tanečnice",
+        "Poutnice",
+        "Bosá",
+        "Zpěvačka",
+        "Písnička",
+        "Věštkyně",
+        "Tulačka"
+      ]
+    }
+  ]
+}

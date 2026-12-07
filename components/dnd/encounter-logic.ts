@@ -8,8 +8,14 @@
  *  - `encounter.turn` is an index into that array.
  */
 import { d20 } from "@/lib/dice";
+import { plural, tr } from "@/lib/i18n";
 import type { Combatant, Condition, Encounter, EncounterLogEntry } from "@/lib/types";
-import { concentrationDc } from "./conditions";
+import { concentrationDc, conditionLabel } from "./conditions";
+
+/** "5 HP" / "5 životů" */
+const hpText = (n: number) => plural(n, ["HP", "HP"], ["život", "životy", "životů"]);
+/** "Round 3 — Goblin's turn" (log text, written in the current language) */
+const turnText = (round: number, name: string) => tr(`Round ${round} — ${name}'s turn`, `Kolo ${round} — na tahu je ${name}`);
 
 export const MAX_LOG = 300;
 
@@ -25,7 +31,7 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 export function normalizeCombatant(raw: Partial<Combatant>): Combatant {
   return {
     id: raw.id ?? crypto.randomUUID(),
-    name: (raw.name ?? "").trim() || "Combatant",
+    name: (raw.name ?? "").trim() || tr("Combatant", "Bojovník"),
     initiative: num(raw.initiative),
     initMod: num(raw.initMod) ?? 0,
     hp: num(raw.hp),
@@ -49,7 +55,7 @@ export function normalizeEncounter(row: Encounter): Encounter {
   const combatants = Array.isArray(row.combatants) ? row.combatants.map(normalizeCombatant) : [];
   return {
     ...row,
-    title: row.title ?? "Encounter",
+    title: row.title ?? tr("Encounter", "Střetnutí"),
     round: Math.max(1, num(row.round) ?? 1),
     turn: Math.min(Math.max(0, num(row.turn) ?? 0), Math.max(0, combatants.length - 1)),
     started: !!row.started,
@@ -118,7 +124,7 @@ export function rollMonsterInitiative(e: Encounter, onlyMissing = false): Encoun
 
 /** "Goblin" ×3 when "Goblin 1", "Goblin 2" exist → next numbers 3, 4, 5. */
 export function numberedNames(existing: Combatant[], base: string, qty: number): string[] {
-  const name = base.trim() || "Monster";
+  const name = base.trim() || tr("Monster", "Nestvůra");
   const re = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?: (\\d+))?$`);
   if (qty <= 1 && !existing.some((c) => re.test(c.name))) return [name];
   let max = 0;
@@ -188,7 +194,8 @@ function startOfTurn(e: Encounter, idx: number): TurnResult {
   const kept: Condition[] = [];
   for (const cond of c.conditions) {
     if (cond.rounds === null) kept.push(cond);
-    else if (cond.rounds - 1 <= 0) notices.push(`${c.name}: ${cond.name} ended`);
+    else if (cond.rounds - 1 <= 0)
+      notices.push(tr(`${c.name}: ${cond.name} ended`, `${c.name}: stav ${conditionLabel(cond.name)} skončil`));
     else kept.push({ ...cond, rounds: cond.rounds - 1 });
   }
   let enc = patchCombatant(e, c.id, { conditions: kept });
@@ -200,21 +207,27 @@ export function startCombat(e: Encounter, skipDefeated: boolean): TurnResult {
   let enc = rollMonsterInitiative(e, true);
   const notices: string[] = [];
   const missing = enc.combatants.filter((c) => c.initiative === null).map((c) => c.name);
-  if (missing.length) notices.push(`No initiative yet: ${missing.join(", ")}`);
+  if (missing.length) notices.push(tr(`No initiative yet: ${missing.join(", ")}`, `Zatím bez iniciativy: ${missing.join(", ")}`));
   let turn = 0;
   if (skipDefeated) {
     const i = enc.combatants.findIndex((c) => !isDefeated(c));
     turn = i < 0 ? 0 : i;
   }
   enc = { ...enc, started: true, round: 1, turn };
-  enc = log(enc, "Combat started");
+  enc = log(enc, tr("Combat started", "Boj začal"));
   const first = enc.combatants[turn];
-  if (first) enc = log(enc, `Round 1 — ${first.name}'s turn`);
+  if (first) enc = log(enc, turnText(1, first.name));
   return { enc, notices };
 }
 
 export function endCombat(e: Encounter): Encounter {
-  return log({ ...e, started: false }, `Combat ended after ${e.round} round${e.round === 1 ? "" : "s"}`);
+  return log(
+    { ...e, started: false },
+    tr(
+      `Combat ended after ${e.round} round${e.round === 1 ? "" : "s"}`,
+      `Boj skončil po ${plural(e.round, ["", ""], ["kole", "kolech", "kolech"])}`,
+    ),
+  );
 }
 
 export function nextTurn(e: Encounter, skipDefeated: boolean): TurnResult {
@@ -232,7 +245,7 @@ export function nextTurn(e: Encounter, skipDefeated: boolean): TurnResult {
     if (!skipDefeated || !isDefeated(e.combatants[i])) break;
   }
   let enc: Encounter = { ...e, turn: i, round };
-  enc = log(enc, `Round ${round} — ${enc.combatants[i].name}'s turn`);
+  enc = log(enc, turnText(round, enc.combatants[i].name));
   const r = startOfTurn(enc, i);
   return r;
 }
@@ -251,11 +264,16 @@ export function prevTurn(e: Encounter, skipDefeated: boolean): Encounter {
     }
     if (!skipDefeated || !isDefeated(e.combatants[i])) break;
   }
-  return log({ ...e, turn: i, round }, `Back to round ${round} — ${e.combatants[i].name}'s turn`, round);
+  const name = e.combatants[i].name;
+  return log(
+    { ...e, turn: i, round },
+    tr(`Back to round ${round} — ${name}'s turn`, `Zpět do kola ${round} — na tahu je ${name}`),
+    round,
+  );
 }
 
 export function resetRounds(e: Encounter): Encounter {
-  return log({ ...e, round: 1, turn: 0 }, "Rounds reset", 1);
+  return log({ ...e, round: 1, turn: 0 }, tr("Rounds reset", "Kola vynulována"), 1);
 }
 
 // ------------------------------------------------------------------ HP
@@ -276,19 +294,32 @@ export function applyHp(e: Encounter, id: string, action: HpAction, amount: numb
     const rest = amount - fromTemp;
     patch.tempHp = c.tempHp - fromTemp;
     if (hp !== null) patch.hp = Math.max(0, hp - rest);
-    text = `${c.name} takes ${amount} damage` + (fromTemp ? ` (${fromTemp} absorbed by temp HP)` : "");
-    if (hp !== null) text += ` → ${patch.hp} HP`;
-    if (c.concentration) notices.push(`${c.name}: CON save DC ${concentrationDc(amount)} to keep concentration`);
+    text =
+      tr(`${c.name} takes ${amount} damage`, `${c.name} utrpí ${amount} zranění`) +
+      (fromTemp ? tr(` (${fromTemp} absorbed by temp HP)`, ` (${fromTemp} pohltily dočasné životy)`) : "");
+    if (hp !== null) text += ` → ${hpText(patch.hp ?? 0)}`;
+    if (c.concentration)
+      notices.push(
+        tr(
+          `${c.name}: CON save DC ${concentrationDc(amount)} to keep concentration`,
+          `${c.name}: záchranný hod na ODL, SO ${concentrationDc(amount)}, jinak ztratí soustředění`,
+        ),
+      );
     if (c.isPlayer && hp !== null && hp <= 0 && rest > 0) {
       const ds = c.deathSaves ?? { success: 0, fail: 0 };
       const fail = Math.min(3, ds.fail + 1);
       patch.deathSaves = { ...ds, fail };
-      notices.push(`${c.name} takes damage at 0 HP: death save failure (${fail}/3)`);
+      notices.push(
+        tr(
+          `${c.name} takes damage at 0 HP: death save failure (${fail}/3)`,
+          `${c.name} utrpí zranění při 0 životech: neúspěšný záchranný hod proti smrti (${fail}/3)`,
+        ),
+      );
     } else if (hp !== null && hp > 0 && patch.hp === 0) {
       if (c.isPlayer) {
         patch.deathSaves = { success: 0, fail: 0 };
-        notices.push(`${c.name} drops to 0 HP — death saves!`);
-      } else notices.push(`${c.name} is defeated`);
+        notices.push(tr(`${c.name} drops to 0 HP — death saves!`, `${c.name} klesá na 0 životů — záchranné hody proti smrti!`));
+      } else notices.push(tr(`${c.name} is defeated`, `${c.name} vypadává z boje`));
       if (c.concentration) patch.concentration = false;
     }
   } else if (action === "heal") {
@@ -297,14 +328,17 @@ export function applyHp(e: Encounter, id: string, action: HpAction, amount: numb
     const base = hp === null ? 0 : Math.max(0, hp);
     patch.hp = Math.min(max, base + amount);
     if (hp !== null && hp <= 0 && patch.hp > 0) patch.deathSaves = { success: 0, fail: 0 };
-    text = `${c.name} heals ${amount} → ${patch.hp} HP`;
+    text = tr(`${c.name} heals ${amount} → ${patch.hp} HP`, `${c.name} se léčí o ${amount} → ${hpText(patch.hp)}`);
   } else if (action === "temp") {
     // temp HP don't stack: keep the higher value
     patch.tempHp = Math.max(c.tempHp, amount);
-    text = `${c.name} gains ${amount} temp HP`;
+    text = tr(
+      `${c.name} gains ${amount} temp HP`,
+      `${c.name} získává ${plural(amount, ["", ""], ["dočasný život", "dočasné životy", "dočasných životů"])}`,
+    );
   } else {
     patch = { hp: amount, maxHp: c.maxHp === null || amount > c.maxHp ? amount : c.maxHp };
-    text = `${c.name} HP set to ${amount}`;
+    text = tr(`${c.name} HP set to ${amount}`, `${c.name}: životy nastaveny na ${amount}`);
   }
 
   let enc = patchCombatant(e, id, patch);

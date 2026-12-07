@@ -1,0 +1,468 @@
+{
+  "$doc": "Ancestries. ages = age range per category (young/adult/middle/old/venerable), weight = how common, abilityBonus = ability bonuses (str/dex/con/int/wis/cha), speed in feet.",
+  "items": [
+    {
+      "id": "human",
+      "label": "Human",
+      "weight": 40,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          15,
+          19
+        ],
+        "adult": [
+          20,
+          39
+        ],
+        "middle": [
+          40,
+          59
+        ],
+        "old": [
+          60,
+          74
+        ],
+        "venerable": [
+          75,
+          95
+        ]
+      },
+      "abilityBonus": {
+        "str": 1,
+        "cha": 1
+      },
+      "creatureType": "Medium humanoid (human)",
+      "senses": "",
+      "languages": "Common, one regional tongue"
+    },
+    {
+      "id": "elf",
+      "label": "Elf",
+      "weight": 9,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          60,
+          109
+        ],
+        "adult": [
+          110,
+          299
+        ],
+        "middle": [
+          300,
+          499
+        ],
+        "old": [
+          500,
+          649
+        ],
+        "venerable": [
+          650,
+          760
+        ]
+      },
+      "abilityBonus": {
+        "dex": 2
+      },
+      "creatureType": "Medium humanoid (elf)",
+      "features": [
+        "Fey Ancestry. Advantage on saves against being charmed; magic can't put it to sleep.",
+        "Trance. Needs only 4 hours of meditative rest instead of sleep."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Elvish"
+    },
+    {
+      "id": "half-elf",
+      "label": "Half-elf",
+      "weight": 7,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          16,
+          20
+        ],
+        "adult": [
+          21,
+          59
+        ],
+        "middle": [
+          60,
+          109
+        ],
+        "old": [
+          110,
+          149
+        ],
+        "venerable": [
+          150,
+          185
+        ]
+      },
+      "abilityBonus": {
+        "cha": 2
+      },
+      "creatureType": "Medium humanoid (half-elf)",
+      "features": [
+        "Fey Ancestry. Advantage on saves against being charmed; magic can't put it to sleep."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Elvish"
+    },
+    {
+      "id": "dwarf",
+      "label": "Dwarf",
+      "weight": 9,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          30,
+          49
+        ],
+        "adult": [
+          50,
+          139
+        ],
+        "middle": [
+          140,
+          239
+        ],
+        "old": [
+          240,
+          309
+        ],
+        "venerable": [
+          310,
+          360
+        ]
+      },
+      "abilityBonus": {
+        "con": 2
+      },
+      "speed": 25,
+      "creatureType": "Medium humanoid (dwarf)",
+      "features": [
+        "Dwarven Resilience. Advantage on saves against poison and resistance to poison damage.",
+        "Stonesense. Knows the age and origin of worked stone with a glance."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Dwarvish"
+    },
+    {
+      "id": "halfling",
+      "label": "Halfling",
+      "weight": 8,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          49
+        ],
+        "middle": [
+          50,
+          89
+        ],
+        "old": [
+          90,
+          119
+        ],
+        "venerable": [
+          120,
+          155
+        ]
+      },
+      "abilityBonus": {
+        "dex": 2
+      },
+      "speed": 25,
+      "creatureType": "Small humanoid (halfling)",
+      "features": [
+        "Brave. Advantage on saves against being frightened.",
+        "Lucky Break. Once per day, may reroll a d20 that came up 1."
+      ],
+      "senses": "",
+      "languages": "Common, Halfling"
+    },
+    {
+      "id": "gnome",
+      "label": "Gnome",
+      "weight": 6,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          25,
+          39
+        ],
+        "adult": [
+          40,
+          149
+        ],
+        "middle": [
+          150,
+          279
+        ],
+        "old": [
+          280,
+          379
+        ],
+        "venerable": [
+          380,
+          450
+        ]
+      },
+      "abilityBonus": {
+        "int": 2
+      },
+      "speed": 25,
+      "creatureType": "Small humanoid (gnome)",
+      "features": [
+        "Gnomish Wit. Advantage on INT, WIS and CHA saves against magic."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Gnomish"
+    },
+    {
+      "id": "half-orc",
+      "label": "Half-orc",
+      "weight": 6,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          12,
+          14
+        ],
+        "adult": [
+          15,
+          34
+        ],
+        "middle": [
+          35,
+          54
+        ],
+        "old": [
+          55,
+          64
+        ],
+        "venerable": [
+          65,
+          78
+        ]
+      },
+      "abilityBonus": {
+        "str": 2,
+        "con": 1
+      },
+      "creatureType": "Medium humanoid (half-orc)",
+      "features": [
+        "Hold the Line. Once per day, when reduced to 0 HP but not killed outright, drops to 1 HP instead."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Orc"
+    },
+    {
+      "id": "orc",
+      "label": "Orc",
+      "weight": 4,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          10,
+          12
+        ],
+        "adult": [
+          13,
+          29
+        ],
+        "middle": [
+          30,
+          44
+        ],
+        "old": [
+          45,
+          54
+        ],
+        "venerable": [
+          55,
+          65
+        ]
+      },
+      "abilityBonus": {
+        "str": 2,
+        "con": 1
+      },
+      "creatureType": "Medium humanoid (orc)",
+      "features": [
+        "Charging Step. As a bonus action, moves up to its speed toward an enemy it can see."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Orc"
+    },
+    {
+      "id": "tiefling",
+      "label": "Tiefling",
+      "weight": 5,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          15,
+          19
+        ],
+        "adult": [
+          20,
+          44
+        ],
+        "middle": [
+          45,
+          69
+        ],
+        "old": [
+          70,
+          89
+        ],
+        "venerable": [
+          90,
+          110
+        ]
+      },
+      "abilityBonus": {
+        "cha": 2,
+        "int": 1
+      },
+      "creatureType": "Medium humanoid (tiefling)",
+      "features": [
+        "Hellish Resistance. Resistance to fire damage.",
+        "Infernal Spark. Knows the thaumaturgy cantrip; can make its eyes glow like coals."
+      ],
+      "senses": "darkvision 60 ft.",
+      "languages": "Common, Infernal"
+    },
+    {
+      "id": "dragonborn",
+      "label": "Dragonborn",
+      "weight": 4,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          12,
+          14
+        ],
+        "adult": [
+          15,
+          34
+        ],
+        "middle": [
+          35,
+          54
+        ],
+        "old": [
+          55,
+          67
+        ],
+        "venerable": [
+          68,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "str": 2,
+        "cha": 1
+      },
+      "creatureType": "Medium humanoid (dragonborn)",
+      "features": [
+        "Breath Weapon (Recharge 6). Exhales a 15 ft. cone; each creature in it makes a DC 12 DEX save, taking 2d6 fire damage on a failure or half as much on a success.",
+        "Draconic Hide. Resistance to fire damage."
+      ],
+      "senses": "",
+      "languages": "Common, Draconic"
+    },
+    {
+      "id": "goliath",
+      "label": "Goliath",
+      "weight": 3,
+      "genders": [
+        "m",
+        "f",
+        "n"
+      ],
+      "ages": {
+        "young": [
+          14,
+          17
+        ],
+        "adult": [
+          18,
+          39
+        ],
+        "middle": [
+          40,
+          59
+        ],
+        "old": [
+          60,
+          74
+        ],
+        "venerable": [
+          75,
+          95
+        ]
+      },
+      "abilityBonus": {
+        "str": 2,
+        "con": 1
+      },
+      "creatureType": "Medium humanoid (goliath)",
+      "features": [
+        "Mountain Born. Acclimated to high altitude and cold climates.",
+        "Stone's Endurance (1/day). Reaction when damaged: reduce the damage by 1d12+2."
+      ],
+      "senses": "",
+      "languages": "Common, Giant"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$doc": "Quest titles: 'The {a} {b}'.",
+  "items": [
+    {
+      "key": "a",
+      "values": [
+        "Silent",
+        "Broken",
+        "Lost",
+        "Crimson",
+        "Hollow",
+        "Drowned",
+        "Burning",
+        "Forgotten",
+        "Gilded",
+        "Last",
+        "Midnight",
+        "Crooked"
+      ]
+    },
+    {
+      "key": "b",
+      "values": [
+        "Crown",
+        "Bell",
+        "Bridge",
+        "Lantern",
+        "Oath",
+        "Harvest",
+        "Mask",
+        "Road",
+        "Key",
+        "Banner",
+        "Song",
+        "Well"
+      ]
+    }
+  ]
+}

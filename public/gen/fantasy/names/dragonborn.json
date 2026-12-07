@@ -1,0 +1,101 @@
+{
+  "$doc": "Names (dragonborn): first.m/f/n = curated first names (n = neutral), plus: clanStart, clanMid, clanEnd.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Arkhasz",
+        "Balthrek",
+        "Dorvaan",
+        "Gheshar",
+        "Kravix",
+        "Medrothar",
+        "Nazhar",
+        "Pendrak",
+        "Rhovash",
+        "Torzhan",
+        "Varkesh",
+        "Zorvath",
+        "Bharash",
+        "Tarhun"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Akrisza",
+        "Birixa",
+        "Dasharra",
+        "Haroveth",
+        "Jhessa",
+        "Kavrix",
+        "Mizhann",
+        "Nalvex",
+        "Sorinth",
+        "Thazira",
+        "Uzhadri",
+        "Zhyra",
+        "Vezira",
+        "Korvessa"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Hesk",
+        "Rhyx",
+        "Sarth",
+        "Vorr",
+        "Kesh",
+        "Thrax"
+      ]
+    },
+    {
+      "key": "clanStart",
+      "values": [
+        "Vurr",
+        "Askh",
+        "Vrak",
+        "Zeth",
+        "Irv",
+        "Thar",
+        "Qalm",
+        "Thrys",
+        "Bor",
+        "Gral",
+        "Esk",
+        "Haz",
+        "Drav",
+        "Ulth"
+      ]
+    },
+    {
+      "key": "clanMid",
+      "values": [
+        "a",
+        "e",
+        "i",
+        "ath",
+        "en",
+        "ar"
+      ]
+    },
+    {
+      "key": "clanEnd",
+      "values": [
+        "akthar",
+        "ondrix",
+        "eshvar",
+        "imoth",
+        "uzzan",
+        "orath",
+        "ilexis",
+        "androk",
+        "yssar",
+        "ethrin",
+        "azhul",
+        "ovrin"
+      ]
+    }
+  ]
+}

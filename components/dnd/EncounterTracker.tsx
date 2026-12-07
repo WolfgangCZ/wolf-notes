@@ -35,10 +35,12 @@ import { confirmAction } from "@/components/ui/Dialog";
 import { Menu } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
 import { d20, rollAndAnnounce } from "@/lib/dice";
+import { locale, plural, tr } from "@/lib/i18n";
 import { href } from "@/lib/nav";
 import { supabase } from "@/lib/supabase";
 import type { Combatant, CombatantPreset, Encounter } from "@/lib/types";
 import CombatantRow, { type RowActions } from "./CombatantRow";
+import { conditionLabel } from "./conditions";
 import {
   activeCombatant,
   addCombatants,
@@ -93,20 +95,25 @@ let noticeSeq = 0;
 function SyncBadge({ status, live, onRetry }: { status: SyncStatus; live: boolean; onRetry: () => void }) {
   if (status === "saving")
     return (
-      <span className="inline-flex items-center gap-1 text-xs text-muted" title="Saving…">
-        <Loader2 size={14} className="animate-spin" /> <span className="hidden sm:inline">Saving</span>
+      <span className="inline-flex items-center gap-1 text-xs text-muted" title={tr("Saving…", "Ukládám…")}>
+        <Loader2 size={14} className="animate-spin" /> <span className="hidden sm:inline">{tr("Saving", "Ukládám")}</span>
       </span>
     );
   if (status === "offline" || status === "error")
     return (
       <button type="button" onClick={onRetry} className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-xs font-medium text-danger hover:bg-danger-soft">
-        <CloudOff size={15} /> {status === "offline" ? "Offline" : "Not saved"} · Retry
+        <CloudOff size={15} /> {status === "offline" ? tr("Offline", "Offline") : tr("Not saved", "Neuloženo")} ·{" "}
+        {tr("Retry", "Zkusit znovu")}
       </button>
     );
   return (
     <span
       className="inline-flex items-center gap-1 text-xs text-muted"
-      title={live ? "Saved · live sync with your other devices" : "Saved · live sync not connected"}
+      title={
+        live
+          ? tr("Saved · live sync with your other devices", "Uloženo · živá synchronizace s ostatními zařízeními")
+          : tr("Saved · live sync not connected", "Uloženo · živá synchronizace není připojena")
+      }
     >
       <Cloud size={15} />
       <span className={clsx("size-1.5 rounded-full", live ? "bg-success" : "bg-faint")} />
@@ -117,7 +124,7 @@ function SyncBadge({ status, live, onRetry }: { status: SyncStatus; live: boolea
 function TitleInput({ initial, onCommit }: { initial: string; onCommit: (t: string) => void }) {
   const [v, setV] = useState(initial);
   const commit = () => {
-    const t = v.trim() || "Encounter";
+    const t = v.trim() || tr("Encounter", "Střetnutí");
     if (t !== initial) onCommit(t);
     else setV(initial);
   };
@@ -126,7 +133,7 @@ function TitleInput({ initial, onCommit }: { initial: string; onCommit: (t: stri
       className="h-10 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-lg font-semibold outline-none hover:bg-surface-2 focus:bg-surface-2 focus:ring-2 focus:ring-accent/20"
       value={v}
       maxLength={80}
-      aria-label="Encounter title"
+      aria-label={tr("Encounter title", "Název střetnutí")}
       onChange={(e) => setV(e.target.value)}
       onBlur={commit}
       onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
@@ -141,22 +148,28 @@ function LogPanel({ enc, onClear }: { enc: Encounter; onClear: () => void }) {
     <section className="card overflow-hidden">
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex h-12 w-full items-center gap-2 px-4 text-left hover:bg-surface-2">
         <ScrollText size={16} className="text-muted" />
-        <span className="flex-1 text-sm font-semibold">Combat log</span>
+        <span className="flex-1 text-sm font-semibold">{tr("Combat log", "Deník boje")}</span>
         <span className="chip">{enc.log.length}</span>
         <ChevronDown size={16} className={clsx("text-muted transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <div className="border-t border-line">
           {entries.length === 0 ? (
-            <p className="p-4 text-sm text-faint">Nothing happened yet.</p>
+            <p className="p-4 text-sm text-faint">{tr("Nothing happened yet.", "Zatím se nic nestalo.")}</p>
           ) : (
             <ol className="max-h-80 overflow-y-auto px-4 py-2 text-sm lg:max-h-[50vh]">
               {entries.map((e, i) => (
                 <li key={`${e.at}-${i}`} className="flex gap-2 py-1">
-                  <span className="mt-0.5 shrink-0 rounded bg-surface-2 px-1.5 text-[11px] font-semibold leading-5 text-muted tabular-nums">R{e.round}</span>
+                  <span
+                    className="mt-0.5 shrink-0 rounded bg-surface-2 px-1.5 text-[11px] font-semibold leading-5 text-muted tabular-nums"
+                    title={tr(`Round ${e.round}`, `Kolo ${e.round}`)}
+                  >
+                    {tr("R", "K")}
+                    {e.round}
+                  </span>
                   <span className="min-w-0 flex-1">{e.text}</span>
                   <span className="shrink-0 text-[11px] leading-5 text-faint tabular-nums">
-                    {new Date(e.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                    {new Date(e.at).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" })}
                   </span>
                 </li>
               ))}
@@ -165,7 +178,7 @@ function LogPanel({ enc, onClear }: { enc: Encounter; onClear: () => void }) {
           {enc.log.length > 0 && (
             <div className="flex justify-end border-t border-line px-2 py-1">
               <button type="button" className="btn-ghost h-9 text-muted" onClick={onClear}>
-                <Eraser size={14} /> Clear log
+                <Eraser size={14} /> {tr("Clear log", "Vymazat deník")}
               </button>
             </div>
           )}
@@ -246,16 +259,29 @@ export default function EncounterTracker({ id }: { id: string }) {
     pushNotices(out, true);
   };
   const doEnd = async () => {
-    if (await confirmAction("End combat?", { message: "The round counter stops; combatants stay.", okLabel: "End combat" }))
+    if (
+      await confirmAction(tr("End combat?", "Ukončit boj?"), {
+        message: tr("The round counter stops; combatants stay.", "Počítadlo kol se zastaví; bojovníci zůstanou."),
+        okLabel: tr("End combat", "Ukončit boj"),
+      })
+    )
       update(endCombat);
   };
   const doReset = async () => {
-    if (await confirmAction("Reset rounds?", { message: "Round goes back to 1 and the turn to the top of the order.", okLabel: "Reset" }))
+    if (
+      await confirmAction(tr("Reset rounds?", "Vynulovat kola?"), {
+        message: tr(
+          "Round goes back to 1 and the turn to the top of the order.",
+          "Kolo se vrátí na 1 a tah na začátek pořadí.",
+        ),
+        okLabel: tr("Reset", "Vynulovat"),
+      })
+    )
       update(resetRounds);
   };
   const rollNpcInit = () => {
-    update((e) => log(rollMonsterInitiative(e), "Rolled initiative for monsters"));
-    toast("Initiative rolled for all monsters", "success");
+    update((e) => log(rollMonsterInitiative(e), tr("Rolled initiative for monsters", "Hozena iniciativa nestvůr")));
+    toast(tr("Initiative rolled for all monsters", "Iniciativa hozena za všechny nestvůry"), "success");
   };
 
   const savePreset = async (c: Combatant) => {
@@ -269,11 +295,23 @@ export default function EncounterTracker({ id }: { id: string }) {
       .select("*")
       .single();
     if (err || !data) {
-      toast(`Couldn't save preset: ${err?.message ?? "unknown error"}`, "error");
+      toast(
+        tr(
+          `Couldn't save preset: ${err?.message ?? "unknown error"}`,
+          `Šablonu nelze uložit: ${err?.message ?? "neznámá chyba"}`,
+        ),
+        "error",
+      );
       return;
     }
     setPresets((p) => [...p, data as CombatantPreset].sort((a, b) => a.name.localeCompare(b.name)));
-    toast(`Saved “${c.name}” to ${c.isPlayer ? "party" : "monsters"}`, "success");
+    toast(
+      tr(
+        `Saved “${c.name}” to ${c.isPlayer ? "party" : "monsters"}`,
+        `„${c.name}“ uloženo ${c.isPlayer ? "do družiny" : "mezi nestvůry"}`,
+      ),
+      "success",
+    );
   };
 
   const addFromDraft = (d: CombatantDraft) => {
@@ -287,7 +325,7 @@ export default function EncounterTracker({ id }: { id: string }) {
         conditions: [],
       }),
     );
-    update((e) => log(addCombatants(e, items), `Added ${names.join(", ")}`));
+    update((e) => log(addCombatants(e, items), tr(`Added ${names.join(", ")}`, `Přidáno: ${names.join(", ")}`)));
     if (d.saveAsPreset) void savePreset(items[0]);
   };
 
@@ -310,11 +348,12 @@ export default function EncounterTracker({ id }: { id: string }) {
         }),
       );
     if (!items.length) {
-      toast("The whole party is already here");
+      toast(tr("The whole party is already here", "Celá družina už tu je"));
       return;
     }
-    update((e) => log(addCombatants(e, items), `Party joined: ${items.map((c) => c.name).join(", ")}`));
-    pushNotices([`Tap the “?” boxes to enter initiative for ${items.map((c) => c.name).join(", ")}`]);
+    const names = items.map((c) => c.name).join(", ");
+    update((e) => log(addCombatants(e, items), tr(`Party joined: ${names}`, `Družina se připojila: ${names}`)));
+    pushNotices([tr(`Tap the “?” boxes to enter initiative for ${names}`, `Klepnutím na políčka „?“ zadejte iniciativu: ${names}`)]);
   };
 
   const find = (cid: string) => enc?.combatants.find((c) => c.id === cid);
@@ -325,12 +364,18 @@ export default function EncounterTracker({ id }: { id: string }) {
     rollInit: (cid) => {
       const c = find(cid);
       if (!c) return;
-      const r = rollAndAnnounce(`1d20${c.initMod >= 0 ? "+" : ""}${c.initMod}`, `${c.name} initiative`);
+      const r = rollAndAnnounce(`1d20${c.initMod >= 0 ? "+" : ""}${c.initMod}`, tr(`${c.name} initiative`, `${c.name} – iniciativa`));
       if (r) update((e) => setInitiative(e, cid, r.total));
     },
     toggleHidden: (cid) => {
       const c = find(cid);
-      if (c) update((e) => log(patchCombatant(e, cid, { hidden: !c.hidden }), `${c.name} ${c.hidden ? "revealed" : "hidden"}`));
+      if (c)
+        update((e) =>
+          log(
+            patchCombatant(e, cid, { hidden: !c.hidden }),
+            c.hidden ? tr(`${c.name} revealed`, `${c.name}: odhalen hráčům`) : tr(`${c.name} hidden`, `${c.name}: skryt před hráči`),
+          ),
+        );
     },
     edit: (cid) => setDialog({ kind: "edit", id: cid }),
     duplicate: (cid) => {
@@ -338,13 +383,17 @@ export default function EncounterTracker({ id }: { id: string }) {
       if (!c || !enc) return;
       const [name] = numberedNames(enc.combatants, c.name.replace(/\s+\d+$/, ""), 2).slice(0, 1);
       const copy = makeCombatant({ ...c, id: undefined, name, conditions: [], concentration: false, hp: c.maxHp ?? c.hp, tempHp: 0, deathSaves: undefined });
-      update((e) => log(addCombatants(e, [copy]), `Added ${name}`));
+      update((e) => log(addCombatants(e, [copy]), tr(`Added ${name}`, `Přidáno: ${name}`)));
     },
     remove: async (cid) => {
       const c = find(cid);
       if (!c) return;
-      if (!isDefeated(c) && !(await confirmAction(`Remove ${c.name}?`, { okLabel: "Remove", danger: true }))) return;
-      update((e) => log(removeCombatant(e, cid), `${c.name} removed`));
+      if (
+        !isDefeated(c) &&
+        !(await confirmAction(tr(`Remove ${c.name}?`, `Odebrat ${c.name}?`), { okLabel: tr("Remove", "Odebrat"), danger: true }))
+      )
+        return;
+      update((e) => log(removeCombatant(e, cid), tr(`${c.name} removed`, `Odebráno: ${c.name}`)));
     },
     move: (cid, dir) => update((e) => moveCombatant(e, cid, dir)),
     addCondition: (cid) => setDialog({ kind: "addCond", id: cid }),
@@ -354,7 +403,12 @@ export default function EncounterTracker({ id }: { id: string }) {
       const c = find(cid);
       if (c)
         update((e) =>
-          log(patchCombatant(e, cid, { concentration: !c.concentration }), `${c.name} ${c.concentration ? "stops concentrating" : "is concentrating"}`),
+          log(
+            patchCombatant(e, cid, { concentration: !c.concentration }),
+            c.concentration
+              ? tr(`${c.name} stops concentrating`, `${c.name} se přestává soustředit`)
+              : tr(`${c.name} is concentrating`, `${c.name} se soustředí`),
+          ),
         );
     },
     deathSave: (cid, kind, count) => {
@@ -362,8 +416,8 @@ export default function EncounterTracker({ id }: { id: string }) {
       if (!c) return;
       const ds = { ...(c.deathSaves ?? { success: 0, fail: 0 }), [kind]: count };
       let msg: string | null = null;
-      if (kind === "fail" && count >= 3) msg = `${c.name} has died`;
-      else if (kind === "success" && count >= 3) msg = `${c.name} is stable`;
+      if (kind === "fail" && count >= 3) msg = tr(`${c.name} has died`, `${c.name} podléhá zraněním`);
+      else if (kind === "success" && count >= 3) msg = tr(`${c.name} is stable`, `${c.name} se stabilizuje`);
       update((e) => {
         const next = patchCombatant(e, cid, { deathSaves: ds });
         return msg ? log(next, msg) : next;
@@ -417,10 +471,10 @@ export default function EncounterTracker({ id }: { id: string }) {
       return (
         <div className="mx-auto max-w-md p-6 text-center">
           <Swords size={40} className="mx-auto mb-3 text-faint" />
-          <h1 className="mb-1 text-lg font-semibold">Encounter not found</h1>
-          <p className="mb-4 text-sm text-muted">It may have been deleted on another device.</p>
+          <h1 className="mb-1 text-lg font-semibold">{tr("Encounter not found", "Střetnutí nenalezeno")}</h1>
+          <p className="mb-4 text-sm text-muted">{tr("It may have been deleted on another device.", "Možná bylo smazáno na jiném zařízení.")}</p>
           <Link href={href.encounters()} className="btn-primary h-10">
-            All encounters
+            {tr("All encounters", "Všechna střetnutí")}
           </Link>
         </div>
       );
@@ -428,10 +482,10 @@ export default function EncounterTracker({ id }: { id: string }) {
       return (
         <div className="mx-auto max-w-md p-6 text-center">
           <CloudOff size={40} className="mx-auto mb-3 text-faint" />
-          <h1 className="mb-1 text-lg font-semibold">Couldn&apos;t load the encounter</h1>
+          <h1 className="mb-1 text-lg font-semibold">{tr("Couldn't load the encounter", "Střetnutí se nepodařilo načíst")}</h1>
           <p className="mb-4 text-sm text-muted">{error}</p>
           <button className="btn-primary h-10" onClick={retry}>
-            <RotateCcw size={16} /> Try again
+            <RotateCcw size={16} /> {tr("Try again", "Zkusit znovu")}
           </button>
         </div>
       );
@@ -470,26 +524,36 @@ export default function EncounterTracker({ id }: { id: string }) {
     <section className={clsx("card p-4", started && "border-accent/40")}>
       <div className="flex items-center gap-4">
         <div className="flex w-20 shrink-0 flex-col items-center rounded-xl bg-accent-soft py-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-accent">Round</span>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-accent">{tr("Round", "Kolo")}</span>
           <span className="text-5xl font-black leading-none text-accent tabular-nums">{started ? enc.round : "–"}</span>
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-medium text-muted">{started ? "Current turn" : "Combat not started"}</div>
-          <div className="truncate text-2xl font-bold">{started ? activeName : `${list.length} combatant${list.length === 1 ? "" : "s"}`}</div>
+          <div className="text-xs font-medium text-muted">
+            {started ? tr("Current turn", "Na tahu") : tr("Combat not started", "Boj nezačal")}
+          </div>
+          <div className="truncate text-2xl font-bold">
+            {started ? activeName : plural(list.length, ["combatant", "combatants"], ["bojovník", "bojovníci", "bojovníků"])}
+          </div>
           {started && upNext && (
             <div className="truncate text-sm text-muted">
-              Next: <span className="font-medium text-fg">{upNext.name}</span>
+              {tr("Next:", "Další:")} <span className="font-medium text-fg">{upNext.name}</span>
             </div>
           )}
         </div>
       </div>
       {started && (
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-          <span className="inline-flex items-center gap-1.5" title="Each round is 6 seconds of game time">
-            <Hourglass size={14} /> {formatGameTime(enc.round * 6)} in-game
+          <span
+            className="inline-flex items-center gap-1.5"
+            title={tr("Each round is 6 seconds of game time", "Každé kolo trvá 6 sekund herního času")}
+          >
+            <Hourglass size={14} /> {formatGameTime(enc.round * 6)} {tr("in-game", "herního času")}
           </span>
           {showTimer && (
-            <span className="inline-flex items-center gap-1.5 tabular-nums" title="Real time spent on this turn">
+            <span
+              className="inline-flex items-center gap-1.5 tabular-nums"
+              title={tr("Real time spent on this turn", "Skutečný čas strávený tímto tahem")}
+            >
               <Timer size={14} /> {formatClock(turnSecs)}
               {turnSecs >= 60 && <span className="text-warn">·</span>}
             </span>
@@ -500,21 +564,21 @@ export default function EncounterTracker({ id }: { id: string }) {
         <div className="mt-3 flex flex-wrap gap-2">
           {started ? (
             <button className="btn-outline h-10" onClick={doEnd}>
-              <Square size={14} /> End combat
+              <Square size={14} /> {tr("End combat", "Ukončit boj")}
             </button>
           ) : (
             <button className="btn-primary h-10" onClick={doStart} disabled={!list.length}>
-              <Play size={15} /> Start combat
+              <Play size={15} /> {tr("Start combat", "Zahájit boj")}
             </button>
           )}
           {started && (
             <button className="btn-ghost h-10" onClick={doReset}>
-              <RotateCcw size={15} /> Reset rounds
+              <RotateCcw size={15} /> {tr("Reset rounds", "Vynulovat kola")}
             </button>
           )}
           {hasMonsters && (
             <button className="btn-ghost h-10" onClick={rollNpcInit}>
-              <Dices size={15} /> Roll monster init
+              <Dices size={15} /> {tr("Roll monster init", "Hodit iniciativu nestvůr")}
             </button>
           )}
         </div>
@@ -526,7 +590,12 @@ export default function EncounterTracker({ id }: { id: string }) {
     <div className="mx-auto flex min-h-full max-w-6xl flex-col px-3 pt-2 sm:px-4">
       {/* header */}
       <header className="flex items-center gap-1 py-1">
-        <Link href={href.encounters()} className="icon-btn hidden size-10 shrink-0 md:inline-flex" aria-label="All encounters" title="All encounters">
+        <Link
+          href={href.encounters()}
+          className="icon-btn hidden size-10 shrink-0 md:inline-flex"
+          aria-label={tr("All encounters", "Všechna střetnutí")}
+          title={tr("All encounters", "Všechna střetnutí")}
+        >
           <ArrowLeft size={18} />
         </Link>
         <TitleInput key={enc.title} initial={enc.title} onCommit={(title) => update((e) => ({ ...e, title }))} />
@@ -535,26 +604,52 @@ export default function EncounterTracker({ id }: { id: string }) {
           className={clsx("icon-btn size-10 shrink-0", playerView && "bg-accent-soft text-accent")}
           onClick={() => setPlayerView(!playerView)}
           aria-pressed={playerView}
-          aria-label="Player view"
-          title={playerView ? "Player view on: hidden monsters and exact HP are concealed" : "Player view (show the screen to players)"}
+          aria-label={tr("Player view", "Pohled hráčů")}
+          title={
+            playerView
+              ? tr("Player view on: hidden monsters and exact HP are concealed", "Pohled hráčů zapnut: skryté nestvůry a přesné životy nejsou vidět")
+              : tr("Player view (show the screen to players)", "Pohled hráčů (obrazovka pro hráče)")
+          }
         >
           {playerView ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>
         <Menu
           className="icon-btn size-10 shrink-0"
           items={[
-            { label: playerView ? "Leave player view" : "Player view", icon: playerView ? <Eye /> : <EyeOff />, onSelect: () => setPlayerView(!playerView) },
-            { label: `${skipDefeated ? "✓ " : ""}Skip defeated monsters`, icon: <SkipForward />, onSelect: () => setSkipDefeated(!skipDefeated) },
-            { label: `${showTimer ? "✓ " : ""}Real-time turn timer`, icon: <Timer />, onSelect: () => setShowTimer(!showTimer) },
+            {
+              label: playerView ? tr("Leave player view", "Opustit pohled hráčů") : tr("Player view", "Pohled hráčů"),
+              icon: playerView ? <Eye /> : <EyeOff />,
+              onSelect: () => setPlayerView(!playerView),
+            },
+            {
+              label: `${skipDefeated ? "✓ " : ""}${tr("Skip defeated monsters", "Přeskakovat poražené nestvůry")}`,
+              icon: <SkipForward />,
+              onSelect: () => setSkipDefeated(!skipDefeated),
+            },
+            {
+              label: `${showTimer ? "✓ " : ""}${tr("Real-time turn timer", "Měřit skutečný čas tahu")}`,
+              icon: <Timer />,
+              onSelect: () => setShowTimer(!showTimer),
+            },
             "separator",
-            { label: "Add combatant…", icon: <Plus />, onSelect: () => setDialog({ kind: "add" }) },
-            { label: "Add party", icon: <Users />, onSelect: () => addParty(presets.filter((p) => p.is_player)), hidden: !hasPlayersPreset },
-            { label: "Roll initiative for monsters", icon: <Dices />, onSelect: rollNpcInit, hidden: !hasMonsters },
-            { label: "Reset rounds", icon: <RotateCcw />, onSelect: doReset, hidden: !started },
-            { label: started ? "End combat" : "Start combat", icon: started ? <Square /> : <Play />, onSelect: started ? doEnd : doStart, disabled: !list.length },
+            { label: tr("Add combatant…", "Přidat bojovníka…"), icon: <Plus />, onSelect: () => setDialog({ kind: "add" }) },
+            {
+              label: tr("Add party", "Přidat družinu"),
+              icon: <Users />,
+              onSelect: () => addParty(presets.filter((p) => p.is_player)),
+              hidden: !hasPlayersPreset,
+            },
+            { label: tr("Roll initiative for monsters", "Hodit iniciativu za nestvůry"), icon: <Dices />, onSelect: rollNpcInit, hidden: !hasMonsters },
+            { label: tr("Reset rounds", "Vynulovat kola"), icon: <RotateCcw />, onSelect: doReset, hidden: !started },
+            {
+              label: started ? tr("End combat", "Ukončit boj") : tr("Start combat", "Zahájit boj"),
+              icon: started ? <Square /> : <Play />,
+              onSelect: started ? doEnd : doStart,
+              disabled: !list.length,
+            },
             "separator",
             {
-              label: "Clear log",
+              label: tr("Clear log", "Vymazat deník"),
               icon: <Eraser />,
               onSelect: () => update((e) => ({ ...e, log: [] })),
               hidden: !enc.log.length,
@@ -567,10 +662,14 @@ export default function EncounterTracker({ id }: { id: string }) {
         <div className="mb-2 flex items-center gap-2 rounded-xl border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger">
           <AlertTriangle size={16} className="shrink-0" />
           <span className="min-w-0 flex-1">
-            {status === "offline" ? "You're offline." : "Changes aren't saved yet."} Everything is kept on this device and retried automatically.
+            {status === "offline" ? tr("You're offline.", "Jste offline.") : tr("Changes aren't saved yet.", "Změny zatím nejsou uložené.")}{" "}
+            {tr(
+              "Everything is kept on this device and retried automatically.",
+              "Vše zůstává v tomto zařízení a uložení se automaticky zopakuje.",
+            )}
           </span>
           <button className="btn-ghost h-9 shrink-0 text-danger" onClick={retry}>
-            Retry
+            {tr("Retry", "Zkusit znovu")}
           </button>
         </div>
       )}
@@ -578,9 +677,14 @@ export default function EncounterTracker({ id }: { id: string }) {
       {status === "notfound" && (
         <div className="mb-2 flex items-center gap-2 rounded-xl border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-warn">
           <AlertTriangle size={16} className="shrink-0" />
-          <span className="min-w-0 flex-1">This encounter was deleted on another device. Changes here are no longer saved.</span>
+          <span className="min-w-0 flex-1">
+            {tr(
+              "This encounter was deleted on another device. Changes here are no longer saved.",
+              "Toto střetnutí bylo smazáno na jiném zařízení. Změny zde se už neukládají.",
+            )}
+          </span>
           <Link href={href.encounters()} className="btn-ghost h-9 shrink-0 text-warn">
-            Encounters
+            {tr("Encounters", "Střetnutí")}
           </Link>
         </div>
       )}
@@ -588,9 +692,14 @@ export default function EncounterTracker({ id }: { id: string }) {
       {playerView && (
         <div className="mb-2 flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-sm text-accent">
           <EyeOff size={16} className="shrink-0" />
-          <span className="flex-1">Player view — hidden creatures and monster HP are concealed.</span>
+          <span className="flex-1">
+            {tr(
+              "Player view — hidden creatures and monster HP are concealed.",
+              "Pohled hráčů — skrytí tvorové a životy nestvůr nejsou vidět.",
+            )}
+          </span>
           <button className="btn-ghost h-9 text-accent" onClick={() => setPlayerView(false)}>
-            Exit
+            {tr("Exit", "Ukončit")}
           </button>
         </div>
       )}
@@ -614,7 +723,7 @@ export default function EncounterTracker({ id }: { id: string }) {
                   <button
                     className="icon-btn size-9 text-warn hover:text-warn"
                     onClick={() => setNotices((cur) => cur.filter((x) => x.id !== n.id))}
-                    aria-label="Dismiss"
+                    aria-label={tr("Dismiss", "Zavřít")}
                   >
                     <X size={16} />
                   </button>
@@ -626,29 +735,33 @@ export default function EncounterTracker({ id }: { id: string }) {
           {!playerView && (
             <div className="flex flex-wrap items-center gap-2">
               <button className="btn-primary h-10" onClick={() => setDialog({ kind: "add" })}>
-                <Plus size={16} /> Add
+                <Plus size={16} /> {tr("Add", "Přidat")}
               </button>
               {hasPlayersPreset && (
                 <button className="btn-outline h-10" onClick={() => addParty(presets.filter((p) => p.is_player))}>
-                  <Users size={16} /> Party
+                  <Users size={16} /> {tr("Party", "Družina")}
                 </button>
               )}
-              <span className="ml-auto text-xs text-faint">Sorted by initiative</span>
+              <span className="ml-auto text-xs text-faint">{tr("Sorted by initiative", "Seřazeno podle iniciativy")}</span>
             </div>
           )}
 
           {visible.length === 0 ? (
             <div className="card flex flex-col items-center gap-3 p-8 text-center">
               <Swords size={36} className="text-faint" />
-              <p className="text-sm text-muted">{playerView ? "Nobody here yet…" : "No combatants yet. Add monsters or bring in the party."}</p>
+              <p className="text-sm text-muted">
+                {playerView
+                  ? tr("Nobody here yet…", "Zatím tu nikdo není…")
+                  : tr("No combatants yet. Add monsters or bring in the party.", "Zatím žádní bojovníci. Přidejte nestvůry nebo přiveďte družinu.")}
+              </p>
               {!playerView && (
                 <div className="flex flex-wrap justify-center gap-2">
                   <button className="btn-primary h-10" onClick={() => setDialog({ kind: "add" })}>
-                    <Plus size={16} /> Add combatant
+                    <Plus size={16} /> {tr("Add combatant", "Přidat bojovníka")}
                   </button>
                   {hasPlayersPreset && (
                     <button className="btn-outline h-10" onClick={() => addParty(presets.filter((p) => p.is_player))}>
-                      <Users size={16} /> Add party
+                      <Users size={16} /> {tr("Add party", "Přidat družinu")}
                     </button>
                   )}
                 </div>
@@ -682,7 +795,7 @@ export default function EncounterTracker({ id }: { id: string }) {
         {started && (
           <div className="mx-auto mb-2 flex max-w-3xl items-center gap-2 text-sm lg:hidden" aria-live="polite">
             <span className="shrink-0 rounded-md bg-accent px-2 py-0.5 text-xs font-bold text-accent-fg tabular-nums">
-              Round {enc.round}
+              {tr("Round", "Kolo")} {enc.round}
             </span>
             <span className="min-w-0 truncate font-semibold">{activeName}</span>
             {upNext && <span className="min-w-0 truncate text-muted">→ {upNext.name}</span>}
@@ -698,8 +811,8 @@ export default function EncounterTracker({ id }: { id: string }) {
             className="icon-btn size-14 shrink-0 rounded-xl border border-line bg-surface"
             onClick={undo}
             disabled={!canUndo}
-            aria-label="Undo"
-            title="Undo (Ctrl+Z)"
+            aria-label={tr("Undo", "Vrátit zpět")}
+            title={tr("Undo (Ctrl+Z)", "Vrátit zpět (Ctrl+Z)")}
           >
             <Undo2 size={20} />
           </button>
@@ -708,8 +821,8 @@ export default function EncounterTracker({ id }: { id: string }) {
             className="icon-btn size-14 shrink-0 rounded-xl border border-line bg-surface"
             onClick={doPrev}
             disabled={!started || (enc.round <= 1 && enc.turn === 0)}
-            aria-label="Previous turn"
-            title="Previous turn (P)"
+            aria-label={tr("Previous turn", "Předchozí tah")}
+            title={tr("Previous turn (P)", "Předchozí tah (P)")}
           >
             <ChevronLeft size={24} />
           </button>
@@ -718,17 +831,17 @@ export default function EncounterTracker({ id }: { id: string }) {
             className="btn-primary h-14 min-w-0 flex-1 rounded-xl text-lg font-bold shadow-pop"
             onClick={started ? doNext : doStart}
             disabled={!list.length}
-            title={started ? "Next turn (N / Space)" : "Start combat"}
+            title={started ? tr("Next turn (N / Space)", "Další tah (N / mezerník)") : tr("Start combat", "Zahájit boj")}
           >
             {started ? (
               <>
-                <span className="truncate">Next turn</span>
+                <span className="truncate">{tr("Next turn", "Další tah")}</span>
                 <ChevronRight size={24} className="shrink-0" />
               </>
             ) : (
               <>
                 <Play size={20} className="shrink-0" />
-                <span className="truncate">Start combat</span>
+                <span className="truncate">{tr("Start combat", "Zahájit boj")}</span>
               </>
             )}
           </button>
@@ -747,7 +860,12 @@ export default function EncounterTracker({ id }: { id: string }) {
             update((e) =>
               log(
                 patchCombatant(e, dlgC.id, { conditions: [...dlgC.conditions, cond] }),
-                `${dlgC.name} is ${cond.name}${cond.rounds ? ` (${cond.rounds} rnd)` : ""}`,
+                tr(
+                  `${dlgC.name} is ${cond.name}${cond.rounds ? ` (${cond.rounds} rnd)` : ""}`,
+                  `${dlgC.name}: stav ${conditionLabel(cond.name)}${
+                    cond.rounds ? ` (${plural(cond.rounds, ["", ""], ["kolo", "kola", "kol"])})` : ""
+                  }`,
+                ),
               ),
             )
           }
@@ -781,7 +899,7 @@ export default function EncounterTracker({ id }: { id: string }) {
                       update((e) =>
                         log(
                           patchCombatant(e, dlgC.id, { conditions: dlgC.conditions.filter((x) => x.id !== cond.id) }),
-                          `${dlgC.name}: ${cond.name} removed`,
+                          tr(`${dlgC.name}: ${cond.name} removed`, `${dlgC.name}: stav ${conditionLabel(cond.name)} odstraněn`),
                         ),
                       )
               }

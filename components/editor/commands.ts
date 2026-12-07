@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { promptText } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
+import { locale, tr } from "@/lib/i18n";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { EditorBridge } from "./bridge";
 import { askDiceFormula } from "./nodes/DiceRoll";
@@ -34,8 +35,16 @@ import { PENDING_PREFIX } from "./nodes/PageLink";
 
 // ------------------------------------------------------------------ shared actions
 
+/** Lower-case, accent-free form used for matching ("cislo" finds "Číslovaný seznam"). */
+const norm = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .trim();
+
 export const todayText = () =>
-  new Date().toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+  new Date().toLocaleDateString(locale(), { weekday: "short", year: "numeric", month: "short", day: "numeric" });
 
 export async function insertDice(editor: Editor) {
   const f = await askDiceFormula("1d20");
@@ -59,9 +68,9 @@ export function normalizeUrl(raw: string): string {
 /** Insert / edit / remove a link at the selection. Empty input removes the link. */
 export async function editLink(editor: Editor) {
   const current = (editor.getAttributes("link").href as string | undefined) ?? "";
-  const v = await promptText(current ? "Edit link" : "Insert link", current, {
-    placeholder: "https://… (empty = remove)",
-    okLabel: current ? "Save" : "Insert",
+  const v = await promptText(current ? tr("Edit link", "Upravit odkaz") : tr("Insert link", "Vložit odkaz"), current, {
+    placeholder: tr("https://… (empty = remove)", "https://… (prázdné = odebrat)"),
+    okLabel: current ? tr("Save", "Uložit") : tr("Insert", "Vložit"),
   });
   if (editor.isDestroyed) return;
   if (v === null) {
@@ -100,82 +109,102 @@ const callout =
   ({ editor, range }: { editor: Editor; range: Range }) =>
     editor.chain().focus().deleteRange(range).setCallout(variant).run();
 
-export const SLASH_ITEMS: SlashItem[] = [
-  { id: "text", title: "Text", keywords: "paragraph plain p", icon: Pilcrow, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setParagraph().run() },
-  { id: "h1", title: "Heading 1", keywords: "h1 title big", icon: Heading1, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setHeading({ level: 1 }).run() },
-  { id: "h2", title: "Heading 2", keywords: "h2 subtitle", icon: Heading2, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setHeading({ level: 2 }).run() },
-  { id: "h3", title: "Heading 3", keywords: "h3", icon: Heading3, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setHeading({ level: 3 }).run() },
-  { id: "bullet", title: "Bullet list", keywords: "ul unordered bullets", icon: List, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleBulletList().run() },
-  { id: "ordered", title: "Numbered list", keywords: "ol ordered numbers", icon: ListOrdered, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleOrderedList().run() },
-  { id: "task", title: "Checklist", hint: "To-do list", keywords: "todo task checkbox check", icon: ListTodo, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleTaskList().run() },
-  { id: "quote", title: "Quote", keywords: "blockquote citation", icon: Quote, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setBlockquote().run() },
-  { id: "code", title: "Code block", keywords: "pre monospace snippet", icon: Code, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setCodeBlock().run() },
-  { id: "hr", title: "Divider", keywords: "hr horizontal rule line separator", icon: Minus, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).setHorizontalRule().run() },
-  { id: "table", title: "Table", keywords: "grid columns rows", icon: Table, run: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
-  {
-    id: "image",
-    title: "Image",
-    hint: "Upload a picture",
-    keywords: "picture photo upload img",
-    icon: ImagePlus,
-    run: ({ editor, range, bridge }) => {
-      editor.chain().focus().deleteRange(range).run();
-      bridge.pickImage(false);
-    },
-  },
-  {
-    id: "camera",
-    title: "Camera",
-    hint: "Take a photo",
-    keywords: "photo picture capture",
-    icon: Camera,
-    run: ({ editor, range, bridge }) => {
-      editor.chain().focus().deleteRange(range).run();
-      bridge.pickImage(true);
-    },
-  },
-  { id: "callout-info", title: "Callout: Info", keywords: "callout info note box", icon: Info, run: callout("info") },
-  { id: "callout-warning", title: "Callout: Warning", keywords: "callout warning caution box", icon: TriangleAlert, run: callout("warning") },
-  { id: "callout-danger", title: "Callout: Danger", keywords: "callout danger error box", icon: OctagonAlert, run: callout("danger") },
-  { id: "callout-success", title: "Callout: Success", keywords: "callout success tip box", icon: CircleCheck, run: callout("success") },
-  { id: "callout-note", title: "Callout: Note", keywords: "callout note aside box", icon: StickyNote, run: callout("note") },
-  {
-    id: "dice",
-    title: "Dice roll",
-    hint: "e.g. 2d6+3",
-    keywords: "dice roll d20 dnd",
-    icon: Dices,
-    run: ({ editor, range }) => {
-      editor.chain().focus().deleteRange(range).run();
-      void insertDice(editor);
-    },
-  },
-  {
-    id: "pagelink",
-    title: "Link to page",
-    hint: "or type [[",
-    keywords: "page link reference cross wiki",
-    icon: FileText,
-    run: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertContent("[[").run(),
-  },
-  {
-    id: "date",
-    title: "Date",
-    hint: "Today",
-    keywords: "today date time now",
-    icon: Calendar,
-    run: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertContent(todayText() + " ").run(),
-  },
-];
+/** Build a slash item; search keywords always contain both languages (titles + extra words). */
+const item = (
+  id: string,
+  title: [en: string, cs: string],
+  keywords: string,
+  icon: LucideIcon,
+  run: SlashItem["run"],
+  hint?: [en: string, cs: string],
+): SlashItem => ({
+  id,
+  title: tr(title[0], title[1]),
+  hint: hint && tr(hint[0], hint[1]),
+  keywords: norm(`${title[0]} ${title[1]} ${keywords}`),
+  icon,
+  run,
+});
+
+/** Built at call time so titles follow the current UI language. */
+export function slashItems(): SlashItem[] {
+  return [
+    item("text", ["Text", "Text"], "paragraph plain p odstavec prosty", Pilcrow, ({ editor, range }) => editor.chain().focus().deleteRange(range).setParagraph().run()),
+    item("h1", ["Heading 1", "Nadpis 1"], "h1 title big nazev velky", Heading1, ({ editor, range }) => editor.chain().focus().deleteRange(range).setHeading({ level: 1 }).run()),
+    item("h2", ["Heading 2", "Nadpis 2"], "h2 subtitle podnadpis", Heading2, ({ editor, range }) => editor.chain().focus().deleteRange(range).setHeading({ level: 2 }).run()),
+    item("h3", ["Heading 3", "Nadpis 3"], "h3", Heading3, ({ editor, range }) => editor.chain().focus().deleteRange(range).setHeading({ level: 3 }).run()),
+    item("bullet", ["Bullet list", "Odrážky"], "ul unordered bullets seznam odrazkovy", List, ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleBulletList().run()),
+    item("ordered", ["Numbered list", "Číslovaný seznam"], "ol ordered numbers cisla", ListOrdered, ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleOrderedList().run()),
+    item("task", ["Checklist", "Zaškrtávací seznam"], "todo to-do task checkbox check ukoly ukol", ListTodo, ({ editor, range }) => editor.chain().focus().deleteRange(range).toggleTaskList().run(), ["To-do list", "Seznam úkolů"]),
+    item("quote", ["Quote", "Citace"], "blockquote citation citat", Quote, ({ editor, range }) => editor.chain().focus().deleteRange(range).setBlockquote().run()),
+    item("code", ["Code block", "Blok kódu"], "pre monospace snippet", Code, ({ editor, range }) => editor.chain().focus().deleteRange(range).setCodeBlock().run()),
+    item("hr", ["Divider", "Oddělovač"], "hr horizontal rule line separator cara vodorovna", Minus, ({ editor, range }) => editor.chain().focus().deleteRange(range).setHorizontalRule().run()),
+    item("table", ["Table", "Tabulka"], "grid columns rows mrizka sloupce radky", Table, ({ editor, range }) => editor.chain().focus().deleteRange(range).insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()),
+    item(
+      "image",
+      ["Image", "Obrázek"],
+      "picture photo upload img fotka foto nahrat",
+      ImagePlus,
+      ({ editor, range, bridge }) => {
+        editor.chain().focus().deleteRange(range).run();
+        bridge.pickImage(false);
+      },
+      ["Upload a picture", "Nahrát obrázek"],
+    ),
+    item(
+      "camera",
+      ["Camera", "Fotoaparát"],
+      "photo picture capture fotka foto vyfotit kamera",
+      Camera,
+      ({ editor, range, bridge }) => {
+        editor.chain().focus().deleteRange(range).run();
+        bridge.pickImage(true);
+      },
+      ["Take a photo", "Vyfotit"],
+    ),
+    item("callout-info", ["Callout: Info", "Poznámkový box: Info"], "callout info note box informace", Info, callout("info")),
+    item("callout-warning", ["Callout: Warning", "Poznámkový box: Varování"], "callout warning caution box upozorneni pozor", TriangleAlert, callout("warning")),
+    item("callout-danger", ["Callout: Danger", "Poznámkový box: Nebezpečí"], "callout danger error box chyba", OctagonAlert, callout("danger")),
+    item("callout-success", ["Callout: Success", "Poznámkový box: Úspěch"], "callout success tip box rada", CircleCheck, callout("success")),
+    item("callout-note", ["Callout: Note", "Poznámkový box: Poznámka"], "callout note aside box", StickyNote, callout("note")),
+    item(
+      "dice",
+      ["Dice roll", "Hod kostkou"],
+      "dice roll d20 dnd kostka kostky",
+      Dices,
+      ({ editor, range }) => {
+        editor.chain().focus().deleteRange(range).run();
+        void insertDice(editor);
+      },
+      ["e.g. 2d6+3", "např. 2d6+3"],
+    ),
+    item(
+      "pagelink",
+      ["Link to page", "Odkaz na stránku"],
+      "page link reference cross wiki",
+      FileText,
+      ({ editor, range }) => editor.chain().focus().deleteRange(range).insertContent("[[").run(),
+      ["or type [[", "nebo napište [["],
+    ),
+    item(
+      "date",
+      ["Date", "Datum"],
+      "today date time now dnes dnesni cas ted",
+      Calendar,
+      ({ editor, range }) => editor.chain().focus().deleteRange(range).insertContent(todayText() + " ").run(),
+      ["Today", "Dnes"],
+    ),
+  ];
+}
 
 export function filterSlash(query: string): SlashItem[] {
-  const q = query.trim().toLowerCase();
+  const q = norm(query);
   const coarse = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
-  const all = SLASH_ITEMS.filter((i) => i.id !== "camera" || coarse);
+  const all = slashItems().filter((i) => i.id !== "camera" || coarse);
   if (!q) return all;
   const scored = all
     .map((i) => {
-      const t = i.title.toLowerCase();
+      const t = norm(i.title);
       const score = t.startsWith(q) ? 0 : t.includes(q) ? 1 : i.keywords.includes(q) ? 2 : -1;
       return { i, score };
     })
@@ -188,13 +217,6 @@ export function filterSlash(query: string): SlashItem[] {
 export type PagePickItem =
   | { kind: "page"; id: string; title: string; path: string }
   | { kind: "create"; title: string };
-
-const norm = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .trim();
 
 export function pageItems(query: string, currentPageId: string): PagePickItem[] {
   const { pages } = useTree.getState();
@@ -243,7 +265,7 @@ export function choosePageItem(editor: Editor, range: Range, item: PagePickItem,
   }
   const sectionId = useTree.getState().pages.find((p) => p.id === bridge.pageId)?.section_id;
   if (!sectionId) {
-    toast("Can't create a page here", "error");
+    toast(tr("Can't create a page here", "Tady nelze vytvořit stránku"), "error");
     return;
   }
   const tmp =
@@ -268,10 +290,10 @@ export function choosePageItem(editor: Editor, range: Range, item: PagePickItem,
           .setNodeMarkup(pos, undefined, { pageId: page.id, label: pageTitle(page) })
           .setMeta("addToHistory", false),
       );
-      toast(`Created page “${pageTitle(page)}”`, "success");
+      toast(tr(`Created page “${pageTitle(page)}”`, `Stránka „${pageTitle(page)}“ byla vytvořena`), "success");
     })
     .catch((e: unknown) => {
-      toast(`Could not create page: ${(e as Error)?.message ?? e}`, "error");
+      toast(`${tr("Could not create page", "Stránku se nepodařilo vytvořit")}: ${(e as Error)?.message ?? e}`, "error");
       if (editor.isDestroyed) return;
       const pos = findPending(editor, tmp);
       if (pos == null) return;

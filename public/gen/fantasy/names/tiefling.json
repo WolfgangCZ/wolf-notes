@@ -1,0 +1,98 @@
+{
+  "$doc": "Names (tiefling): first.m/f/n = curated first names (n = neutral), plus: virtue, last.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Azmorath",
+        "Belkaris",
+        "Draxenos",
+        "Ekrion",
+        "Kaelvos",
+        "Lucarion",
+        "Malphion",
+        "Morrakai",
+        "Skarios",
+        "Thessarak",
+        "Zevrith",
+        "Azrakel",
+        "Valdrius",
+        "Orvoth"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Akrisha",
+        "Brymora",
+        "Calyxa",
+        "Damorra",
+        "Elyssia",
+        "Kalvessa",
+        "Lazrith",
+        "Maelvira",
+        "Nyrissa",
+        "Orphaxa",
+        "Phyrene",
+        "Rhiveth",
+        "Zethra",
+        "Velyra"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Azra",
+        "Kael",
+        "Nyx",
+        "Sable",
+        "Vex",
+        "Ash"
+      ]
+    },
+    {
+      "key": "virtue",
+      "values": [
+        "Dawn",
+        "Ember",
+        "Penance",
+        "Reverie",
+        "Vigil",
+        "Mercy",
+        "Solace",
+        "Lament",
+        "Candor",
+        "Tempest",
+        "Wander",
+        "Quietude",
+        "Resolve",
+        "Riddle",
+        "Ruin",
+        "Ashes",
+        "Whimsy",
+        "Vow",
+        "Patience",
+        "Wrath",
+        "Gladness",
+        "Seldom",
+        "Midnight",
+        "Promise"
+      ]
+    },
+    {
+      "key": "last",
+      "values": [
+        "Ashveil",
+        "Cindermourn",
+        "Duskthorn",
+        "Hellbright",
+        "Nightbrand",
+        "Smoulder",
+        "Vanthross",
+        "Brimward",
+        "Coalheart",
+        "Graves"
+      ]
+    }
+  ]
+}

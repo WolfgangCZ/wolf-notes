@@ -1,0 +1,21 @@
+{
+  "$doc": "Odměny. Kostky jako „2d6“ se dají v aplikaci hodit.",
+  "items": [
+    "2d6 kop grošů",
+    "1d4 kopy grošů a koně na cestu",
+    "přímluva u purkmistra (otevře dveře v radnici)",
+    "list od opata — nocleh a jídlo ve všech klášterech řádu",
+    "dobrý meč z norimberské dílny",
+    "odpuštění dluhu, který tíží jednoho z družiny",
+    "hřivna stříbra a mlčení",
+    "místo v družině pána na rok a den",
+    "kus pole nebo dům ve městě (pokud se podaří vymoci)",
+    "slib cechu, že družině vyrobí cokoli za poloviční cenu",
+    "relikvie ze Svaté země — prý pravá",
+    "4d10 gr. hned a stejně tolik po návratu",
+    "glejt s pečetí — volný průchod mýtem v kraji",
+    "jméno a místo, kde se skrývá nepřítel družiny",
+    "pozvání ke dvoru do Prahy",
+    "dlužní úpis na bohatého měšťana"
+  ]
+}

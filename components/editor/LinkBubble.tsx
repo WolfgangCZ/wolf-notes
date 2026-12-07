@@ -3,6 +3,7 @@
 import { type Editor, useEditorState } from "@tiptap/react";
 import { ExternalLink, Hash, Pencil, Unlink } from "lucide-react";
 import { href } from "@/lib/nav";
+import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink } from "./commands";
 import { Floating } from "./Floating";
@@ -36,7 +37,7 @@ export function LinkBubble({ editor, bridge, focused }: { editor: Editor; bridge
   };
 
   return (
-    <Floating anchor={anchor} dock={false} className="wolf-bubble" label={info.kind === "link" ? "Link" : "Tag"}>
+    <Floating anchor={anchor} dock={false} className="wolf-bubble" label={info.kind === "link" ? tr("Link", "Odkaz") : tr("Tag", "Štítek")}>
       {info.kind === "link" ? (
         <>
           <a
@@ -49,14 +50,14 @@ export function LinkBubble({ editor, bridge, focused }: { editor: Editor; bridge
             <ExternalLink size={15} />
             <span>{info.value.replace(/^https?:\/\/(www\.)?/, "")}</span>
           </a>
-          <button type="button" className="wolf-bubble-btn" title="Edit link" aria-label="Edit link" onClick={() => void editLink(editor)}>
+          <button type="button" className="wolf-bubble-btn" title={tr("Edit link", "Upravit odkaz")} aria-label={tr("Edit link", "Upravit odkaz")} onClick={() => void editLink(editor)}>
             <Pencil size={15} />
           </button>
           <button
             type="button"
             className="wolf-bubble-btn"
-            title="Remove link"
-            aria-label="Remove link"
+            title={tr("Remove link", "Odebrat odkaz")}
+            aria-label={tr("Remove link", "Odebrat odkaz")}
             onClick={() => editor.chain().focus().extendMarkRange("link").unsetLink().run()}
           >
             <Unlink size={15} />
@@ -65,7 +66,7 @@ export function LinkBubble({ editor, bridge, focused }: { editor: Editor; bridge
       ) : (
         <button type="button" className="wolf-bubble-btn" onClick={() => bridge.navigate(href.tag(info.value))}>
           <Hash size={15} />
-          <span>Open #{info.value}</span>
+          <span>{tr("Open", "Otevřít")} #{info.value}</span>
         </button>
       )}
     </Floating>

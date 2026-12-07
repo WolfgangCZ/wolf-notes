@@ -9,14 +9,15 @@ import { supabase } from "@/lib/supabase";
 import type { JSONContent, PageVersion } from "@/lib/types";
 import { DocPreview } from "./DocPreview";
 import { fmtDateTime, relTime } from "./view-utils";
+import { tr } from "@/lib/i18n";
 
 type VersionMeta = Pick<PageVersion, "id" | "page_id" | "title" | "reason" | "created_at">;
 
-const REASONS: Record<string, { label: string; cls: string }> = {
-  auto: { label: "Auto", cls: "bg-surface-2 text-muted" },
-  manual: { label: "Manual", cls: "bg-accent-soft text-accent" },
-  restore: { label: "Before restore", cls: "bg-success-soft text-success" },
-  conflict: { label: "Conflict", cls: "bg-warn-soft text-warn" },
+const REASONS: Record<string, { label: () => string; cls: string }> = {
+  auto: { label: () => tr("Auto", "Automaticky"), cls: "bg-surface-2 text-muted" },
+  manual: { label: () => tr("Manual", "Ručně"), cls: "bg-accent-soft text-accent" },
+  restore: { label: () => tr("Before restore", "Před obnovením"), cls: "bg-success-soft text-success" },
+  conflict: { label: () => tr("Conflict", "Konflikt"), cls: "bg-warn-soft text-warn" },
 };
 
 export default function HistoryPanel({
@@ -80,7 +81,7 @@ function Drawer({
       .single()
       .then(({ data, error }) => {
         if (cancelled) return;
-        if (error || !data) setFullError(error?.message ?? "Version not found");
+        if (error || !data) setFullError(error?.message ?? tr("Version not found", "Verze nenalezena"));
         else setFull(data as { id: string; title: string; content: JSONContent });
       });
     return () => {
@@ -111,9 +112,12 @@ function Drawer({
 
   const restore = async () => {
     if (!preview || !selected) return;
-    const ok = await confirmAction("Restore this version?", {
-      message: `The page will be replaced with the version from ${fmtDateTime(selected.created_at)}. The current state is saved to history first, so you can undo this.`,
-      okLabel: "Restore",
+    const ok = await confirmAction(tr("Restore this version?", "Obnovit tuto verzi?"), {
+      message: tr(
+        `The page will be replaced with the version from ${fmtDateTime(selected.created_at)}. The current state is saved to history first, so you can undo this.`,
+        `Stránka bude nahrazena verzí z ${fmtDateTime(selected.created_at)}. Aktuální stav se nejdřív uloží do historie, takže to půjde vrátit.`,
+      ),
+      okLabel: tr("Restore", "Obnovit"),
     });
     if (!ok) return;
     onRestore({ title: preview.title, content: preview.content });
@@ -127,13 +131,13 @@ function Drawer({
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Page history"
+        aria-label={tr("Page history", "Historie stránky")}
         className="safe-top relative flex h-full w-full flex-col border-line bg-surface shadow-pop md:w-[460px] md:border-l lg:w-[540px]"
       >
         {/* header */}
         <div className="flex h-14 shrink-0 items-center gap-1 border-b border-line px-2">
           {selId ? (
-            <button className="icon-btn" onClick={() => select(null)} aria-label="Back to versions">
+            <button className="icon-btn" onClick={() => select(null)} aria-label={tr("Back to versions", "Zpět na verze")}>
               <ArrowLeft size={18} />
             </button>
           ) : (
@@ -142,9 +146,9 @@ function Drawer({
             </span>
           )}
           <h2 className="min-w-0 flex-1 truncate px-1 font-semibold text-fg">
-            {selected ? fmtDateTime(selected.created_at) : "Page history"}
+            {selected ? fmtDateTime(selected.created_at) : tr("Page history", "Historie stránky")}
           </h2>
-          <button className="icon-btn" onClick={onClose} aria-label="Close history">
+          <button className="icon-btn" onClick={onClose} aria-label={tr("Close history", "Zavřít historii")}>
             <X size={18} />
           </button>
         </div>
@@ -157,11 +161,11 @@ function Drawer({
                 <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{fullError}</p>
               ) : !preview ? (
                 <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
-                  <LoaderCircle size={18} className="animate-spin" /> Loading version…
+                  <LoaderCircle size={18} className="animate-spin" /> {tr("Loading version…", "Načítám verzi…")}
                 </div>
               ) : (
                 <>
-                  <h1 className="mb-3 text-2xl font-bold text-fg">{preview.title?.trim() || "Untitled"}</h1>
+                  <h1 className="mb-3 text-2xl font-bold text-fg">{preview.title?.trim() || tr("Untitled", "Bez názvu")}</h1>
                   <DocPreview doc={preview.content} />
                 </>
               )}
@@ -169,13 +173,13 @@ function Drawer({
             <div className="safe-bottom shrink-0 border-t border-line">
               <div className="flex items-center gap-2 px-4 py-3">
                 <span className="hidden min-w-0 flex-1 truncate text-xs text-muted sm:block">
-                  {selected ? `${relTime(selected.created_at)} · read-only preview` : ""}
+                  {selected ? `${relTime(selected.created_at)} · ${tr("read-only preview", "náhled jen pro čtení")}` : ""}
                 </span>
                 <button className="btn-ghost hidden sm:inline-flex" onClick={() => select(null)}>
-                  Back
+                  {tr("Back", "Zpět")}
                 </button>
                 <button className="btn-primary h-11 flex-1 sm:h-9 sm:flex-none" disabled={!preview} onClick={restore}>
-                  <RotateCcw size={16} /> Restore this version
+                  <RotateCcw size={16} /> {tr("Restore this version", "Obnovit tuto verzi")}
                 </button>
               </div>
             </div>
@@ -185,13 +189,16 @@ function Drawer({
             {error && <p className="m-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
             {!list && !error && (
               <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
-                <LoaderCircle size={18} className="animate-spin" /> Loading history…
+                <LoaderCircle size={18} className="animate-spin" /> {tr("Loading history…", "Načítám historii…")}
               </div>
             )}
             {list && list.length === 0 && (
               <div className="px-6 py-12 text-center text-sm text-muted">
                 <History size={28} className="mx-auto mb-2 text-faint" />
-                No saved versions yet. A version is kept about every 10 minutes while you edit.
+                {tr(
+                  "No saved versions yet. A version is kept about every 10 minutes while you edit.",
+                  "Zatím žádné uložené verze. Během úprav se verze ukládá přibližně každých 10 minut.",
+                )}
               </div>
             )}
             {list && list.length > 0 && (
@@ -208,11 +215,11 @@ function Drawer({
                           <span className="flex items-center gap-2">
                             <span className="truncate font-medium text-fg">{relTime(v.created_at)}</span>
                             <span className={clsx("inline-flex h-5 shrink-0 items-center rounded-full px-2 text-[11px] font-medium", r.cls)}>
-                              {r.label}
+                              {r.label()}
                             </span>
                           </span>
                           <span className="block truncate text-xs text-muted">
-                            {fmtDateTime(v.created_at)} · {v.title?.trim() || "Untitled"}
+                            {fmtDateTime(v.created_at)} · {v.title?.trim() || tr("Untitled", "Bez názvu")}
                           </span>
                         </span>
                         <ChevronRight size={16} className="shrink-0 text-faint" />

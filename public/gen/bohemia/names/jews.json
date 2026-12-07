@@ -1,0 +1,65 @@
+{
+  "$doc": "Židovská jména: m, f = křestní, father = jméno otce („syn Izákův“).",
+  "items": [
+    {
+      "key": "m",
+      "values": [
+        "Abraham",
+        "Izák",
+        "Lazar",
+        "Mojžíš",
+        "Aron",
+        "Šalamoun",
+        "Josef",
+        "Eliáš",
+        "Natan",
+        "Samuel",
+        "Baruch",
+        "Jonáš",
+        "David",
+        "Efraim",
+        "Menachem",
+        "Jekl",
+        "Jakub",
+        "Chaim"
+      ]
+    },
+    {
+      "key": "f",
+      "values": [
+        "Sára",
+        "Rebeka",
+        "Lea",
+        "Ráchel",
+        "Dina",
+        "Ester",
+        "Judita",
+        "Mirjam",
+        "Chana",
+        "Cipora",
+        "Bela",
+        "Hendl",
+        "Gutl",
+        "Frumet"
+      ]
+    },
+    {
+      "key": "father",
+      "values": [
+        "Abraham",
+        "Izák",
+        "Lazar",
+        "Mojžíš",
+        "Aron",
+        "Šalamoun",
+        "Josef",
+        "Eliáš",
+        "Natan",
+        "Samuel",
+        "Baruch",
+        "Jonáš",
+        "David"
+      ]
+    }
+  ]
+}

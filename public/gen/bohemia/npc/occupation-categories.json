@@ -1,0 +1,37 @@
+{
+  "$doc": "Kategorie povolání (id se používá v occupations.json → cat).",
+  "items": [
+    {
+      "id": "mesto",
+      "label": "Město a řemesla"
+    },
+    {
+      "id": "venkov",
+      "label": "Venkov"
+    },
+    {
+      "id": "cesty",
+      "label": "Lesy a cesty"
+    },
+    {
+      "id": "dvur",
+      "label": "Dvůr a šlechta"
+    },
+    {
+      "id": "cirkev",
+      "label": "Církev"
+    },
+    {
+      "id": "podsveti",
+      "label": "Lapkové a podsvětí"
+    },
+    {
+      "id": "uceni",
+      "label": "Učenci a lékaři"
+    },
+    {
+      "id": "valka",
+      "label": "Válečníci"
+    }
+  ]
+}

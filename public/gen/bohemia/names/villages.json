@@ -1,0 +1,119 @@
+{
+  "$doc": "Vesnice: lhotaPre/lhotaPost = „Horní“ Lhota / Lhota „pod Lesem“, iceRoots = kmen + „ice“, ovRoots = kmen + „ov“, any = hotové názvy na -any, plain = hotové názvy, updown = Horní/Dolní.",
+  "items": [
+    {
+      "key": "lhotaPre",
+      "values": [
+        "Horní",
+        "Dolní",
+        "Nová",
+        "Malá",
+        "Velká",
+        "Kamenná",
+        "Dlouhá",
+        "Pustá"
+      ]
+    },
+    {
+      "key": "lhotaPost",
+      "values": [
+        "pod Lesem",
+        "u Brodu",
+        "nad Potokem",
+        "pod Hradem",
+        "u Rybníka"
+      ]
+    },
+    {
+      "key": "iceRoots",
+      "values": [
+        "Bohuslav",
+        "Radkov",
+        "Hostiv",
+        "Dobřej",
+        "Mladějov",
+        "Kojet",
+        "Chot",
+        "Lib",
+        "Vojkov",
+        "Domaslav",
+        "Kunrat",
+        "Zbraslav",
+        "Sedl",
+        "Jeníkov",
+        "Pašov",
+        "Mirot",
+        "Heřman",
+        "Ondřejov",
+        "Bořet",
+        "Ratibor"
+      ]
+    },
+    {
+      "key": "ovRoots",
+      "values": [
+        "Bořk",
+        "Radk",
+        "Mstiš",
+        "Pešk",
+        "Jank",
+        "Mík",
+        "Drah",
+        "Ješk",
+        "Buš",
+        "Smil",
+        "Hynk",
+        "Hašk",
+        "Bušk",
+        "Mareš"
+      ]
+    },
+    {
+      "key": "any",
+      "values": [
+        "Dubany",
+        "Lužany",
+        "Brodany",
+        "Lipany",
+        "Chlumany",
+        "Vrbany",
+        "Topolany",
+        "Lesany",
+        "Bukovany",
+        "Ostrovany"
+      ]
+    },
+    {
+      "key": "plain",
+      "values": [
+        "Újezd",
+        "Nová Ves",
+        "Bílá Ves",
+        "Podhradí",
+        "Hájek",
+        "Mokrá",
+        "Kamenice",
+        "Lipovec",
+        "Doubravka",
+        "Bukovec",
+        "Chlum",
+        "Zahrádka",
+        "Ostrov",
+        "Hrádek",
+        "Dvorce",
+        "Bor",
+        "Žďár",
+        "Lazce",
+        "Paseky",
+        "Rovná"
+      ]
+    },
+    {
+      "key": "updown",
+      "values": [
+        "Horní",
+        "Dolní"
+      ]
+    }
+  ]
+}

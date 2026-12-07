@@ -1,0 +1,87 @@
+{
+  "$doc": "Názvy krčem: signNounM/F = podstatná jména ve 2. pádě (kohouta / husy), signPlural = hotové „Tří kaprů“, tavernPlace = celé názvy („Krčma pod Lipou“).",
+  "items": [
+    {
+      "key": "signNounM",
+      "values": [
+        "kohouta",
+        "lva",
+        "jelena",
+        "koně",
+        "beránka",
+        "kapra",
+        "hada",
+        "medvěda",
+        "vola",
+        "orla",
+        "meče",
+        "prstenu",
+        "kola",
+        "klíče",
+        "džbánu",
+        "soudku",
+        "zvonu",
+        "srpu",
+        "kříže",
+        "kance"
+      ]
+    },
+    {
+      "key": "signNounF",
+      "values": [
+        "husy",
+        "hvězdy",
+        "lilie",
+        "růže",
+        "labutě",
+        "štiky",
+        "konvice",
+        "korouhve",
+        "podkovy",
+        "vrány",
+        "ovce",
+        "lípy",
+        "koruny",
+        "kozy"
+      ]
+    },
+    {
+      "key": "signPlural",
+      "values": [
+        "Tří kaprů",
+        "Tří kohoutů",
+        "Dvou koček",
+        "Tří lilií",
+        "Dvou medvědů",
+        "Sedmi havranů",
+        "Tří korun",
+        "Dvou mečů",
+        "Pěti kostek",
+        "Tří pštrosů",
+        "Dvou slunců",
+        "Tří housliček",
+        "Dvanácti apoštolů"
+      ]
+    },
+    {
+      "key": "tavernPlace",
+      "values": [
+        "Krčma pod Lipou",
+        "Šenk na Rozcestí",
+        "Hospoda Na Hrázi",
+        "Krčma u Brodu",
+        "Šenk u Mlýna",
+        "Krčma Na Kopečku",
+        "Hospoda pod Hradem",
+        "Krčma u Božích muk",
+        "Šenk za Branou",
+        "Krčma Na Spáleništi",
+        "Hospoda u Převozu",
+        "Krčma v Podskalí",
+        "Šenk u Šibenice",
+        "Krčma na Zlaté stezce",
+        "Hospoda Na Bahně"
+      ]
+    }
+  ]
+}

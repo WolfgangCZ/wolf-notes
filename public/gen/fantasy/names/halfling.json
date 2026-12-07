@@ -1,0 +1,96 @@
+{
+  "$doc": "Names (halfling): first.m/f/n = curated first names (n = neutral), plus: lastA, lastB.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Bilbur",
+        "Cobb",
+        "Dandry",
+        "Fenwick",
+        "Halbert",
+        "Wilkin",
+        "Pip",
+        "Rufus",
+        "Tobias",
+        "Wendel",
+        "Barnaby",
+        "Ferdy",
+        "Odo",
+        "Samwell"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Brindle",
+        "Clover",
+        "Daisy",
+        "Hazel",
+        "Lavender",
+        "Marigold",
+        "Poppy",
+        "Rosie",
+        "Tansy",
+        "Wila",
+        "Bluebell",
+        "Myrtle",
+        "Peony",
+        "Primrose"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Pip",
+        "Bramble",
+        "Robin",
+        "Sorrel",
+        "Juniper",
+        "Tuck",
+        "Penny",
+        "Bean"
+      ]
+    },
+    {
+      "key": "lastA",
+      "values": [
+        "Tea",
+        "Under",
+        "Thistle",
+        "Good",
+        "Honey",
+        "Apple",
+        "Brush",
+        "Green",
+        "Hill",
+        "Copper",
+        "Mug",
+        "Bramble",
+        "Warm",
+        "Quick",
+        "Fern"
+      ]
+    },
+    {
+      "key": "lastB",
+      "values": [
+        "leaf",
+        "bough",
+        "down",
+        "barrel",
+        "foot",
+        "kettle",
+        "gather",
+        "bottom",
+        "pot",
+        "whistle",
+        "berry",
+        "hearth",
+        "toes",
+        "meadow",
+        "cake"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { EMPTY_DOC } from "@/lib/doc-utils";
+import { tr } from "@/lib/i18n";
 import type { JSONContent } from "@/lib/types";
 import { BridgeContext, EditorBridge, type EditorUI, EditorUIContext, useStore } from "./bridge";
 import { prepareContent, sanitizeForSave } from "./content";
@@ -106,7 +107,7 @@ export default function Editor({ pageId, content, onChange, editable = true, onR
     immediatelyRender: false,
     shouldRerenderOnTransaction: false,
     editorProps: {
-      attributes: { class: "wolf-prose", spellcheck: "true", "aria-label": "Page content" },
+      attributes: { class: "wolf-prose", spellcheck: "true", "aria-label": tr("Page content", "Obsah stránky") },
       scrollThreshold: { top: 90, bottom: 24, left: 0, right: 0 },
       scrollMargin: { top: 90, bottom: 24, left: 0, right: 0 },
     },
@@ -206,7 +207,12 @@ export default function Editor({ pageId, content, onChange, editable = true, onR
           {init.error && (
             <div className="wolf-editor-error" role="alert">
               <TriangleAlert size={16} />
-              <span>This page contains content the editor can&apos;t read, so editing is disabled to protect it.</span>
+              <span>
+                {tr(
+                  "This page contains content the editor can't read, so editing is disabled to protect it.",
+                  "Tato stránka obsahuje data, která editor neumí přečíst, proto je její úprava kvůli ochraně vypnutá.",
+                )}
+              </span>
             </div>
           )}
           {editor && canEdit && !isPhone && (

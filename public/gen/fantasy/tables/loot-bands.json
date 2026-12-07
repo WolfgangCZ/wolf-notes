@@ -1,0 +1,25 @@
+{
+  "$doc": "Loot bands (menu). magicChance = chance 0–1 of a magic item.",
+  "items": [
+    {
+      "id": "cr0-4",
+      "label": "CR 0–4",
+      "magicChance": 0.3
+    },
+    {
+      "id": "cr5-10",
+      "label": "CR 5–10",
+      "magicChance": 0.5
+    },
+    {
+      "id": "cr11-16",
+      "label": "CR 11–16",
+      "magicChance": 0.65
+    },
+    {
+      "id": "cr17+",
+      "label": "CR 17+",
+      "magicChance": 0.8
+    }
+  ]
+}

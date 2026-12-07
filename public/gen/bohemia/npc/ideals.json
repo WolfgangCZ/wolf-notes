@@ -1,0 +1,161 @@
+{
+  "$doc": "Ideály. lean = sklon: good (dobro), evil (zlo), lawful (zákon), chaotic (chaos), neutral, any (cokoli).",
+  "items": [
+    {
+      "lean": "good",
+      "text": "Milosrdenství. Kdo má dva chleby, má jeden dát hladovému."
+    },
+    {
+      "lean": "good",
+      "text": "Pokora. Bůh pozvedá ponížené a pyšné sráží."
+    },
+    {
+      "lean": "good",
+      "text": "Ochrana slabých. Vdovy a sirotci mají právo na zastání."
+    },
+    {
+      "lean": "good",
+      "text": "Odpuštění. Křivdy se nemají mstít, ale odpouštět."
+    },
+    {
+      "lean": "good",
+      "text": "Pravdivost. Lež je hřích, i když ušetří trápení."
+    },
+    {
+      "lean": "good",
+      "text": "Pohostinnost. Pocestný nesmí od prahu odejít hladový."
+    },
+    {
+      "lean": "good",
+      "text": "Obětavost. Za bližního se má položit i život, když je třeba."
+    },
+    {
+      "lean": "evil",
+      "text": "Moc. Kdo má meč a stříbro, má i pravdu."
+    },
+    {
+      "lean": "evil",
+      "text": "Chamtivost. Groš v měšci je jediný přítel, který nezradí."
+    },
+    {
+      "lean": "evil",
+      "text": "Pomsta. Každá křivda musí být splacena dvojnásob."
+    },
+    {
+      "lean": "evil",
+      "text": "Krutost. Strach je pevnější pouto než láska."
+    },
+    {
+      "lean": "evil",
+      "text": "Pýcha. Prostý lid je tu od toho, aby sloužil."
+    },
+    {
+      "lean": "evil",
+      "text": "Prospěch. Věrnost je pro hlupáky; drží se toho, kdo zrovna vyhrává."
+    },
+    {
+      "lean": "lawful",
+      "text": "Řád. Každý má své místo – pán, kněz i sedlák."
+    },
+    {
+      "lean": "lawful",
+      "text": "Dané slovo. Slib je svatý, i kdyby se měl zle splatit."
+    },
+    {
+      "lean": "lawful",
+      "text": "Cech. Řemeslo má svá pravidla a kdo je poruší, škodí všem."
+    },
+    {
+      "lean": "lawful",
+      "text": "Věrnost. Lenní přísaha zavazuje až za hrob."
+    },
+    {
+      "lean": "lawful",
+      "text": "Zákon. Městské právo platí pro chudé i bohaté."
+    },
+    {
+      "lean": "lawful",
+      "text": "Tradice. Jak to dělali otcové, tak je to správné."
+    },
+    {
+      "lean": "lawful",
+      "text": "Koruna. Země česká má jednoho krále a ten má poslední slovo."
+    },
+    {
+      "lean": "chaotic",
+      "text": "Svoboda. Žádný pán, žádný desátek – jen les a nebe."
+    },
+    {
+      "lean": "chaotic",
+      "text": "Převrat. Svět je prohnilý a musí se obrátit vzhůru nohama."
+    },
+    {
+      "lean": "chaotic",
+      "text": "Štěstěna. Kostky rozhodnou spravedlivěji než konšelé."
+    },
+    {
+      "lean": "chaotic",
+      "text": "Nezávislost. Raději hlad na vlastní pěst než sytost v poddanství."
+    },
+    {
+      "lean": "chaotic",
+      "text": "Vášeň. Žít se má naplno, pokání počká na stáří."
+    },
+    {
+      "lean": "chaotic",
+      "text": "Vzdor. Kněžím ani pánům se nevěří, dokud nedokážou opak."
+    },
+    {
+      "lean": "neutral",
+      "text": "Rovnováha. Nikomu nestranit a s každým vyjít."
+    },
+    {
+      "lean": "neutral",
+      "text": "Rodina. Na prvním místě je vlastní krev, ostatní až potom."
+    },
+    {
+      "lean": "neutral",
+      "text": "Přežití. Hlavně přečkat zimu, mor i válku."
+    },
+    {
+      "lean": "neutral",
+      "text": "Poznání. Každá kniha i každý cizinec něco naučí."
+    },
+    {
+      "lean": "neutral",
+      "text": "Práce. Poctivá dřina je sama o sobě modlitba."
+    },
+    {
+      "lean": "neutral",
+      "text": "Klid. Do sporů mocných se nemíchat."
+    },
+    {
+      "lean": "any",
+      "text": "Čest. Dobré jméno je cennější než stříbro."
+    },
+    {
+      "lean": "any",
+      "text": "Víra. Všechno, co se děje, je vůle Boží."
+    },
+    {
+      "lean": "any",
+      "text": "Domov. Rodný kraj je nejlepší na světě."
+    },
+    {
+      "lean": "any",
+      "text": "Přátelství. Kamarád z dětství má přednost před pánem i biskupem."
+    },
+    {
+      "lean": "any",
+      "text": "Sláva. Jméno, o kterém se bude zpívat ještě za sto let."
+    },
+    {
+      "lean": "any",
+      "text": "Vděčnost. Kdo pomohl, tomu se splácí do smrti."
+    },
+    {
+      "lean": "any",
+      "text": "Učenost. Rozum je dar Boží a hřích je ho nepoužívat."
+    }
+  ]
+}

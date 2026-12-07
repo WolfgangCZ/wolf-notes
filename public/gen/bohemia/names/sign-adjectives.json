@@ -1,0 +1,53 @@
+{
+  "$doc": "Přídavná jména pro domovní znamení ve 2. pádě: m = „U Zlatého (kohouta)“, f = „U Zlaté (husy)“.",
+  "items": [
+    {
+      "m": "Zlatého",
+      "f": "Zlaté"
+    },
+    {
+      "m": "Černého",
+      "f": "Černé"
+    },
+    {
+      "m": "Bílého",
+      "f": "Bílé"
+    },
+    {
+      "m": "Červeného",
+      "f": "Červené"
+    },
+    {
+      "m": "Zeleného",
+      "f": "Zelené"
+    },
+    {
+      "m": "Modrého",
+      "f": "Modré"
+    },
+    {
+      "m": "Starého",
+      "f": "Staré"
+    },
+    {
+      "m": "Divokého",
+      "f": "Divoké"
+    },
+    {
+      "m": "Opilého",
+      "f": "Opilé"
+    },
+    {
+      "m": "Veselého",
+      "f": "Veselé"
+    },
+    {
+      "m": "Kulhavého",
+      "f": "Kulhavé"
+    },
+    {
+      "m": "Stříbrného",
+      "f": "Stříbrné"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "$doc": "Weather per season with a mechanical note.",
+  "items": [
+    {
+      "season": "spring",
+      "text": "Soft drizzle all day",
+      "note": "Lightly obscured beyond 100 ft.; tracks are easy to follow (+2 Survival)."
+    },
+    {
+      "season": "spring",
+      "text": "Bright and breezy, cherry blossoms in the air",
+      "note": "No effect; good day for travel at a fast pace without fatigue."
+    },
+    {
+      "season": "spring",
+      "text": "Thunderstorm in the afternoon",
+      "note": "Heavy rain: disadvantage on sight/hearing Perception; open flames go out."
+    },
+    {
+      "season": "spring",
+      "text": "Thick morning fog",
+      "note": "Heavily obscured beyond 30 ft. until midday."
+    },
+    {
+      "season": "spring",
+      "text": "Muddy thaw, rivers swollen",
+      "note": "Roads are difficult terrain; fords need a DC 13 Athletics check."
+    },
+    {
+      "season": "spring",
+      "text": "Sudden late frost",
+      "note": "Night is cold: CON save DC 10 without shelter or gain 1 exhaustion."
+    },
+    {
+      "season": "spring",
+      "text": "Gusty winds from the west",
+      "note": "Ranged weapon attacks have disadvantage beyond normal range."
+    },
+    {
+      "season": "spring",
+      "text": "Warm sunshine after rain",
+      "note": "Insects swarm near water; short rests outdoors are interrupted on a 1d6 roll of 1."
+    },
+    {
+      "season": "spring",
+      "text": "Overcast and still",
+      "note": "No effect; sounds carry far (+2 Perception to hear)."
+    },
+    {
+      "season": "summer",
+      "text": "Blistering heat",
+      "note": "Extreme heat: CON save DC 5 (+1 per hour) without water or gain 1 exhaustion."
+    },
+    {
+      "season": "summer",
+      "text": "Clear skies, warm night",
+      "note": "Sleeping outdoors is pleasant; starlight provides dim light."
+    },
+    {
+      "season": "summer",
+      "text": "Dry thunderstorm",
+      "note": "Lightning: 1 in 20 chance per hour of a strike nearby; wildfires possible."
+    },
+    {
+      "season": "summer",
+      "text": "Muggy and humid",
+      "note": "Heavy armor wearers have disadvantage on CON saves against heat."
+    },
+    {
+      "season": "summer",
+      "text": "Light warm rain",
+      "note": "No real effect; cools the day."
+    },
+    {
+      "season": "summer",
+      "text": "Hazy smoke from a distant fire",
+      "note": "Lightly obscured; long rests outdoors require a DC 10 CON save to be fully restful."
+    },
+    {
+      "season": "summer",
+      "text": "Strong hot wind",
+      "note": "Dust: disadvantage on Perception relying on sight; fires spread fast."
+    },
+    {
+      "season": "summer",
+      "text": "Perfect summer day",
+      "note": "Advantage on CHA checks with cheerful locals."
+    },
+    {
+      "season": "summer",
+      "text": "Evening hailstorm",
+      "note": "1d4 bludgeoning per round to unsheltered creatures for 1d4 rounds."
+    },
+    {
+      "season": "autumn",
+      "text": "Cold steady rain",
+      "note": "Heavy rain; fire-making needs a DC 12 Survival check."
+    },
+    {
+      "season": "autumn",
+      "text": "Crisp and clear",
+      "note": "No effect; distant landmarks visible for miles."
+    },
+    {
+      "season": "autumn",
+      "text": "Morning mist in the valleys",
+      "note": "Heavily obscured in low ground until mid-morning."
+    },
+    {
+      "season": "autumn",
+      "text": "Howling gale",
+      "note": "Strong wind: ranged attacks have disadvantage; flying creatures must land or fall."
+    },
+    {
+      "season": "autumn",
+      "text": "Grey drizzle and falling leaves",
+      "note": "Stealth checks in woods have advantage (rustling covers sound)."
+    },
+    {
+      "season": "autumn",
+      "text": "First frost overnight",
+      "note": "Cold night: CON save DC 10 without warm gear."
+    },
+    {
+      "season": "autumn",
+      "text": "Thunder and sleet",
+      "note": "Difficult terrain on slopes; disadvantage on Perception."
+    },
+    {
+      "season": "autumn",
+      "text": "Golden sunny afternoon",
+      "note": "No effect; good foraging (+2 Survival to find food)."
+    },
+    {
+      "season": "autumn",
+      "text": "Fog at dusk that lingers all night",
+      "note": "Heavily obscured beyond 20 ft. after sunset."
+    },
+    {
+      "season": "winter",
+      "text": "Heavy snowfall",
+      "note": "Lightly obscured; snow is difficult terrain; travel pace halved."
+    },
+    {
+      "season": "winter",
+      "text": "Bitter cold and clear",
+      "note": "Extreme cold: DC 10 CON save each hour without cold gear or gain 1 exhaustion."
+    },
+    {
+      "season": "winter",
+      "text": "Blizzard",
+      "note": "Heavily obscured beyond 10 ft.; strong wind; travel is nearly impossible."
+    },
+    {
+      "season": "winter",
+      "text": "Freezing rain",
+      "note": "Ice: DEX save DC 10 when dashing or fall prone."
+    },
+    {
+      "season": "winter",
+      "text": "Grey overcast, light flurries",
+      "note": "No real effect; tracks fill in within an hour."
+    },
+    {
+      "season": "winter",
+      "text": "Thaw and slush",
+      "note": "Difficult terrain on roads; thin ice on ponds (DC 10 Perception to notice)."
+    },
+    {
+      "season": "winter",
+      "text": "Still, silent frost",
+      "note": "Sounds carry; disadvantage on Stealth checks involving noise."
+    },
+    {
+      "season": "winter",
+      "text": "Biting wind from the north",
+      "note": "Ranged attacks have disadvantage; fires need shelter to stay lit."
+    },
+    {
+      "season": "winter",
+      "text": "Sunny cold day, glittering snow",
+      "note": "Snow glare: disadvantage on sight-based Perception without eye cover."
+    }
+  ]
+}

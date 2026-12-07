@@ -34,6 +34,7 @@ import type { JSONContent, Page, PageMeta } from "@/lib/types";
 import { relTime } from "./colors";
 import { consumeJustCreated } from "./justCreated";
 import { MoveSectionList, moveToSection, useCreatePage } from "./PageList";
+import { tr } from "@/lib/i18n";
 
 const SAVE_DELAY = 900;
 const draftKey = (id: string) => `wolf.draft.${id}`;
@@ -155,9 +156,9 @@ class PageSaver {
         // Another device saved in between: keep their version in history, then save ours.
         const cur = await sb.from("pages").select("title,content,updated_at").eq("id", this.id).maybeSingle();
         if (cur.error) throw new Error(cur.error.message);
-        if (!cur.data) throw new Error("Page no longer exists");
+        if (!cur.data) throw new Error(tr("Page no longer exists", "Stránka už neexistuje"));
         await sb.from("page_versions").insert({ page_id: this.id, title: cur.data.title, content: cur.data.content, reason: "conflict" });
-        toast("This page was also changed on another device — that version is kept in History.", "info", 6000);
+        toast(tr("This page was also changed on another device — that version is kept in History.", "Tato stránka byla mezitím změněna i na jiném zařízení — ta verze je uložena v historii."), "info", 6000);
         res = await sb.from("pages").update(payload).eq("id", this.id).select(PAGE_META_COLUMNS);
         if (res.error) throw new Error(res.error.message);
       }
@@ -240,7 +241,7 @@ export default function PageView({ id }: { id: string }) {
       setInitial(start);
       setTitle(start.title);
       setState("ready");
-      if (draft) toast("Recovered unsaved changes from this device.", "info");
+      if (draft) toast(tr("Recovered unsaved changes from this device.", "Obnoveny neuložené změny z tohoto zařízení."), "info");
       if (consumeJustCreated(id) || !row.title) setFocusTitle(true);
     })();
     return () => {
@@ -311,7 +312,7 @@ export default function PageView({ id }: { id: string }) {
     useTree.getState().mergePageMeta({ id, title: v.title });
     saver.update({ title: v.title, content: v.content });
     await saver.save();
-    toast("Version restored. The previous state was saved to History.", "success");
+    toast(tr("Version restored. The previous state was saved to History.", "Verze obnovena. Předchozí stav byl uložen do historie."), "success");
   }
 
   async function exportMarkdown() {
@@ -359,10 +360,10 @@ export default function PageView({ id }: { id: string }) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <AlertTriangle className="mx-auto mb-3 text-warn" />
-        <p className="font-medium">{state === "missing" ? "This page doesn't exist (anymore)." : "Couldn't load the page."}</p>
+        <p className="font-medium">{state === "missing" ? tr("This page doesn't exist (anymore).", "Tato stránka (už) neexistuje.") : tr("Couldn't load the page.", "Stránku se nepodařilo načíst.")}</p>
         {loadErr && <p className="mt-1 text-sm text-muted">{loadErr}</p>}
         <Link href={href.home()} className="btn-outline mt-4">
-          Go home
+          {tr("Go home", "Domů")}
         </Link>
       </div>
     );
@@ -371,9 +372,9 @@ export default function PageView({ id }: { id: string }) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <Trash2 className="mx-auto mb-3 text-muted" />
-        <p className="font-medium">“{pageTitle(page)}” is inside a deleted section or notebook.</p>
+        <p className="font-medium">{tr(`“${pageTitle(page)}” is inside a deleted section or notebook.`, `„${pageTitle(page)}“ je ve smazaném oddílu nebo sešitu.`)}</p>
         <Link href={href.trash()} className="btn-primary mt-4">
-          <RotateCcw size={16} /> Open trash to restore it
+          <RotateCcw size={16} /> {tr("Open trash to restore it", "Obnovit ji v koši")}
         </Link>
       </div>
     );
@@ -382,9 +383,9 @@ export default function PageView({ id }: { id: string }) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <Trash2 className="mx-auto mb-3 text-muted" />
-        <p className="font-medium">“{pageTitle(page)}” is in the trash.</p>
+        <p className="font-medium">{tr(`“${pageTitle(page)}” is in the trash.`, `„${pageTitle(page)}“ je v koši.`)}</p>
         <button className="btn-primary mt-4" onClick={restoreFromTrash}>
-          <RotateCcw size={16} /> Restore page
+          <RotateCcw size={16} /> {tr("Restore page", "Obnovit stránku")}
         </button>
       </div>
     );
@@ -417,29 +418,29 @@ export default function PageView({ id }: { id: string }) {
           )}
         </div>
         <SaveBadge status={status} onRetry={() => void saver.save()} />
-        <button className="icon-btn size-8" title="Page history" aria-label="Page history" onClick={() => setHistoryOpen(true)}>
+        <button className="icon-btn size-8" title={tr("Page history", "Historie stránky")} aria-label={tr("Page history", "Historie stránky")} onClick={() => setHistoryOpen(true)}>
           <History size={17} />
         </button>
         <Menu
           className="size-8"
           items={[
-            { label: meta?.pinned ? "Unpin" : "Pin to top of section", icon: meta?.pinned ? <PinOff /> : <Pin />, onSelect: () => useTree.getState().updatePageMeta(id, { pinned: !meta?.pinned }) },
-            { label: "Add sub-page", icon: <FilePlus2 />, onSelect: () => section && createPage(section.id, { parentId: id }) },
-            { label: "Move to section…", icon: <FolderInput />, onSelect: () => setMoveOpen(true) },
+            { label: meta?.pinned ? tr("Unpin", "Odepnout") : tr("Pin to top of section", "Připnout nahoru v oddílu"), icon: meta?.pinned ? <PinOff /> : <Pin />, onSelect: () => useTree.getState().updatePageMeta(id, { pinned: !meta?.pinned }) },
+            { label: tr("Add sub-page", "Přidat podstránku"), icon: <FilePlus2 />, onSelect: () => section && createPage(section.id, { parentId: id }) },
+            { label: tr("Move to section…", "Přesunout do oddílu…"), icon: <FolderInput />, onSelect: () => setMoveOpen(true) },
             {
-              label: "Copy link",
+              label: tr("Copy link", "Kopírovat odkaz"),
               icon: <Copy />,
-              onSelect: () => navigator.clipboard?.writeText(location.origin + href.page(id)).then(() => toast("Link copied", "success")),
+              onSelect: () => navigator.clipboard?.writeText(location.origin + href.page(id)).then(() => toast(tr("Link copied", "Odkaz zkopírován"), "success")),
             },
-            { label: "Page history", icon: <History />, onSelect: () => setHistoryOpen(true) },
-            { label: "Download as Markdown", icon: <FileDown />, onSelect: exportMarkdown },
+            { label: tr("Page history", "Historie stránky"), icon: <History />, onSelect: () => setHistoryOpen(true) },
+            { label: tr("Download as Markdown", "Stáhnout jako Markdown"), icon: <FileDown />, onSelect: exportMarkdown },
             "separator",
             {
-              label: "Delete page",
+              label: tr("Delete page", "Smazat stránku"),
               icon: <Trash2 />,
               danger: true,
               onSelect: async () => {
-                if (await confirmAction(`Delete “${pageTitle({ title })}”?`, { message: "You can restore it from the trash for 30 days.", okLabel: "Delete", danger: true })) {
+                if (await confirmAction(tr(`Delete “${pageTitle({ title })}”?`, `Smazat „${pageTitle({ title })}“?`), { message: tr("You can restore it from the trash for 30 days.", "Po dobu 30 dnů ji můžete obnovit z koše."), okLabel: tr("Delete", "Smazat"), danger: true })) {
                   saver.discard();
                   await useTree.getState().trashPage(id).catch((e) => toast(e.message, "error"));
                   router.push(section ? href.section(section.id) : href.home());
@@ -454,7 +455,7 @@ export default function PageView({ id }: { id: string }) {
         ref={titleRef}
         rows={1}
         value={title}
-        placeholder="Untitled"
+        placeholder={tr("Untitled", "Bez názvu")}
         onChange={(e) => onTitleChange(e.target.value.replace(/\n/g, ""))}
         onKeyDown={(e) => {
           if (e.key === "Enter" || (e.key === "ArrowDown" && !e.shiftKey)) {
@@ -465,7 +466,7 @@ export default function PageView({ id }: { id: string }) {
         className="block w-full resize-none overflow-hidden bg-transparent text-[1.75rem] font-bold leading-tight tracking-tight text-fg outline-none placeholder:text-faint md:text-[2rem]"
       />
       <div className="mb-4 mt-1 flex flex-wrap items-center gap-1.5 text-xs text-faint">
-        {meta && <span>Edited {relTime(meta.updated_at)}</span>}
+        {meta && <span>{tr("Edited", "Upraveno")} {relTime(meta.updated_at)}</span>}
         {meta?.tags?.map((t) => (
           <Link key={t} href={href.tag(t)} className="chip hover:text-accent">
             #{t}
@@ -486,23 +487,23 @@ export default function PageView({ id }: { id: string }) {
       {(subPages.length > 0 || backlinks.length > 0) && (
         <div className="mt-12 space-y-6 border-t border-line pt-6">
           {subPages.length > 0 && (
-            <LinkList title="Sub-pages" icon={<FilePlus2 size={14} />} pages={subPages} />
+            <LinkList title={tr("Sub-pages", "Podstránky")} icon={<FilePlus2 size={14} />} pages={subPages} />
           )}
           {backlinks.length > 0 && (
-            <LinkList title={`Linked from ${backlinks.length} page${backlinks.length > 1 ? "s" : ""}`} icon={<Link2 size={14} />} pages={backlinks} />
+            <LinkList title={tr(`Linked from ${backlinks.length} page${backlinks.length > 1 ? "s" : ""}`, `Zpětné odkazy (${backlinks.length})`)} icon={<Link2 size={14} />} pages={backlinks} />
           )}
         </div>
       )}
 
       <HistoryPanel pageId={id} open={historyOpen} onClose={() => setHistoryOpen(false)} onRestore={restoreVersion} />
 
-      <Dialog open={moveOpen} onClose={() => setMoveOpen(false)} title="Move page to…">
+      <Dialog open={moveOpen} onClose={() => setMoveOpen(false)} title={tr("Move page to…", "Přesunout stránku do…")}>
         {section && (
           <MoveSectionList
             currentSectionId={section.id}
             onPick={(secId) => {
               setMoveOpen(false);
-              moveToSection(id, secId).then(() => toast("Page moved", "success"));
+              moveToSection(id, secId).then(() => toast(tr("Page moved", "Stránka přesunuta"), "success"));
             }}
           />
         )}
@@ -532,18 +533,18 @@ function LinkList({ title, icon, pages }: { title: string; icon: React.ReactNode
 
 function SaveBadge({ status, onRetry }: { status: Status; onRetry: () => void }) {
   const map: Record<Status, { icon: React.ReactNode; text: string; cls: string }> = {
-    saved: { icon: <Check size={13} />, text: "Saved", cls: "text-faint" },
-    dirty: { icon: <span className="size-1.5 rounded-full bg-warn" />, text: "Editing", cls: "text-faint" },
-    saving: { icon: <Loader2 size={13} className="animate-spin" />, text: "Saving", cls: "text-faint" },
-    error: { icon: <AlertTriangle size={13} />, text: "Not saved – retrying", cls: "text-danger" },
-    offline: { icon: <CloudOff size={13} />, text: "Offline – kept on device", cls: "text-warn" },
+    saved: { icon: <Check size={13} />, text: tr("Saved", "Uloženo"), cls: "text-faint" },
+    dirty: { icon: <span className="size-1.5 rounded-full bg-warn" />, text: tr("Editing", "Upravuje se"), cls: "text-faint" },
+    saving: { icon: <Loader2 size={13} className="animate-spin" />, text: tr("Saving", "Ukládá se"), cls: "text-faint" },
+    error: { icon: <AlertTriangle size={13} />, text: tr("Not saved – retrying", "Neuloženo – zkouším znovu"), cls: "text-danger" },
+    offline: { icon: <CloudOff size={13} />, text: tr("Offline – kept on device", "Offline – uloženo v zařízení"), cls: "text-warn" },
   };
   const m = map[status];
   return (
     <button
       onClick={status === "error" || status === "offline" ? onRetry : undefined}
       className={clsx("mr-1 flex shrink-0 items-center gap-1 whitespace-nowrap px-1", m.cls)}
-      title={status === "error" ? "Tap to retry" : undefined}
+      title={status === "error" ? tr("Tap to retry", "Klepnutím zkusit znovu") : undefined}
     >
       {m.icon}
       <span className="hidden sm:inline">{m.text}</span>

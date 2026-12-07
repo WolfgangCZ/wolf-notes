@@ -1,0 +1,133 @@
+{
+  "$doc": "Names (orc): first.m/f/n = curated first names (n = neutral), syl.* = syllables for generated names (start + optional mid + end per gender), plus: epithet.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Durnk",
+        "Grukk",
+        "Hogar",
+        "Krask",
+        "Morkai",
+        "Ruzgar",
+        "Thogg",
+        "Urzul",
+        "Brug",
+        "Garsh",
+        "Mukka",
+        "Volgrom",
+        "Zarnak",
+        "Ogrim"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Bagra",
+        "Emmak",
+        "Gharra",
+        "Kansha",
+        "Myrra",
+        "Ovekka",
+        "Shaurza",
+        "Volka",
+        "Yevra",
+        "Uzza",
+        "Grenna",
+        "Sharka",
+        "Morza",
+        "Tuvaka"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Rakk",
+        "Ghor",
+        "Ulm",
+        "Vosk",
+        "Durza",
+        "Krag"
+      ]
+    },
+    {
+      "key": "syl.start",
+      "values": [
+        "Gru",
+        "Kru",
+        "Mor",
+        "Thok",
+        "Ur",
+        "Zar",
+        "Ga",
+        "Hog",
+        "Bru",
+        "Vol",
+        "Sha",
+        "Gha"
+      ]
+    },
+    {
+      "key": "syl.mid",
+      "values": [
+        "u",
+        "a",
+        "o"
+      ]
+    },
+    {
+      "key": "syl.end.m",
+      "values": [
+        "sk",
+        "gar",
+        "kk",
+        "zul",
+        "nak",
+        "grom",
+        "rsh"
+      ]
+    },
+    {
+      "key": "syl.end.f",
+      "values": [
+        "ra",
+        "ka",
+        "tha",
+        "zza",
+        "na",
+        "vi"
+      ]
+    },
+    {
+      "key": "syl.end.n",
+      "values": [
+        "kk",
+        "or",
+        "ulm",
+        "za",
+        "g"
+      ]
+    },
+    {
+      "key": "epithet",
+      "values": [
+        "Skullsplitter",
+        "the Patient",
+        "Ironjaw",
+        "Tuskbreaker",
+        "Bloodmoon",
+        "the Quiet",
+        "Ashwalker",
+        "One-Ear",
+        "Stormcaller",
+        "Bonegnawer",
+        "the Twice-Exiled",
+        "Redhand",
+        "Wolfsister",
+        "Grimtusk",
+        "the Unbowed",
+        "Mudborn"
+      ]
+    }
+  ]
+}

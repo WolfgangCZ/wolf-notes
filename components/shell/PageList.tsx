@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { TEMPLATES } from "@/lib/templates";
+import { getTemplates } from "@/lib/templates";
 import { href } from "@/lib/nav";
 import { pageTitle, useTree } from "@/lib/store";
 import type { PageMeta } from "@/lib/types";
@@ -27,6 +27,7 @@ import { Menu, type MenuEntry } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
 import { colorFor, moveInList, relTime } from "./colors";
 import { markJustCreated } from "./justCreated";
+import { tr } from "@/lib/i18n";
 
 export function useCreatePage() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export function useCreatePage() {
     // Don't leave focus on the "+" button: a typed space/Enter would create another page.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     try {
-      const t = opts.templateId ? TEMPLATES.find((x) => x.id === opts.templateId) : undefined;
+      const t = opts.templateId ? getTemplates().find((x) => x.id === opts.templateId) : undefined;
       const page = await useTree.getState().createPage(sectionId, {
         parentId: opts.parentId ?? null,
         title: t && t.id !== "blank" ? t.title : "",
@@ -60,9 +61,9 @@ export function TemplatePicker({
   onPick: (templateId: string) => void;
 }) {
   return (
-    <Dialog open={open} onClose={onClose} title="New page from template" wide>
+    <Dialog open={open} onClose={onClose} title={tr("New page from template", "Nová stránka ze šablony")} wide>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {TEMPLATES.map((t) => (
+        {getTemplates().map((t) => (
           <button
             key={t.id}
             onClick={() => {
@@ -135,34 +136,39 @@ export default function PageList({
     const prev = i > 0 ? sibs[i - 1] : null;
     const parent = p.parent_id ? pages.find((x) => x.id === p.parent_id) : null;
     return [
-      { label: "Add sub-page", icon: <FilePlus2 />, onSelect: () => createPage(sectionId, { parentId: p.id }) },
-      { label: p.pinned ? "Unpin" : "Pin to top", icon: p.pinned ? <PinOff /> : <Pin />, onSelect: () => update(p.id, { pinned: !p.pinned }) },
-      { label: "Move up", icon: <ArrowUp />, disabled: i <= 0, onSelect: () => moveInList(sibs, p.id, -1, (id, patch) => update(id, patch)) },
-      { label: "Move down", icon: <ArrowDown />, disabled: i >= sibs.length - 1, onSelect: () => moveInList(sibs, p.id, 1, (id, patch) => update(id, patch)) },
+      { label: tr("Add sub-page", "Přidat podstránku"), icon: <FilePlus2 />, onSelect: () => createPage(sectionId, { parentId: p.id }) },
+      { label: p.pinned ? tr("Unpin", "Odepnout") : tr("Pin to top", "Připnout nahoru"), icon: p.pinned ? <PinOff /> : <Pin />, onSelect: () => update(p.id, { pinned: !p.pinned }) },
+      { label: tr("Move up", "Posunout nahoru"), icon: <ArrowUp />, disabled: i <= 0, onSelect: () => moveInList(sibs, p.id, -1, (id, patch) => update(id, patch)) },
+      { label: tr("Move down", "Posunout dolů"), icon: <ArrowDown />, disabled: i >= sibs.length - 1, onSelect: () => moveInList(sibs, p.id, 1, (id, patch) => update(id, patch)) },
       {
-        label: prev ? `Make sub-page of “${pageTitle(prev)}”` : "Make sub-page",
+        label: prev
+          ? tr(`Make sub-page of “${pageTitle(prev)}”`, `Udělat podstránkou „${pageTitle(prev)}“`)
+          : tr("Make sub-page", "Udělat podstránkou"),
         icon: <CornerDownRight />,
         disabled: !prev,
         onSelect: () => prev && update(p.id, { parent_id: prev.id, position: (children.get(prev.id)?.length ?? 0) + 1 }),
       },
       {
-        label: "Move out of sub-pages",
+        label: tr("Move out of sub-pages", "Vyjmout z podstránek"),
         icon: <CornerUpLeft />,
         hidden: !parent,
         onSelect: () => parent && update(p.id, { parent_id: parent.parent_id, position: parent.position + 0.5 }),
       },
-      { label: "Move to section…", icon: <FolderInput />, onSelect: () => setMoveTarget(p) },
+      { label: tr("Move to section…", "Přesunout do oddílu…"), icon: <FolderInput />, onSelect: () => setMoveTarget(p) },
       "separator",
       {
-        label: "Delete page",
+        label: tr("Delete page", "Smazat stránku"),
         icon: <Trash2 />,
         danger: true,
         onSelect: async () => {
           const subs = children.get(p.id)?.length ?? 0;
           if (
-            await confirmAction(`Delete “${pageTitle(p)}”?`, {
-              message: `${subs ? `Its ${subs} sub-page(s) will be deleted too. ` : ""}You can restore it from the trash for 30 days.`,
-              okLabel: "Delete",
+            await confirmAction(tr(`Delete “${pageTitle(p)}”?`, `Smazat „${pageTitle(p)}“?`), {
+              message: tr(
+                `${subs ? `Its ${subs} sub-page(s) will be deleted too. ` : ""}You can restore it from the trash for 30 days.`,
+                `${subs ? `Smažou se i její podstránky (${subs}). ` : ""}Po dobu 30 dnů ji můžete obnovit z koše.`,
+              ),
+              okLabel: tr("Delete", "Smazat"),
               danger: true,
             })
           ) {
@@ -196,7 +202,7 @@ export default function PageList({
                 else n.add(p.id);
                 setCollapsed(n);
               }}
-              aria-label="Toggle sub-pages"
+              aria-label={tr("Toggle sub-pages", "Sbalit/rozbalit podstránky")}
             >
               <ChevronRight size={14} className={clsx("transition-transform", !isCollapsed && "rotate-90")} />
             </button>
@@ -231,10 +237,10 @@ export default function PageList({
           <div className="truncate text-xs text-muted">{notebook?.title}</div>
           <div className="truncate font-semibold">{section.title}</div>
         </div>
-        <button className="icon-btn" title="New page from template" aria-label="New page from template" onClick={() => setTemplatesFor({ parentId: null })}>
+        <button className="icon-btn" title={tr("New page from template", "Nová stránka ze šablony")} aria-label={tr("New page from template", "Nová stránka ze šablony")} onClick={() => setTemplatesFor({ parentId: null })}>
           <LayoutTemplate size={18} />
         </button>
-        <button className="icon-btn bg-accent text-accent-fg hover:bg-accent hover:text-accent-fg hover:opacity-90" title="New page" aria-label="New page" onClick={() => createPage(sectionId)}>
+        <button className="icon-btn bg-accent text-accent-fg hover:bg-accent hover:text-accent-fg hover:opacity-90" title={tr("New page", "Nová stránka")} aria-label={tr("New page", "Nová stránka")} onClick={() => createPage(sectionId)}>
           <Plus size={18} />
         </button>
       </div>
@@ -242,13 +248,13 @@ export default function PageList({
         {roots.length === 0 ? (
           <div className="px-3 py-8 text-center text-sm text-muted">
             <FileText className="mx-auto mb-2 text-faint" />
-            No pages yet.
+            {tr("No pages yet.", "Zatím žádné stránky.")}
             <div className="mt-3 flex flex-col gap-2">
               <button className="btn-primary" onClick={() => createPage(sectionId)}>
-                <Plus size={16} /> New page
+                <Plus size={16} /> {tr("New page", "Nová stránka")}
               </button>
               <button className="btn-outline" onClick={() => setTemplatesFor({ parentId: null })}>
-                <LayoutTemplate size={16} /> From template
+                <LayoutTemplate size={16} /> {tr("From template", "Ze šablony")}
               </button>
             </div>
           </div>
@@ -263,13 +269,13 @@ export default function PageList({
         onPick={(templateId) => createPage(sectionId, { parentId: templatesFor?.parentId ?? null, templateId })}
       />
 
-      <Dialog open={!!moveTarget} onClose={() => setMoveTarget(null)} title="Move page to…">
+      <Dialog open={!!moveTarget} onClose={() => setMoveTarget(null)} title={tr("Move page to…", "Přesunout stránku do…")}>
         <MoveSectionList
           currentSectionId={sectionId}
           onPick={(secId) => {
             const p = moveTarget!;
             setMoveTarget(null);
-            moveToSection(p.id, secId).then(() => toast(`Moved to ${sections.find((s) => s.id === secId)?.title}`, "success"));
+            moveToSection(p.id, secId).then(() => toast(tr(`Moved to ${sections.find((s) => s.id === secId)?.title}`, `Přesunuto do ${sections.find((s) => s.id === secId)?.title}`), "success"));
           }}
         />
       </Dialog>
@@ -310,7 +316,7 @@ export function MoveSectionList({ currentSectionId, onPick }: { currentSectionId
               >
                 <span className="h-4 w-1 rounded-full" style={{ background: colorFor(s.color, colorFor(nb.color, "#8b5cf6")) }} />
                 {s.title}
-                {s.id === currentSectionId && <span className="ml-auto text-xs text-faint">current</span>}
+                {s.id === currentSectionId && <span className="ml-auto text-xs text-faint">{tr("current", "aktuální")}</span>}
               </button>
             ))}
         </div>

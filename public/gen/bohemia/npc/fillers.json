@@ -1,0 +1,162 @@
+{
+  "$doc": "Náhodné výplně pro {klíč} v textech (key = název klíče). Hodnoty musí sedět gramaticky: town = 1. pád, townLoc = 6. pád s předložkou, lord/rival = vždy muž, saintGen = 2. pád.",
+  "items": [
+    {
+      "key": "town",
+      "values": [
+        "Kutná Hora",
+        "Plzeň",
+        "Jihlava",
+        "Praha",
+        "Brno",
+        "Čáslav",
+        "Kouřim",
+        "Žatec",
+        "Písek",
+        "Litoměřice",
+        "Domažlice",
+        "Hradec"
+      ]
+    },
+    {
+      "key": "townLoc",
+      "values": [
+        "v Kutné Hoře",
+        "v Plzni",
+        "v Jihlavě",
+        "na Starém Městě pražském",
+        "v Brně",
+        "v Čáslavi",
+        "v Kouřimi",
+        "v Žatci",
+        "v Písku",
+        "v Litoměřicích",
+        "na Malé Straně",
+        "v Domažlicích"
+      ]
+    },
+    {
+      "key": "lord",
+      "values": [
+        "pan Bořek z Vlčí Hory",
+        "vladyka Ctibor ze Lhoty",
+        "pan Smil z Bílé Skály",
+        "purkrabí Hynek z Doubravice",
+        "pan Přibík z Kamenného Hrádku",
+        "rytíř Bušek z Chlumce",
+        "pan Oldřich z Jelení Lípy",
+        "vladyka Mikeš z Bořetic"
+      ]
+    },
+    {
+      "key": "item",
+      "values": [
+        "stříbrný kalich",
+        "pečetidlo",
+        "listina s královskou pečetí",
+        "relikviář se zubem světce",
+        "měšec zlatých florénů",
+        "žaltář s iluminacemi",
+        "prsten s rubínem",
+        "opis městského privilegia",
+        "kovaná truhlička na listiny",
+        "zlatý řetěz po dědovi",
+        "meč s věnováním od krále Jana"
+      ]
+    },
+    {
+      "key": "relative",
+      "values": [
+        "mladší sestra",
+        "starý otec",
+        "jediný syn",
+        "slepá matka",
+        "kmotr",
+        "nevlastní bratr",
+        "babička s pěti vnoučaty",
+        "strýc, který ochrnul",
+        "nemocná žena",
+        "malá dcera"
+      ]
+    },
+    {
+      "key": "rival",
+      "values": [
+        "sousední mlynář",
+        "konšel Nikl Ebner",
+        "mistr soukenického cechu",
+        "kanovník od svatého Víta",
+        "Vlach z mincovny",
+        "krčmář od Zlatého kohouta",
+        "panský dráb",
+        "bohatý sedlák z vedlejší vsi",
+        "rychtářův syn"
+      ]
+    },
+    {
+      "key": "place",
+      "values": [
+        "mlýn u Sázavy",
+        "tvrz na skále nad Otavou",
+        "rybářská osada pod Vyšehradem",
+        "Staré Město pražské",
+        "horská ves pod hřebeny",
+        "farní dvůr u Kouřimi",
+        "havířská chalupa na Kaňku",
+        "klášterní zahrada na Zbraslavi"
+      ]
+    },
+    {
+      "key": "placeLoc",
+      "values": [
+        "v hvozdu za vsí",
+        "u starého mlýna",
+        "na blatech pod hrází",
+        "ve zříceném kostelíku",
+        "v opuštěné štole",
+        "na rozcestí u Božích muk",
+        "pod hradní skálou",
+        "u panského rybníka",
+        "na starém pohřebišti za humny"
+      ]
+    },
+    {
+      "key": "saintGen",
+      "values": [
+        "svatého Prokopa",
+        "svaté Ludmily",
+        "svatého Václava",
+        "svatého Víta",
+        "svatého Vojtěcha",
+        "svatého Jiljí",
+        "svatého Jakuba",
+        "svatého Zikmunda"
+      ]
+    },
+    {
+      "key": "creature",
+      "values": [
+        "vodník",
+        "polednice",
+        "hejkal",
+        "bludička",
+        "světlonoš",
+        "klekánice",
+        "můra",
+        "divoženka",
+        "bezhlavý rytíř"
+      ]
+    },
+    {
+      "key": "lender",
+      "values": [
+        "Abraham ze Židovského města",
+        "florentský bankéř mistr Renier",
+        "bohatý konšel Nikl Ebner",
+        "klášter u svatého Jakuba",
+        "lichvář Lazar syn Izákův",
+        "kupec Kunc Hofer z Norimberka"
+      ]
+    }
+  ]
+}

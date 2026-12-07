@@ -18,6 +18,15 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   `imageUrl(path)` (batched signed URLs) from `lib/images.ts`. Documents store the `path`, never a signed URL.
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
 
+## Languages (EN + CS)
+- Every user-visible UI string goes through `tr("English", "Česky")` from `lib/i18n.ts`
+  (plurals: `plural(n, ["page","pages"], ["stránka","stránky","stránek"])`, dates: `locale()`).
+- Language is switched in Settings (stored in localStorage `wolf.lang`, default from browser language);
+  `<LangRoot>` re-mounts the app on change. User content (notes) is never translated.
+- Czech D&D terms: OČ (AC), životy (HP), SÍL/OBR/ODL/INT/MDR/CHA, iniciativa, kolo, tah, záchranný hod,
+  stavy: Oslepený, Zmámený, Ohlušený, Vyčerpání, Vystrašený, Uchopený, Neschopný, Neviditelný, Paralyzovaný,
+  Zkamenělý, Otrávený, Ležící, Zadržený, Omráčený, Bezvědomý.
+
 ## UI rules
 - Mobile first: must work on phones (≥360px) and tablets, touch targets ≥ 36px, no hover-only actions
   (hover actions must also be reachable via a tap / "⋯" menu).

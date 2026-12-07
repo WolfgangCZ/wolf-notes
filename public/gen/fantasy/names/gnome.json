@@ -1,0 +1,150 @@
+{
+  "$doc": "Names (gnome): first.m/f/n = curated first names (n = neutral), syl.* = syllables for generated names (start + optional mid + end per gender), plus: nick, clan.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Alvo",
+        "Bimble",
+        "Dimbo",
+        "Fizzwick",
+        "Glimmet",
+        "Jebbeck",
+        "Nackle",
+        "Orrex",
+        "Pockle",
+        "Sibbo",
+        "Wizzle",
+        "Zanno",
+        "Boddle",
+        "Quenn"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Bimsy",
+        "Carabell",
+        "Ellisprock",
+        "Fenni",
+        "Lorpetta",
+        "Nimmeline",
+        "Oddalie",
+        "Pippa",
+        "Rossiwyn",
+        "Tinkla",
+        "Zandria",
+        "Wrenna",
+        "Sprocka",
+        "Dabbi"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Fiddle",
+        "Gimbit",
+        "Nimble",
+        "Tock",
+        "Whirr",
+        "Spindle"
+      ]
+    },
+    {
+      "key": "syl.start",
+      "values": [
+        "Bim",
+        "Fiz",
+        "Gim",
+        "Nim",
+        "Pock",
+        "Tin",
+        "Wiz",
+        "Zan",
+        "Bod",
+        "Quil",
+        "Dab",
+        "Spro"
+      ]
+    },
+    {
+      "key": "syl.mid",
+      "values": [
+        "ble",
+        "le",
+        "ni",
+        "wi"
+      ]
+    },
+    {
+      "key": "syl.end.m",
+      "values": [
+        "bo",
+        "wick",
+        "kle",
+        "o",
+        "zle",
+        "nock"
+      ]
+    },
+    {
+      "key": "syl.end.f",
+      "values": [
+        "la",
+        "wyn",
+        "ni",
+        "ka",
+        "pa",
+        "na"
+      ]
+    },
+    {
+      "key": "syl.end.n",
+      "values": [
+        "ble",
+        "dle",
+        "m",
+        "ck",
+        "rr"
+      ]
+    },
+    {
+      "key": "nick",
+      "values": [
+        "Soot",
+        "Brassbadger",
+        "Cogsworth",
+        "Triplelatch",
+        "Fizzlespark",
+        "Gearwhistle",
+        "Knotty",
+        "Pebblepocket",
+        "Puddlejump",
+        "Sparkplug",
+        "Tumblebolt",
+        "Whirligig",
+        "Twice-Burnt",
+        "Oddsocks"
+      ]
+    },
+    {
+      "key": "clan",
+      "values": [
+        "Bellowsby",
+        "Dorrengate",
+        "Fizzlewhite",
+        "Gearhollow",
+        "Nackleby",
+        "Muddlemere",
+        "Nackwhistle",
+        "Quillcap",
+        "Sprocketeer",
+        "Tumblewood",
+        "Wobblecog",
+        "Bramblewick",
+        "Tinkerton",
+        "Copperpot"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$doc": "Vítr podle období (key = id období).",
+  "items": [
+    {
+      "key": "jaro",
+      "values": [
+        "bezvětří",
+        "mírný západní vítr",
+        "nárazový vítr od hor",
+        "studený severák",
+        "teplý jižní vánek"
+      ]
+    },
+    {
+      "key": "leto",
+      "values": [
+        "bezvětří",
+        "horký suchý vítr",
+        "svěží vánek od lesa",
+        "prudké nárazy před bouří",
+        "slabý východní vítr"
+      ]
+    },
+    {
+      "key": "podzim",
+      "values": [
+        "bezvětří",
+        "vlhký západní vítr",
+        "silný vítr s poryvy",
+        "studený vítr od hor",
+        "mírný vánek"
+      ]
+    },
+    {
+      "key": "zima",
+      "values": [
+        "bezvětří",
+        "ledový severák",
+        "fičí vichr ve štítech",
+        "slabý vítr s poletujícím sněhem",
+        "nárazový vítr z hor"
+      ]
+    }
+  ]
+}

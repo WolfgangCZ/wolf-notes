@@ -1,0 +1,55 @@
+{
+  "$doc": "Shop kinds: id, label (menu), ownerJob. A new kind also needs wares in shop-wares.json and words in names/shops.json.",
+  "items": [
+    {
+      "id": "general",
+      "label": "General store",
+      "ownerJob": "shopkeeper"
+    },
+    {
+      "id": "smith",
+      "label": "Blacksmith",
+      "ownerJob": "blacksmith"
+    },
+    {
+      "id": "alchemist",
+      "label": "Alchemist",
+      "ownerJob": "alchemist"
+    },
+    {
+      "id": "magic",
+      "label": "Magic shop",
+      "ownerJob": "enchanter"
+    },
+    {
+      "id": "tailor",
+      "label": "Tailor",
+      "ownerJob": "tailor"
+    },
+    {
+      "id": "books",
+      "label": "Bookseller",
+      "ownerJob": "bookseller"
+    },
+    {
+      "id": "fletcher",
+      "label": "Bowyer & fletcher",
+      "ownerJob": "bowyer"
+    },
+    {
+      "id": "jeweler",
+      "label": "Jeweler",
+      "ownerJob": "jeweler"
+    },
+    {
+      "id": "stable",
+      "label": "Stable",
+      "ownerJob": "stablemaster"
+    },
+    {
+      "id": "curio",
+      "label": "Curio shop",
+      "ownerJob": "curio dealer"
+    }
+  ]
+}

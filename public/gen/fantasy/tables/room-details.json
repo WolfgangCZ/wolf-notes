@@ -1,0 +1,164 @@
+{
+  "$doc": "Room details: key = '<room id>.sights|features|hazards'.",
+  "items": [
+    {
+      "key": "dungeon.sights",
+      "values": [
+        "Faded murals of a forgotten war cover the walls",
+        "A collapsed section of ceiling half-blocks the room",
+        "Bones arranged in a careful spiral on the floor",
+        "Rusty manacles hang from the walls, one still locked around a wrist bone",
+        "Scorch marks radiate from the center of the room",
+        "A broken statue whose head lies at its feet, face down",
+        "Cobwebs so thick they form curtains",
+        "Claw marks gouged deep into a wooden door",
+        "A table set for a feast, the food long turned to dust",
+        "Graffiti in Common: 'Don't trust the left door'",
+        "Puddles of black, oily water",
+        "Torn banners of a goblin tribe"
+      ]
+    },
+    {
+      "key": "dungeon.features",
+      "values": [
+        "A well in the corner with a rope going down into darkness",
+        "A lever set in the wall, rusted in the 'up' position",
+        "An iron portcullis, half raised and stuck",
+        "A shrine with a dented offering bowl",
+        "A bookshelf with one book that won't come out",
+        "A pit covered with rotten planks",
+        "A fountain, dry, with coins in the basin",
+        "A heavy wardrobe blocking a second door",
+        "A brazier with embers still warm",
+        "Stone sarcophagus with its lid slightly ajar",
+        "A rack of broken weapons",
+        "A narrow chimney leading up"
+      ]
+    },
+    {
+      "key": "dungeon.hazards",
+      "values": [
+        "Pressure plate fires darts: DEX save DC 13, 2d4 piercing",
+        "Ceiling dripping acid: 1d4 acid to anyone standing in the center",
+        "Rotten floor: DC 12 DEX save or fall 10 ft. (1d6 bludgeoning)",
+        "Glyph on the door: WIS save DC 13 or frightened for 1 minute",
+        "Spore cloud when disturbed: CON save DC 12 or poisoned for 1 hour",
+        "Swinging blade trap: +5 to hit, 2d10 slashing",
+        "Slippery slime: DC 10 Acrobatics or fall prone",
+        "A swarm of rats nests here (CR 1/4)"
+      ]
+    },
+    {
+      "key": "crypt.sights",
+      "values": [
+        "Rows of niches with wrapped bodies",
+        "Carved faces of the dead on every lid",
+        "Withered flowers on a recent grave",
+        "A skeleton seated upright on a throne",
+        "Candles burned down to stubs"
+      ]
+    },
+    {
+      "key": "crypt.features",
+      "values": [
+        "An altar to {deity} with a cracked bowl",
+        "A locked iron gate to a family vault",
+        "An empty coffin, lid on the floor",
+        "A stone tablet listing names — one freshly added",
+        "A sealed ossuary"
+      ]
+    },
+    {
+      "key": "crypt.hazards",
+      "values": [
+        "Restless dead: 1d4 skeletons (CR 1/4) rise",
+        "Grave dust: CON save DC 11 or coughing (disadvantage on Stealth)",
+        "Collapsing niche: DEX save DC 12, 2d6 bludgeoning"
+      ]
+    },
+    {
+      "key": "cave.sights",
+      "values": [
+        "Glowing fungi on the ceiling",
+        "Stalactites dripping into a still pool",
+        "Ancient handprints painted on the wall",
+        "Bones of a large beast",
+        "A narrow crack of daylight far above"
+      ]
+    },
+    {
+      "key": "cave.features",
+      "values": [
+        "An underground stream",
+        "A natural chimney",
+        "A ledge 15 ft. up with a nest",
+        "A tunnel too narrow for Medium creatures",
+        "A crystal formation that rings when touched"
+      ]
+    },
+    {
+      "key": "cave.hazards",
+      "values": [
+        "Loose rocks: DEX save DC 12 or 1d10 bludgeoning",
+        "Bad air: CON save DC 12 or 1 exhaustion",
+        "Slick stone: DC 12 Acrobatics or slide 10 ft."
+      ]
+    },
+    {
+      "key": "tower.sights",
+      "values": [
+        "Star charts pinned to every wall",
+        "Shelves of jars holding pickled oddities",
+        "A stuffed owl with real, blinking eyes",
+        "Scorch marks from a failed experiment",
+        "Books stacked to the ceiling"
+      ]
+    },
+    {
+      "key": "tower.features",
+      "values": [
+        "A telescope pointing at a blank wall",
+        "A summoning circle drawn in chalk",
+        "A cauldron still bubbling",
+        "A mirror covered with a cloth",
+        "A spiral staircase with one missing step"
+      ]
+    },
+    {
+      "key": "tower.hazards",
+      "values": [
+        "Animated broom attacks (as flying sword, CR 1/4)",
+        "Unstable potion: 2d6 fire when knocked over",
+        "Arcane ward: INT save DC 13 or 1d8 force"
+      ]
+    },
+    {
+      "key": "sewer.sights",
+      "values": [
+        "Murky water flowing knee-deep",
+        "A drowned rat-catcher's hat floating by",
+        "Old smuggler marks chalked on bricks",
+        "A grate leading up to a noble's garden",
+        "Phosphorescent slime on the walls"
+      ]
+    },
+    {
+      "key": "sewer.features",
+      "values": [
+        "A sluice gate with a wheel",
+        "A dry ledge with a beggar's camp",
+        "A collapsed tunnel with a hidden passage",
+        "An ancient brick vault older than the city",
+        "A ladder to a tavern cellar"
+      ]
+    },
+    {
+      "key": "sewer.hazards",
+      "values": [
+        "Filth fever: CON save DC 11 after wading",
+        "Sudden surge of water: STR save DC 12 or swept 20 ft.",
+        "1d4 giant rats (CR 1/8) attack"
+      ]
+    }
+  ]
+}

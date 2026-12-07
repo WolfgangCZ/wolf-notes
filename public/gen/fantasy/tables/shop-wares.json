@@ -1,0 +1,477 @@
+{
+  "$doc": "Wares per shop kind, text includes the price ('Longsword — 15 gp').",
+  "items": [
+    {
+      "kind": "general",
+      "text": "Hempen rope, 50 ft. — 1 gp"
+    },
+    {
+      "kind": "general",
+      "text": "Torch — 1 cp"
+    },
+    {
+      "kind": "general",
+      "text": "Bedroll — 1 gp"
+    },
+    {
+      "kind": "general",
+      "text": "Rations, 1 day — 5 sp"
+    },
+    {
+      "kind": "general",
+      "text": "Waterskin — 2 sp"
+    },
+    {
+      "kind": "general",
+      "text": "Tinderbox — 5 sp"
+    },
+    {
+      "kind": "general",
+      "text": "Lantern, hooded — 5 gp"
+    },
+    {
+      "kind": "general",
+      "text": "Oil flask — 1 sp"
+    },
+    {
+      "kind": "general",
+      "text": "Crowbar — 2 gp"
+    },
+    {
+      "kind": "general",
+      "text": "Backpack — 2 gp"
+    },
+    {
+      "kind": "general",
+      "text": "Chalk, 10 pieces — 1 cp"
+    },
+    {
+      "kind": "general",
+      "text": "Iron pot — 2 gp"
+    },
+    {
+      "kind": "general",
+      "text": "Soap — 2 cp"
+    },
+    {
+      "kind": "smith",
+      "text": "Longsword — 15 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Shortsword — 10 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Handaxe — 5 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Warhammer — 15 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Chain shirt — 50 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Shield — 10 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Horseshoes, set of 4 — 1 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Iron spikes, 10 — 1 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Greataxe — 30 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Mace — 5 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Scale mail — 50 gp"
+    },
+    {
+      "kind": "smith",
+      "text": "Weapon sharpening — 1 sp"
+    },
+    {
+      "kind": "smith",
+      "text": "Dent repair on armor — 5 sp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Potion of healing (heals 2d4+2) — 50 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Antitoxin — 50 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Alchemist's fire (1d4 fire per turn) — 50 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Acid vial (2d6 acid) — 25 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Healer's kit — 5 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Smelling salts — 2 sp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Sleeping draught (WIS save DC 12) — 10 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Herbal poultice — 1 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Perfume, vial — 5 gp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Basic poison, vial (1d4 poison) — 100 gp (under the counter)"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Tincture against seasickness — 2 sp"
+    },
+    {
+      "kind": "alchemist",
+      "text": "Glowing moss lamp — 3 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Potion of climbing — 75 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Spell scroll (cantrip) — 30 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Spell scroll (1st level) — 75 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "+1 ammunition, 5 arrows — 150 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Driftglobe — 350 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Bag of holding — 500 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Cloak of protection — 900 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Wand of magic missiles (1d4+1 per dart) — 800 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Arcane focus crystal — 10 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Component pouch — 25 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Everburning candle — 60 gp"
+    },
+    {
+      "kind": "magic",
+      "text": "Potion of water breathing — 180 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Common clothes — 5 sp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Traveler's clothes — 2 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Fine clothes — 15 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Costume — 5 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Fur-lined cloak — 4 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Silk scarf — 1 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Leather gloves — 3 sp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Wide-brimmed hat — 8 sp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Mending a torn coat — 1 sp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Embroidered noble doublet — 25 gp"
+    },
+    {
+      "kind": "tailor",
+      "text": "Oiled rain cape — 1 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Blank journal — 2 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Ink, 1 ounce bottle — 10 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Ink pen — 2 cp"
+    },
+    {
+      "kind": "books",
+      "text": "Parchment, 10 sheets — 1 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Regional map — 5 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Bestiary of the northern woods — 25 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Book of children's tales — 3 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Treatise on planar geography — 50 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Scroll case — 1 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Sealing wax — 5 sp"
+    },
+    {
+      "kind": "books",
+      "text": "Copy of local laws — 2 gp"
+    },
+    {
+      "kind": "books",
+      "text": "Cracked spellbook, half the pages missing — 40 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Shortbow — 25 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Longbow — 50 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Arrows, 20 — 1 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Quiver — 1 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Light crossbow — 25 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Crossbow bolts, 20 — 1 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Bowstring, spare — 1 sp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Hunting trap — 5 gp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Sling — 1 sp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Sling bullets, 20 — 4 cp"
+    },
+    {
+      "kind": "fletcher",
+      "text": "Whistling arrows, 5 — 5 sp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Silver ring — 10 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Gold signet ring, unengraved — 25 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Pearl (spell component) — 100 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Diamond dust pouch — 50 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Garnet earrings — 75 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Jade hairpin — 40 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Silver holy symbol — 25 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Engraving service — 1 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Amethyst pendant — 100 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Copper bracelet — 2 gp"
+    },
+    {
+      "kind": "jeweler",
+      "text": "Jeweler's loupe — 5 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Riding horse — 75 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Draft horse — 50 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Pony — 30 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Mule — 8 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Warhorse — 400 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Saddle, riding — 10 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Saddlebags — 4 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Feed, per day — 5 cp"
+    },
+    {
+      "kind": "stable",
+      "text": "Stabling, per day — 5 sp"
+    },
+    {
+      "kind": "stable",
+      "text": "Cart — 15 gp"
+    },
+    {
+      "kind": "stable",
+      "text": "Bit and bridle — 2 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Stuffed two-headed weasel — 3 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Bottled fog from a haunted moor — 5 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Ship in a bottle — 4 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Music box with a dancing skeleton — 8 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Mummified hand (probably not cursed) — 15 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Crystal ball (cracked, non-magical) — 10 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Old helmet with a hole in it — 2 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Map of a treasure 'definitely real' — 1 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Dragon scale (actually painted fish scale) — 20 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Carved bone dice — 5 sp"
+    },
+    {
+      "kind": "curio",
+      "text": "Hourglass with red sand — 6 gp"
+    },
+    {
+      "kind": "curio",
+      "text": "Mechanical singing bird — 25 gp"
+    }
+  ]
+}

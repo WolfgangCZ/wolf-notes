@@ -1,0 +1,221 @@
+{
+  "$doc": "Cennosti. tier = úroveň (low/mid/high/royal, viz loot-bands.json), min/max = hodnota v groších.",
+  "items": [
+    {
+      "tier": "low",
+      "text": "stříbrný prsten bez kamene",
+      "min": 15,
+      "max": 30
+    },
+    {
+      "tier": "low",
+      "text": "cínový kalíšek",
+      "min": 4,
+      "max": 8
+    },
+    {
+      "tier": "low",
+      "text": "měděná přezka s pozlátkem",
+      "min": 3,
+      "max": 6
+    },
+    {
+      "tier": "low",
+      "text": "šňůra jantarových korálků",
+      "min": 10,
+      "max": 25
+    },
+    {
+      "tier": "low",
+      "text": "olověný relikviářek s třískou „ze svatého kříže“",
+      "min": 5,
+      "max": 12
+    },
+    {
+      "tier": "low",
+      "text": "pár kvalitních kožených bot",
+      "min": 8,
+      "max": 14
+    },
+    {
+      "tier": "low",
+      "text": "dýka s rukojetí z parohu",
+      "min": 8,
+      "max": 15
+    },
+    {
+      "tier": "low",
+      "text": "vlněný plášť se sponou",
+      "min": 20,
+      "max": 40
+    },
+    {
+      "tier": "low",
+      "text": "kus pepře v plátěném váčku",
+      "min": 6,
+      "max": 12
+    },
+    {
+      "tier": "low",
+      "text": "dlužní úpis na pár grošů, podepsaný sedlákem",
+      "min": 5,
+      "max": 20
+    },
+    {
+      "tier": "mid",
+      "text": "stříbrná spona na plášť",
+      "min": 40,
+      "max": 70
+    },
+    {
+      "tier": "mid",
+      "text": "české granáty v kožené tobolce",
+      "min": 30,
+      "max": 90
+    },
+    {
+      "tier": "mid",
+      "text": "kroužková košile (opravitelná)",
+      "min": 180,
+      "max": 240
+    },
+    {
+      "tier": "mid",
+      "text": "meč s mosaznou hruškou",
+      "min": 50,
+      "max": 70
+    },
+    {
+      "tier": "mid",
+      "text": "stříbrný pohár s rytinou svatého Jiří",
+      "min": 90,
+      "max": 150
+    },
+    {
+      "tier": "mid",
+      "text": "modlitební kniha s malovanými iniciálami",
+      "min": 120,
+      "max": 200
+    },
+    {
+      "tier": "mid",
+      "text": "listina potvrzující dluh měšťana — dá se vymáhat",
+      "min": 60,
+      "max": 180
+    },
+    {
+      "tier": "mid",
+      "text": "jezdecký kůň (pokud se ho podaří odvést)",
+      "min": 60,
+      "max": 180
+    },
+    {
+      "tier": "mid",
+      "text": "balík flanderského sukna",
+      "min": 100,
+      "max": 160
+    },
+    {
+      "tier": "mid",
+      "text": "pozlacený pás s kováním",
+      "min": 200,
+      "max": 300
+    },
+    {
+      "tier": "high",
+      "text": "stříbrný kalich z kostela (krádež ze svatyně!)",
+      "min": 600,
+      "max": 900
+    },
+    {
+      "tier": "high",
+      "text": "relikviář s ostatky světce, zdobený kameny",
+      "min": 900,
+      "max": 1800
+    },
+    {
+      "tier": "high",
+      "text": "zlatý řetěz s medailonem",
+      "min": 600,
+      "max": 1200
+    },
+    {
+      "tier": "high",
+      "text": "plátová zbroj na míru s erbem",
+      "min": 1000,
+      "max": 1400
+    },
+    {
+      "tier": "high",
+      "text": "listina s královskou pečetí udělující ves v léno",
+      "min": 1200,
+      "max": 3000
+    },
+    {
+      "tier": "high",
+      "text": "žaltář s iluminacemi a stříbrnými sponami",
+      "min": 800,
+      "max": 1200
+    },
+    {
+      "tier": "high",
+      "text": "truhlička se šafránem a muškátovým oříškem",
+      "min": 400,
+      "max": 700
+    },
+    {
+      "tier": "high",
+      "text": "válečný kůň (kůň do zbroje)",
+      "min": 600,
+      "max": 1200
+    },
+    {
+      "tier": "high",
+      "text": "zlatý prsten s velkým granátem",
+      "min": 300,
+      "max": 500
+    },
+    {
+      "tier": "royal",
+      "text": "korunka z relikviáře osázená perlami",
+      "min": 3000,
+      "max": 6000
+    },
+    {
+      "tier": "royal",
+      "text": "zlatá monstrance z kláštera",
+      "min": 5000,
+      "max": 9000
+    },
+    {
+      "tier": "royal",
+      "text": "listina s majestátní pečetí — privilegium pro celé město",
+      "min": 6000,
+      "max": 12000
+    },
+    {
+      "tier": "royal",
+      "text": "zlatý pohár z císařské kuchyně s rytým orlem",
+      "min": 3000,
+      "max": 5000
+    },
+    {
+      "tier": "royal",
+      "text": "rubín velký jako lískový oříšek",
+      "min": 4000,
+      "max": 8000
+    },
+    {
+      "tier": "royal",
+      "text": "šachová souprava z křišťálu a jaspisu",
+      "min": 2500,
+      "max": 4000
+    },
+    {
+      "tier": "royal",
+      "text": "plášť s hermelínem a zlatým vyšíváním",
+      "min": 2000,
+      "max": 3600
+    }
+  ]
+}

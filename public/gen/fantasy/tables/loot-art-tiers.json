@@ -1,0 +1,33 @@
+{
+  "$doc": "Which art values can appear per band.",
+  "items": [
+    {
+      "band": "cr0-4",
+      "value": 25
+    },
+    {
+      "band": "cr5-10",
+      "value": 25
+    },
+    {
+      "band": "cr5-10",
+      "value": 250
+    },
+    {
+      "band": "cr11-16",
+      "value": 250
+    },
+    {
+      "band": "cr11-16",
+      "value": 750
+    },
+    {
+      "band": "cr17+",
+      "value": 2500
+    },
+    {
+      "band": "cr17+",
+      "value": 7500
+    }
+  ]
+}

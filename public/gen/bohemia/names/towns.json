@@ -1,0 +1,107 @@
+{
+  "$doc": "Města: real = skutečná města doby, invMAdj + invMNoun = vymyšlená („Nový Brod“), invF = hotové, invRoot + „nad“ + riverInstr (7. pád: Vltavou).",
+  "items": [
+    {
+      "key": "real",
+      "values": [
+        "Praha",
+        "Staré Město pražské",
+        "Nové Město pražské",
+        "Malá Strana",
+        "Kutná Hora",
+        "Plzeň",
+        "Brno",
+        "Jihlava",
+        "Hradec",
+        "Písek",
+        "Český Krumlov",
+        "Domažlice",
+        "Žatec",
+        "Most",
+        "Litoměřice",
+        "Kouřim",
+        "Čáslav",
+        "Slaný",
+        "Chrudim",
+        "Kolín",
+        "Beroun",
+        "Louny",
+        "Klatovy",
+        "Budějovice",
+        "Mělník",
+        "Nymburk",
+        "Prachatice",
+        "Vysoké Mýto"
+      ]
+    },
+    {
+      "key": "invMAdj",
+      "values": [
+        "Nový",
+        "Starý",
+        "Horní",
+        "Dolní",
+        "Český",
+        "Kamenný",
+        "Bílý",
+        "Černý",
+        "Vysoký",
+        "Železný"
+      ]
+    },
+    {
+      "key": "invMNoun",
+      "values": [
+        "Brod",
+        "Týn",
+        "Hradec",
+        "Újezd",
+        "Kamenec",
+        "Dvůr"
+      ]
+    },
+    {
+      "key": "invF",
+      "values": [
+        "Stříbrná Hora",
+        "Nová Hora",
+        "Rudná Hora",
+        "Bílá Hora",
+        "Kamenná Lhota",
+        "Zlatá Stráň"
+      ]
+    },
+    {
+      "key": "invRoot",
+      "values": [
+        "Kamenice",
+        "Bystřice",
+        "Lomnice",
+        "Hradiště",
+        "Bělá",
+        "Mýto",
+        "Libochov",
+        "Smilov",
+        "Radkov",
+        "Ústí",
+        "Týnec"
+      ]
+    },
+    {
+      "key": "riverInstr",
+      "values": [
+        "Vltavou",
+        "Labem",
+        "Ohří",
+        "Sázavou",
+        "Otavou",
+        "Lužnicí",
+        "Jizerou",
+        "Berounkou",
+        "Svratkou",
+        "Úhlavou",
+        "Moravou"
+      ]
+    }
+  ]
+}

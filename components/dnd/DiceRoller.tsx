@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { Dices, History, Minus, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { type CSSProperties, Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { DiceError, type RollEventDetail, type RollResult, ROLL_EVENT, roll } from "@/lib/dice";
+import { tr } from "@/lib/i18n";
 
 const HISTORY_KEY = "wolf.diceHistory";
 const HISTORY_MAX = 50;
@@ -37,7 +38,8 @@ type Pool = { sides: number; count: number }[];
 function poolFormula(pool: Pool, mod: number, adv: "adv" | "dis" | null): string {
   let f = pool.map((p) => `${p.count}d${p.sides}`).join("+");
   if (mod) f += f ? (mod > 0 ? `+${mod}` : `${mod}`) : String(mod);
-  if (adv) f = (f || "1d20") + ` ${adv}`;
+  // "adv"/"dis" (EN) or "výh"/"nevýh" (CS): the parser accepts both in any language
+  if (adv) f = (f || "1d20") + ` ${adv === "adv" ? tr("adv", "výh") : tr("dis", "nevýh")}`;
   return f;
 }
 
@@ -90,7 +92,7 @@ function CritBadge({ crit }: { crit?: RollResult["crit"] }) {
         crit === "nat20" ? "bg-success text-white" : "bg-danger text-white",
       )}
     >
-      {crit === "nat20" ? "Nat 20!" : "Nat 1"}
+      {crit === "nat20" ? tr("Nat 20!", "Přirozená 20!") : tr("Nat 1", "Přirozená 1")}
     </span>
   );
 }
@@ -166,7 +168,7 @@ export default function DiceRoller() {
       record(roll(formula, label));
       return true;
     } catch (e) {
-      setTextErr(e instanceof DiceError ? e.message : "Can't roll that");
+      setTextErr(e instanceof DiceError ? e.message : tr("Can't roll that", "Tohle hodit nejde"));
       return false;
     }
   };
@@ -204,8 +206,8 @@ export default function DiceRoller() {
       <button
         type="button"
         onClick={() => (open ? setOpen(false) : openPanel())}
-        aria-label="Dice roller (Alt+R)"
-        title="Dice roller (Alt+R)"
+        aria-label={tr("Dice roller (Alt+R)", "Házení kostkou (Alt+R)")}
+        title={tr("Dice roller (Alt+R)", "Házení kostkou (Alt+R)")}
         className={clsx(
           "fixed right-4 z-40 flex size-14 items-center justify-center rounded-full shadow-pop transition-transform active:scale-95 print:hidden",
           open ? "bg-surface-3 text-fg" : "bg-accent text-accent-fg",
@@ -235,7 +237,9 @@ export default function DiceRoller() {
         >
           {"error" in toast ? (
             <>
-              <div className="text-sm font-semibold">Can&apos;t roll “{toast.formula}”</div>
+              <div className="text-sm font-semibold">
+                {tr(`Can't roll “${toast.formula}”`, `Nelze hodit „${toast.formula}“`)}
+              </div>
               <div className="text-xs">{toast.error}</div>
             </>
           ) : (
@@ -266,7 +270,7 @@ export default function DiceRoller() {
           <div
             ref={panelRef}
             role="dialog"
-            aria-label="Dice roller"
+            aria-label={tr("Dice roller", "Házení kostkou")}
             className={clsx(
               "fixed z-[60] flex flex-col border border-line bg-surface text-fg shadow-pop",
               "inset-x-0 bottom-0 max-h-[88dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)]",
@@ -278,9 +282,9 @@ export default function DiceRoller() {
             <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-surface-3 sm:hidden" />
             <div className="flex h-12 shrink-0 items-center gap-2 px-4">
               <Dices size={18} className="text-accent" />
-              <h2 className="flex-1 font-semibold">Dice</h2>
+              <h2 className="flex-1 font-semibold">{tr("Dice", "Kostky")}</h2>
               <span className="hidden text-xs text-faint sm:inline">Alt+R</span>
-              <button className="icon-btn size-10" onClick={() => setOpen(false)} aria-label="Close">
+              <button className="icon-btn size-10" onClick={() => setOpen(false)} aria-label={tr("Close", "Zavřít")}>
                 <X size={18} />
               </button>
             </div>
@@ -313,8 +317,8 @@ export default function DiceRoller() {
                       <button
                         className="icon-btn ml-auto size-10"
                         onClick={() => doRoll(shown.formula, shown.label)}
-                        aria-label="Roll again"
-                        title="Roll again"
+                        aria-label={tr("Roll again", "Hodit znovu")}
+                        title={tr("Roll again", "Hodit znovu")}
                       >
                         <RotateCcw size={18} />
                       </button>
@@ -322,7 +326,9 @@ export default function DiceRoller() {
                     <DiceBreakdown r={shown} className="mt-1" />
                   </>
                 ) : (
-                  <div className="py-3 text-center text-sm text-muted">Tap dice to build a pool, then Roll.</div>
+                  <div className="py-3 text-center text-sm text-muted">
+                    {tr("Tap dice to build a pool, then Roll.", "Klepnutím vyberte kostky a pak hoďte.")}
+                  </div>
                 )}
               </div>
 
@@ -339,7 +345,7 @@ export default function DiceRoller() {
                         "relative h-12 rounded-xl border text-sm font-semibold transition-colors active:scale-95",
                         count ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface-2 hover:bg-surface-3",
                       )}
-                      aria-label={`Add d${s}`}
+                      aria-label={tr(`Add d${s}`, `Přidat d${s}`)}
                     >
                       d{s}
                       {count > 0 && (
@@ -368,20 +374,24 @@ export default function DiceRoller() {
                             : "bg-danger-soft text-danger"
                           : "text-muted hover:bg-surface-2",
                       )}
-                      title={a === "adv" ? "Advantage: roll 2d20, keep highest" : "Disadvantage: roll 2d20, keep lowest"}
+                      title={
+                        a === "adv"
+                          ? tr("Advantage: roll 2d20, keep highest", "Výhoda: hoď 2d20, platí vyšší")
+                          : tr("Disadvantage: roll 2d20, keep lowest", "Nevýhoda: hoď 2d20, platí nižší")
+                      }
                     >
-                      {a === "adv" ? "Adv" : "Dis"}
+                      {a === "adv" ? tr("Adv", "Výh") : tr("Dis", "Nevýh")}
                     </button>
                   ))}
                 </div>
                 <div className="ml-auto flex items-center rounded-xl border border-line p-0.5">
-                  <button type="button" className="icon-btn size-10" onClick={() => setMod((m) => m - 1)} aria-label="Modifier minus one">
+                  <button type="button" className="icon-btn size-10" onClick={() => setMod((m) => m - 1)} aria-label={tr("Modifier minus one", "Modifikátor −1")}>
                     <Minus size={16} />
                   </button>
-                  <span className="w-10 text-center text-sm font-semibold tabular-nums" aria-label="Modifier">
+                  <span className="w-10 text-center text-sm font-semibold tabular-nums" aria-label={tr("Modifier", "Modifikátor")}>
                     {mod > 0 ? `+${mod}` : mod}
                   </span>
-                  <button type="button" className="icon-btn size-10" onClick={() => setMod((m) => m + 1)} aria-label="Modifier plus one">
+                  <button type="button" className="icon-btn size-10" onClick={() => setMod((m) => m + 1)} aria-label={tr("Modifier plus one", "Modifikátor +1")}>
                     <Plus size={16} />
                   </button>
                 </div>
@@ -395,14 +405,14 @@ export default function DiceRoller() {
                       type="button"
                       onClick={() => removeDie(p.sides)}
                       className="inline-flex h-9 items-center gap-1 rounded-full bg-surface-2 pl-3 pr-2 text-sm font-medium"
-                      title="Tap to remove one"
+                      title={tr("Tap to remove one", "Klepnutím jednu odeberete")}
                     >
                       {p.count}d{p.sides}
                       <Minus size={14} className="text-muted" />
                     </button>
                   ))}
                   <button type="button" className="btn-ghost ml-auto h-9 text-muted" onClick={clearPool}>
-                    Clear
+                    {tr("Clear", "Vymazat")}
                   </button>
                 </div>
               )}
@@ -413,7 +423,7 @@ export default function DiceRoller() {
                 disabled={!formula}
                 onClick={() => formula && doRoll(formula)}
               >
-                <Dices size={18} /> Roll {formula}
+                <Dices size={18} /> {tr("Roll", "Hodit")} {formula}
               </button>
 
               {/* free formula */}
@@ -427,7 +437,7 @@ export default function DiceRoller() {
                 <div className="flex gap-2">
                   <input
                     className={clsx("input font-mono", textErr && "border-danger")}
-                    placeholder="e.g. 1d20+5 adv, 4d6kh3, 8d6"
+                    placeholder={tr("e.g. 1d20+5 adv, 4d6kh3, 8d6", "např. 1d20+5 výh, 4d6kh3, 8d6")}
                     value={text}
                     onChange={(e) => {
                       setText(e.target.value);
@@ -437,10 +447,10 @@ export default function DiceRoller() {
                     autoCorrect="off"
                     spellCheck={false}
                     enterKeyHint="go"
-                    aria-label="Dice formula"
+                    aria-label={tr("Dice formula", "Vzorec hodu")}
                   />
                   <button type="submit" className="btn-outline h-10 shrink-0" disabled={!text.trim()}>
-                    Roll
+                    {tr("Roll", "Hodit")}
                   </button>
                 </div>
                 {textErr && <p className="text-xs text-danger">{textErr}</p>}
@@ -450,7 +460,7 @@ export default function DiceRoller() {
               <div>
                 <div className="flex h-10 items-center gap-2">
                   <History size={15} className="text-muted" />
-                  <h3 className="flex-1 text-sm font-semibold text-muted">History</h3>
+                  <h3 className="flex-1 text-sm font-semibold text-muted">{tr("History", "Historie")}</h3>
                   {history.length > 0 && (
                     <button
                       type="button"
@@ -460,12 +470,12 @@ export default function DiceRoller() {
                         saveHistory([]);
                       }}
                     >
-                      <Trash2 size={14} /> Clear
+                      <Trash2 size={14} /> {tr("Clear", "Vymazat")}
                     </button>
                   )}
                 </div>
                 {history.length === 0 ? (
-                  <p className="py-2 text-sm text-faint">No rolls yet.</p>
+                  <p className="py-2 text-sm text-faint">{tr("No rolls yet.", "Zatím žádné hody.")}</p>
                 ) : (
                   <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
                     {history.map((h, i) => (
@@ -474,7 +484,7 @@ export default function DiceRoller() {
                           type="button"
                           onClick={() => doRoll(h.formula, h.label)}
                           className="flex min-h-12 w-full items-center gap-3 px-3 py-1.5 text-left hover:bg-surface-2 active:bg-surface-3"
-                          title="Tap to roll again"
+                          title={tr("Tap to roll again", "Klepnutím hodíte znovu")}
                         >
                           <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-medium">

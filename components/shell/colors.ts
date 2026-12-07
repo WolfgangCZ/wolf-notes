@@ -1,27 +1,33 @@
-/** Notebook / section colors (readable in light & dark). */
-export const ITEM_COLORS = [
-  { name: "Purple", value: "#8b5cf6" },
-  { name: "Red", value: "#e5484d" },
-  { name: "Orange", value: "#f76b15" },
-  { name: "Amber", value: "#e2a336" },
-  { name: "Green", value: "#30a46c" },
-  { name: "Teal", value: "#12a594" },
-  { name: "Blue", value: "#0090ff" },
-  { name: "Indigo", value: "#3e63dd" },
-  { name: "Pink", value: "#d6409f" },
-  { name: "Gray", value: "#8d8d86" },
+import { locale, tr } from "@/lib/i18n";
+
+/** Notebook / section colors (readable in light & dark). `name` is translated at call time. */
+const COLORS = [
+  { en: "Purple", cs: "Fialová", value: "#8b5cf6" },
+  { en: "Red", cs: "Červená", value: "#e5484d" },
+  { en: "Orange", cs: "Oranžová", value: "#f76b15" },
+  { en: "Amber", cs: "Jantarová", value: "#e2a336" },
+  { en: "Green", cs: "Zelená", value: "#30a46c" },
+  { en: "Teal", cs: "Modrozelená", value: "#12a594" },
+  { en: "Blue", cs: "Modrá", value: "#0090ff" },
+  { en: "Indigo", cs: "Indigová", value: "#3e63dd" },
+  { en: "Pink", cs: "Růžová", value: "#d6409f" },
+  { en: "Gray", cs: "Šedá", value: "#8d8d86" },
 ];
+export const itemColors = () => COLORS.map((c) => ({ name: tr(c.en, c.cs), value: c.value }));
 
 export const colorFor = (c: string | null | undefined, fallback = "#8d8d86") => c || fallback;
 
 export function relTime(iso: string): string {
   const d = new Date(iso);
   const s = (Date.now() - d.getTime()) / 1000;
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  if (s < 86400 * 7) return `${Math.floor(s / 86400)} d ago`;
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+  if (s < 60) return tr("just now", "právě teď");
+  if (s < 3600) return tr(`${Math.floor(s / 60)} min ago`, `před ${Math.floor(s / 60)} min`);
+  if (s < 86400) return tr(`${Math.floor(s / 3600)} h ago`, `před ${Math.floor(s / 3600)} h`);
+  if (s < 86400 * 7) {
+    const days = Math.floor(s / 86400);
+    return tr(`${days} d ago`, days === 1 ? "před 1 dnem" : `před ${days} dny`);
+  }
+  return d.toLocaleDateString(locale(), { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
 }
 
 /** Move an item up/down within an ordered list, renumbering positions 0..n-1 (only changed rows are written). */

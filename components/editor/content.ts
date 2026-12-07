@@ -1,5 +1,6 @@
 import type { Schema } from "@tiptap/pm/model";
 import { EMPTY_DOC } from "@/lib/doc-utils";
+import { tr } from "@/lib/i18n";
 import type { JSONContent } from "@/lib/types";
 import { PENDING_PREFIX } from "./nodes/PageLink";
 
@@ -21,7 +22,7 @@ export function prepareContent(content: JSONContent | null | undefined, schema: 
     const kids = (n.content ?? []).flatMap((c) => fix(c, !!type?.inlineContent));
     if (!type) {
       if (kids.length) return kids;
-      const note = `[unsupported ${n.type ?? "node"}]`;
+      const note = tr(`[unsupported ${n.type ?? "node"}]`, `[nepodporovaný prvek${n.type ? ` ${n.type}` : ""}]`);
       return inline ? [{ type: "text", text: note }] : [{ type: "paragraph", content: [{ type: "text", text: note }] }];
     }
     const out: JSONContent = { ...n };
@@ -50,7 +51,7 @@ export function sanitizeForSave(doc: JSONContent): JSONContent {
     }
     if (n.type === "pageLink" && String(n.attrs?.pageId ?? "").startsWith(PENDING_PREFIX)) {
       dirty = true;
-      return { type: "text", text: String(n.attrs?.label || "Untitled") };
+      return { type: "text", text: String(n.attrs?.label || tr("Untitled", "Bez názvu")) };
     }
     if (!n.content) return n;
     const content = n.content.map(walk).filter((c): c is JSONContent => !!c);

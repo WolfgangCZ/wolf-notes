@@ -24,6 +24,7 @@ import { HomeView, NotebookView, SectionView } from "./shell/HomeViews";
 import PageList, { useCreatePage } from "./shell/PageList";
 import PageView from "./shell/PageView";
 import Sidebar from "./shell/Sidebar";
+import { tr } from "@/lib/i18n";
 
 type Auth = "checking" | "in" | "out";
 
@@ -156,19 +157,19 @@ export default function AppShell() {
         <header className="safe-top shrink-0 border-b border-line bg-surface lg:hidden">
           <div className="flex h-14 items-center gap-1 px-2">
             {back ? (
-              <button className="icon-btn size-10 md:hidden" onClick={() => router.push(back)} aria-label="Back">
+              <button className="icon-btn size-10 md:hidden" onClick={() => router.push(back)} aria-label={tr("Back", "Zpět")}>
                 <ArrowLeft size={20} />
               </button>
             ) : null}
-            <button className={clsx("icon-btn size-10", back && "hidden md:inline-flex")} onClick={() => setDrawer(true)} aria-label="Open menu">
+            <button className={clsx("icon-btn size-10", back && "hidden md:inline-flex")} onClick={() => setDrawer(true)} aria-label={tr("Open menu", "Otevřít menu")}>
               <MenuIcon size={20} />
             </button>
             <div className="min-w-0 flex-1 truncate px-1 font-semibold">{barTitle}</div>
-            <button className="icon-btn size-10" onClick={() => setSwitcher(true)} aria-label="Search">
+            <button className="icon-btn size-10" onClick={() => setSwitcher(true)} aria-label={tr("Search", "Hledat")}>
               <Search size={20} />
             </button>
             {back && (
-              <button className="icon-btn size-10 md:hidden" onClick={() => setDrawer(true)} aria-label="Open menu">
+              <button className="icon-btn size-10 md:hidden" onClick={() => setDrawer(true)} aria-label={tr("Open menu", "Otevřít menu")}>
                 <MenuIcon size={20} />
               </button>
             )}
@@ -182,10 +183,10 @@ export default function AppShell() {
             </div>
           ) : loadError ? (
             <div className="mx-auto max-w-md px-4 py-16 text-center">
-              <p className="font-medium text-danger">Couldn&apos;t load your notebooks.</p>
+              <p className="font-medium text-danger">{tr("Couldn't load your notebooks.", "Sešity se nepodařilo načíst.")}</p>
               <p className="mt-1 text-sm text-muted">{loadError}</p>
               <button className="btn-outline mt-4" onClick={() => useTree.getState().loadTree()}>
-                Try again
+                {tr("Try again", "Zkusit znovu")}
               </button>
             </div>
           ) : (
@@ -247,23 +248,23 @@ function topBar(
         back: ctx.activePage?.parent_id ? href.page(ctx.activePage.parent_id) : ctx.activePage ? href.section(ctx.activePage.section_id) : href.home(),
       };
     case "section":
-      return { title: ctx.activeSection?.title ?? "Section", back: ctx.activeSection ? href.notebook(ctx.activeSection.notebook_id) : href.home() };
+      return { title: ctx.activeSection?.title ?? tr("Section", "Oddíl"), back: ctx.activeSection ? href.notebook(ctx.activeSection.notebook_id) : href.home() };
     case "notebook":
-      return { title: ctx.notebooks.find((n) => n.id === route.id)?.title ?? "Notebook", back: href.home() };
+      return { title: ctx.notebooks.find((n) => n.id === route.id)?.title ?? tr("Notebook", "Sešit"), back: href.home() };
     case "search":
-      return { title: "Search", back: null };
+      return { title: tr("Search", "Hledat"), back: null };
     case "tag":
       return { title: `#${route.tag}`, back: href.search() };
     case "trash":
-      return { title: "Trash", back: null };
+      return { title: tr("Trash", "Koš"), back: null };
     case "settings":
-      return { title: "Settings", back: null };
+      return { title: tr("Settings", "Nastavení"), back: null };
     case "encounters":
-      return { title: "Combat tracker", back: null };
+      return { title: tr("Combat tracker", "Boj (iniciativa)"), back: null };
     case "encounter":
-      return { title: "Encounter", back: href.encounters() };
+      return { title: tr("Encounter", "Střetnutí"), back: href.encounters() };
     case "generators":
-      return { title: "Postavy a generátory", back: null };
+      return { title: tr("NPCs & generators", "Postavy a generátory"), back: null };
     default:
       return { title: "Wolf Notes", back: null };
   }

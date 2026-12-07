@@ -1,0 +1,109 @@
+{
+  "$doc": "Gems by value in gp.",
+  "items": [
+    {
+      "value": 10,
+      "text": "a chip of blue quartz"
+    },
+    {
+      "value": 10,
+      "text": "a banded agate pebble"
+    },
+    {
+      "value": 10,
+      "text": "a polished bit of obsidian"
+    },
+    {
+      "value": 10,
+      "text": "a hematite bead"
+    },
+    {
+      "value": 10,
+      "text": "a speckled azurite"
+    },
+    {
+      "value": 50,
+      "text": "a blood-red carnelian"
+    },
+    {
+      "value": 50,
+      "text": "a milky moonstone"
+    },
+    {
+      "value": 50,
+      "text": "a striped onyx"
+    },
+    {
+      "value": 50,
+      "text": "a green bloodstone"
+    },
+    {
+      "value": 50,
+      "text": "a smoky zircon"
+    },
+    {
+      "value": 100,
+      "text": "a honey-colored amber with a fly inside"
+    },
+    {
+      "value": 100,
+      "text": "a deep purple amethyst"
+    },
+    {
+      "value": 100,
+      "text": "a rose-pink pearl"
+    },
+    {
+      "value": 100,
+      "text": "a carved jade disc"
+    },
+    {
+      "value": 100,
+      "text": "a cut garnet"
+    },
+    {
+      "value": 500,
+      "text": "an aquamarine the color of shallow sea"
+    },
+    {
+      "value": 500,
+      "text": "a black pearl"
+    },
+    {
+      "value": 500,
+      "text": "a golden topaz"
+    },
+    {
+      "value": 500,
+      "text": "a color-shifting alexandrite"
+    },
+    {
+      "value": 1000,
+      "text": "an emerald with a hairline flaw"
+    },
+    {
+      "value": 1000,
+      "text": "a fire opal that seems to flicker"
+    },
+    {
+      "value": 1000,
+      "text": "a cornflower-blue sapphire"
+    },
+    {
+      "value": 1000,
+      "text": "a star ruby"
+    },
+    {
+      "value": 5000,
+      "text": "a flawless diamond the size of a thumbnail"
+    },
+    {
+      "value": 5000,
+      "text": "a black sapphire with a white star"
+    },
+    {
+      "value": 5000,
+      "text": "a blood ruby set in old gold"
+    }
+  ]
+}

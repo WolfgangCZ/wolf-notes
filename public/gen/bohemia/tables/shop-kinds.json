@@ -1,0 +1,115 @@
+{
+  "$doc": "Druhy krámů: id, label = název v menu, master/masterF = mistr/mistrová, origins = stavy majitelů. Nový druh potřebuje i zboží v shop-items.json a názvy v names/shops.json.",
+  "items": [
+    {
+      "id": "kupec",
+      "label": "Kupec (smíšené zboží)",
+      "master": "kupec",
+      "masterF": "kupcova vdova",
+      "origins": [
+        "mestane",
+        "nemci",
+        "zide",
+        "cizinci"
+      ]
+    },
+    {
+      "id": "kovar",
+      "label": "Kovář",
+      "master": "mistr kovář",
+      "masterF": "kovářova vdova, vede dílnu s tovaryši",
+      "origins": [
+        "mestane",
+        "poddani",
+        "nemci"
+      ]
+    },
+    {
+      "id": "korenar",
+      "label": "Kořenář / lékárník",
+      "master": "lékárník",
+      "masterF": "kořenářka",
+      "origins": [
+        "mestane",
+        "zide",
+        "cizinci",
+        "poddani"
+      ]
+    },
+    {
+      "id": "soukenik",
+      "label": "Soukeník",
+      "master": "mistr soukeník",
+      "masterF": "soukenice",
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "id": "zlatnik",
+      "label": "Zlatník",
+      "master": "mistr zlatník",
+      "masterF": "zlatníkova vdova",
+      "origins": [
+        "mestane",
+        "nemci",
+        "cizinci"
+      ]
+    },
+    {
+      "id": "sedlar",
+      "label": "Sedlář",
+      "master": "mistr sedlář",
+      "masterF": "sedlářova vdova",
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "id": "zbrojir",
+      "label": "Zbrojíř / platnéř",
+      "master": "mistr platnéř",
+      "masterF": "platnéřova vdova",
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "id": "pisar",
+      "label": "Písař / knihař",
+      "master": "písař",
+      "masterF": "písařova dcera, píše lépe než otec",
+      "origins": [
+        "mestane",
+        "duchovenstvo",
+        "nemci"
+      ]
+    },
+    {
+      "id": "pekar",
+      "label": "Pekař",
+      "master": "mistr pekař",
+      "masterF": "pekařka",
+      "origins": [
+        "mestane",
+        "nemci",
+        "poddani"
+      ]
+    },
+    {
+      "id": "trh",
+      "label": "Trh (stánky)",
+      "master": "trhovec",
+      "masterF": "trhovkyně",
+      "origins": [
+        "poddani",
+        "mestane",
+        "potulni",
+        "cizinci"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "$doc": "Detaily míst: key = „<id místa>.see|hear|smell|odd“ (co je vidět, slyšet, cítit, zvláštnost/nebezpečí).",
+  "items": [
+    {
+      "key": "hrad.see",
+      "values": [
+        "Klenutá síň s ohništěm, nad ním čerň od sazí a zrezivělý řetěz na kotel.",
+        "Gobelín s lovem na jelena, roh je ohořelý.",
+        "Úzká střílna, na parapetu někdo vyryl čárky — počítal dny.",
+        "Točité schodiště, každý třetí schod je vyšlapaný do žlabu.",
+        "Zbrojnice s kuší bez tětivy, třemi sudlicemi a rozbitou pavézou.",
+        "Erb pána vytesaný nad dveřmi, někdo mu uťal hlavu lva.",
+        "Dlouhý stůl s lavicemi, zbytky hostiny ještě neuklizené.",
+        "Kaple s malovaným svatým Jiřím, na oltáři zhaslá svíce.",
+        "Purkrabského komora: truhla s listinami, kalamář, vosk na pečetění.",
+        "Hladomorna — jen otvor v podlaze a provaz uvázaný ke kruhu.",
+        "Ochoz na hradbách s kamením nachystaným k shazování.",
+        "Kuchyně s rožněm, na kterém se otáčí sele.",
+        "Komnata paní s vyšívacím rámem a nedokončeným obrazem jednorožce.",
+        "Stáj s pěti koňmi a jedním prázdným stáním s krví na slámě.",
+        "Studna v nádvoří, rumpál vrže a provaz je nový."
+      ]
+    },
+    {
+      "key": "hrad.hear",
+      "values": [
+        "Vítr hvízdá střílnami jako píšťala.",
+        "Odněkud zdola je slyšet tiché sténání.",
+        "Řinčení zbroje — stráž se střídá.",
+        "Psi vyjí v psinci, něco je znepokojuje.",
+        "Kroky nad stropem, i když tam prý nikdo není.",
+        "Z kaple se ozývá zpěv — jeden hlas, ženský."
+      ]
+    },
+    {
+      "key": "hrad.smell",
+      "values": [
+        "Kouř, mokrý kámen a koňský hnůj.",
+        "Pečené maso a pivo z hostiny.",
+        "Plíseň a stará sláma.",
+        "Vosk a kadidlo z kaple.",
+        "Smůla z pochodní a rez."
+      ]
+    },
+    {
+      "key": "hrad.odd",
+      "values": [
+        "Jeden kámen ve zdi je volný — za ním váček grošů a dopis.",
+        "Na podlaze je čerstvě setřená krev, ale stopy vedou do zdi.",
+        "Portrét bývalého pána má proškrábnuté oči.",
+        "Dveře do věže jsou zamčené zvenčí.",
+        "Na hradbách chybí jeden ze strážných — jeho kopí tu leží.",
+        "V kapli je otevřená hrobka a v ní nikdo.",
+        "Na stole leží šachovnice s nedohranou partií; tah je na černém.",
+        "Padací mříž je spuštěná do půlky a zaseklá."
+      ]
+    },
+    {
+      "key": "klaster.see",
+      "values": [
+        "Křížová chodba se zahradou bylin uprostřed.",
+        "Skriptorium: pulty, kalamáře, rozepsaný žaltář a mnich, který usnul nad prací.",
+        "Refektář s dlouhým stolem, na stěně malovaná Poslední večeře.",
+        "Kapitulní síň s lavicí podél stěn a křeslem opata.",
+        "Cely mnichů — slamník, kříž, nic víc.",
+        "Knihovna s knihami připoutanými řetězy k pultům.",
+        "Infirmárium s několika lůžky a nádobami s mastmi.",
+        "Klášterní pivovar s kádí a vůní sladu."
+      ]
+    },
+    {
+      "key": "klaster.hear",
+      "values": [
+        "Zvon svolává k nešporám.",
+        "Gregoriánský chorál z kostela.",
+        "Šepot ve zpovědnici.",
+        "Škrábání brku o pergamen.",
+        "Kvičení prasat z hospodářského dvora."
+      ]
+    },
+    {
+      "key": "klaster.smell",
+      "values": [
+        "Kadidlo a vosk.",
+        "Bylinky ze zahrady — šalvěj a máta.",
+        "Zatuchlé knihy a plíseň.",
+        "Slad z pivovaru."
+      ]
+    },
+    {
+      "key": "klaster.odd",
+      "values": [
+        "Jeden list v kronice je vyříznutý.",
+        "V kryptě je hrob bez jména, ale s čerstvými květinami.",
+        "Mnich v kápi se vyhýbá pohledu — má pod kutnou zbroj.",
+        "Z knihovny zmizela kniha s mapami a nikdo to nehlásí.",
+        "Na oltáři leží dopis adresovaný někomu z družiny."
+      ]
+    },
+    {
+      "key": "krcma.see",
+      "values": [
+        "Lavice kolem dubového stolu se zářezy od nožů.",
+        "Výčep se sudy, nad ním visí korbely na hácích.",
+        "Krb s kotlem, ve kterém bublá zelňačka.",
+        "Komora pro hosty — dva slamníky a zavšivená deka.",
+        "Hrací kostky a rozlité pivo na stole v koutě.",
+        "Okenice zavřená, prosvítá jen škvírou.",
+        "Pes spící u krbu, okusuje kost."
+      ]
+    },
+    {
+      "key": "krcma.hear",
+      "values": [
+        "Hádka o zaplacení u výčepu.",
+        "Někdo zpívá falešně a hlasitě.",
+        "Kostky cinkají o hliněný talíř.",
+        "Smích a pak náhle ticho."
+      ]
+    },
+    {
+      "key": "krcma.smell",
+      "values": [
+        "Pivo, cibule a kouř.",
+        "Pot formanů a mokrá vlna.",
+        "Pečený kapr a kmín.",
+        "Kyselé víno a zvratky za domem."
+      ]
+    },
+    {
+      "key": "krcma.odd",
+      "values": [
+        "Pod stolem leží zapomenutý měšec — prázdný, ale s erbem.",
+        "Krčmář si potají čte dopis a hned ho hodí do ohně.",
+        "Jeden host nepije, jen pozoruje.",
+        "Na trámu jsou vyřezaná jména — jedno z nich je přeškrtnuté čerstvě."
+      ]
+    },
+    {
+      "key": "sklep.see",
+      "values": [
+        "Klenutý sklep se sudy vína, jeden prosakuje.",
+        "Bedny s jablky a soudek se zelím.",
+        "Zazděný oblouk, malta je novější než zbytek zdi.",
+        "Schody dolů, poslední tři jsou pod vodou.",
+        "Řetězy ve zdi a rezavé okovy.",
+        "Hromada starého nábytku a rozbitá kolébka.",
+        "Komín, kterým proniká trocha světla."
+      ]
+    },
+    {
+      "key": "sklep.hear",
+      "values": [
+        "Kapání vody.",
+        "Šramot krys.",
+        "Vzdálené kroky nad hlavou.",
+        "Duté zaklepání — za zdí je prázdno."
+      ]
+    },
+    {
+      "key": "sklep.smell",
+      "values": [
+        "Plíseň a vlhko.",
+        "Kyselé víno a hnijící jablka.",
+        "Zemina a kořeny.",
+        "Něco mrtvého."
+      ]
+    },
+    {
+      "key": "sklep.odd",
+      "values": [
+        "Ve sudu není víno, ale ukryté zbraně.",
+        "Na zdi je křídou nakreslená mapa chodby, která vede pod hradby.",
+        "Pod podlahou je dutý zvuk a dřevěný poklop.",
+        "Sudy jsou označené znakem kupce, který zmizel před rokem."
+      ]
+    },
+    {
+      "key": "dul.see",
+      "values": [
+        "Úzká štola s výdřevou, jedna vzpěra je prasklá.",
+        "Rumpál nad šachtou a vědro na řetězu.",
+        "Kahany na hácích, polovina zhaslá.",
+        "Žíla stříbrné rudy, lesknoucí se ve světle.",
+        "Hromada hlušiny a rozbité kolečko.",
+        "Zatopená část štoly s převrácenou lodičkou na čerpání.",
+        "Malý výklenek se soškou svaté Barbory."
+      ]
+    },
+    {
+      "key": "dul.hear",
+      "values": [
+        "Klepání kladiv z hloubky.",
+        "Kapání a šumění podzemní vody.",
+        "Praskání dřeva ve výdřevě.",
+        "Píseň havířů, ozvěnou zkreslená."
+      ]
+    },
+    {
+      "key": "dul.smell",
+      "values": [
+        "Mokrá hlína a kouř z kahanů.",
+        "Síra a kovový pach rudy.",
+        "Zatuchlý vzduch — špatně se dýchá.",
+        "Lůj z kahanů."
+      ]
+    },
+    {
+      "key": "dul.odd",
+      "values": [
+        "Na stěně jsou vyryté značky — nejsou to havířské.",
+        "Ve štole leží kladivo a čepice, ale nikde nikdo.",
+        "Zhasl kahan — vzduch je tu otrávený (záchranný hod na Odolnost SO 12, jinak 1d6 jedového zranění).",
+        "Za hlušinou je zazděný vchod do starší štoly.",
+        "Ruda je tu tak bohatá, že ji někdo potají vynáší."
+      ]
+    }
+  ]
+}

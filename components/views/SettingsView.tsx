@@ -26,6 +26,7 @@ import { useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import { type ThemePref, getThemePref, setThemePref, subscribeThemePref } from "@/lib/theme";
 import { ViewContainer, ViewHeader, tagCounts, useLivePages } from "./view-utils";
+import { type Lang, tr, useLang, useLangStore } from "@/lib/i18n";
 
 // ------------------------------------------------------------------ external stores
 
@@ -52,7 +53,7 @@ function isStandalone() {
 export default function SettingsView() {
   return (
     <ViewContainer>
-      <ViewHeader title="Settings" icon={<Settings size={22} />} />
+      <ViewHeader title={tr("Settings", "Nastavení")} icon={<Settings size={22} />} />
       <AppearanceCard />
       <ExportCard />
       <BackupsCard />
@@ -77,18 +78,25 @@ function Card({ icon, title, children }: { icon: ReactNode; title: string; child
 
 // ------------------------------------------------------------------ appearance
 
-const THEMES: { value: ThemePref; label: string; icon: ReactNode }[] = [
-  { value: "system", label: "System", icon: <Monitor size={16} /> },
-  { value: "light", label: "Light", icon: <Sun size={16} /> },
-  { value: "dark", label: "Dark", icon: <Moon size={16} /> },
+const themes = (): { value: ThemePref; label: string; icon: ReactNode }[] => [
+  { value: "system", label: tr("System", "Systém"), icon: <Monitor size={16} /> },
+  { value: "light", label: tr("Light", "Světlý"), icon: <Sun size={16} /> },
+  { value: "dark", label: tr("Dark", "Tmavý"), icon: <Moon size={16} /> },
+];
+
+/** Language names are always shown in their own language. */
+const LANGS: { value: Lang; label: string }[] = [
+  { value: "cs", label: "Čeština" },
+  { value: "en", label: "English" },
 ];
 
 function AppearanceCard() {
   const pref = useSyncExternalStore(subscribeThemePref, getThemePref, () => "system" as ThemePref);
+  const lang = useLang();
   return (
-    <Card icon={<Sun size={18} />} title="Appearance">
-      <div role="radiogroup" aria-label="Theme" className="grid grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1">
-        {THEMES.map((t) => (
+    <Card icon={<Sun size={18} />} title={tr("Appearance", "Vzhled")}>
+      <div role="radiogroup" aria-label={tr("Theme", "Motiv")} className="grid grid-cols-3 gap-1 rounded-xl bg-surface-2 p-1">
+        {themes().map((t) => (
           <button
             key={t.value}
             role="radio"
@@ -104,7 +112,34 @@ function AppearanceCard() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted">“System” follows your device’s light/dark setting. Stored on this device only.</p>
+      <p className="mt-2 text-xs text-muted">
+        {tr(
+          "“System” follows your device’s light/dark setting. Stored on this device only.",
+          "„Systém“ se řídí světlým/tmavým režimem zařízení. Ukládá se jen v tomto zařízení.",
+        )}
+      </p>
+
+      <p className="mb-2 mt-4 text-sm font-medium text-fg">{tr("Language", "Jazyk")}</p>
+      <div role="radiogroup" aria-label={tr("Language", "Jazyk")} className="grid grid-cols-2 gap-1 rounded-xl bg-surface-2 p-1">
+        {LANGS.map((l) => (
+          <button
+            key={l.value}
+            role="radio"
+            lang={l.value}
+            aria-checked={lang === l.value}
+            onClick={() => useLangStore.getState().setLang(l.value)}
+            className={clsx(
+              "flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-colors",
+              lang === l.value ? "bg-surface text-fg shadow-pop ring-1 ring-line" : "text-muted hover:text-fg",
+            )}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted">
+        {tr("Your notes are never translated. Stored on this device only.", "Vaše poznámky se nikdy nepřekládají. Volba se ukládá jen v tomto zařízení.")}
+      </p>
     </Card>
   );
 }
@@ -117,31 +152,33 @@ function ExportCard() {
 
   const doExport = async () => {
     setRunning(true);
-    setProgress("Preparing export…");
+    setProgress(tr("Preparing export…", "Připravuji export…"));
     try {
       const { exportAllAsZip } = await import("@/lib/export/export-zip");
       await exportAllAsZip((msg) => setProgress(msg));
-      setProgress("Export finished – check your downloads.");
-      toast("Export finished", "success");
+      setProgress(tr("Export finished – check your downloads.", "Export dokončen – najdete ho ve stažených souborech."));
+      toast(tr("Export finished", "Export dokončen"), "success");
     } catch (e) {
-      const msg = (e as Error).message || "Export failed";
-      setProgress(`Export failed: ${msg}`);
-      toast(`Export failed: ${msg}`, "error");
+      const msg = (e as Error).message || tr("Export failed", "Export selhal");
+      setProgress(tr(`Export failed: ${msg}`, `Export selhal: ${msg}`));
+      toast(tr(`Export failed: ${msg}`, `Export selhal: ${msg}`), "error");
     } finally {
       setRunning(false);
     }
   };
 
   return (
-    <Card icon={<Download size={18} />} title="Export">
+    <Card icon={<Download size={18} />} title={tr("Export", "Export")}>
       <p className="text-sm text-muted">
-        Download all notebooks, sections, pages, images and encounters as one ZIP file – a complete copy you can keep
-        offline.
+        {tr(
+          "Download all notebooks, sections, pages, images and encounters as one ZIP file – a complete copy you can keep offline.",
+          "Stáhněte všechny sešity, oddíly, stránky, obrázky a střetnutí jako jeden ZIP soubor – úplnou kopii, kterou si můžete uschovat offline.",
+        )}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button className="btn-primary" onClick={doExport} disabled={running}>
           {running ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />}
-          Export everything (ZIP)
+          {tr("Export everything (ZIP)", "Exportovat vše (ZIP)")}
         </button>
         {progress && (
           <span className="min-w-0 flex-1 text-sm text-muted" aria-live="polite">
@@ -161,20 +198,29 @@ function BackupsCard() {
   const items: { icon: ReactNode; title: string; text: ReactNode }[] = [
     {
       icon: <History size={16} />,
-      title: "Page history",
-      text: "A version of each page is saved about every 10 minutes while you edit. You can restore older versions from the page’s History panel.",
+      title: tr("Page history", "Historie stránky"),
+      text: tr(
+        "A version of each page is saved about every 10 minutes while you edit. You can restore older versions from the page’s History panel.",
+        "Během úprav se verze každé stránky ukládá přibližně každých 10 minut. Starší verze obnovíte v panelu Historie stránky.",
+      ),
     },
     {
       icon: <Trash2 size={16} />,
-      title: "Trash",
-      text: "Deleted notebooks, sections, pages and encounters stay in the trash for 30 days before they are purged.",
+      title: tr("Trash", "Koš"),
+      text: tr(
+        "Deleted notebooks, sections, pages and encounters stay in the trash for 30 days before they are purged.",
+        "Smazané sešity, oddíly, stránky a střetnutí zůstávají v koši 30 dní, než se trvale odstraní.",
+      ),
     },
     {
       icon: <Archive size={16} />,
-      title: "Nightly backup",
+      title: tr("Nightly backup", "Noční záloha"),
       text: (
         <>
-          Every night at about 03:17 all data and images are backed up to the private GitHub repository{" "}
+          {tr(
+            "Every night at about 03:17 all data and images are backed up to the private GitHub repository",
+            "Každou noc kolem 03:17 se všechna data a obrázky zálohují do soukromého GitHub repozitáře",
+          )}{" "}
           <a
             href={BACKUP_REPO}
             target="_blank"
@@ -184,13 +230,13 @@ function BackupsCard() {
             wolf-notes-backup
             <ExternalLink size={12} />
           </a>
-          . Days without changes are skipped.
+          {tr(". Days without changes are skipped.", ". Dny beze změn se přeskakují.")}
         </>
       ),
     },
   ];
   return (
-    <Card icon={<ShieldCheck size={18} />} title="Backups">
+    <Card icon={<ShieldCheck size={18} />} title={tr("Backups", "Zálohy")}>
       <ul className="flex flex-col gap-3">
         {items.map((it) => (
           <li key={it.title} className="flex gap-3">
@@ -234,17 +280,17 @@ function AccountCard() {
   const changePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
-    if (pw.length < 8) return setFormError("The password must have at least 8 characters.");
-    if (pw !== pw2) return setFormError("The passwords don’t match.");
+    if (pw.length < 8) return setFormError(tr("The password must have at least 8 characters.", "Heslo musí mít alespoň 8 znaků."));
+    if (pw !== pw2) return setFormError(tr("The passwords don’t match.", "Hesla se neshodují."));
     setSaving(true);
     try {
       const { error } = await supabase().auth.updateUser({ password: pw });
       if (error) throw error;
       setPw("");
       setPw2("");
-      toast("Password changed", "success");
+      toast(tr("Password changed", "Heslo změněno"), "success");
     } catch (err) {
-      setFormError((err as Error).message || "Could not change the password.");
+      setFormError((err as Error).message || tr("Could not change the password.", "Heslo se nepodařilo změnit."));
     } finally {
       setSaving(false);
     }
@@ -263,21 +309,21 @@ function AccountCard() {
   };
 
   return (
-    <Card icon={<User size={18} />} title="Account">
+    <Card icon={<User size={18} />} title={tr("Account", "Účet")}>
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-muted">Signed in as</p>
-          <p className="truncate font-medium text-fg">{email === null ? "…" : email || "Unknown"}</p>
+          <p className="text-xs text-muted">{tr("Signed in as", "Přihlášeno jako")}</p>
+          <p className="truncate font-medium text-fg">{email === null ? "…" : email || tr("Unknown", "Neznámý")}</p>
         </div>
         <button className="btn-outline" onClick={signOut} disabled={signingOut}>
           {signingOut ? <LoaderCircle size={16} className="animate-spin" /> : <LogOut size={16} />}
-          Sign out
+          {tr("Sign out", "Odhlásit se")}
         </button>
       </div>
 
       <form onSubmit={changePassword} noValidate className="mt-5 border-t border-line pt-4">
         <p className="mb-2 flex items-center gap-1.5 text-sm font-medium text-fg">
-          <KeyRound size={15} className="text-muted" /> Change password
+          <KeyRound size={15} className="text-muted" /> {tr("Change password", "Změnit heslo")}
         </p>
         {/* Hidden username field helps password managers associate the new password. */}
         <input type="email" name="username" autoComplete="username" value={email ?? ""} readOnly hidden />
@@ -285,31 +331,31 @@ function AccountCard() {
           <input
             type="password"
             className="input"
-            placeholder="New password"
+            placeholder={tr("New password", "Nové heslo")}
             autoComplete="new-password"
             minLength={8}
             value={pw}
             onChange={(e) => setPw(e.target.value)}
-            aria-label="New password"
+            aria-label={tr("New password", "Nové heslo")}
           />
           <input
             type="password"
             className="input"
-            placeholder="Confirm new password"
+            placeholder={tr("Confirm new password", "Nové heslo znovu")}
             autoComplete="new-password"
             minLength={8}
             value={pw2}
             onChange={(e) => setPw2(e.target.value)}
-            aria-label="Confirm new password"
+            aria-label={tr("Confirm new password", "Nové heslo znovu")}
           />
         </div>
         {formError && <p className="mt-2 text-sm text-danger">{formError}</p>}
         <div className="mt-3 flex items-center gap-3">
           <button type="submit" className="btn-primary" disabled={saving || !pw || !pw2}>
             {saving && <LoaderCircle size={16} className="animate-spin" />}
-            Update password
+            {tr("Update password", "Změnit heslo")}
           </button>
-          <span className="text-xs text-faint">At least 8 characters.</span>
+          <span className="text-xs text-faint">{tr("At least 8 characters.", "Alespoň 8 znaků.")}</span>
         </div>
       </form>
     </Card>
@@ -332,7 +378,7 @@ function InstallCard() {
     try {
       await ev.prompt();
       const choice = await ev.userChoice;
-      if (choice.outcome === "accepted") toast("Wolf Notes installed", "success");
+      if (choice.outcome === "accepted") toast(tr("Wolf Notes installed", "Wolf Notes nainstalováno"), "success");
     } catch {
       /* prompt can only be used once */
     }
@@ -341,29 +387,36 @@ function InstallCard() {
   };
 
   return (
-    <Card icon={<Smartphone size={18} />} title="Install on phone">
+    <Card icon={<Smartphone size={18} />} title={tr("Install on phone", "Instalace do telefonu")}>
       {standalone ? (
-        <p className="text-sm text-muted">Wolf Notes is installed – you are using the app.</p>
+        <p className="text-sm text-muted">{tr("Wolf Notes is installed – you are using the app.", "Wolf Notes je nainstalováno – právě používáte aplikaci.")}</p>
       ) : (
         <>
-          <p className="text-sm text-muted">Install Wolf Notes as an app for a full-screen experience and a home-screen icon.</p>
+          <p className="text-sm text-muted">
+            {tr(
+              "Install Wolf Notes as an app for a full-screen experience and a home-screen icon.",
+              "Nainstalujte si Wolf Notes jako aplikaci – poběží na celou obrazovku a bude mít ikonu na ploše.",
+            )}
+          </p>
           {prompt && (
             <button className="btn-primary mt-3" onClick={install}>
-              <Download size={16} /> Install app
+              <Download size={16} /> {tr("Install app", "Nainstalovat aplikaci")}
             </button>
           )}
           <ul className="mt-3 flex flex-col gap-2 text-sm">
             <li className="rounded-lg bg-surface-2 px-3 py-2">
               <span className="font-medium text-fg">iPhone / iPad (Safari):</span>{" "}
-              <span className="text-muted">tap Share → “Add to Home Screen”.</span>
+              <span className="text-muted">{tr("tap Share → “Add to Home Screen”.", "klepněte na Sdílet → „Přidat na plochu“.")}</span>
             </li>
             <li className="rounded-lg bg-surface-2 px-3 py-2">
               <span className="font-medium text-fg">Android (Chrome):</span>{" "}
-              <span className="text-muted">tap the ⋮ menu → “Install app” (or “Add to Home screen”).</span>
+              <span className="text-muted">
+                {tr("tap the ⋮ menu → “Install app” (or “Add to Home screen”).", "klepněte na menu ⋮ → „Nainstalovat aplikaci“ (nebo „Přidat na plochu“).")}
+              </span>
             </li>
             <li className="rounded-lg bg-surface-2 px-3 py-2">
-              <span className="font-medium text-fg">Desktop (Chrome / Edge):</span>{" "}
-              <span className="text-muted">click the install icon in the address bar.</span>
+              <span className="font-medium text-fg">{tr("Desktop (Chrome / Edge):", "Počítač (Chrome / Edge):")}</span>{" "}
+              <span className="text-muted">{tr("click the install icon in the address bar.", "klikněte na ikonu instalace v adresním řádku.")}</span>
             </li>
           </ul>
         </>
@@ -381,13 +434,13 @@ function StorageCard() {
   const pages = useLivePages();
   const tags = useMemo(() => tagCounts(pages).length, [pages]);
   const stats = [
-    { label: "Notebooks", value: notebooks },
-    { label: "Sections", value: sections },
-    { label: "Pages", value: pages.length },
-    { label: "Tags", value: tags },
+    { label: tr("Notebooks", "Sešity"), value: notebooks },
+    { label: tr("Sections", "Oddíly"), value: sections },
+    { label: tr("Pages", "Stránky"), value: pages.length },
+    { label: tr("Tags", "Štítky"), value: tags },
   ];
   return (
-    <Card icon={<Database size={18} />} title="Storage">
+    <Card icon={<Database size={18} />} title={tr("Storage", "Úložiště")}>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="rounded-lg bg-surface-2 px-3 py-2.5">
@@ -396,7 +449,9 @@ function StorageCard() {
           </div>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted">Items in the trash and page history are not counted.</p>
+      <p className="mt-2 text-xs text-muted">
+        {tr("Items in the trash and page history are not counted.", "Položky v koši a historie stránek se nezapočítávají.")}
+      </p>
     </Card>
   );
 }

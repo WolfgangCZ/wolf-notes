@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { promptText } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
 import { isValidFormula, rollAndAnnounce } from "@/lib/dice";
+import { tr } from "@/lib/i18n";
 import { useEditorUI } from "../bridge";
 import { useTap } from "../useTap";
 
@@ -23,10 +24,13 @@ declare module "@tiptap/core" {
 export async function askDiceFormula(initial = "1d20"): Promise<string | null> {
   let value = initial;
   for (;;) {
-    const v = await promptText("Dice formula", value, { placeholder: "e.g. 2d6+3, 1d20 adv, 4d6kh3", okLabel: "Save" });
+    const v = await promptText(tr("Dice formula", "Vzorec hodu"), value, {
+      placeholder: tr("e.g. 2d6+3, 1d20 adv, 4d6kh3", "např. 2d6+3, 1d20 adv, 4d6kh3"),
+      okLabel: tr("Save", "Uložit"),
+    });
     if (v === null) return null;
     if (v && isValidFormula(v)) return v;
-    toast(`“${v}” is not a valid dice formula`, "error");
+    toast(tr(`“${v}” is not a valid dice formula`, `„${v}“ není platný vzorec hodu`), "error");
     value = v;
   }
 }
@@ -126,7 +130,7 @@ function DiceView({ node, selected, editor, updateAttributes }: NodeViewProps) {
         contentEditable={false}
         suppressContentEditableWarning
         className={clsx("dice-chip", selected && "is-selected")}
-        title={`Roll ${formula}`}
+        title={`${tr("Roll", "Hodit")} ${formula}`}
         onPointerDown={tap.onPointerDown}
         onClick={tap.onClick}
         onDoubleClick={(e) => {
@@ -152,8 +156,8 @@ function DiceView({ node, selected, editor, updateAttributes }: NodeViewProps) {
           type="button"
           contentEditable={false}
           className="dice-edit"
-          title="Edit formula"
-          aria-label="Edit formula"
+          title={tr("Edit formula", "Upravit vzorec")}
+          aria-label={tr("Edit formula", "Upravit vzorec")}
           onMouseDown={(e) => e.preventDefault()}
           onClick={(e) => {
             e.preventDefault();

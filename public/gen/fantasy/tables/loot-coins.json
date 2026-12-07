@@ -1,0 +1,89 @@
+{
+  "$doc": "Coins per band: count × d sides × mult, unit (cp/sp/gp/pp).",
+  "items": [
+    {
+      "band": "cr0-4",
+      "count": 5,
+      "sides": 6,
+      "mult": 1,
+      "unit": "cp"
+    },
+    {
+      "band": "cr0-4",
+      "count": 4,
+      "sides": 6,
+      "mult": 1,
+      "unit": "sp"
+    },
+    {
+      "band": "cr0-4",
+      "count": 3,
+      "sides": 6,
+      "mult": 1,
+      "unit": "gp"
+    },
+    {
+      "band": "cr5-10",
+      "count": 4,
+      "sides": 6,
+      "mult": 100,
+      "unit": "cp"
+    },
+    {
+      "band": "cr5-10",
+      "count": 6,
+      "sides": 6,
+      "mult": 10,
+      "unit": "sp"
+    },
+    {
+      "band": "cr5-10",
+      "count": 3,
+      "sides": 6,
+      "mult": 10,
+      "unit": "gp"
+    },
+    {
+      "band": "cr11-16",
+      "count": 4,
+      "sides": 6,
+      "mult": 100,
+      "unit": "sp"
+    },
+    {
+      "band": "cr11-16",
+      "count": 2,
+      "sides": 6,
+      "mult": 100,
+      "unit": "gp"
+    },
+    {
+      "band": "cr11-16",
+      "count": 1,
+      "sides": 6,
+      "mult": 10,
+      "unit": "pp"
+    },
+    {
+      "band": "cr17+",
+      "count": 8,
+      "sides": 6,
+      "mult": 100,
+      "unit": "gp"
+    },
+    {
+      "band": "cr17+",
+      "count": 2,
+      "sides": 6,
+      "mult": 100,
+      "unit": "pp"
+    },
+    {
+      "band": "cr17+",
+      "count": 6,
+      "sides": 6,
+      "mult": 1000,
+      "unit": "gp"
+    }
+  ]
+}

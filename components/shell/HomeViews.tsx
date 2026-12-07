@@ -11,6 +11,7 @@ import { pageTitle, pagePath, useTree } from "@/lib/store";
 import { colorFor, relTime } from "./colors";
 import PageList from "./PageList";
 import { useLivePages } from "@/components/views/view-utils";
+import { plural, tr } from "@/lib/i18n";
 
 export function HomeView() {
   const router = useRouter();
@@ -21,11 +22,11 @@ export function HomeView() {
   const pinned = useMemo(() => pages.filter((p) => p.pinned).slice(0, 12), [pages]);
 
   async function newNotebook() {
-    const title = await promptText("New notebook", "", { placeholder: "e.g. Curse of Strahd", okLabel: "Create" });
+    const title = await promptText(tr("New notebook", "Nový sešit"), "", { placeholder: tr("e.g. Curse of Strahd", "např. Prokletí Strahdovo"), okLabel: tr("Create", "Vytvořit") });
     if (!title) return;
     try {
       const nb = await useTree.getState().createNotebook(title);
-      const sec = await useTree.getState().createSection(nb.id, "General");
+      const sec = await useTree.getState().createSection(nb.id, tr("General", "Obecné"));
       router.push(href.section(sec.id));
     } catch (e) {
       toast((e as Error).message, "error");
@@ -34,7 +35,7 @@ export function HomeView() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 md:px-8 md:py-10">
-      <h1 className="mb-6 text-2xl font-bold">Welcome back</h1>
+      <h1 className="mb-6 text-2xl font-bold">{tr("Welcome back", "Vítejte zpět")}</h1>
 
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {notebooks.map((nb) => {
@@ -46,14 +47,14 @@ export function HomeView() {
               <div className="p-3">
                 <div className="truncate font-semibold">{nb.title}</div>
                 <div className="text-xs text-muted">
-                  {secs.length} section{secs.length === 1 ? "" : "s"} · {count} page{count === 1 ? "" : "s"}
+                  {plural(secs.length, ["section", "sections"], ["oddíl", "oddíly", "oddílů"])} · {plural(count, ["page", "pages"], ["stránka", "stránky", "stránek"])}
                 </div>
               </div>
             </Link>
           );
         })}
         <button onClick={newNotebook} className="card flex min-h-[76px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:border-accent hover:text-accent">
-          <BookPlus size={18} /> New notebook
+          <BookPlus size={18} /> {tr("New notebook", "Nový sešit")}
         </button>
       </div>
 
@@ -63,8 +64,8 @@ export function HomeView() {
             <Swords size={20} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">Combat tracker</span>
-            <span className="block text-sm text-muted">Initiative, rounds, HP and conditions</span>
+            <span className="block font-semibold">{tr("Combat tracker", "Boj (iniciativa)")}</span>
+            <span className="block text-sm text-muted">{tr("Initiative, rounds, HP and conditions", "Iniciativa, kola, životy a stavy")}</span>
           </span>
         </Link>
         <Link href={href.generators()} className="card flex items-center gap-3 p-4 hover:border-accent">
@@ -72,14 +73,14 @@ export function HomeView() {
             <Sparkles size={20} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">Postavy a generátory</span>
-            <span className="block text-sm text-muted">NPC, krčmy, kořist, střetnutí – Čechy 14. stol.</span>
+            <span className="block font-semibold">{tr("NPCs & generators", "Postavy a generátory")}</span>
+            <span className="block text-sm text-muted">{tr("NPCs, taverns, loot, encounters – 14th-century Bohemia", "NPC, krčmy, kořist, střetnutí – Čechy 14. stol.")}</span>
           </span>
         </Link>
       </div>
 
-      {pinned.length > 0 && <PageGrid title="Pinned" icon={<Pin size={14} />} pages={pinned} />}
-      {recent.length > 0 && <PageGrid title="Recently edited" icon={<Clock size={14} />} pages={recent} />}
+      {pinned.length > 0 && <PageGrid title={tr("Pinned", "Připnuté")} icon={<Pin size={14} />} pages={pinned} />}
+      {recent.length > 0 && <PageGrid title={tr("Recently edited", "Nedávno upravené")} icon={<Clock size={14} />} pages={recent} />}
     </div>
   );
 }
@@ -114,7 +115,7 @@ export function NotebookView({ id }: { id: string }) {
   if (!nb) return <NotFound what="notebook" />;
 
   async function newSection() {
-    const title = await promptText(`New section in ${nb!.title}`, "", { placeholder: "e.g. NPCs", okLabel: "Create" });
+    const title = await promptText(tr(`New section in ${nb!.title}`, `Nový oddíl v sešitu ${nb!.title}`), "", { placeholder: tr("e.g. NPCs", "např. Postavy"), okLabel: tr("Create", "Vytvořit") });
     if (!title) return;
     try {
       const sec = await useTree.getState().createSection(id, title);
@@ -131,10 +132,10 @@ export function NotebookView({ id }: { id: string }) {
         {/* Phones/tablets show the notebook title in the top bar already. */}
         <h1 className="hidden flex-1 truncate text-2xl font-bold lg:block">{nb.title}</h1>
         <span className="flex-1 text-sm text-muted lg:hidden">
-          {sections.length} section{sections.length === 1 ? "" : "s"}
+          {plural(sections.length, ["section", "sections"], ["oddíl", "oddíly", "oddílů"])}
         </span>
         <button className="btn-primary" onClick={newSection}>
-          <FolderPlus size={16} /> Section
+          <FolderPlus size={16} /> {tr("Section", "Oddíl")}
         </button>
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -147,13 +148,13 @@ export function NotebookView({ id }: { id: string }) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{s.title}</span>
                 <span className="block text-xs text-muted">
-                  {ps.length} page{ps.length === 1 ? "" : "s"}{last ? ` · ${relTime(last)}` : ""}
+                  {plural(ps.length, ["page", "pages"], ["stránka", "stránky", "stránek"])}{last ? ` · ${relTime(last)}` : ""}
                 </span>
               </span>
             </Link>
           );
         })}
-        {sections.length === 0 && <p className="text-sm text-muted">No sections yet.</p>}
+        {sections.length === 0 && <p className="text-sm text-muted">{tr("No sections yet.", "Zatím žádné oddíly.")}</p>}
       </div>
     </div>
   );
@@ -179,21 +180,23 @@ export function SectionView({ id }: { id: string }) {
         <PageList sectionId={id} activePageId={null} />
       </div>
       <div className="hidden h-full flex-col items-center justify-center gap-3 p-8 text-center text-muted md:flex">
-        <p>This section is empty.</p>
+        <p>{tr("This section is empty.", "Tento oddíl je prázdný.")}</p>
         <p className="text-sm">
-          Use <Plus size={14} className="inline" /> in the page list to create a page.
+          {tr("Use", "Novou stránku vytvoříte pomocí")} <Plus size={14} className="inline" />{" "}
+          {tr("in the page list to create a page.", "v seznamu stránek.")}
         </p>
       </div>
     </>
   );
 }
 
-export function NotFound({ what }: { what: string }) {
+export function NotFound({ what }: { what: "notebook" | "section" }) {
+  const cs = what === "notebook" ? "Tento sešit (už) neexistuje." : "Tento oddíl (už) neexistuje.";
   return (
     <div className="mx-auto max-w-md px-4 py-16 text-center">
-      <p className="font-medium">This {what} doesn&apos;t exist (anymore).</p>
+      <p className="font-medium">{tr(`This ${what} doesn't exist (anymore).`, cs)}</p>
       <Link href={href.home()} className="btn-outline mt-4">
-        Go home
+        {tr("Go home", "Domů")}
       </Link>
     </div>
   );

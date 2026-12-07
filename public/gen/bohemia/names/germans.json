@@ -1,0 +1,72 @@
+{
+  "$doc": "Němečtí měšťané: m, f = křestní jména, surname = příjmení (ženský tvar se tvoří přidáním -in).",
+  "items": [
+    {
+      "key": "m",
+      "values": [
+        "Nikl",
+        "Hensl",
+        "Kunc",
+        "Konrád",
+        "Hainrich",
+        "Ulrich",
+        "Walther",
+        "Ott",
+        "Lorenc",
+        "Fridrich",
+        "Merklin",
+        "Petrlin",
+        "Jekl",
+        "Hanuš",
+        "Lutolt",
+        "Wernher",
+        "Rudlin",
+        "Lienhart",
+        "Seidl",
+        "Frenzl"
+      ]
+    },
+    {
+      "key": "f",
+      "values": [
+        "Elsel",
+        "Gerdrut",
+        "Kathrein",
+        "Margret",
+        "Agnes",
+        "Adelheid",
+        "Kunigunda",
+        "Diemut",
+        "Gutta",
+        "Irmel",
+        "Mechtild",
+        "Hedwig"
+      ]
+    },
+    {
+      "key": "surname",
+      "values": [
+        "Ebner",
+        "Frenczl",
+        "Kamerer",
+        "Weidner",
+        "Pfaff",
+        "Rothe",
+        "Schreiber",
+        "Zeidler",
+        "Pilgram",
+        "Mulner",
+        "Smid",
+        "Kraus",
+        "Hofer",
+        "Stolcz",
+        "Glaser",
+        "Wolfel",
+        "Peczold",
+        "Hübner",
+        "Ledrer",
+        "Mautner"
+      ]
+    }
+  ]
+}

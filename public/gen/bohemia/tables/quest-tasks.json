@@ -1,0 +1,73 @@
+{
+  "$doc": "Úkoly: title = krátký název zakázky, text = popis.",
+  "items": [
+    {
+      "title": "Doprovod",
+      "text": "Doprovodit vůz se stříbrem z Kutné Hory do Prahy."
+    },
+    {
+      "title": "Vymáhání dluhu",
+      "text": "Vymoci dluh od zemana, který se zavřel na své tvrzi."
+    },
+    {
+      "title": "Ztracený syn",
+      "text": "Najít syna, který odešel na studia do Prahy a přestal psát."
+    },
+    {
+      "title": "Lapkové",
+      "text": "Vypátrat skrýš lapků, kteří přepadají kupce na zemské stezce."
+    },
+    {
+      "title": "Relikvie",
+      "text": "Získat zpět ukradenou relikvii dřív, než ji zloději prodají do Říše."
+    },
+    {
+      "title": "Svědek",
+      "text": "Přivést svědka k zemskému soudu — živého a ochotného mluvit."
+    },
+    {
+      "title": "Falešné groše",
+      "text": "Zjistit, kdo razí falešné groše a kudy je dostává do oběhu."
+    },
+    {
+      "title": "Pověst",
+      "text": "Vyšetřit „polednici“, která straší sedláky při žních."
+    },
+    {
+      "title": "Zasypaná štola",
+      "text": "Dostat se do zavalené štoly a vynést, co tam zůstalo."
+    },
+    {
+      "title": "Dopis",
+      "text": "Doručit zapečetěný dopis na hrad za hranicemi a nečíst ho."
+    },
+    {
+      "title": "Hranice",
+      "text": "Vyměřit spornou hranici mezi panským a klášterním lesem — a přežít to."
+    },
+    {
+      "title": "Únos nevěsty",
+      "text": "Vrátit nevěstu, kterou unesl soused ještě před svatbou."
+    },
+    {
+      "title": "Nemoc",
+      "text": "Přivést ranhojiče do vsi, kde lidé umírají na horečku."
+    },
+    {
+      "title": "Zrada na hradě",
+      "text": "Odhalit, kdo z čeledi vynáší z hradu zprávy nepříteli."
+    },
+    {
+      "title": "Vodník",
+      "text": "Zjistit, proč se v tůni pod mlýnem topí lidé."
+    },
+    {
+      "title": "Most",
+      "text": "Ochránit stavbu mostu před sabotéry z konkurenční huti."
+    },
+    {
+      "title": "Kacíř",
+      "text": "Najít potulného kazatele, kterého hledá inkvizitor — a rozhodnout, komu ho vydat."
+    }
+  ]
+}

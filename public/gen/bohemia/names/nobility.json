@@ -1,0 +1,73 @@
+{
+  "$doc": "Šlechtické přídomky: nounGenM/nounGenF = podstatná jména ve 2. pádě (Hrádku / Hory), simplePredicate = hotové přídomky („ze Lhoty“), elder = starší/mladší.",
+  "items": [
+    {
+      "key": "nounGenM",
+      "values": [
+        "Hrádku",
+        "Kamene",
+        "Vrchu",
+        "Potoka",
+        "Brodu",
+        "Hradu",
+        "Chlumu",
+        "Dvora",
+        "Týna",
+        "Újezda"
+      ]
+    },
+    {
+      "key": "nounGenF",
+      "values": [
+        "Hory",
+        "Skály",
+        "Lhoty",
+        "Lípy",
+        "Vody",
+        "Hůrky",
+        "Doubravy",
+        "Věže",
+        "Stráně",
+        "Studánky"
+      ]
+    },
+    {
+      "key": "simplePredicate",
+      "values": [
+        "ze Lhoty",
+        "z Doubravice",
+        "z Chlumce",
+        "z Bukovan",
+        "z Lešan",
+        "z Radkovic",
+        "z Mezilesí",
+        "z Ostrova",
+        "z Kamenice",
+        "z Vrchoviště",
+        "ze Smilkova",
+        "z Hrádku",
+        "z Bořetic",
+        "z Hostivic",
+        "z Mstiboře",
+        "ze Zbyslavi",
+        "z Lukova",
+        "z Jesenice",
+        "z Kralovic",
+        "z Mokré",
+        "z Vlčkova",
+        "z Hořan",
+        "z Chotěbuzi",
+        "ze Stránky",
+        "z Pecinova",
+        "z Ratiboře"
+      ]
+    },
+    {
+      "key": "elder",
+      "values": [
+        "starší",
+        "mladší"
+      ]
+    }
+  ]
+}

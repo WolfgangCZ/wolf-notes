@@ -1,0 +1,49 @@
+{
+  "$doc": "Pití v krčmě. price = cena v haléřích.",
+  "items": [
+    {
+      "text": "žejdlík pšeničného piva",
+      "price": 1
+    },
+    {
+      "text": "žejdlík tmavého ječného piva",
+      "price": 2
+    },
+    {
+      "text": "korbel piva z města (dražší, ale čisté)",
+      "price": 3
+    },
+    {
+      "text": "mělnické víno, číše",
+      "price": 6
+    },
+    {
+      "text": "rakouské víno, džbánek",
+      "price": 18
+    },
+    {
+      "text": "medovina s hřebíčkem",
+      "price": 8
+    },
+    {
+      "text": "kořalka z bylin (prý na žaludek)",
+      "price": 4
+    },
+    {
+      "text": "kozí mléko",
+      "price": 1
+    },
+    {
+      "text": "kyselé víno z vlastní vinice",
+      "price": 3
+    },
+    {
+      "text": "svařené pivo s vejcem a medem",
+      "price": 3
+    },
+    {
+      "text": "vlašské víno s kořením",
+      "price": 24
+    }
+  ]
+}

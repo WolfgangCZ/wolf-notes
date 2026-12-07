@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { FilePlus, FileText } from "lucide-react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTree } from "@/lib/store";
+import { tr } from "@/lib/i18n";
 import { type EditorBridge, type SuggestKind, type SuggestState, useStore } from "./bridge";
 import type { PagePickItem, SlashItem } from "./commands";
 import { Floating } from "./Floating";
@@ -95,7 +96,7 @@ export function SuggestMenus({ bridge }: { bridge: EditorBridge }) {
       <SuggestList<SlashItem>
         bridge={bridge}
         kind="slash"
-        label="Commands"
+        label={tr("Commands", "Příkazy")}
         hideWhenEmpty
         renderItem={(it) => (
           <>
@@ -112,8 +113,12 @@ export function SuggestMenus({ bridge }: { bridge: EditorBridge }) {
       <SuggestList<PagePickItem>
         bridge={bridge}
         kind="pages"
-        label="Link to page"
-        empty={loaded ? "No pages found — type a title to create one" : "Loading pages…"}
+        label={tr("Link to page", "Odkaz na stránku")}
+        empty={
+          loaded
+            ? tr("No pages found — type a title to create one", "Žádná stránka nenalezena — napište název a vytvořte novou")
+            : tr("Loading pages…", "Načítám stránky…")
+        }
         renderItem={(it) =>
           it.kind === "page" ? (
             <>
@@ -131,8 +136,10 @@ export function SuggestMenus({ bridge }: { bridge: EditorBridge }) {
                 <FilePlus size={16} />
               </span>
               <span className="wolf-suggest-text">
-                <span className="wolf-suggest-title">Create page “{it.title}”</span>
-                <span className="wolf-suggest-sub">in this section</span>
+                <span className="wolf-suggest-title">
+                  {tr(`Create page “${it.title}”`, `Vytvořit stránku „${it.title}“`)}
+                </span>
+                <span className="wolf-suggest-sub">{tr("in this section", "v tomto oddílu")}</span>
               </span>
             </>
           )

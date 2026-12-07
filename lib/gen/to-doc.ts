@@ -1,10 +1,11 @@
 /**
  * Convert generated NPCs / table results to TipTap documents (same node conventions as lib/templates.ts)
  * and to plain text for the clipboard. Dice formulas found in text become `diceRoll` nodes.
+ * Labels / headings use the app language; the generated content stays in the setting's language.
  */
 import { isValidFormula } from "@/lib/dice";
 import type { JSONContent } from "@/lib/types";
-import { ageLabel, DOC_LABELS, LEAN_LABELS, yearsLabel } from "./i18n";
+import { ageLabel, DOC_LABELS, LEAN_LABELS, uiLang, yearsLabel } from "./i18n";
 import { getPack } from "./npc";
 import { signed } from "./random";
 import { ABILITY_LABELS, abilityMod, roleLabel } from "./statblocks";
@@ -61,6 +62,7 @@ const namedPara = (s: string): JSONContent => {
 
 // ------------------------------------------------------------------ NPC
 
+/** Attack lines are sentences built around content (damage types, ranges), so they use the content language. */
 function actionInline(a: NpcAction, lang: "cs" | "en"): Inline[] {
   const L = DOC_LABELS[lang];
   const out: Inline[] = [bi(`${a.name}. `)];
@@ -81,12 +83,12 @@ function actionInline(a: NpcAction, lang: "cs" | "en"): Inline[] {
 }
 
 export function npcSubtitle(npc: Npc): string {
-  const lang = settingLang(npc.setting);
+  const lang = uiLang();
   return `${npc.occupation} · ${npc.originLabel} · ${ageLabel(lang, npc.age.category, npc.gender)} (${yearsLabel(lang, npc.age.years)})`;
 }
 
 export function npcToDoc(npc: Npc): JSONContent {
-  const lang = settingLang(npc.setting);
+  const lang = uiLang();
   const L = DOC_LABELS[lang];
   const s = npc.stats;
   const origin = getPack(npc.setting).origins.find((o) => o.id === npc.origin);
@@ -142,7 +144,7 @@ export function npcToDoc(npc: Npc): JSONContent {
   if (s.spellcasting) content.push(namedPara(s.spellcasting));
   content.push(h(3, L.actions));
   if (s.multiattack) content.push(p(bi(`${L.multiattack}. `), s.multiattack));
-  content.push(...s.actions.map((a) => p(...actionInline(a, lang))));
+  content.push(...s.actions.map((a) => p(...actionInline(a, settingLang(npc.setting)))));
   if (s.reactions?.length) content.push(h(3, L.reactions), ...s.reactions.map(namedPara));
   content.push(h(2, L.notes), p(npc.notes ?? ""), h(2, L.interactions), p(i(L.sessionPlaceholder)));
   return doc(...content);
@@ -157,7 +159,7 @@ function actionText(a: NpcAction, lang: "cs" | "en"): string {
 }
 
 export function npcToText(npc: Npc): string {
-  const lang = settingLang(npc.setting);
+  const lang = uiLang();
   const L = DOC_LABELS[lang];
   const s = npc.stats;
   const abl = ABILITY_LABELS[lang];
@@ -185,7 +187,7 @@ export function npcToText(npc: Npc): string {
   for (const f of s.features) lines.push(f);
   if (s.spellcasting) lines.push(s.spellcasting);
   if (s.multiattack) lines.push(`${L.multiattack}: ${s.multiattack}`);
-  for (const a of s.actions) lines.push(actionText(a, lang));
+  for (const a of s.actions) lines.push(actionText(a, settingLang(npc.setting)));
   for (const r of s.reactions ?? []) lines.push(r);
   if (npc.notes) lines.push("", npc.notes);
   return lines.join("\n");

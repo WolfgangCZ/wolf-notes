@@ -1,0 +1,25 @@
+{
+  "$doc": "Room kinds (menu).",
+  "items": [
+    {
+      "id": "dungeon",
+      "label": "Dungeon"
+    },
+    {
+      "id": "crypt",
+      "label": "Crypt"
+    },
+    {
+      "id": "cave",
+      "label": "Cave"
+    },
+    {
+      "id": "tower",
+      "label": "Wizard's tower"
+    },
+    {
+      "id": "sewer",
+      "label": "Sewer"
+    }
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "$doc": "Occupations. cat = category id, roles = stat-block roles (first = most likely), optional gender (m/f), origins = only for these ancestries.",
+  "items": [
+    {
+      "name": "blacksmith",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "dockworker",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "butcher",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "brewer",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "stonemason",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "baker",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "cobbler",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "tailor",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "candlemaker",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "tavern keeper",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "street vendor",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "glassblower",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "scribe",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "moneylender",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "cartographer",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "lamplighter",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "rat catcher",
+      "cat": "urban",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "guild merchant",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "noble"
+      ]
+    },
+    {
+      "name": "banker",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "noble"
+      ]
+    },
+    {
+      "name": "theatre impresario",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "noble"
+      ]
+    },
+    {
+      "name": "town crier",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "gossip-sheet printer",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "innkeeper",
+      "cat": "urban",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "farmer",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "shepherd",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "miller",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "beekeeper",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "weaver",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "goatherd",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "orchard keeper",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "village midwife",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "cheesemaker",
+      "cat": "rural",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "woodcutter",
+      "cat": "rural",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "ox-cart driver",
+      "cat": "rural",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "village reeve",
+      "cat": "rural",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "gamekeeper",
+      "cat": "rural",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "ferryman",
+      "cat": "rural",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "trapper",
+      "cat": "wilderness",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "hunter",
+      "cat": "wilderness",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "trail guide",
+      "cat": "wilderness",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "ranger of the old road",
+      "cat": "wilderness",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "falconer",
+      "cat": "wilderness",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "herbalist",
+      "cat": "wilderness",
+      "roles": [
+        "scout",
+        "commoner"
+      ]
+    },
+    {
+      "name": "prospector",
+      "cat": "wilderness",
+      "roles": [
+        "scout",
+        "commoner"
+      ]
+    },
+    {
+      "name": "hermit",
+      "cat": "wilderness",
+      "roles": [
+        "scout",
+        "commoner"
+      ]
+    },
+    {
+      "name": "beast tamer",
+      "cat": "wilderness",
+      "roles": [
+        "berserker",
+        "scout"
+      ]
+    },
+    {
+      "name": "tribal outrider",
+      "cat": "wilderness",
+      "roles": [
+        "berserker",
+        "scout"
+      ]
+    },
+    {
+      "name": "charcoal burner",
+      "cat": "wilderness",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "fur trader",
+      "cat": "wilderness",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "minor lord",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "courtier",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "heir to a fading house",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "ambassador",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "dowager",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "royal tax assessor",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "patron of the arts",
+      "cat": "noble",
+      "roles": [
+        "noble"
+      ]
+    },
+    {
+      "name": "knight errant",
+      "cat": "noble",
+      "roles": [
+        "knight",
+        "noble"
+      ]
+    },
+    {
+      "name": "castellan",
+      "cat": "noble",
+      "roles": [
+        "knight",
+        "noble"
+      ]
+    },
+    {
+      "name": "royal herald",
+      "cat": "noble",
+      "roles": [
+        "spy",
+        "noble"
+      ]
+    },
+    {
+      "name": "chamberlain",
+      "cat": "noble",
+      "roles": [
+        "spy",
+        "noble"
+      ]
+    },
+    {
+      "name": "court jester",
+      "cat": "noble",
+      "roles": [
+        "spy",
+        "noble"
+      ]
+    },
+    {
+      "name": "temple acolyte",
+      "cat": "religious",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "shrine keeper",
+      "cat": "religious",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "pilgrim",
+      "cat": "religious",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "gravedigger of the temple",
+      "cat": "religious",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "almoner",
+      "cat": "religious",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "village priest",
+      "cat": "religious",
+      "roles": [
+        "priest",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "head of an abbey",
+      "cat": "religious",
+      "roles": [
+        "priest",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "wandering preacher",
+      "cat": "religious",
+      "roles": [
+        "priest",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "temple healer",
+      "cat": "religious",
+      "roles": [
+        "priest",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "oracle",
+      "cat": "religious",
+      "roles": [
+        "priest",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "templar",
+      "cat": "religious",
+      "roles": [
+        "knight",
+        "priest"
+      ]
+    },
+    {
+      "name": "doomsayer",
+      "cat": "religious",
+      "roles": [
+        "cultist",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "relic seller",
+      "cat": "religious",
+      "roles": [
+        "cultist",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "highwayman",
+      "cat": "criminal",
+      "roles": [
+        "bandit",
+        "thug"
+      ]
+    },
+    {
+      "name": "smuggler",
+      "cat": "criminal",
+      "roles": [
+        "bandit",
+        "thug"
+      ]
+    },
+    {
+      "name": "pickpocket",
+      "cat": "criminal",
+      "roles": [
+        "bandit",
+        "thug"
+      ]
+    },
+    {
+      "name": "poacher",
+      "cat": "criminal",
+      "roles": [
+        "bandit",
+        "thug"
+      ]
+    },
+    {
+      "name": "debt collector",
+      "cat": "criminal",
+      "roles": [
+        "thug"
+      ]
+    },
+    {
+      "name": "pit-fight bookie",
+      "cat": "criminal",
+      "roles": [
+        "thug"
+      ]
+    },
+    {
+      "name": "enforcer",
+      "cat": "criminal",
+      "roles": [
+        "thug"
+      ]
+    },
+    {
+      "name": "fence",
+      "cat": "criminal",
+      "roles": [
+        "spy"
+      ]
+    },
+    {
+      "name": "forger",
+      "cat": "criminal",
+      "roles": [
+        "spy"
+      ]
+    },
+    {
+      "name": "con artist",
+      "cat": "criminal",
+      "roles": [
+        "spy"
+      ]
+    },
+    {
+      "name": "informant",
+      "cat": "criminal",
+      "roles": [
+        "spy"
+      ]
+    },
+    {
+      "name": "burglar",
+      "cat": "criminal",
+      "roles": [
+        "spy"
+      ]
+    },
+    {
+      "name": "assassin for hire",
+      "cat": "criminal",
+      "roles": [
+        "assassin",
+        "spy"
+      ]
+    },
+    {
+      "name": "poisoner",
+      "cat": "criminal",
+      "roles": [
+        "assassin",
+        "spy"
+      ]
+    },
+    {
+      "name": "bandit chief",
+      "cat": "criminal",
+      "roles": [
+        "bandit-captain",
+        "bandit"
+      ]
+    },
+    {
+      "name": "pirate captain",
+      "cat": "criminal",
+      "roles": [
+        "bandit-captain",
+        "bandit"
+      ]
+    },
+    {
+      "name": "cult recruiter",
+      "cat": "criminal",
+      "roles": [
+        "cultist"
+      ]
+    },
+    {
+      "name": "wizard",
+      "cat": "arcane",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "alchemist",
+      "cat": "arcane",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "astrologer",
+      "cat": "arcane",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "enchanter-for-hire",
+      "cat": "arcane",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "sage",
+      "cat": "arcane",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "academy lecturer",
+      "cat": "arcane",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "hedge witch",
+      "cat": "arcane",
+      "roles": [
+        "commoner",
+        "mage"
+      ]
+    },
+    {
+      "name": "fortune teller",
+      "cat": "arcane",
+      "roles": [
+        "commoner",
+        "mage"
+      ]
+    },
+    {
+      "name": "apprentice mage",
+      "cat": "arcane",
+      "roles": [
+        "commoner",
+        "mage"
+      ]
+    },
+    {
+      "name": "spell-scroll copyist",
+      "cat": "arcane",
+      "roles": [
+        "commoner",
+        "mage"
+      ]
+    },
+    {
+      "name": "curio dealer",
+      "cat": "arcane",
+      "roles": [
+        "commoner",
+        "mage"
+      ]
+    },
+    {
+      "name": "archmage",
+      "cat": "arcane",
+      "roles": [
+        "archmage",
+        "mage"
+      ]
+    },
+    {
+      "name": "court wizard",
+      "cat": "arcane",
+      "roles": [
+        "archmage",
+        "mage"
+      ]
+    },
+    {
+      "name": "warlock",
+      "cat": "arcane",
+      "roles": [
+        "cultist",
+        "mage"
+      ]
+    },
+    {
+      "name": "city watch officer",
+      "cat": "martial",
+      "roles": [
+        "guard",
+        "veteran"
+      ]
+    },
+    {
+      "name": "gate guard",
+      "cat": "martial",
+      "roles": [
+        "guard",
+        "veteran"
+      ]
+    },
+    {
+      "name": "caravan guard",
+      "cat": "martial",
+      "roles": [
+        "guard",
+        "veteran"
+      ]
+    },
+    {
+      "name": "bodyguard",
+      "cat": "martial",
+      "roles": [
+        "guard",
+        "veteran"
+      ]
+    },
+    {
+      "name": "jailer",
+      "cat": "martial",
+      "roles": [
+        "guard",
+        "veteran"
+      ]
+    },
+    {
+      "name": "mercenary",
+      "cat": "martial",
+      "roles": [
+        "veteran"
+      ]
+    },
+    {
+      "name": "drill sergeant",
+      "cat": "martial",
+      "roles": [
+        "veteran"
+      ]
+    },
+    {
+      "name": "retired soldier",
+      "cat": "martial",
+      "roles": [
+        "veteran"
+      ]
+    },
+    {
+      "name": "weapon master",
+      "cat": "martial",
+      "roles": [
+        "veteran"
+      ]
+    },
+    {
+      "name": "arena champion",
+      "cat": "martial",
+      "roles": [
+        "gladiator",
+        "veteran"
+      ]
+    },
+    {
+      "name": "bare-knuckle boxer",
+      "cat": "martial",
+      "roles": [
+        "gladiator",
+        "veteran"
+      ]
+    },
+    {
+      "name": "captain of the guard",
+      "cat": "martial",
+      "roles": [
+        "knight",
+        "veteran"
+      ]
+    },
+    {
+      "name": "sellsword reaver",
+      "cat": "martial",
+      "roles": [
+        "berserker",
+        "veteran"
+      ]
+    },
+    {
+      "name": "border patrol rider",
+      "cat": "martial",
+      "roles": [
+        "scout",
+        "guard"
+      ]
+    },
+    {
+      "name": "bounty hunter",
+      "cat": "martial",
+      "roles": [
+        "scout",
+        "guard"
+      ]
+    }
+  ]
+}

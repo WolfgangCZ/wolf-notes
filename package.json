@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:gen": "node scripts/check-gen.mjs",
+    "prebuild": "node scripts/check-gen.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

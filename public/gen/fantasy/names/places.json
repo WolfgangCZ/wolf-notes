@@ -1,0 +1,268 @@
+{
+  "$doc": "Place names. Taverns: 'The {tavernAdj} {tavernNoun}', 'The {tavernNoun} & {tavernNoun}', 'The {tavernOrdinal} {tavernThing}', '{tavernHonorific} {tavernOwner}'s', 'The {tavernNoun}'s {tavernPlace}'. Shops use shopOwner. Towns: townA + townB (+ townPrefix). Ships: shipAdj, shipNoun, shipHonorific, shipNamesake, shipFate.",
+  "items": [
+    {
+      "key": "tavernAdj",
+      "values": [
+        "Golden",
+        "Rusty",
+        "Drunken",
+        "Laughing",
+        "Sleeping",
+        "Crooked",
+        "Silver",
+        "Prancing",
+        "Wandering",
+        "Howling",
+        "Gilded",
+        "Leaky",
+        "Blind",
+        "Merry",
+        "Salty",
+        "Lonely",
+        "Jolly",
+        "Wounded",
+        "Painted",
+        "Copper",
+        "Brazen",
+        "Hungry",
+        "Thirsty",
+        "Lucky",
+        "Bashful"
+      ]
+    },
+    {
+      "key": "tavernNoun",
+      "values": [
+        "Griffon",
+        "Tankard",
+        "Wyvern",
+        "Goose",
+        "Lantern",
+        "Badger",
+        "Barrel",
+        "Owl",
+        "Hound",
+        "Mermaid",
+        "Anchor",
+        "Stag",
+        "Kettle",
+        "Boar",
+        "Raven",
+        "Lute",
+        "Dragon",
+        "Cauldron",
+        "Pony",
+        "Crown",
+        "Wheel",
+        "Toad",
+        "Candle",
+        "Bard",
+        "Ogre"
+      ]
+    },
+    {
+      "key": "tavernOrdinal",
+      "values": [
+        "Last",
+        "First",
+        "Third",
+        "Seventh",
+        "Only"
+      ]
+    },
+    {
+      "key": "tavernThing",
+      "values": [
+        "Mug",
+        "Stop",
+        "Chance",
+        "Candle",
+        "Song",
+        "Toast"
+      ]
+    },
+    {
+      "key": "tavernHonorific",
+      "values": [
+        "Old",
+        "Mother",
+        "Uncle",
+        "Granny",
+        "Captain"
+      ]
+    },
+    {
+      "key": "tavernOwner",
+      "values": [
+        "Brannock",
+        "Mabel",
+        "Tusk",
+        "Hessa",
+        "Odo",
+        "Velma",
+        "Grub",
+        "Pell"
+      ]
+    },
+    {
+      "key": "tavernPlace",
+      "values": [
+        "Rest",
+        "Head",
+        "Tail",
+        "Den",
+        "Folly",
+        "Hearth",
+        "Promise"
+      ]
+    },
+    {
+      "key": "shopOwner",
+      "values": [
+        "Hollis",
+        "Brenna",
+        "Tamsin",
+        "Gorrim",
+        "Pell",
+        "Odessa",
+        "Fenwick",
+        "Zahra",
+        "Corvin",
+        "Maude",
+        "Ilyana",
+        "Barnaby"
+      ]
+    },
+    {
+      "key": "townA",
+      "values": [
+        "Ash",
+        "Bram",
+        "Cold",
+        "Dun",
+        "Elder",
+        "Fair",
+        "Glen",
+        "Hollow",
+        "Iron",
+        "Kings",
+        "Long",
+        "Mill",
+        "North",
+        "Oak",
+        "Raven",
+        "Salt",
+        "Thorn",
+        "Wester",
+        "Briar",
+        "Stone"
+      ]
+    },
+    {
+      "key": "townB",
+      "values": [
+        "ford",
+        "bury",
+        "wick",
+        "haven",
+        "mere",
+        "stead",
+        "ton",
+        "dale",
+        "brook",
+        "moor",
+        "gate",
+        "field",
+        "holm",
+        "crossing",
+        "well",
+        "fall",
+        "watch",
+        "barrow"
+      ]
+    },
+    {
+      "key": "townPrefix",
+      "values": [
+        "Upper",
+        "Lower",
+        "Old",
+        "New",
+        "Little",
+        "Great"
+      ]
+    },
+    {
+      "key": "shipAdj",
+      "values": [
+        "Restless",
+        "Crimson",
+        "Wayward",
+        "Silent",
+        "Laughing",
+        "Stubborn",
+        "Gilded",
+        "Midnight",
+        "Salty",
+        "Brave",
+        "Fickle",
+        "Weeping",
+        "Proud",
+        "Lucky",
+        "Iron"
+      ]
+    },
+    {
+      "key": "shipNoun",
+      "values": [
+        "Gull",
+        "Maiden",
+        "Serpent",
+        "Tide",
+        "Widow",
+        "Albatross",
+        "Star",
+        "Kraken",
+        "Promise",
+        "Rose",
+        "Dolphin",
+        "Whisper",
+        "Storm",
+        "Fortune",
+        "Lark"
+      ]
+    },
+    {
+      "key": "shipHonorific",
+      "values": [
+        "Lady",
+        "Queen",
+        "Old",
+        "Saint",
+        "Mother"
+      ]
+    },
+    {
+      "key": "shipNamesake",
+      "values": [
+        "Morwen",
+        "Abigail",
+        "Kettle",
+        "Ysolde",
+        "Marigold",
+        "Brine"
+      ]
+    },
+    {
+      "key": "shipFate",
+      "values": [
+        "Revenge",
+        "Luck",
+        "Lament",
+        "Dream",
+        "Bargain"
+      ]
+    }
+  ]
+}

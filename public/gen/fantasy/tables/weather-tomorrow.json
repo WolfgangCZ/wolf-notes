@@ -1,0 +1,9 @@
+{
+  "$doc": "Forecast for tomorrow.",
+  "items": [
+    "Same again",
+    "Improving",
+    "Getting worse",
+    "Changing completely — roll again"
+  ]
+}

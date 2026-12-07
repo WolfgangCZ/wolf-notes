@@ -1,0 +1,45 @@
+{
+  "$doc": "Signature drinks with a price text.",
+  "items": [
+    {
+      "text": "Dark ale brewed in the cellar",
+      "price": "4 cp per mug"
+    },
+    {
+      "text": "Golden mead with a hint of clove",
+      "price": "5 cp per mug"
+    },
+    {
+      "text": "Sour cider from the local orchard",
+      "price": "2 cp per mug"
+    },
+    {
+      "text": "Dwarven firewater (CON save DC 12 or poisoned for 1 hour)",
+      "price": "2 sp per shot"
+    },
+    {
+      "text": "Elven moonwine, pale and floral",
+      "price": "1 gp per glass"
+    },
+    {
+      "text": "Spiced mulled wine",
+      "price": "3 sp per jug"
+    },
+    {
+      "text": "Goat's milk punch with rum",
+      "price": "1 sp per cup"
+    },
+    {
+      "text": "Bitter herbal tea 'for the nerves'",
+      "price": "1 cp per cup"
+    },
+    {
+      "text": "Black stout thick enough to stand a spoon in",
+      "price": "6 cp per mug"
+    },
+    {
+      "text": "Imported brandy from the capital",
+      "price": "5 sp per glass"
+    }
+  ]
+}

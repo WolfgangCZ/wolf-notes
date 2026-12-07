@@ -1,0 +1,25 @@
+{
+  "$doc": "Druhy míst pro popis (výběr v menu).",
+  "items": [
+    {
+      "id": "hrad",
+      "label": "Hrad a tvrz"
+    },
+    {
+      "id": "klaster",
+      "label": "Klášter"
+    },
+    {
+      "id": "krcma",
+      "label": "Krčma"
+    },
+    {
+      "id": "sklep",
+      "label": "Sklep"
+    },
+    {
+      "id": "dul",
+      "label": "Důl"
+    }
+  ]
+}

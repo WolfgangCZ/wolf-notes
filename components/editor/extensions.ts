@@ -19,6 +19,7 @@ import { Typography } from "@tiptap/extension-typography";
 import { Underline } from "@tiptap/extension-underline";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { StarterKit } from "@tiptap/starter-kit";
+import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink } from "./commands";
 import { Callout } from "./nodes/Callout";
@@ -28,7 +29,9 @@ import { PageLink } from "./nodes/PageLink";
 import { PageSuggest, SlashCommand } from "./plugins/suggestions";
 import { Tags } from "./plugins/tags";
 
-export const PLACEHOLDER = "Type / for commands, [[ to link a page…";
+/** Default hint in an empty top-level paragraph (a function: the UI language can change at runtime). */
+export const placeholderText = () =>
+  tr("Type / for commands, [[ to link a page…", "Napište / pro příkazy, [[ pro odkaz na stránku…");
 
 /** Ctrl/Cmd-click opens links while editing; Mod-K edits the link. */
 const LinkHelpers = Extension.create({
@@ -122,7 +125,7 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
     Typography,
     Placeholder.configure({
       placeholder: ({ editor, node, pos }) => {
-        if (node.type.name === "heading") return `Heading ${node.attrs.level ?? ""}`.trim();
+        if (node.type.name === "heading") return `${tr("Heading", "Nadpis")} ${node.attrs.level ?? ""}`.trim();
         if (node.type.name !== "paragraph") return "";
         // only top-level paragraphs get the hint (not table cells, list items, callouts)
         try {
@@ -130,7 +133,7 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
         } catch {
           return "";
         }
-        return opts.placeholder ?? PLACEHOLDER;
+        return opts.placeholder ?? placeholderText();
       },
     }),
     PageLink,

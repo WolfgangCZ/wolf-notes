@@ -1,0 +1,690 @@
+{
+  "$doc": "Human names per culture: key = '<culture>.first.m|f|n', '<culture>.last', '<culture>.syl.start|mid|end.m|end.f|end.n'. A new culture = a new set of keys with a new prefix.",
+  "items": [
+    {
+      "key": "northern.first.m",
+      "values": [
+        "Halvard",
+        "Torvik",
+        "Ebbe",
+        "Gunnolf",
+        "Askel",
+        "Brandur",
+        "Sten",
+        "Ragnald",
+        "Orvar",
+        "Kettil",
+        "Hjalmo",
+        "Vidar",
+        "Ulfrik",
+        "Bjarnolf",
+        "Eirik",
+        "Haskel"
+      ]
+    },
+    {
+      "key": "northern.first.f",
+      "values": [
+        "Sigrun",
+        "Hallveig",
+        "Astrid",
+        "Brynja",
+        "Ingrith",
+        "Ylva",
+        "Thordis",
+        "Ragna",
+        "Solvei",
+        "Gudra",
+        "Hilde",
+        "Embla",
+        "Saga",
+        "Ketta",
+        "Ronja",
+        "Ase"
+      ]
+    },
+    {
+      "key": "northern.first.n",
+      "values": [
+        "Rune",
+        "Frost",
+        "Eyvi",
+        "Skjold",
+        "Alvi",
+        "Tove"
+      ]
+    },
+    {
+      "key": "northern.last",
+      "values": [
+        "Ashgrove",
+        "Frostmantle",
+        "Hallbjorn",
+        "Kettleson",
+        "Wolfsdottir",
+        "Stormvane",
+        "Ironhollow",
+        "Grimsby",
+        "Ravenmark",
+        "Elkhorn",
+        "Snowfell",
+        "Tidewolf",
+        "Birchmoor",
+        "Holmgard",
+        "Skarsson",
+        "Bearsdale"
+      ]
+    },
+    {
+      "key": "northern.syl.start",
+      "values": [
+        "Hal",
+        "Tor",
+        "Sig",
+        "Bjor",
+        "Ulf",
+        "Ing",
+        "Ask",
+        "Rag",
+        "Thor",
+        "Ey",
+        "Gun",
+        "Hrol",
+        "Sva",
+        "Kel"
+      ]
+    },
+    {
+      "key": "northern.syl.mid",
+      "values": [
+        "e",
+        "a",
+        "ri",
+        "ul",
+        "ve"
+      ]
+    },
+    {
+      "key": "northern.syl.end.m",
+      "values": [
+        "var",
+        "nar",
+        "ulf",
+        "geir",
+        "mund",
+        "ric",
+        "stein",
+        "bran"
+      ]
+    },
+    {
+      "key": "northern.syl.end.f",
+      "values": [
+        "rid",
+        "hild",
+        "dis",
+        "veig",
+        "unn",
+        "a",
+        "ja",
+        "frid"
+      ]
+    },
+    {
+      "key": "northern.syl.end.n",
+      "values": [
+        "vi",
+        "e",
+        "rin",
+        "ke",
+        "lo"
+      ]
+    },
+    {
+      "key": "southern.first.m",
+      "values": [
+        "Amadou",
+        "Kofen",
+        "Tariq",
+        "Zuberi",
+        "Idrissa",
+        "Malik",
+        "Oren",
+        "Sefu",
+        "Kasimir",
+        "Nuru",
+        "Jabari",
+        "Ousmen",
+        "Rashan",
+        "Tenzo",
+        "Hamadi",
+        "Faraj"
+      ]
+    },
+    {
+      "key": "southern.first.f",
+      "values": [
+        "Amara",
+        "Zahra",
+        "Nailah",
+        "Imani",
+        "Safiya",
+        "Kesi",
+        "Layla",
+        "Femi",
+        "Ayasha",
+        "Nyeri",
+        "Thandie",
+        "Yasmeen",
+        "Zawadi",
+        "Halima",
+        "Neema",
+        "Sauda"
+      ]
+    },
+    {
+      "key": "southern.first.n",
+      "values": [
+        "Ashe",
+        "Kamari",
+        "Nuri",
+        "Sade",
+        "Jahi",
+        "Remy"
+      ]
+    },
+    {
+      "key": "southern.last",
+      "values": [
+        "Benhadi",
+        "Okonvar",
+        "al-Sabri",
+        "Duromme",
+        "Kassavi",
+        "Mbeleko",
+        "Saffronhand",
+        "Tamarind",
+        "Zaheer",
+        "Oyelan",
+        "Haddadi",
+        "Sunwell",
+        "Abenaro",
+        "Qadiri",
+        "Ndovu",
+        "Marrakan"
+      ]
+    },
+    {
+      "key": "southern.syl.start",
+      "values": [
+        "Ka",
+        "Za",
+        "Ma",
+        "Na",
+        "Ta",
+        "Sa",
+        "Ja",
+        "Ya",
+        "Ha",
+        "Ke",
+        "Ni",
+        "Ru"
+      ]
+    },
+    {
+      "key": "southern.syl.mid",
+      "values": [
+        "ri",
+        "lu",
+        "ba",
+        "si",
+        "di"
+      ]
+    },
+    {
+      "key": "southern.syl.end.m",
+      "values": [
+        "d",
+        "rik",
+        "mir",
+        "san",
+        "bar",
+        "fu",
+        "ro",
+        "dan"
+      ]
+    },
+    {
+      "key": "southern.syl.end.f",
+      "values": [
+        "ra",
+        "la",
+        "ni",
+        "ya",
+        "sha",
+        "ma",
+        "dia",
+        "ssa"
+      ]
+    },
+    {
+      "key": "southern.syl.end.n",
+      "values": [
+        "ri",
+        "ne",
+        "ki",
+        "ye",
+        "lo"
+      ]
+    },
+    {
+      "key": "imperial.first.m",
+      "values": [
+        "Aurelan",
+        "Cassio",
+        "Decimar",
+        "Lucan",
+        "Maximo",
+        "Octavin",
+        "Severo",
+        "Tiberan",
+        "Valerio",
+        "Quintel",
+        "Adriel",
+        "Cornelan",
+        "Fabrice",
+        "Marcellin",
+        "Lucius",
+        "Draco"
+      ]
+    },
+    {
+      "key": "imperial.first.f",
+      "values": [
+        "Aureliana",
+        "Cassia",
+        "Livienne",
+        "Octavia",
+        "Severa",
+        "Valeria",
+        "Corisande",
+        "Flavina",
+        "Lucilla",
+        "Marcia",
+        "Petronel",
+        "Seraphine",
+        "Domitia",
+        "Junia",
+        "Aemilie",
+        "Vespera"
+      ]
+    },
+    {
+      "key": "imperial.first.n",
+      "values": [
+        "Aurel",
+        "Casimiro",
+        "Laurel",
+        "Sabin",
+        "Celian",
+        "Noctis"
+      ]
+    },
+    {
+      "key": "imperial.last",
+      "values": [
+        "Valcorvo",
+        "Aurentis",
+        "Brandimar",
+        "Castellane",
+        "Dellacroce",
+        "Ferrante",
+        "Leontius",
+        "Marivaux",
+        "Novacio",
+        "Orsanne",
+        "Quillamar",
+        "Sabinus",
+        "Tessaro",
+        "Varrenus",
+        "Vellacort",
+        "Corvinius"
+      ]
+    },
+    {
+      "key": "imperial.syl.start",
+      "values": [
+        "Au",
+        "Cae",
+        "Fla",
+        "Lu",
+        "Ma",
+        "Octa",
+        "Se",
+        "Ti",
+        "Va",
+        "Qui",
+        "Cor",
+        "Dru"
+      ]
+    },
+    {
+      "key": "imperial.syl.mid",
+      "values": [
+        "re",
+        "vi",
+        "la",
+        "ce",
+        "ri"
+      ]
+    },
+    {
+      "key": "imperial.syl.end.m",
+      "values": [
+        "lian",
+        "rus",
+        "tius",
+        "cio",
+        "nus",
+        "rio",
+        "len",
+        "vius"
+      ]
+    },
+    {
+      "key": "imperial.syl.end.f",
+      "values": [
+        "lia",
+        "na",
+        "tia",
+        "ssa",
+        "rine",
+        "lla",
+        "via",
+        "ra"
+      ]
+    },
+    {
+      "key": "imperial.syl.end.n",
+      "values": [
+        "el",
+        "an",
+        "is",
+        "ian",
+        "o"
+      ]
+    },
+    {
+      "key": "steppe.first.m",
+      "values": [
+        "Batu",
+        "Khasar",
+        "Temur",
+        "Arslan",
+        "Bortai",
+        "Chagan",
+        "Jochi",
+        "Nergui",
+        "Sartak",
+        "Tolu",
+        "Ogedin",
+        "Kuyuk",
+        "Aybek",
+        "Jamuga",
+        "Dorgan",
+        "Bayan"
+      ]
+    },
+    {
+      "key": "steppe.first.f",
+      "values": [
+        "Altani",
+        "Borte",
+        "Checheg",
+        "Khulan",
+        "Sarnai",
+        "Odval",
+        "Narantu",
+        "Tsetse",
+        "Yesui",
+        "Anu",
+        "Sorkha",
+        "Gerel",
+        "Tuya",
+        "Saruul",
+        "Oyuna",
+        "Khongor"
+      ]
+    },
+    {
+      "key": "steppe.first.n",
+      "values": [
+        "Tengri",
+        "Sukh",
+        "Erdene",
+        "Altan",
+        "Nomin",
+        "Bolor"
+      ]
+    },
+    {
+      "key": "steppe.last",
+      "values": [
+        "of the Nine Horses",
+        "Khanzadi",
+        "Blue-Sky",
+        "Swiftmane",
+        "of the Red Felt",
+        "Tolugai",
+        "Windrider",
+        "Arrowborn",
+        "Gerkhan",
+        "of the Long Grass",
+        "Ironstirrup",
+        "Badmaev",
+        "Duskhorse",
+        "Sarkhai",
+        "Hawkcaller",
+        "of the White Yurt"
+      ]
+    },
+    {
+      "key": "steppe.syl.start",
+      "values": [
+        "Ba",
+        "Kha",
+        "Te",
+        "Ar",
+        "Bo",
+        "Cha",
+        "Jo",
+        "Ne",
+        "Sa",
+        "To",
+        "O",
+        "Ku"
+      ]
+    },
+    {
+      "key": "steppe.syl.mid",
+      "values": [
+        "ru",
+        "ga",
+        "si",
+        "lu"
+      ]
+    },
+    {
+      "key": "steppe.syl.end.m",
+      "values": [
+        "tu",
+        "sar",
+        "mur",
+        "lan",
+        "tai",
+        "gan",
+        "chi",
+        "dei"
+      ]
+    },
+    {
+      "key": "steppe.syl.end.f",
+      "values": [
+        "ani",
+        "te",
+        "leg",
+        "lan",
+        "nai",
+        "val",
+        "tu",
+        "ya"
+      ]
+    },
+    {
+      "key": "steppe.syl.end.n",
+      "values": [
+        "gri",
+        "kh",
+        "ne",
+        "tan",
+        "min"
+      ]
+    },
+    {
+      "key": "coastal.first.m",
+      "values": [
+        "Corran",
+        "Bram",
+        "Ewan",
+        "Tamsin",
+        "Kenver",
+        "Jory",
+        "Morwen",
+        "Peder",
+        "Ruan",
+        "Silas",
+        "Tobin",
+        "Wenna",
+        "Arlo",
+        "Denzel",
+        "Gawen",
+        "Merrick"
+      ]
+    },
+    {
+      "key": "coastal.first.f",
+      "values": [
+        "Branwen",
+        "Delyth",
+        "Elowen",
+        "Kerra",
+        "Loveday",
+        "Meraud",
+        "Nessa",
+        "Rosen",
+        "Senara",
+        "Tegen",
+        "Wenna",
+        "Ysolde",
+        "Marigold",
+        "Pearl",
+        "Coralie",
+        "Morvah"
+      ]
+    },
+    {
+      "key": "coastal.first.n",
+      "values": [
+        "Tamsin",
+        "Jory",
+        "Lowen",
+        "Sky",
+        "Rook",
+        "Wren"
+      ]
+    },
+    {
+      "key": "coastal.last",
+      "values": [
+        "Saltmarsh",
+        "Penhallow",
+        "Tidewell",
+        "Gullsby",
+        "Netmender",
+        "Crabbe",
+        "Brinewater",
+        "Kettlecove",
+        "Seaborne",
+        "Trevenna",
+        "Shellbright",
+        "Polwhele",
+        "Dunmorrow",
+        "Anchorlee",
+        "Gwynfor",
+        "Wavecrest"
+      ]
+    },
+    {
+      "key": "coastal.syl.start",
+      "values": [
+        "Cor",
+        "Bra",
+        "Ke",
+        "Jo",
+        "Mor",
+        "Pe",
+        "Ru",
+        "Te",
+        "Lo",
+        "Se",
+        "Gwe",
+        "Tre"
+      ]
+    },
+    {
+      "key": "coastal.syl.mid",
+      "values": [
+        "ve",
+        "na",
+        "lo",
+        "ri"
+      ]
+    },
+    {
+      "key": "coastal.syl.end.m",
+      "values": [
+        "ran",
+        "ver",
+        "dan",
+        "rick",
+        "wen",
+        "ry",
+        "nor",
+        "gan"
+      ]
+    },
+    {
+      "key": "coastal.syl.end.f",
+      "values": [
+        "wen",
+        "ra",
+        "lyth",
+        "na",
+        "sa",
+        "gen",
+        "lle",
+        "dy"
+      ]
+    },
+    {
+      "key": "coastal.syl.end.n",
+      "values": [
+        "wen",
+        "ry",
+        "lo",
+        "sin",
+        "n"
+      ]
+    }
+  ]
+}

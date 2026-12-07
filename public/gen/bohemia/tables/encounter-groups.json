@@ -1,0 +1,1035 @@
+{
+  "$doc": "Skupiny pro setkání. members = členové skupiny: count = počet (číslo nebo kostky, např. „2d4“), name = kdo (2. pád množného čísla: „lapků“), stats = herní role / ND.",
+  "items": [
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d6+2",
+          "name": "lapků",
+          "stats": "lapka, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1",
+          "name": "hejtman lapků",
+          "stats": "ND 2"
+        },
+        {
+          "count": "2d4",
+          "name": "lapků",
+          "stats": "lapka, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "2d4",
+          "name": "vlků",
+          "stats": "vlk, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1",
+          "name": "medvěd hnědý",
+          "stats": "ND 1"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "divočáků",
+          "stats": "divočák, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "uhlířů",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1",
+          "name": "šlechtic na honu",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "2d4",
+          "name": "zbrojnošů a honců",
+          "stats": "zbrojnoš, ND 1/8"
+        },
+        {
+          "count": "1d6",
+          "name": "loveckých psů",
+          "stats": "mastif, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1",
+          "name": "poustevník",
+          "stats": "nižší klerik, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "pytláků",
+          "stats": "zvěd, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d2",
+          "name": "rysů",
+          "stats": "statistiky pantera, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "poutníků",
+          "stats": "prostý člověk, ND 0"
+        },
+        {
+          "count": "1",
+          "name": "kněz",
+          "stats": "ND 2"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "drvoštěpů",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "les",
+      "members": [
+        {
+          "count": "1",
+          "name": "kořenářka",
+          "stats": "nižší klerik bez kouzel, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "pašeráků soli",
+          "stats": "lapka, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d6",
+          "name": "pastevců s ovcemi",
+          "stats": "prostý člověk, ND 0"
+        },
+        {
+          "count": "1d3",
+          "name": "ovčáckých psů",
+          "stats": "mastif, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "2d4",
+          "name": "vlků",
+          "stats": "vlk, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1",
+          "name": "medvěd hnědý",
+          "stats": "ND 1"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "hledačů zlata a drahých kamenů (Vlaši)",
+          "stats": "zvěd, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d6+2",
+          "name": "zbrojnošů ze strážní tvrze",
+          "stats": "zbrojnoš, ND 1/8"
+        },
+        {
+          "count": "1",
+          "name": "vysloužilec velí",
+          "stats": "ND 3"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1",
+          "name": "poustevník v jeskyni",
+          "stats": "nižší klerik, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "sklářů hledajících dřevo",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "lapků z horské stezky",
+          "stats": "lapka, ND 1/8"
+        },
+        {
+          "count": "1",
+          "name": "hrdlořez",
+          "stats": "ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1",
+          "name": "rys",
+          "stats": "statistiky pantera, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d3",
+          "name": "zbloudilých poutníků",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "hory",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "nosičů se sklem na zádech",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "rybníkářů s podběráky",
+          "stats": "prostý člověk, ND 0"
+        },
+        {
+          "count": "1",
+          "name": "fišmistr",
+          "stats": "zvěd, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d6",
+          "name": "pytláků ryb",
+          "stats": "lapka, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1",
+          "name": "hejno vran",
+          "stats": "hejno havranů, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "jedovatých zmijí",
+          "stats": "jedovatý had, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "divočáků v rákosí",
+          "stats": "divočák, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1",
+          "name": "převozník a jeho pramice",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "rašeliníků",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d6+1",
+          "name": "uprchlých nevolníků",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1",
+          "name": "kořenářka sbírající pijavice",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "zbrojnošů hledajících uprchlíka",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "bazina",
+      "members": [
+        {
+          "count": "1d2",
+          "name": "hejna krys",
+          "stats": "hejno krys, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "formanů s vozy",
+          "stats": "prostý člověk, ND 0"
+        },
+        {
+          "count": "1d4",
+          "name": "najatých stráží",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1",
+          "name": "kupec z Norimberka",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "1d6",
+          "name": "pacholků",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1",
+          "name": "výběrčí cla",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "1d4+1",
+          "name": "biřiců",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1d6+2",
+          "name": "lapků v záloze",
+          "stats": "lapka, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1d6+4",
+          "name": "poutníků do Cách",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "kejklířů s medvědem",
+          "stats": "prostý člověk, ND 0"
+        },
+        {
+          "count": "1",
+          "name": "cvičený medvěd",
+          "stats": "medvěd černý, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1",
+          "name": "posel na koni",
+          "stats": "zvěd, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1",
+          "name": "rytíř s družinou",
+          "stats": "rytíř, ND 3"
+        },
+        {
+          "count": "1d4+1",
+          "name": "panošů a zbrojnošů",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "2d6",
+          "name": "flagelantů",
+          "stats": "sektář, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "žoldnéřů vracejících se z války",
+          "stats": "vysloužilec, ND 3"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "potulných žáků",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "cesta",
+      "members": [
+        {
+          "count": "1",
+          "name": "vyzvědač převlečený za mnicha",
+          "stats": "vyzvědač, ND 1"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "ponocných a biřiců",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "opilých tovaryšů",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "hrdlořezů",
+          "stats": "hrdlořez, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1",
+          "name": "kapsář",
+          "stats": "vyzvědač, ND 1"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1",
+          "name": "konšel s písařem",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "1",
+          "name": "písař",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "2d6",
+          "name": "žáků z učení",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1",
+          "name": "kazatel",
+          "stats": "kněz, ND 2"
+        },
+        {
+          "count": "2d10",
+          "name": "posluchačů",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1",
+          "name": "kat a jeho pacholek",
+          "stats": "hrdlořez, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1d6",
+          "name": "žebráků",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1",
+          "name": "vlašský bankéř",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "1d2",
+          "name": "osobních stráží",
+          "stats": "vysloužilec, ND 3"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1d2",
+          "name": "hejna krys v kanále",
+          "stats": "hejno krys, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "mesto",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "dvořanů na koních",
+          "stats": "šlechtic, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1d6+2",
+          "name": "sedláků s cepy",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1",
+          "name": "rychtář",
+          "stats": "prostý člověk, ND 0"
+        },
+        {
+          "count": "1d4",
+          "name": "konšelů ze vsi",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1",
+          "name": "farář",
+          "stats": "kněz, ND 2"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "výběrčích berně",
+          "stats": "zbrojnoš, ND 1/8"
+        },
+        {
+          "count": "1",
+          "name": "purkrabí",
+          "stats": "šlechtic, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "ovčáckých psů, co se utrhli",
+          "stats": "mastif, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1",
+          "name": "bába kořenářka",
+          "stats": "nižší klerik bez kouzel, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1d6",
+          "name": "dětí, co něco našly",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "zběhlých žoldnéřů",
+          "stats": "lapka, ND 1/8"
+        },
+        {
+          "count": "1",
+          "name": "jejich vůdce",
+          "stats": "hrdlořez, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1",
+          "name": "kovář",
+          "stats": "hrdlořez, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1d4+2",
+          "name": "svatebčanů",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "vesnice",
+      "members": [
+        {
+          "count": "1",
+          "name": "potulný ranhojič",
+          "stats": "nižší klerik bez kouzel, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1d6+2",
+          "name": "havířů",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1",
+          "name": "perkmistr",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "1d4",
+          "name": "důlních strážců",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "zlodějů rudy",
+          "stats": "lapka, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1d2",
+          "name": "hejna krys",
+          "stats": "hejno krys, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1",
+          "name": "hejno netopýrů",
+          "stats": "hejno netopýrů, ND 1/4"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "stávkujících havířů s kladivy",
+          "stats": "hrdlořez, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1",
+          "name": "ztracený havíř",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "vozačů s kolečky",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1",
+          "name": "vlašský mincíř na kontrole",
+          "stats": "šlechtic, ND 1/8"
+        },
+        {
+          "count": "1d2",
+          "name": "strážců",
+          "stats": "vysloužilec, ND 3"
+        }
+      ]
+    },
+    {
+      "terrain": "dul",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "pašeráků stříbra",
+          "stats": "zvěd, ND 1/2"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1d6+2",
+          "name": "zbrojnošů na hradbách",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1",
+          "name": "purkrabí",
+          "stats": "vysloužilec, ND 3"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1",
+          "name": "rytíř",
+          "stats": "ND 3"
+        },
+        {
+          "count": "1d2",
+          "name": "panošů",
+          "stats": "zbrojnoš, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "čeledínů a děveček",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1",
+          "name": "hradní kaplan",
+          "stats": "kněz, ND 2"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "loveckých psů",
+          "stats": "mastif, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1",
+          "name": "panna z dvora se služkou",
+          "stats": "šlechtic, ND 1/8"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1",
+          "name": "nájemný vrah převlečený za posla",
+          "stats": "nájemný vrah, ND 8"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1d4",
+          "name": "vězňů v hladomorně",
+          "stats": "prostý člověk, ND 0"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1",
+          "name": "mistr šermu cvičící panoše",
+          "stats": "mistr šermu (gladiátor), ND 5"
+        }
+      ]
+    },
+    {
+      "terrain": "hrad",
+      "members": [
+        {
+          "count": "1d4+1",
+          "name": "hostů na hostině",
+          "stats": "šlechtic, ND 1/8"
+        }
+      ]
+    }
+  ]
+}

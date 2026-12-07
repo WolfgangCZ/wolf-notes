@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { create } from "zustand";
+import { tr } from "@/lib/i18n";
 
 /** Modal dialog; full-width sheet on phones. */
 export function Dialog({
@@ -44,7 +45,7 @@ export function Dialog({
         {title !== undefined && (
           <div className="flex items-center gap-2 border-b border-line px-4 h-14 shrink-0">
             <h2 className="flex-1 truncate font-semibold">{title}</h2>
-            <button className="icon-btn" onClick={onClose} aria-label="Close">
+            <button className="icon-btn" onClick={onClose} aria-label={tr("Close", "Zavřít")}>
               <X size={18} />
             </button>
           </div>
@@ -108,10 +109,10 @@ export function DialogHost() {
       footer={
         <>
           <button className="btn-ghost" onClick={() => close(false)}>
-            Cancel
+            {tr("Cancel", "Zrušit")}
           </button>
           <button className={req.kind === "confirm" && req.danger ? "btn-danger" : "btn-primary"} onClick={() => close(true)}>
-            {req.okLabel ?? (req.kind === "prompt" ? "Save" : "OK")}
+            {req.okLabel ?? (req.kind === "prompt" ? tr("Save", "Uložit") : "OK")}
           </button>
         </>
       }
@@ -132,7 +133,7 @@ export function DialogHost() {
           />
         </form>
       ) : (
-        <p className="text-sm text-muted">{req.message ?? "Are you sure?"}</p>
+        <p className="text-sm text-muted">{req.message ?? tr("Are you sure?", "Opravdu?")}</p>
       )}
     </Dialog>
   );

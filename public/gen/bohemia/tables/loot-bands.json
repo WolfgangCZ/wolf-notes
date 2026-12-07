@@ -1,0 +1,40 @@
+{
+  "$doc": "Úrovně kořisti (výběr v menu). tier = úroveň cenností, extraTier = občas jedna navíc z této úrovně, valMin/valMax = počet cenností, wonder = šance (0–1) na zvláštní nález.",
+  "items": [
+    {
+      "id": "nd0-4",
+      "label": "Drobná (ND 0–4)",
+      "tier": "low",
+      "valMin": 1,
+      "valMax": 2,
+      "wonder": 0.05
+    },
+    {
+      "id": "nd5-10",
+      "label": "Střední (ND 5–10)",
+      "tier": "mid",
+      "extraTier": "low",
+      "valMin": 1,
+      "valMax": 3,
+      "wonder": 0.1
+    },
+    {
+      "id": "nd11-16",
+      "label": "Velká (ND 11–16)",
+      "tier": "high",
+      "extraTier": "mid",
+      "valMin": 1,
+      "valMax": 3,
+      "wonder": 0.15
+    },
+    {
+      "id": "nd17",
+      "label": "Královská (ND 17+)",
+      "tier": "royal",
+      "extraTier": "high",
+      "valMin": 1,
+      "valMax": 3,
+      "wonder": 0.2
+    }
+  ]
+}

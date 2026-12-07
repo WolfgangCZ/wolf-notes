@@ -2,8 +2,7 @@
  * NPC generator: picks origin, name, occupation, personality and a role-based stat block from the
  * setting's data pack. Fields can be locked (kept) and rerolled one by one.
  */
-import { bohemiaNpcPack } from "./bohemia/npc-data";
-import { fantasyNpcPack } from "./fantasy/npc-data";
+import { getRuntime } from "./runtime";
 import { pick, pickOther, pickWeighted, rollRange, uid, type Rng, type Weighted } from "./random";
 import { buildStats, rolesForSetting } from "./statblocks";
 import { fitsGender, resolveText } from "./text";
@@ -22,8 +21,8 @@ import type {
 
 export type { Npc } from "./types";
 
-export const PACKS: Record<GenSetting, NpcPack> = { bohemia: bohemiaNpcPack, fantasy: fantasyNpcPack };
-export const getPack = (setting: GenSetting): NpcPack => PACKS[setting];
+/** The loaded data pack of a setting (call `ensureSetting(setting)` from ./runtime first). */
+export const getPack = (setting: GenSetting): NpcPack => getRuntime(setting).pack;
 
 /** Fields that can be locked / rerolled individually. */
 export type NpcField =

@@ -7,12 +7,13 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { imageUrl } from "@/lib/images";
 import { href } from "@/lib/nav";
 import type { JSONContent } from "@/lib/types";
+import { tr } from "@/lib/i18n";
 
 /** Read-only renderer for TipTap JSON (used by the history preview). */
 export function DocPreview({ doc, className }: { doc: JSONContent | null | undefined; className?: string }) {
   if (!doc) return null;
   const body = doc.type === "doc" ? doc.content : [doc];
-  if (!body?.length) return <p className={clsx("text-sm italic text-faint", className)}>Empty page</p>;
+  if (!body?.length) return <p className={clsx("text-sm italic text-faint", className)}>{tr("Empty page", "Prázdná stránka")}</p>;
   return <div className={clsx("text-[15px] leading-relaxed text-fg", className)}>{renderNodes(body)}</div>;
 }
 
@@ -116,7 +117,7 @@ function Node({ node: n }: { node: JSONContent }): ReactNode {
     }
     case "pageLink": {
       const id = str(n.attrs?.pageId);
-      const label = str(n.attrs?.label) || "Untitled";
+      const label = str(n.attrs?.label) || tr("Untitled", "Bez názvu");
       return id ? (
         <Link href={href.page(id)} className="font-medium text-accent underline-offset-2 hover:underline">
           {label}
@@ -249,7 +250,7 @@ function PreviewImage({ path, src, alt }: { path: string; src: string; alt: stri
   return (
     <span className="my-2 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-line px-3 py-2 text-sm text-faint">
       <ImageIcon size={16} />
-      {url === undefined ? "Loading image…" : "[image]"}
+      {url === undefined ? tr("Loading image…", "Načítám obrázek…") : tr("[image]", "[obrázek]")}
       {alt && <span className="text-muted">– {alt}</span>}
     </span>
   );

@@ -1,0 +1,177 @@
+{
+  "$doc": "Names (elf): first.m/f/n = curated first names (n = neutral), syl.* = syllables for generated names (start + optional mid + end per gender), plus: familyA, familyB, familySyl.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Aelorin",
+        "Caelith",
+        "Eravion",
+        "Faelar",
+        "Ilthorin",
+        "Lyrandar",
+        "Nimrelion",
+        "Quessar",
+        "Sylvaren",
+        "Thalanor",
+        "Varethil",
+        "Elandor",
+        "Ithrien",
+        "Saelith"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Aerith",
+        "Caelora",
+        "Elaris",
+        "Faeryl",
+        "Ilyana",
+        "Lirael",
+        "Mirethe",
+        "Naelira",
+        "Sarivane",
+        "Thessaly",
+        "Valith",
+        "Ysmira",
+        "Lunara",
+        "Shaelis"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Aeris",
+        "Ilen",
+        "Seren",
+        "Lath",
+        "Vael",
+        "Rhys",
+        "Ilmarë",
+        "Teryn"
+      ]
+    },
+    {
+      "key": "syl.start",
+      "values": [
+        "Ae",
+        "Cae",
+        "Ela",
+        "Fae",
+        "Ith",
+        "Lae",
+        "Mi",
+        "Nae",
+        "Sae",
+        "Tha",
+        "Va",
+        "Yl",
+        "Lu",
+        "Sy"
+      ]
+    },
+    {
+      "key": "syl.mid",
+      "values": [
+        "la",
+        "ri",
+        "the",
+        "ly",
+        "ra",
+        "ne"
+      ]
+    },
+    {
+      "key": "syl.end.m",
+      "values": [
+        "rin",
+        "lith",
+        "van",
+        "lor",
+        "ndor",
+        "thil",
+        "ren",
+        "las"
+      ]
+    },
+    {
+      "key": "syl.end.f",
+      "values": [
+        "thia",
+        "lynn",
+        "ris",
+        "ra",
+        "wen",
+        "lys",
+        "nae",
+        "ssa"
+      ]
+    },
+    {
+      "key": "syl.end.n",
+      "values": [
+        "ris",
+        "len",
+        "rien",
+        "el",
+        "an"
+      ]
+    },
+    {
+      "key": "familyA",
+      "values": [
+        "Moon",
+        "Star",
+        "Silver",
+        "Dawn",
+        "Mist",
+        "Leaf",
+        "Wind",
+        "Ever",
+        "Night",
+        "Gold",
+        "Amber",
+        "Willow",
+        "Frost",
+        "Song",
+        "Rain"
+      ]
+    },
+    {
+      "key": "familyB",
+      "values": [
+        "whisper",
+        "bough",
+        "brook",
+        "petal",
+        "shade",
+        "song",
+        "glade",
+        "thorn",
+        "fall",
+        "light",
+        "veil",
+        "wing",
+        "dew",
+        "spire",
+        "bloom"
+      ]
+    },
+    {
+      "key": "familySyl",
+      "values": [
+        "Aravessil",
+        "Iloranthe",
+        "Naelora",
+        "Sylvanthe",
+        "Thal'ennor",
+        "Xylvaneth",
+        "Vaelistra",
+        "Oloranth",
+        "Iarethiel",
+        "Melisarre"
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { type ReactNode, useMemo } from "react";
 import { href } from "@/lib/nav";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { PageMeta } from "@/lib/types";
+import { getLang, locale, tr } from "@/lib/i18n";
 
 /** Standard page wrapper for secondary views (the main column already scrolls). */
 export function ViewContainer({ children }: { children: ReactNode }) {
@@ -54,7 +55,7 @@ export function SectionTitle({ children, right }: { children: ReactNode; right?:
 // ------------------------------------------------------------------ dates
 
 const DAY = 24 * 60 * 60 * 1000;
-const rtf = typeof Intl !== "undefined" ? new Intl.RelativeTimeFormat("en", { numeric: "auto" }) : null;
+const rtf = () => (typeof Intl !== "undefined" ? new Intl.RelativeTimeFormat(getLang(), { numeric: "auto" }) : null);
 
 /** "just now", "5 minutes ago", "yesterday", "3 days ago", then a plain date. */
 export function relTime(iso: string | null | undefined): string {
@@ -63,11 +64,12 @@ export function relTime(iso: string | null | undefined): string {
   if (Number.isNaN(t)) return "";
   const diff = t - Date.now();
   const abs = Math.abs(diff);
-  if (abs < 45 * 1000) return "just now";
-  if (!rtf) return fmtDate(iso);
-  if (abs < 60 * 60 * 1000) return rtf.format(Math.round(diff / 60000), "minute");
-  if (abs < DAY) return rtf.format(Math.round(diff / 3600000), "hour");
-  if (abs < 7 * DAY) return rtf.format(Math.round(diff / DAY), "day");
+  if (abs < 45 * 1000) return tr("just now", "právě teď");
+  const fmt = rtf();
+  if (!fmt) return fmtDate(iso);
+  if (abs < 60 * 60 * 1000) return fmt.format(Math.round(diff / 60000), "minute");
+  if (abs < DAY) return fmt.format(Math.round(diff / 3600000), "hour");
+  if (abs < 7 * DAY) return fmt.format(Math.round(diff / DAY), "day");
   return fmtDate(iso);
 }
 
@@ -76,14 +78,14 @@ export function fmtDate(iso: string | null | undefined): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
   const sameYear = d.getFullYear() === new Date().getFullYear();
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }) });
+  return d.toLocaleDateString(locale(), { day: "numeric", month: "short", ...(sameYear ? {} : { year: "numeric" }) });
 }
 
 export function fmtDateTime(iso: string | null | undefined): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString(locale(), {
     day: "numeric",
     month: "short",
     year: "numeric",

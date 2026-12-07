@@ -1,0 +1,61 @@
+{
+  "$doc": "Jídla v krčmě. price = cena v haléřích (12 haléřů = 1 groš).",
+  "items": [
+    {
+      "text": "kaše z jáhel se škvarky",
+      "price": 6
+    },
+    {
+      "text": "kapr pečený na másle s chlebem",
+      "price": 18
+    },
+    {
+      "text": "hrachová polévka s uzeným",
+      "price": 8
+    },
+    {
+      "text": "vepřová pečeně se zelím",
+      "price": 24
+    },
+    {
+      "text": "placky se švestkovými povidly",
+      "price": 4
+    },
+    {
+      "text": "husí kýta s knedlíkem z bílé mouky",
+      "price": 30
+    },
+    {
+      "text": "zelňačka s kmínem a krajícem chleba",
+      "price": 5
+    },
+    {
+      "text": "pečený pstruh z potoka",
+      "price": 14
+    },
+    {
+      "text": "sýr s cibulí a černý chléb",
+      "price": 4
+    },
+    {
+      "text": "kroupy s houbami (postní jídlo)",
+      "price": 5
+    },
+    {
+      "text": "klobása z jelita s křenem",
+      "price": 7
+    },
+    {
+      "text": "vařené maso s křenovou omáčkou",
+      "price": 16
+    },
+    {
+      "text": "perník s medem a pepřem",
+      "price": 3
+    },
+    {
+      "text": "slanečci v octě (o pátcích)",
+      "price": 6
+    }
+  ]
+}

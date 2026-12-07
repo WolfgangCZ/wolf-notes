@@ -1,0 +1,430 @@
+{
+  "$doc": "Table list for the Fantasy setting. To add a table: create the JSON file and list it here (id, file, schema). See ../README.md.",
+  "setting": "fantasy",
+  "files": [
+    {
+      "id": "npc.origins",
+      "file": "npc/origins.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "weight": "number",
+        "genders": "enum[]:m|f|n",
+        "ages": "ages",
+        "abilityBonus": "object?",
+        "speed": "number?",
+        "creatureType": "string",
+        "features": "string[]?",
+        "senses": "string?",
+        "languages": "string",
+        "occupationBias": "object?"
+      }
+    },
+    {
+      "id": "npc.occupationCategories",
+      "file": "npc/occupation-categories.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "npc.occupations",
+      "file": "npc/occupations.json",
+      "schema": "records",
+      "fields": {
+        "name": "string",
+        "f": "string?",
+        "gender": "enum?:m|f",
+        "cat": "string",
+        "roles": "enum[]:commoner|guard|bandit|thug|cultist|acolyte|priest|scout|spy|noble|veteran|knight|mage|gladiator|assassin|archmage|berserker|bandit-captain",
+        "origins": "string[]?"
+      }
+    },
+    {
+      "id": "npc.appearance",
+      "file": "npc/appearance.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.voice",
+      "file": "npc/voice.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.mannerisms",
+      "file": "npc/mannerisms.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.interactions",
+      "file": "npc/interactions.json",
+      "schema": "records",
+      "fields": {
+        "trait": "string",
+        "tip": "string"
+      }
+    },
+    {
+      "id": "npc.talents",
+      "file": "npc/talents.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.ideals",
+      "file": "npc/ideals.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "lean": "enum:good|evil|lawful|chaotic|neutral|any"
+      }
+    },
+    {
+      "id": "npc.bonds",
+      "file": "npc/bonds.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.flaws",
+      "file": "npc/flaws.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.secrets",
+      "file": "npc/secrets.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.goals",
+      "file": "npc/goals.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.hooks",
+      "file": "npc/hooks.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.fillers",
+      "file": "npc/fillers.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.human",
+      "file": "names/human.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.elf",
+      "file": "names/elf.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.dwarf",
+      "file": "names/dwarf.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.halfling",
+      "file": "names/halfling.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.gnome",
+      "file": "names/gnome.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.orc",
+      "file": "names/orc.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.tiefling",
+      "file": "names/tiefling.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.dragonborn",
+      "file": "names/dragonborn.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.goliath",
+      "file": "names/goliath.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.places",
+      "file": "names/places.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.shops",
+      "file": "names/shops.json",
+      "schema": "records",
+      "fields": {
+        "kind": "string",
+        "nouns": "string[]",
+        "titles": "string[]"
+      }
+    },
+    {
+      "id": "tables.rumors",
+      "file": "tables/rumors.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "truth": "enum:true|false|half-true"
+      }
+    },
+    {
+      "id": "tables.trinkets",
+      "file": "tables/trinkets.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.tavernAtmosphere",
+      "file": "tables/tavern-atmosphere.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.tavernDishes",
+      "file": "tables/tavern-dishes.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "price": "string"
+      }
+    },
+    {
+      "id": "tables.tavernDrinks",
+      "file": "tables/tavern-drinks.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "price": "string"
+      }
+    },
+    {
+      "id": "tables.tavernPatrons",
+      "file": "tables/tavern-patrons.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.tavernLodging",
+      "file": "tables/tavern-lodging.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.shopKinds",
+      "file": "tables/shop-kinds.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "ownerJob": "string"
+      }
+    },
+    {
+      "id": "tables.shopWares",
+      "file": "tables/shop-wares.json",
+      "schema": "records",
+      "fields": {
+        "kind": "string",
+        "text": "string"
+      }
+    },
+    {
+      "id": "tables.shopQuirks",
+      "file": "tables/shop-quirks.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.lootBands",
+      "file": "tables/loot-bands.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "magicChance": "number"
+      }
+    },
+    {
+      "id": "tables.lootCoins",
+      "file": "tables/loot-coins.json",
+      "schema": "records",
+      "fields": {
+        "band": "string",
+        "count": "number",
+        "sides": "number",
+        "mult": "number",
+        "unit": "string"
+      }
+    },
+    {
+      "id": "tables.lootGems",
+      "file": "tables/loot-gems.json",
+      "schema": "records",
+      "fields": {
+        "value": "number",
+        "text": "string"
+      }
+    },
+    {
+      "id": "tables.lootArt",
+      "file": "tables/loot-art.json",
+      "schema": "records",
+      "fields": {
+        "value": "number",
+        "text": "string"
+      }
+    },
+    {
+      "id": "tables.lootGemTiers",
+      "file": "tables/loot-gem-tiers.json",
+      "schema": "records",
+      "fields": {
+        "band": "string",
+        "value": "number",
+        "min": "number",
+        "max": "number"
+      }
+    },
+    {
+      "id": "tables.lootArtTiers",
+      "file": "tables/loot-art-tiers.json",
+      "schema": "records",
+      "fields": {
+        "band": "string",
+        "value": "number"
+      }
+    },
+    {
+      "id": "tables.lootMagic",
+      "file": "tables/loot-magic-items.json",
+      "schema": "records",
+      "fields": {
+        "band": "string",
+        "text": "string"
+      }
+    },
+    {
+      "id": "tables.lootContainers",
+      "file": "tables/loot-containers.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.encounterTerrains",
+      "file": "tables/encounter-terrains.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "tables.encounterGroups",
+      "file": "tables/encounter-groups.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.encounterActivities",
+      "file": "tables/encounter-activities.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.encounterTwists",
+      "file": "tables/encounter-twists.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.weatherSeasons",
+      "file": "tables/weather-seasons.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "tables.weather",
+      "file": "tables/weather.json",
+      "schema": "records",
+      "fields": {
+        "season": "string",
+        "text": "string",
+        "note": "string"
+      }
+    },
+    {
+      "id": "tables.weatherTemps",
+      "file": "tables/weather-temps.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.weatherWinds",
+      "file": "tables/weather-winds.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.weatherTomorrow",
+      "file": "tables/weather-tomorrow.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.questPatrons",
+      "file": "tables/quest-patrons.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.questTasks",
+      "file": "tables/quest-tasks.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.questComplications",
+      "file": "tables/quest-complications.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.questRewards",
+      "file": "tables/quest-rewards.json",
+      "schema": "strings",
+      "placeholders": [
+        "gold"
+      ]
+    },
+    {
+      "id": "tables.questNames",
+      "file": "tables/quest-names.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.roomKinds",
+      "file": "tables/room-kinds.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "tables.roomSounds",
+      "file": "tables/room-sounds.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.roomSmells",
+      "file": "tables/room-smells.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.roomDetails",
+      "file": "tables/room-details.json",
+      "schema": "lists"
+    }
+  ]
+}

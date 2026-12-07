@@ -250,30 +250,6 @@ export interface GeneratorDef {
   run: (option?: string) => GenResult;
 }
 
-export const FANTASY_SHOP_KINDS = [
-  "general",
-  "smith",
-  "alchemist",
-  "magic",
-  "tailor",
-  "books",
-  "fletcher",
-  "jeweler",
-  "stable",
-  "curio",
-] as const;
-export type FantasyShopKind = (typeof FANTASY_SHOP_KINDS)[number];
-
-export const BOHEMIA_SHOP_KINDS = [
-  "kupec",
-  "kovar",
-  "korenar",
-  "soukenik",
-  "zlatnik",
-  "sedlar",
-  "zbrojir",
-  "pisar",
-  "pekar",
-  "trh",
-] as const;
-export type BohemiaShopKind = (typeof BOHEMIA_SHOP_KINDS)[number];
+/** Shop kinds are data-driven (tables/shop-kinds.json: `id`). */
+export type FantasyShopKind = string;
+export type BohemiaShopKind = string;

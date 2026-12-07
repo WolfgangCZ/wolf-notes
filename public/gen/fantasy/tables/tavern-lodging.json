@@ -1,0 +1,9 @@
+{
+  "$doc": "Lodging price lines.",
+  "items": [
+    "2 sp a night (common room)",
+    "5 sp a night (private room)",
+    "1 gp a night (room with a view and a lock)",
+    "8 cp a night (hay in the loft)"
+  ]
+}

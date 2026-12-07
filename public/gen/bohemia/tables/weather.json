@@ -1,0 +1,221 @@
+{
+  "$doc": "Počasí podle období (season = id období): text, temp = teplota, note = herní dopad.",
+  "items": [
+    {
+      "season": "jaro",
+      "text": "Studený déšť s plískanicí",
+      "temp": "kolem 5 °C",
+      "note": "Cesty rozbahněné: těžký terén pro vozy, poloviční rychlost cestování s nákladem."
+    },
+    {
+      "season": "jaro",
+      "text": "Jasno a slunečno, ráno jinovatka",
+      "temp": "ráno mráz, odpoledne 12 °C",
+      "note": "Bez postihu; noc venku bez ohně = záchranný hod na Odolnost SO 10, jinak 1 úroveň vyčerpání."
+    },
+    {
+      "season": "jaro",
+      "text": "Mlha nad rybníky až do poledne",
+      "temp": "kolem 8 °C",
+      "note": "Silně zastřeno do vzdálenosti 30 stop; nevýhoda na ověření Moudrosti (Vnímání) založená na zraku."
+    },
+    {
+      "season": "jaro",
+      "text": "Aprílové počasí — slunce, kroupy, slunce",
+      "temp": "10 °C",
+      "note": "Každou hodinu 1d6: na 1–2 kroupy (1 drtivé zranění bez úkrytu, útoky na dálku s nevýhodou)."
+    },
+    {
+      "season": "jaro",
+      "text": "Tání a rozvodněné potoky",
+      "temp": "kolem 6 °C",
+      "note": "Brody nebezpečné: ověření Síly (Atletika) SO 12, při neúspěchu stržení proudem a 1d6 drtivého zranění."
+    },
+    {
+      "season": "jaro",
+      "text": "Teplý jižní vítr, voní země",
+      "temp": "15 °C",
+      "note": "Bez postihu; zvířata jsou neklidná, ověření Moudrosti (Zacházení se zvířaty) s nevýhodou."
+    },
+    {
+      "season": "jaro",
+      "text": "Celodenní mrholení",
+      "temp": "9 °C",
+      "note": "Lehce zastřeno; tětivy luků a kuší vlhnou — útoky na dálku -1, dokud se nevysuší."
+    },
+    {
+      "season": "jaro",
+      "text": "Jarní bouřka s blesky",
+      "temp": "14 °C",
+      "note": "Silný déšť: nevýhoda na Vnímání sluchem i zrakem, otevřené ohně zhasnou."
+    },
+    {
+      "season": "jaro",
+      "text": "Pozdní sníh na rozkvetlé stromy",
+      "temp": "kolem 0 °C",
+      "note": "Lehce zastřeno; sedláci zoufají — ceny jídla na trhu +1 gr."
+    },
+    {
+      "season": "leto",
+      "text": "Úmorné vedro, prach na cestách",
+      "temp": "kolem 30 °C",
+      "note": "Pochod v těžké zbroji: každou hodinu záchranný hod na Odolnost SO 10, jinak 1 úroveň vyčerpání."
+    },
+    {
+      "season": "leto",
+      "text": "Letní bouře s krupobitím",
+      "temp": "22 °C, pak prudce dolů",
+      "note": "Silný déšť a vítr: útoky na dálku s nevýhodou, Vnímání sluchem s nevýhodou."
+    },
+    {
+      "season": "leto",
+      "text": "Jasno, příjemně",
+      "temp": "24 °C",
+      "note": "Bez postihu — ideální na cestu i na žně."
+    },
+    {
+      "season": "leto",
+      "text": "Dusno, nebe jako olovo",
+      "temp": "28 °C",
+      "note": "Krátký odpočinek obnoví o 1 životní kostku méně (min. 1), lidé jsou podráždění."
+    },
+    {
+      "season": "leto",
+      "text": "Ranní mlha, pak horko",
+      "temp": "18 → 29 °C",
+      "note": "Do devíti hodin silně zastřeno nad loukami a vodou."
+    },
+    {
+      "season": "leto",
+      "text": "Několik dní sucho",
+      "temp": "27 °C",
+      "note": "Potoky vyschly; hledání vody ověření Moudrosti (Přežití) SO 13."
+    },
+    {
+      "season": "leto",
+      "text": "Teplý letní déšť",
+      "temp": "20 °C",
+      "note": "Lehce zastřeno, stopy smyty: stopování s nevýhodou."
+    },
+    {
+      "season": "leto",
+      "text": "Polední žár na polích",
+      "temp": "32 °C",
+      "note": "Kdo pracuje nebo bojuje v poledne na slunci, hází záchranný hod na Odolnost SO 12. (A sedláci se bojí polednice.)"
+    },
+    {
+      "season": "leto",
+      "text": "Noční bouřka a vichr",
+      "temp": "19 °C",
+      "note": "Padající větve: v lese 1d4 hod, na 1 někoho zasáhne větev 1d6 drtivého zranění (Obratnost SO 12 bez zranění)."
+    },
+    {
+      "season": "podzim",
+      "text": "Babí léto, pavučiny ve vzduchu",
+      "temp": "16 °C",
+      "note": "Bez postihu; večery chladné."
+    },
+    {
+      "season": "podzim",
+      "text": "Hustá mlha celý den",
+      "temp": "7 °C",
+      "note": "Silně zastřeno nad 60 stop; snadno se zabloudí — navigace ověření Moudrosti (Přežití) SO 13."
+    },
+    {
+      "season": "podzim",
+      "text": "Studený vytrvalý déšť",
+      "temp": "6 °C",
+      "note": "Cesty rozbahněné (těžký terén pro vozy); bez suchého úkrytu záchranný hod na Odolnost SO 10 za noc."
+    },
+    {
+      "season": "podzim",
+      "text": "Vichřice strhává listí",
+      "temp": "9 °C",
+      "note": "Útoky na dálku s nevýhodou; plameny pochodní zhasínají."
+    },
+    {
+      "season": "podzim",
+      "text": "První mráz a jasné nebe",
+      "temp": "ráno −2 °C, přes den 8 °C",
+      "note": "Ranní stopy v jinovatce: stopování s výhodou."
+    },
+    {
+      "season": "podzim",
+      "text": "Mrholení a šero celý den",
+      "temp": "8 °C",
+      "note": "Lehce zastřeno, slabé světlo — nevýhoda na Vnímání zrakem nad 100 stop."
+    },
+    {
+      "season": "podzim",
+      "text": "Pálení listí a kouř nad vsí",
+      "temp": "11 °C",
+      "note": "Kouř: lehce zastřeno v okolí vsi; dobré krytí pro plížení."
+    },
+    {
+      "season": "podzim",
+      "text": "Plískanice s prvním sněhem",
+      "temp": "kolem 1 °C",
+      "note": "Kluzká cesta: ověření Obratnosti (Akrobacie) SO 10 při běhu či boji na svahu."
+    },
+    {
+      "season": "podzim",
+      "text": "Jasný větrný den",
+      "temp": "12 °C",
+      "note": "Bez postihu; mlýny melou naplno, kraj je rušný."
+    },
+    {
+      "season": "zima",
+      "text": "Krutý mráz, jasné nebe",
+      "temp": "−15 °C",
+      "note": "Bez teplého oblečení: každou hodinu záchranný hod na Odolnost SO 10, jinak 1 úroveň vyčerpání."
+    },
+    {
+      "season": "zima",
+      "text": "Hustá chumelenice",
+      "temp": "−4 °C",
+      "note": "Silně zastřeno nad 30 stop; sníh do kolen = těžký terén."
+    },
+    {
+      "season": "zima",
+      "text": "Obleva, všude rozbředlý sníh",
+      "temp": "2 °C",
+      "note": "Těžký terén na cestách; mokré nohy — za noc venku záchranný hod na Odolnost SO 10."
+    },
+    {
+      "season": "zima",
+      "text": "Zamrzlé rybníky a řeky",
+      "temp": "−8 °C",
+      "note": "Přejít led lze; každý obrněný tvor hází 1d6, na 1 led praská (Obratnost SO 12)."
+    },
+    {
+      "season": "zima",
+      "text": "Šedivá inverze a kouř z komínů",
+      "temp": "−3 °C",
+      "note": "Lehce zastřeno; zvuky se nesou daleko — Vnímání sluchem s výhodou."
+    },
+    {
+      "season": "zima",
+      "text": "Vánice s vichrem",
+      "temp": "−10 °C",
+      "note": "Silně zastřeno; cestovat lze polovinou rychlosti, útoky na dálku nemožné nad 30 stop."
+    },
+    {
+      "season": "zima",
+      "text": "Ledovka",
+      "temp": "0 °C",
+      "note": "Každý, kdo se pohybuje víc než polovinou rychlosti, hází Obratnost (Akrobacie) SO 10, jinak padá."
+    },
+    {
+      "season": "zima",
+      "text": "Klidný den s jinovatkou na stromech",
+      "temp": "−5 °C",
+      "note": "Bez postihu, pokud je oheň; stopy ve sněhu jsou zřetelné (stopování s výhodou)."
+    },
+    {
+      "season": "zima",
+      "text": "Sníh a mlha nad lesem",
+      "temp": "−2 °C",
+      "note": "Silně zastřeno v lese; snadné ztracení — Přežití SO 14."
+    }
+  ]
+}

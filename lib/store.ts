@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { supabase } from "./supabase";
 import type { JSONContent, Notebook, PageMeta, Section } from "./types";
+import { tr } from "./i18n";
 
 export const PAGE_META_COLUMNS =
   "id,user_id,section_id,parent_id,title,icon,tags,link_ids,position,pinned,created_at,updated_at,deleted_at";
@@ -85,7 +86,7 @@ export const useTree = create<TreeState>((set, get) => ({
     }
   },
 
-  createNotebook: async (title = "New notebook") => {
+  createNotebook: async (title = tr("New notebook", "Nový sešit")) => {
     const row = check(
       await supabase()
         .from("notebooks")
@@ -97,7 +98,7 @@ export const useTree = create<TreeState>((set, get) => ({
     return row;
   },
 
-  createSection: async (notebookId, title = "New section") => {
+  createSection: async (notebookId, title = tr("New section", "Nový oddíl")) => {
     const siblings = get().sections.filter((s) => s.notebook_id === notebookId);
     const row = check(
       await supabase()
@@ -190,7 +191,7 @@ export const useTree = create<TreeState>((set, get) => ({
 // ------------------------------------------------------------------ selectors / helpers
 
 export const pageTitle = (p: Pick<PageMeta, "title"> | undefined | null) =>
-  p?.title?.trim() || "Untitled";
+  p?.title?.trim() || tr("Untitled", "Bez názvu");
 
 export function usePage(id: string | null | undefined) {
   return useTree((s) => (id ? s.pages.find((p) => p.id === id) : undefined));

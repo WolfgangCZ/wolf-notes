@@ -1,0 +1,27 @@
+{
+  "$doc": "Encounter twists.",
+  "items": [
+    "One of them is wounded and pleads for help.",
+    "They carry a message meant for one of the party.",
+    "A third group arrives halfway through.",
+    "They are being controlled by something hidden nearby.",
+    "They mistake the party for someone else.",
+    "Their leader wants to defect.",
+    "The weather turns suddenly (see the weather table).",
+    "They are guarding something valuable they don't understand.",
+    "They're under a curse that makes them flee at dusk.",
+    "One of them knows a party member's past.",
+    "They offer a trade instead of a fight.",
+    "They're already at half HP from an earlier fight.",
+    "The ground is unstable — a sinkhole opens on round 2.",
+    "They have a hostage the party recognizes.",
+    "A rival adventuring party is also stalking them.",
+    "They're bait — the real threat is watching.",
+    "They surrender at the first sign of magic.",
+    "Their tracks lead back to a hidden lair.",
+    "They drop a map when defeated.",
+    "Someone nearby is recording everything for a bard's ballad.",
+    "It's a misunderstanding — they're protecting their young.",
+    "A strange fog rolls in and splits everyone up."
+  ]
+}

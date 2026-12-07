@@ -1,0 +1,21 @@
+{
+  "$doc": "Roční období (výběr v menu).",
+  "items": [
+    {
+      "id": "jaro",
+      "label": "Jaro"
+    },
+    {
+      "id": "leto",
+      "label": "Léto"
+    },
+    {
+      "id": "podzim",
+      "label": "Podzim"
+    },
+    {
+      "id": "zima",
+      "label": "Zima"
+    }
+  ]
+}

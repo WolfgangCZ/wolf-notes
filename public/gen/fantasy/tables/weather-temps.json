@@ -1,0 +1,41 @@
+{
+  "$doc": "Temperatures per season (key = season id).",
+  "items": [
+    {
+      "key": "spring",
+      "values": [
+        "cool",
+        "mild",
+        "fresh",
+        "chilly at night"
+      ]
+    },
+    {
+      "key": "summer",
+      "values": [
+        "warm",
+        "hot",
+        "sweltering",
+        "pleasant"
+      ]
+    },
+    {
+      "key": "autumn",
+      "values": [
+        "cool",
+        "brisk",
+        "damp and cold",
+        "mild"
+      ]
+    },
+    {
+      "key": "winter",
+      "values": [
+        "cold",
+        "freezing",
+        "bitter",
+        "cold but bearable"
+      ]
+    }
+  ]
+}

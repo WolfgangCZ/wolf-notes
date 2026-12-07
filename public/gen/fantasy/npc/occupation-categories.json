@@ -1,0 +1,37 @@
+{
+  "$doc": "Occupation categories (id is used in occupations.json → cat).",
+  "items": [
+    {
+      "id": "urban",
+      "label": "Urban"
+    },
+    {
+      "id": "rural",
+      "label": "Rural"
+    },
+    {
+      "id": "wilderness",
+      "label": "Wilderness"
+    },
+    {
+      "id": "noble",
+      "label": "Noble & court"
+    },
+    {
+      "id": "religious",
+      "label": "Religious"
+    },
+    {
+      "id": "criminal",
+      "label": "Criminal"
+    },
+    {
+      "id": "arcane",
+      "label": "Arcane"
+    },
+    {
+      "id": "martial",
+      "label": "Martial"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$doc": "Quest patrons.",
+  "items": [
+    "a nervous town mayor",
+    "a dying wizard",
+    "the high priest of {deity}",
+    "a merchant prince with a sweet tooth",
+    "a child holding a pouch of coppers",
+    "a retired adventurer with regrets",
+    "{faction}",
+    "a ghost who can't rest",
+    "a disguised member of the royal family",
+    "a guild master under pressure",
+    "a farmer whose sheep keep disappearing",
+    "a scholar from the academy",
+    "a mysterious hooded stranger",
+    "the captain of the city watch",
+    "a dragon in human form",
+    "a widow seeking the truth"
+  ]
+}

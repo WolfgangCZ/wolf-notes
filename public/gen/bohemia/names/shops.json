@@ -1,0 +1,159 @@
+{
+  "$doc": "Názvy krámů podle druhu (kind = id z tables/shop-kinds.json): prefix = „Kovárna“, signs = znamení ve 2. pádě („Kladiva“).",
+  "items": [
+    {
+      "kind": "kupec",
+      "prefix": [
+        "Krám",
+        "Kupecký dům",
+        "Sklad"
+      ],
+      "signs": [
+        "Zlaté váhy",
+        "Černého orla",
+        "Tří korun",
+        "Zlatého beránka",
+        "Bílého koně",
+        "Stříbrné lodi"
+      ]
+    },
+    {
+      "kind": "kovar",
+      "prefix": [
+        "Kovárna"
+      ],
+      "signs": [
+        "Kladiva",
+        "Podkovy",
+        "Kovadliny",
+        "Železné ruky",
+        "Tří hřebů",
+        "Rudé výhně"
+      ]
+    },
+    {
+      "kind": "korenar",
+      "prefix": [
+        "Apatyka",
+        "Krám s kořením",
+        "Kořenářský krám"
+      ],
+      "signs": [
+        "Bílého jednorožce",
+        "Zlatého hada",
+        "Tří šafránů",
+        "Černého mouřenína",
+        "Zlaté moždíře",
+        "Zelené šalvěje"
+      ]
+    },
+    {
+      "kind": "soukenik",
+      "prefix": [
+        "Soukenický krám",
+        "Postřihačská dílna",
+        "Krám se suknem"
+      ],
+      "signs": [
+        "Zlatého beránka",
+        "Tří nůžek",
+        "Modrého pruhu",
+        "Bílé ovce",
+        "Zlatého rouna",
+        "Červené role"
+      ]
+    },
+    {
+      "kind": "zlatnik",
+      "prefix": [
+        "Zlatnická dílna",
+        "Zlatnický krám"
+      ],
+      "signs": [
+        "Zlatého prstenu",
+        "Stříbrné číše",
+        "Zlaté hvězdy",
+        "Perlové koruny",
+        "Zlatého kalichu",
+        "Tří granátů"
+      ]
+    },
+    {
+      "kind": "sedlar",
+      "prefix": [
+        "Sedlářská dílna",
+        "Řemenářský krám"
+      ],
+      "signs": [
+        "Bílého koně",
+        "Zlaté uzdy",
+        "Černého hřebce",
+        "Stříbrné ostruhy",
+        "Dvou podkov"
+      ]
+    },
+    {
+      "kind": "zbrojir",
+      "prefix": [
+        "Platnéřská dílna",
+        "Zbrojířská dílna",
+        "Mečířský krám"
+      ],
+      "signs": [
+        "Železného rytíře",
+        "Zlaté přilby",
+        "Meče",
+        "Kroužkové košile",
+        "Černé kuše",
+        "Tří šípů"
+      ]
+    },
+    {
+      "kind": "pisar",
+      "prefix": [
+        "Písařská světnice",
+        "Knihařská dílna",
+        "Iluminátorská dílna"
+      ],
+      "signs": [
+        "Zlatého pera",
+        "Kalamáře",
+        "Svatého Lukáše",
+        "Zlaté knihy",
+        "Modré pečeti",
+        "Tří brků"
+      ]
+    },
+    {
+      "kind": "pekar",
+      "prefix": [
+        "Pekařský krám",
+        "Pekárna",
+        "Chlebný krám"
+      ],
+      "signs": [
+        "Zlatého preclíku",
+        "Tří housek",
+        "Bílého pecnu",
+        "Medového perníku",
+        "Zlatého klasu"
+      ]
+    },
+    {
+      "kind": "trh",
+      "prefix": [
+        "Stánek",
+        "Bouda",
+        "Kotec"
+      ],
+      "signs": [
+        "kašny",
+        "Masných krámů",
+        "Týnského kostela",
+        "Rynku",
+        "Koňského trhu",
+        "Uhelného trhu"
+      ]
+    }
+  ]
+}

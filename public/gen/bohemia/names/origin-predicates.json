@@ -1,0 +1,133 @@
+{
+  "$doc": "Přídomky podle původu: fromTown/fromVillage = „z Chrudimi“, houseSign = „od Zlatého kola“, mercFrom = odkud jsou žoldnéři, itCity = italská města, nunHouse/friarHouse = kláštery.",
+  "items": [
+    {
+      "key": "fromTown",
+      "values": [
+        "z Chrudimi",
+        "z Kouřimi",
+        "z Čáslavi",
+        "z Hradce",
+        "z Kolína",
+        "z Berouna",
+        "z Rakovníka",
+        "z Písku",
+        "z Loun",
+        "ze Žatce",
+        "z Litoměřic",
+        "z Klatov",
+        "z Domažlic",
+        "z Jihlavy",
+        "z Brna",
+        "z Plzně",
+        "z Budějovic",
+        "z Prachatic",
+        "z Kutné Hory",
+        "ze Slaného",
+        "z Mělníka",
+        "z Nymburka",
+        "z Mostu",
+        "z Vysokého Mýta",
+        "z Kladska",
+        "z Říčan",
+        "z Prahy",
+        "ze Znojma",
+        "z Olomouce",
+        "z Lipníka"
+      ]
+    },
+    {
+      "key": "fromVillage",
+      "values": [
+        "z Horní Lhoty",
+        "z Dolní Lhoty",
+        "z Újezda",
+        "ze Lhotky",
+        "z Bukovce",
+        "z Hájku",
+        "z Podhradí",
+        "z Doubravky",
+        "z Mokrého",
+        "z Býkovic",
+        "z Ostrovan",
+        "z Chlumu",
+        "z Kamenice",
+        "z Bořkova",
+        "z Radkovic",
+        "z Lipan",
+        "z Nové Vsi",
+        "ze Zahrádky",
+        "z Dvorců",
+        "z Boru"
+      ]
+    },
+    {
+      "key": "houseSign",
+      "values": [
+        "od Zlatého kola",
+        "od Bílého lva",
+        "od Černé růže",
+        "od Tří lilií",
+        "od Kamenného zvonu",
+        "od Zlaté hvězdy",
+        "od Modré štiky",
+        "od Zeleného stromu",
+        "od Dvou slunců",
+        "od Červeného jelena",
+        "od Zlatého kříže",
+        "od Černého orla",
+        "od Bílé labutě",
+        "od Tří kaprů",
+        "od Zlaté konvice"
+      ]
+    },
+    {
+      "key": "mercFrom",
+      "values": [
+        "z Míšně",
+        "z Lužice",
+        "ze Slezska",
+        "z Bavor",
+        "z Rakous",
+        "z Uher",
+        "z Polska",
+        "z Kladska"
+      ]
+    },
+    {
+      "key": "itCity",
+      "values": [
+        "z Florencie",
+        "ze Sieny",
+        "z Benátek",
+        "z Janova",
+        "z Lukky",
+        "z Milána",
+        "z Pisy",
+        "z Boloně"
+      ]
+    },
+    {
+      "key": "nunHouse",
+      "values": [
+        "od svatého Jiří",
+        "od svaté Kláry",
+        "od svaté Anny",
+        "od svaté Markéty",
+        "z Doksan",
+        "z Teplé"
+      ]
+    },
+    {
+      "key": "friarHouse",
+      "values": [
+        "od svatého Jakuba",
+        "od svatého Klimenta",
+        "od Matky Boží Sněžné",
+        "od svatého Jiljí",
+        "ze Zbraslavi",
+        "z Břevnova"
+      ]
+    }
+  ]
+}

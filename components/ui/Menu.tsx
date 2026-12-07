@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { MoreHorizontal } from "lucide-react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { tr } from "@/lib/i18n";
 
 export interface MenuItem {
   label: string;
@@ -19,7 +20,7 @@ export type MenuEntry = MenuItem | "separator";
 export function Menu({
   items,
   trigger,
-  label = "More actions",
+  label,
   className,
   align = "end",
 }: {
@@ -30,6 +31,7 @@ export function Menu({
   align?: "start" | "end";
 }) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  label ??= tr("More actions", "Další akce");
   return (
     <>
       <button

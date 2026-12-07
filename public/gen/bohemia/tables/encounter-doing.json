@@ -1,0 +1,85 @@
+{
+  "$doc": "Co skupina dělá – specificky pro krajinu (key = id krajiny).",
+  "items": [
+    {
+      "key": "les",
+      "values": [
+        "dělí se o kořist pod velkým dubem",
+        "honí jelena a v zápalu si nevšímají ničeho jiného",
+        "ztratili cestu a tvrdí, že je les „vodí v kruhu“",
+        "staví milíř a nechtějí cizí oči",
+        "číhají u padlého stromu přes cestu"
+      ]
+    },
+    {
+      "key": "hory",
+      "values": [
+        "schovávají se před bouří pod převisem",
+        "vybírají „mýto“ na úzké stezce, na které nemají právo",
+        "ženou dobytek na horské louky",
+        "zakopávají něco pod osamělou borovicí",
+        "hledají kamaráda, kterého zasypala lavina"
+      ]
+    },
+    {
+      "key": "bazina",
+      "values": [
+        "vypouštějí rybník a v bahně se objevilo něco, co tam nemá být",
+        "brodí se a jeden z nich uvízl po pás",
+        "táhnou na voru mrtvé tělo",
+        "loví v noci se smolnicemi — zdálky vypadají jako bludičky",
+        "se hádají o hranici panského a klášterního rybníka"
+      ]
+    },
+    {
+      "key": "cesta",
+      "values": [
+        "mají zlomenou nápravu a žádají o pomoc",
+        "spí u ohně u cesty, jeden hlídá",
+        "se přou o přednost na úzkém mostě",
+        "vyptávají se každého na cestu, kterou už sami znají",
+        "táhnou zajatce svázaného za vozem"
+      ]
+    },
+    {
+      "key": "mesto",
+      "values": [
+        "rozehnali trh a převrhli stánky",
+        "dohadují se, kdo zaplatí škodu po požáru",
+        "nesou nosítka s někým zahaleným",
+        "se rvou o to, čí je řada u studny",
+        "sledují jednoho z hráčů už od brány"
+      ]
+    },
+    {
+      "key": "vesnice",
+      "values": [
+        "slaví posvícení a do všech nalévají",
+        "hasí hořící stodolu",
+        "chystají se zbít podezřelého cizince",
+        "zakopávají uhynulý dobytek a mají strach z nákazy",
+        "prosí o pomoc s vlkem, který bere ovce"
+      ]
+    },
+    {
+      "key": "dul",
+      "values": [
+        "čerpají vodu, která stoupá",
+        "slyší klepání a tvrdí, že je to permoník",
+        "zavalila se štola a hledají cestu ven",
+        "dělí se potají o kus ryzího stříbra",
+        "modlí se ke svaté Barboře, protože zhasly kahany"
+      ]
+    },
+    {
+      "key": "hrad",
+      "values": [
+        "chystají hostinu a nikdo nemá čas",
+        "zvedají most, protože se blíží cizí korouhev",
+        "drží v síni soud nad poddaným",
+        "cvičí střelbu z kuší na terče ze slámy",
+        "potají vynášejí z hradu truhlu"
+      ]
+    }
+  ]
+}

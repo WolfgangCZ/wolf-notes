@@ -6,6 +6,7 @@
  * In the "bohemia" setting magic is replaced by mundane features (prayers, herbalism, alchemy powders)
  * and the archmage role is not offered.
  */
+import { uiLang } from "./i18n";
 import { formula, pick, rollRange, signed, type Rng } from "./random";
 import {
   ABILITY_KEYS,
@@ -701,9 +702,9 @@ export function rolesForSetting(setting: GenSetting): NpcRole[] {
   return setting === "bohemia" ? ALL_ROLES.filter((r) => r !== "archmage") : ALL_ROLES;
 }
 
-export function roleLabel(role: NpcRole, setting: GenSetting): string {
+/** Role name ("Guard" / "Biřic"); a label, so it follows the app language by default. */
+export function roleLabel(role: NpcRole, setting: GenSetting, lang: Lang = uiLang()): string {
   const def = ROLES[role];
-  const lang = settingLang(setting);
   return (setting === "bohemia" ? def.bohemia?.label ?? def.label : def.label)[lang];
 }
 

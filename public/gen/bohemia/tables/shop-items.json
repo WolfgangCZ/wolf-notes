@@ -1,0 +1,555 @@
+{
+  "$doc": "Zboží krámů. kind = druh krámu, price = cena jako text („3 gr.“, „1 kopa“).",
+  "items": [
+    {
+      "kind": "kupec",
+      "text": "konopný provaz (10 sáhů)",
+      "price": "3 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "svíce z loje, svazek 6 ks",
+      "price": "2 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "vosková svíce (do kostela)",
+      "price": "1 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "sůl, měřice",
+      "price": "8 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "pepř, lot (malý váček)",
+      "price": "6 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "šafrán, špetka v papírku",
+      "price": "10 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "křesadlo, kámen a troud",
+      "price": "4 haléře"
+    },
+    {
+      "kind": "kupec",
+      "text": "kožený měch na vodu",
+      "price": "5 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "hliněná lucerna",
+      "price": "4 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "vlněná deka",
+      "price": "12 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "olej do lampy, džbánek",
+      "price": "3 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "jehly a nitě, sada",
+      "price": "2 gr."
+    },
+    {
+      "kind": "kupec",
+      "text": "mýdlo z Benátek, kostka",
+      "price": "8 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "podkovy, sada čtyř i s okováním",
+      "price": "8 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "sekera na dřevo",
+      "price": "10 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "nůž s rukojetí z parohu",
+      "price": "4 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "železný hřeb, sto kusů",
+      "price": "3 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "řetěz, sáh",
+      "price": "6 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "zámek s klíčem",
+      "price": "15 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "kotlík",
+      "price": "12 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "srp",
+      "price": "5 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "kladivo",
+      "price": "4 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "kopí (hrot s ratištěm)",
+      "price": "20 gr."
+    },
+    {
+      "kind": "kovar",
+      "text": "okutí kola",
+      "price": "1 kopa"
+    },
+    {
+      "kind": "kovar",
+      "text": "páčidlo",
+      "price": "6 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "mast z měsíčku na rány",
+      "price": "3 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "odvar z vrbové kůry (na horečku)",
+      "price": "2 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "theriak, malá lahvička (lék na všechno)",
+      "price": "30 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "obvazy z plátna",
+      "price": "1 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "pijavice, tucet",
+      "price": "4 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "sušený pelyněk proti molům a červům",
+      "price": "1 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "vonný sáček proti moru (myrha a rozmarýn)",
+      "price": "5 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "kořen kozlíku na spaní",
+      "price": "2 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "sirup z jitrocele na kašel",
+      "price": "3 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "oměj — prodá jen pod rukou",
+      "price": "20 gr."
+    },
+    {
+      "kind": "korenar",
+      "text": "lékařská kniha s obrázky bylin (opis)",
+      "price": "4 kopy"
+    },
+    {
+      "kind": "soukenik",
+      "text": "hrubé domácí sukno, loket",
+      "price": "2 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "jemné flanderské sukno, loket",
+      "price": "12 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "šarlatové sukno, loket",
+      "price": "30 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "plátno lněné, loket",
+      "price": "1 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "vlněný plášť s kapucí",
+      "price": "40 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "kukla s dlouhým cípem (podle módy)",
+      "price": "10 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "punčochy, pár",
+      "price": "4 gr."
+    },
+    {
+      "kind": "soukenik",
+      "text": "barvené hedvábí z Benátek, loket",
+      "price": "1 kopa"
+    },
+    {
+      "kind": "soukenik",
+      "text": "kožich z lišky",
+      "price": "2 kopy"
+    },
+    {
+      "kind": "soukenik",
+      "text": "vlněné rukavice",
+      "price": "3 gr."
+    },
+    {
+      "kind": "zlatnik",
+      "text": "stříbrný prsten s rytinou",
+      "price": "40 gr."
+    },
+    {
+      "kind": "zlatnik",
+      "text": "zlatý prsten s granátem",
+      "price": "3 kopy"
+    },
+    {
+      "kind": "zlatnik",
+      "text": "stříbrná spona na plášť",
+      "price": "1 kopa"
+    },
+    {
+      "kind": "zlatnik",
+      "text": "pozlacený pás se sponami",
+      "price": "5 kop"
+    },
+    {
+      "kind": "zlatnik",
+      "text": "stříbrný kalich (na objednávku pro kostel)",
+      "price": "12 kop"
+    },
+    {
+      "kind": "zlatnik",
+      "text": "korálky z jantaru, šňůra",
+      "price": "25 gr."
+    },
+    {
+      "kind": "zlatnik",
+      "text": "pečetní prsten s erbem (zhotovení)",
+      "price": "2 kopy"
+    },
+    {
+      "kind": "zlatnik",
+      "text": "relikviář — malá stříbrná schránka",
+      "price": "4 kopy"
+    },
+    {
+      "kind": "zlatnik",
+      "text": "oprava rozbitého řetízku",
+      "price": "3 gr."
+    },
+    {
+      "kind": "zlatnik",
+      "text": "české granáty, hrst neopracovaných",
+      "price": "30 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "jezdecké sedlo",
+      "price": "1 kopa"
+    },
+    {
+      "kind": "sedlar",
+      "text": "uzda s udidlem",
+      "price": "12 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "sedlové brašny",
+      "price": "15 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "postroj pro tažného koně",
+      "price": "40 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "kožený opasek",
+      "price": "3 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "pochva na meč",
+      "price": "10 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "kožená torna na záda",
+      "price": "8 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "ostruhy (železné)",
+      "price": "6 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "kožené boty",
+      "price": "12 gr."
+    },
+    {
+      "kind": "sedlar",
+      "text": "čabraka s barvami pána (na zakázku)",
+      "price": "2 kopy"
+    },
+    {
+      "kind": "zbrojir",
+      "text": "meč",
+      "price": "1 kopa"
+    },
+    {
+      "kind": "zbrojir",
+      "text": "tesák (falchion)",
+      "price": "40 gr."
+    },
+    {
+      "kind": "zbrojir",
+      "text": "dýka (baselard)",
+      "price": "12 gr."
+    },
+    {
+      "kind": "zbrojir",
+      "text": "sudlice",
+      "price": "30 gr."
+    },
+    {
+      "kind": "zbrojir",
+      "text": "kuše s navijákem",
+      "price": "2 kopy"
+    },
+    {
+      "kind": "zbrojir",
+      "text": "šipky do kuše, tucet",
+      "price": "6 gr."
+    },
+    {
+      "kind": "zbrojir",
+      "text": "kroužková košile",
+      "price": "4 kopy"
+    },
+    {
+      "kind": "zbrojir",
+      "text": "prošívanice (gambeson)",
+      "price": "40 gr."
+    },
+    {
+      "kind": "zbrojir",
+      "text": "železný klobouk",
+      "price": "45 gr."
+    },
+    {
+      "kind": "zbrojir",
+      "text": "pavéza s malovaným znakem",
+      "price": "1 kopa"
+    },
+    {
+      "kind": "zbrojir",
+      "text": "plátová zbroj na míru",
+      "price": "20 kop"
+    },
+    {
+      "kind": "zbrojir",
+      "text": "broušení a oprava zbraně",
+      "price": "2 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "sepsání dopisu",
+      "price": "2 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "opis listiny s pečetí rychtáře",
+      "price": "10 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "arch pergamenu",
+      "price": "3 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "papír z Itálie, složka",
+      "price": "8 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "inkoust z duběnek, lahvička",
+      "price": "2 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "husí brk",
+      "price": "2 haléře"
+    },
+    {
+      "kind": "pisar",
+      "text": "voskové tabulky s rydlem",
+      "price": "5 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "modlitební kniha (hodinky) bez maleb",
+      "price": "3 kopy"
+    },
+    {
+      "kind": "pisar",
+      "text": "žaltář s iluminacemi",
+      "price": "15 kop"
+    },
+    {
+      "kind": "pisar",
+      "text": "vazba knihy do desek s koží",
+      "price": "30 gr."
+    },
+    {
+      "kind": "pisar",
+      "text": "přečtení latinské listiny nahlas",
+      "price": "1 gr."
+    },
+    {
+      "kind": "pekar",
+      "text": "bochník žitného chleba",
+      "price": "1 haléř"
+    },
+    {
+      "kind": "pekar",
+      "text": "bílá houska",
+      "price": "1 haléř"
+    },
+    {
+      "kind": "pekar",
+      "text": "koláč s tvarohem",
+      "price": "2 haléře"
+    },
+    {
+      "kind": "pekar",
+      "text": "perník s kořením",
+      "price": "4 haléře"
+    },
+    {
+      "kind": "pekar",
+      "text": "sucháry na cestu (týden)",
+      "price": "2 gr."
+    },
+    {
+      "kind": "pekar",
+      "text": "svatební koláč na zakázku",
+      "price": "20 gr."
+    },
+    {
+      "kind": "pekar",
+      "text": "preclík",
+      "price": "1 haléř"
+    },
+    {
+      "kind": "pekar",
+      "text": "mazanec na Velikonoce",
+      "price": "6 haléřů"
+    },
+    {
+      "kind": "pekar",
+      "text": "chléb s kmínem, velký",
+      "price": "3 haléře"
+    },
+    {
+      "kind": "trh",
+      "text": "kuře živé",
+      "price": "2 gr."
+    },
+    {
+      "kind": "trh",
+      "text": "vejce, kopa (60 ks)",
+      "price": "3 gr."
+    },
+    {
+      "kind": "trh",
+      "text": "hrnec z hlíny",
+      "price": "4 haléře"
+    },
+    {
+      "kind": "trh",
+      "text": "dřevěná lžíce",
+      "price": "1 haléř"
+    },
+    {
+      "kind": "trh",
+      "text": "kozí sýr",
+      "price": "1 gr."
+    },
+    {
+      "kind": "trh",
+      "text": "koza",
+      "price": "20 gr."
+    },
+    {
+      "kind": "trh",
+      "text": "jezdecký kůň",
+      "price": "2 kopy"
+    },
+    {
+      "kind": "trh",
+      "text": "tažný vůl",
+      "price": "2 kopy"
+    },
+    {
+      "kind": "trh",
+      "text": "poutní odznak z olova",
+      "price": "2 haléře"
+    },
+    {
+      "kind": "trh",
+      "text": "proutěný koš",
+      "price": "3 haléře"
+    },
+    {
+      "kind": "trh",
+      "text": "kapr z panského rybníka",
+      "price": "3 gr."
+    },
+    {
+      "kind": "trh",
+      "text": "med, hrnek",
+      "price": "4 gr."
+    }
+  ]
+}

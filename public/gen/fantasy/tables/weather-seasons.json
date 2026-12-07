@@ -1,0 +1,21 @@
+{
+  "$doc": "Seasons (menu).",
+  "items": [
+    {
+      "id": "spring",
+      "label": "Spring"
+    },
+    {
+      "id": "summer",
+      "label": "Summer"
+    },
+    {
+      "id": "autumn",
+      "label": "Autumn"
+    },
+    {
+      "id": "winter",
+      "label": "Winter"
+    }
+  ]
+}

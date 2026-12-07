@@ -3,6 +3,7 @@
 import { supabase, currentUserId } from "../supabase";
 import { downloadImage, IMAGE_BUCKET } from "../images";
 import { exportNotes } from "./tiptap-to-md.mjs";
+import { getLang, tr } from "../i18n";
 
 /** Tables included in data/wolf-notes.json, with the column used for stable ordering. */
 const TABLES = [
@@ -62,7 +63,7 @@ const today = () => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-const README = (date: string, stats: string, failed: string[]) => `Wolf Notes export (${date})
+const README_EN = (date: string, stats: string, failed: string[]) => `Wolf Notes export (${date})
 ================================
 
 Contents
@@ -87,6 +88,45 @@ and the images/ folder with the restore script from the backup repository
 see RESTORE.md there.
 `;
 
+const README_CS = (date: string, stats: string, failed: string[]) => `Export Wolf Notes (${date})
+===========================
+
+Obsah
+-----
+INDEX.md                  Obsah s odkazy na všechny stránky.
+<Sešit>/<Oddíl>/<Stránka>.md
+                          Každá stránka jako Markdown (čitelné v libovolném editoru, Obsidianu, na GitHubu, ...).
+                          Podstránky jsou ve složce pojmenované podle nadřazené stránky.
+                          Odkazy mezi stránkami a na obrázky jsou relativní.
+                          Blok na začátku každého souboru (mezi ---) obsahuje název, id, štítky a data.
+images/<id uživatele>/<soubor>
+                          Všechny nahrané obrázky, se stejnými cestami jako v úložišti.
+data/wolf-notes.json      Surové řádky všech databázových tabulek (včetně koše a historie stránek).
+                          Toto je závazná kopie pro úplnou obnovu.
+
+${stats}
+${failed.length ? `\nUPOZORNĚNÍ: některé obrázky (${failed.length}) se nepodařilo stáhnout:\n${failed.map((f) => "  " + f).join("\n")}\n` : ""}
+Obnova
+------
+Soubory Markdown slouží ke čtení. Pro úplnou obnovu do aplikace použijte data/wolf-notes.json
+a složku images/ se skriptem pro obnovu z repozitáře se zálohami
+(restore/restore.mjs --data data/wolf-notes.json --images images --user <id nového uživatele>),
+viz tamní RESTORE.md.
+`;
+
+const README = (date: string, stats: string, failed: string[]) =>
+  getLang() === "cs" ? README_CS(date, stats, failed) : README_EN(date, stats, failed);
+
+const TABLE_LABELS: Record<string, [string, string]> = {
+  notebooks: ["notebooks", "sešity"],
+  sections: ["sections", "oddíly"],
+  pages: ["pages", "stránky"],
+  page_versions: ["page versions", "historii stránek"],
+  encounters: ["encounters", "střetnutí"],
+  combatant_presets: ["combatant presets", "šablony bojovníků"],
+  user_settings: ["user settings", "nastavení"],
+};
+
 /**
  * Export everything (Markdown notes, images, raw JSON) as a ZIP and trigger a browser download
  * `wolf-notes-YYYY-MM-DD.zip`.
@@ -98,7 +138,8 @@ export async function exportAllAsZip(onProgress?: (msg: string) => void): Promis
   // ---------------------------------------------------------------- data
   const tables: Record<string, Row[]> = {};
   for (const [table, orderBy] of TABLES) {
-    progress(`Loading ${table.replace(/_/g, " ")}…`);
+    const [en, cs] = TABLE_LABELS[table] ?? [table.replace(/_/g, " "), table.replace(/_/g, " ")];
+    progress(tr(`Loading ${en}…`, `Načítám ${cs}…`));
     tables[table] = await loadAll(table, orderBy);
   }
 
@@ -106,7 +147,7 @@ export async function exportAllAsZip(onProgress?: (msg: string) => void): Promis
   const date = today();
 
   // ---------------------------------------------------------------- notes
-  progress("Converting pages…");
+  progress(tr("Converting pages…", "Převádím stránky…"));
   const { files } = exportNotes(
     {
       notebooks: tables.notebooks as never,
@@ -133,7 +174,7 @@ export async function exportAllAsZip(onProgress?: (msg: string) => void): Promis
       failed.push(path);
     }
     done++;
-    progress(`Images ${done}/${imageList.length}`);
+    progress(tr(`Images ${done}/${imageList.length}`, `Obrázky ${done}/${imageList.length}`));
   });
 
   // ---------------------------------------------------------------- raw json + readme
@@ -141,17 +182,20 @@ export async function exportAllAsZip(onProgress?: (msg: string) => void): Promis
     "data/wolf-notes.json",
     JSON.stringify({ format: "wolf-notes-export", version: 1, exported_at: new Date().toISOString(), tables }, null, 2),
   );
-  const stats =
-    `Exported: ${files.filter((f) => f.pageId).length} pages, ` +
-    `${tables.notebooks.filter((n) => !n.deleted_at).length} notebooks, ` +
-    `${tables.sections.filter((s) => !s.deleted_at).length} sections, ` +
-    `${imageList.length - failed.length} images.`;
+  const nPages = files.filter((f) => f.pageId).length;
+  const nNotebooks = tables.notebooks.filter((n) => !n.deleted_at).length;
+  const nSections = tables.sections.filter((s) => !s.deleted_at).length;
+  const nImages = imageList.length - failed.length;
+  const stats = tr(
+    `Exported: ${nPages} pages, ${nNotebooks} notebooks, ${nSections} sections, ${nImages} images.`,
+    `Exportováno: stránky ${nPages}, sešity ${nNotebooks}, oddíly ${nSections}, obrázky ${nImages}.`,
+  );
   zip.file("README.txt", README(date, stats, failed));
 
   // ---------------------------------------------------------------- pack + download
   const blob = await zip.generateAsync(
     { type: "blob", compression: "DEFLATE", compressionOptions: { level: 6 } },
-    (meta) => progress(`Packing ${Math.round(meta.percent)} %`),
+    (meta) => progress(tr(`Packing ${Math.round(meta.percent)} %`, `Balím ${Math.round(meta.percent)} %`)),
   );
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -161,5 +205,9 @@ export async function exportAllAsZip(onProgress?: (msg: string) => void): Promis
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  progress(failed.length ? `Done – ${failed.length} image(s) failed, see README.txt` : "Done");
+  progress(
+    failed.length
+      ? tr(`Done – ${failed.length} image(s) failed, see README.txt`, `Hotovo – obrázky, které selhaly: ${failed.length}, viz README.txt`)
+      : tr("Done", "Hotovo"),
+  );
 }

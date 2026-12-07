@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { href } from "@/lib/nav";
 import { pageTitle } from "@/lib/store";
 import { Highlighted, SEARCH_EVENT, fuzzyScore, pageCrumb, recentPages, useLivePages } from "./views/view-utils";
+import { tr } from "@/lib/i18n";
 
 interface Item {
   key: string;
@@ -46,13 +47,14 @@ function Palette({ onClose }: { onClose: () => void }) {
       icon: <Search size={18} />,
       title: term ? (
         <>
-          Search all text for <span className="font-semibold">“{term}”</span>
+          {tr("Search all text for", "Hledat v celém textu")}{" "}
+          <span className="font-semibold">{tr(`“${term}”`, `„${term}“`)}</span>
         </>
       ) : (
-        "Search all text…"
+        tr("Search all text…", "Hledat v celém textu…")
       ),
-      hint: "Full-text",
-      group: "Commands",
+      hint: tr("Full-text", "Fulltext"),
+      group: tr("Commands", "Příkazy"),
       run: () => {
         onClose();
         const to = term ? `${href.search()}?q=${encodeURIComponent(term)}` : href.search();
@@ -64,20 +66,27 @@ function Palette({ onClose }: { onClose: () => void }) {
     const commands: (Item & { label: string })[] = [
       {
         key: "cmd:encounters",
-        label: "New encounter / Encounters",
+        label: tr("New encounter / Encounters", "Nové střetnutí / Střetnutí"),
         icon: <Swords size={18} />,
-        title: "New encounter / Encounters",
+        title: tr("New encounter / Encounters", "Nové střetnutí / Střetnutí"),
         hint: "D&D",
-        group: "Commands",
+        group: tr("Commands", "Příkazy"),
         run: () => go(href.encounters()),
       },
-      { key: "cmd:trash", label: "Trash", icon: <Trash2 size={18} />, title: "Trash", group: "Commands", run: () => go(href.trash()) },
+      {
+        key: "cmd:trash",
+        label: tr("Trash", "Koš"),
+        icon: <Trash2 size={18} />,
+        title: tr("Trash", "Koš"),
+        group: tr("Commands", "Příkazy"),
+        run: () => go(href.trash()),
+      },
       {
         key: "cmd:settings",
-        label: "Settings",
+        label: tr("Settings", "Nastavení"),
         icon: <Settings size={18} />,
-        title: "Settings",
-        group: "Commands",
+        title: tr("Settings", "Nastavení"),
+        group: tr("Commands", "Příkazy"),
         run: () => go(href.settings()),
       },
     ];
@@ -87,7 +96,7 @@ function Palette({ onClose }: { onClose: () => void }) {
       icon: p.icon ? <span className="text-base leading-none">{p.icon}</span> : <FileText size={18} />,
       title: <Highlighted text={pageTitle(p)} indices={indices} />,
       subtitle: pageCrumb(p.id),
-      group: term ? "Pages" : "Recent pages",
+      group: term ? tr("Pages", "Stránky") : tr("Recent pages", "Nedávné stránky"),
       run: () => go(href.page(p.id)),
     });
 
@@ -158,14 +167,14 @@ function Palette({ onClose }: { onClose: () => void }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Quick switcher"
+        aria-label={tr("Quick switcher", "Rychlé přepínání")}
         className={clsx(
           "relative flex w-full flex-col overflow-hidden bg-surface shadow-pop",
           "safe-top h-dvh sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-line",
         )}
       >
         <div className="flex shrink-0 items-center gap-1 border-b border-line px-2 sm:px-3">
-          <button className="icon-btn sm:hidden" onClick={onClose} aria-label="Close">
+          <button className="icon-btn sm:hidden" onClick={onClose} aria-label={tr("Close", "Zavřít")}>
             <ArrowLeft size={20} />
           </button>
           <Search size={18} className="hidden shrink-0 text-faint sm:block" />
@@ -182,7 +191,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             aria-controls="quick-switcher-list"
             aria-activedescendant={items[active] ? `qs-${active}` : undefined}
             className="h-14 min-w-0 flex-1 bg-transparent px-2 text-fg outline-none placeholder:text-faint"
-            placeholder="Jump to page or command…"
+            placeholder={tr("Jump to page or command…", "Přejít na stránku nebo příkaz…")}
             value={q}
             onChange={(e) => {
               setQ(e.target.value);

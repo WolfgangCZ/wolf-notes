@@ -3,6 +3,7 @@
 import type { Editor } from "@tiptap/core";
 import type { Node as PMNode } from "@tiptap/pm/model";
 import { toast } from "@/components/ui/toast";
+import { tr } from "@/lib/i18n";
 import { uploadImage } from "@/lib/images";
 
 const isImage = (f: File) => f.type.startsWith("image/");
@@ -40,7 +41,7 @@ export function uploadForPlaceholder(editor: Editor, file: File | Blob, src: str
       if (src.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(src), 60_000);
     })
     .catch((e: unknown) => {
-      toast(`Image upload failed: ${(e as Error)?.message ?? e}`, "error");
+      toast(`${tr("Image upload failed", "Nahrání obrázku selhalo")}: ${(e as Error)?.message ?? e}`, "error");
       // embedded data: images still display, keep them; blob placeholders die with the tab -> remove
       if (editor.isDestroyed || src.startsWith("data:")) return;
       const hit = findImageBySrc(editor, src);
@@ -67,7 +68,7 @@ export function insertImageFiles(editor: Editor, files: File[], pos?: number): b
       : editor.chain().focus().insertContent(nodes).run();
   if (!ok) {
     srcs.forEach((s) => URL.revokeObjectURL(s));
-    toast("Can't insert an image here", "error");
+    toast(tr("Can't insert an image here", "Sem nelze vložit obrázek"), "error");
     return false;
   }
   imgs.forEach((f, i) => uploadForPlaceholder(editor, f, srcs[i]));

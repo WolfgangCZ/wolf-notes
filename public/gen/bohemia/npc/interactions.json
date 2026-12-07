@@ -1,0 +1,125 @@
+{
+  "$doc": "Jak jedná s lidmi: trait = vlastnost, tip = rada pro PJ u stolu.",
+  "items": [
+    {
+      "trait": "{Srdečný|Srdečná}",
+      "tip": "Pohostí dřív, než se zeptá na jméno; snadno si {ho|ji} získáte, ale čeká vděk."
+    },
+    {
+      "trait": "{Podezíravý|Podezíravá}",
+      "tip": "Ke každému tvrzení chce důkaz; Přesvědčování s nevýhodou, dokud družina neprokáže dobrou vůli."
+    },
+    {
+      "trait": "{Přímý|Přímá} až na kost",
+      "tip": "Řekni hráčům pravdu bez obalu, i tu nepříjemnou; hrubost neber jako útok."
+    },
+    {
+      "trait": "{Úslužný|Úslužná}",
+      "tip": "Kývne na všechno a slíbí víc, než zvládne; nech to později zadrhnout."
+    },
+    {
+      "trait": "{Zvědavý|Zvědavá}",
+      "tip": "Na každou odpověď má tři otázky; za drby a novinky ochotně prozradí, co ví."
+    },
+    {
+      "trait": "{Nedůtklivý|Nedůtklivá}",
+      "tip": "Jedno nevhodné slovo a rozhovor končí; dej hráčům znamení, že přešlapují."
+    },
+    {
+      "trait": "{Ustrašený|Ustrašená}",
+      "tip": "Před zvýšeným hlasem ustoupí; zastrašování zabere, ale skončí útěkem nebo udáním."
+    },
+    {
+      "trait": "{Povýšený|Povýšená}",
+      "tip": "Mluví s družinou jako s čeledí; lichotky a urozené jméno otevírají dveře."
+    },
+    {
+      "trait": "{Vypočítavý|Vypočítavá}",
+      "tip": "Všechno převádí na groše; bez nabídky protislužby nic neprozradí."
+    },
+    {
+      "trait": "{Upovídaný|Upovídaná}",
+      "tip": "Zahrň hráče zbytečnostmi; užitečná zpráva se skrývá v páté odbočce."
+    },
+    {
+      "trait": "{Zbožný|Zbožná}",
+      "tip": "Měří lidi podle víry; zmínka o pouti nebo světci pomůže, rouhání všechno zkazí."
+    },
+    {
+      "trait": "{Mrzutý|Mrzutá}",
+      "tip": "Odpovídá jednoslabičně; po prvním dobrém skutku roztaje."
+    },
+    {
+      "trait": "{Lichotivý|Lichotivá}",
+      "tip": "Chválí každého, nejvíc toho, od koho něco chce; hráči by měli tušit háček."
+    },
+    {
+      "trait": "{Nedůvěřivý|Nedůvěřivá} k přespolním",
+      "tip": "Místním věří, cizím ne; pomůže přímluva někoho z obce."
+    },
+    {
+      "trait": "{Laskavý|Laskavá}, ale {naivní|naivní}",
+      "tip": "Uvěří skoro všemu; hráči {ho|ji} mohou zneužít – a ponesou následky."
+    },
+    {
+      "trait": "{Hašteřivý|Hašteřivá}",
+      "tip": "Odporuje z principu; když hráči tvrdí opak toho, co chtějí, souhlasí."
+    },
+    {
+      "trait": "{Rozvážný|Rozvážná}",
+      "tip": "Na každou prosbu si bere čas na rozmyšlenou; nespěchej a nech hráče čekat."
+    },
+    {
+      "trait": "{Žertovný|Žertovná}",
+      "tip": "Všechno obrací v legraci; vtip nebo písnička {ho|ji} naladí lépe než groše."
+    },
+    {
+      "trait": "{Tajnůstkářský|Tajnůstkářská}",
+      "tip": "Odpovídá v náznacích a hádankách; odměň pozorné hráče."
+    },
+    {
+      "trait": "{Hrdý|Hrdá} na svůj cech či rod",
+      "tip": "Urážka cechu nebo rodu je urážkou osobní; pochvala řemesla otevře dveře."
+    },
+    {
+      "trait": "{Unavený|Unavená} životem",
+      "tip": "Je {mu|jí} jedno, co se stane; pohne s {ním|ní} jen něco hodně osobního."
+    },
+    {
+      "trait": "{Ochranitelský|Ochranitelská}",
+      "tip": "Nejdřív chrání své lidi, pak teprve řeší družinu; ohrožení blízkých z {něj|ní} udělá nepřítele."
+    },
+    {
+      "trait": "{Panovačný|Panovačná}",
+      "tip": "Rozkazuje i tam, kde nemá právo; poslušnost odmění, vzdor si zapamatuje."
+    },
+    {
+      "trait": "{Plachý|Plachá}",
+      "tip": "Mluví jen s jednou postavou z družiny; ostatním se vyhýbá pohledem."
+    },
+    {
+      "trait": "{Jízlivý|Jízlivá}",
+      "tip": "Každou odpověď okoření posměškem; pod ním se ale skrývá užitečná rada."
+    },
+    {
+      "trait": "{Horlivý|Horlivá}",
+      "tip": "Chce se přidat k výpravě, ať hráči chtějí, nebo ne; pomůže, ale i překáží."
+    },
+    {
+      "trait": "{Lhostejný|Lhostejná}",
+      "tip": "Nepomůže ani neuškodí, dokud z toho nemá prospěch; ukaž, co tím získá."
+    },
+    {
+      "trait": "{Výbušný|Výbušná}",
+      "tip": "Rychle vzplane a rychle vychladne; po hádce klidně nabídne smír u džbánu."
+    },
+    {
+      "trait": "{Zdvořilý|Zdvořilá}, ale {chladný|chladná}",
+      "tip": "Dodržuje formy a nic víc; pohnou s {ním|ní} jen řádné prosby a dary."
+    },
+    {
+      "trait": "{Ukřivděný|Ukřivděná}",
+      "tip": "Každý rozhovor stočí ke křivdě, která {ho|ji} potkala; kdo pomůže, získá spojence."
+    }
+  ]
+}

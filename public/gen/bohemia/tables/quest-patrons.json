@@ -1,0 +1,81 @@
+{
+  "$doc": "Zadavatelé zakázek: origin = stav (pro vygenerování jména), gender = pohlaví (m/f), text = popis.",
+  "items": [
+    {
+      "origin": "slechta",
+      "gender": "m",
+      "text": "starý vladyka, kterému dluží půl kraje"
+    },
+    {
+      "origin": "slechta",
+      "gender": "f",
+      "text": "ovdovělá paní na tvrzi, která nedůvěřuje purkrabímu"
+    },
+    {
+      "origin": "duchovenstvo",
+      "gender": "m",
+      "text": "opat cisterciáckého kláštera"
+    },
+    {
+      "origin": "duchovenstvo",
+      "gender": "f",
+      "text": "abatyše, jejíž klášter přišel o vesnici"
+    },
+    {
+      "origin": "mestane",
+      "text": "{konšel|konšelova žena} z Kutné Hory"
+    },
+    {
+      "origin": "mestane",
+      "text": "{bohatý soukeník|bohatá soukenice}, {kterého|kterou} okradli"
+    },
+    {
+      "origin": "zide",
+      "gender": "m",
+      "text": "věřitel z pražského židovského města, kterému nikdo nesplácí"
+    },
+    {
+      "origin": "cizinci",
+      "gender": "m",
+      "text": "vlašský mincíř z Kutné Hory"
+    },
+    {
+      "origin": "poddani",
+      "gender": "m",
+      "text": "rychtář malé vsi, co se bojí pána"
+    },
+    {
+      "origin": "poddani",
+      "gender": "f",
+      "text": "vdova po mlynáři"
+    },
+    {
+      "origin": "haviri",
+      "gender": "m",
+      "text": "{starý havíř|stará havířka}, kterému zavalilo syna"
+    },
+    {
+      "origin": "nemci",
+      "text": "{kupec|kupcová} z Norimberka"
+    },
+    {
+      "origin": "duchovenstvo",
+      "gender": "m",
+      "text": "farář, kterému zmizela relikvie z oltáře"
+    },
+    {
+      "origin": "slechta",
+      "gender": "m",
+      "text": "hejtman krajského hradu ve službách krále"
+    },
+    {
+      "origin": "potulni",
+      "text": "{potulný žák|potulná zpěvačka}, {který|která} viděl{|a} něco, co neměl{|a}"
+    },
+    {
+      "origin": "mestane",
+      "gender": "m",
+      "text": "mistr stavitel z katedrální huti"
+    }
+  ]
+}

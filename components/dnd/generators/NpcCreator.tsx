@@ -17,7 +17,7 @@ import {
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useState } from "react";
 import { confirmAction } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
-import { DOC_LABELS, LEAN_LABELS, ageLabel, yearsLabel } from "@/lib/gen/i18n";
+import { DOC_LABELS, LEAN_LABELS, ageLabel, uiLang, yearsLabel } from "@/lib/gen/i18n";
 import {
   generateNpc,
   getPack,
@@ -32,6 +32,7 @@ import { signed } from "@/lib/gen/random";
 import { ABILITY_LABELS, abilityMod, buildStats, roleCr, roleLabel, rolesForSetting } from "@/lib/gen/statblocks";
 import { npcToDoc, npcToText } from "@/lib/gen/to-doc";
 import { ABILITY_KEYS, type Gender, type GenSetting, type Npc, type NpcAction, type NpcRole, settingLang } from "@/lib/gen/types";
+import { tr } from "@/lib/i18n";
 import { DiceChip, DiceText } from "./DiceText";
 import { AddToEncounterDialog, SavePageDialog } from "./SaveDialogs";
 import { copyText, forgetNpc, readKey, RECENT_KEY, rememberNpc, useRecentNpcs } from "./storage";
@@ -69,8 +70,8 @@ function LockButton({ locked, onToggle, label }: { locked: boolean; onToggle: ()
       type="button"
       onClick={onToggle}
       aria-pressed={locked}
-      aria-label={locked ? `Odemknout: ${label}` : `Zamknout: ${label}`}
-      title={locked ? "Odemknout" : "Zamknout"}
+      aria-label={locked ? tr(`Unlock: ${label}`, `Odemknout: ${label}`) : tr(`Lock: ${label}`, `Zamknout: ${label}`)}
+      title={locked ? tr("Unlock", "Odemknout") : tr("Lock", "Zamknout")}
       className={clsx("icon-btn size-10 shrink-0", locked && "bg-accent-soft text-accent hover:text-accent")}
     >
       {locked ? <Lock size={16} /> : <LockOpen size={16} />}
@@ -80,7 +81,7 @@ function LockButton({ locked, onToggle, label }: { locked: boolean; onToggle: ()
 
 function RerollButton({ onClick, label, disabled }: { onClick: () => void; label: string; disabled?: boolean }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={`Přehodit: ${label}`} title="Přehodit" className="icon-btn size-10 shrink-0">
+    <button type="button" onClick={onClick} disabled={disabled} aria-label={tr(`Reroll: ${label}`, `Přehodit: ${label}`)} title={tr("Reroll", "Přehodit")} className="icon-btn size-10 shrink-0">
       <Dices size={17} />
     </button>
   );
@@ -168,7 +169,7 @@ function FieldRow({
               "block w-full rounded-md text-left leading-snug text-fg [overflow-wrap:anywhere] disabled:cursor-default",
               editable && "-mx-1 px-1 hover:bg-surface-2",
             )}
-            title={editable ? "Klepni pro úpravu" : undefined}
+            title={editable ? tr("Tap to edit", "Klepni pro úpravu") : undefined}
           >
             {value || <span className="text-faint">—</span>}
           </button>
@@ -181,6 +182,7 @@ function FieldRow({
   );
 }
 
+/** Attack lines are sentences built around content (damage types, ranges) → content language. */
 function ActionLine({ a, lang, who }: { a: NpcAction; lang: "cs" | "en"; who: string }) {
   const L = DOC_LABELS[lang];
   return (
@@ -223,26 +225,27 @@ function StatBlock({
   onReroll: () => void;
   onRole: (r: NpcRole) => void;
 }) {
-  const lang = settingLang(npc.setting);
+  const lang = uiLang();
   const L = DOC_LABELS[lang];
   const s = npc.stats;
   const abl = ABILITY_LABELS[lang];
+  const cr = tr("CR", "ND");
   const who = npc.name;
   const roles = rolesForSetting(npc.setting);
   return (
     <section className="card overflow-hidden">
       <div className="flex items-center gap-1 border-b border-line py-1 pl-3 pr-1">
-        <h3 className="flex-1 text-sm font-semibold">Herní hodnoty</h3>
-        <RerollButton onClick={onReroll} label="hodnoty" disabled={locked} />
-        <LockButton locked={locked} onToggle={onLock} label="hodnoty" />
+        <h3 className="flex-1 text-sm font-semibold">{L.stats}</h3>
+        <RerollButton onClick={onReroll} label={L.stats} disabled={locked} />
+        <LockButton locked={locked} onToggle={onLock} label={L.stats} />
       </div>
       <div className="space-y-3 p-3 text-sm">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-muted">Herní role (statistiky)</span>
+          <span className="mb-1 block text-xs font-medium text-muted">{tr("Stat role", "Herní role (statistiky)")}</span>
           <select className="input" value={npc.role} disabled={locked} onChange={(e) => onRole(e.target.value as NpcRole)}>
             {roles.map((r) => (
               <option key={r} value={r}>
-                {roleLabel(r, npc.setting)} — ND {roleCr(r, npc.setting)}
+                {roleLabel(r, npc.setting)} — {cr} {roleCr(r, npc.setting)}
               </option>
             ))}
           </select>
@@ -254,7 +257,7 @@ function StatBlock({
             [L.speed, <span key="sp" className="text-sm">{s.speed}</span>, null],
             [L.init, <DiceChip key="init" formula={`1d20${signed(s.initMod)}`} label={`${who}: ${L.init}`} className="mx-0" />, null],
             [L.cr, <span key="cr">{s.cr}</span>, `${s.xp} ${L.xp}`],
-            [lang === "cs" ? "Zdatnost" : L.prof, <span key="pb">+{s.proficiency}</span>, null],
+            [tr("Prof. bonus", "Zdatnost"), <span key="pb">+{s.proficiency}</span>, null],
           ].map(([label, val, sub], idx) => (
             <div key={idx} className="min-w-0 rounded-lg bg-surface-2 px-2 py-1.5 text-center">
               <div className="truncate text-[11px] font-medium uppercase tracking-wide text-muted">{label}</div>
@@ -314,7 +317,7 @@ function StatBlock({
               </li>
             )}
             {s.actions.map((a, i) => (
-              <ActionLine key={i} a={a} lang={lang} who={who} />
+              <ActionLine key={i} a={a} lang={settingLang(npc.setting)} who={who} />
             ))}
           </ul>
         </div>
@@ -346,7 +349,7 @@ function initialNpc(setting: GenSetting): Npc | null {
 }
 
 export default function NpcCreator({ setting }: { setting: GenSetting }) {
-  const lang = settingLang(setting);
+  const lang = uiLang();
   const pack = getPack(setting);
   const [npc, setNpc] = useState<Npc | null>(() => initialNpc(setting));
   const [locked, setLocked] = useState<Set<NpcField>>(() => new Set());
@@ -366,15 +369,25 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
 
   const opts = { setting, origin, role, occupationCategory: category, gender };
 
+  /** Run a generator step; a broken table must not crash the page. */
+  const safely = (fn: () => Npc) => {
+    try {
+      update(fn());
+    } catch (e) {
+      console.error("[gen] NPC generation failed", e);
+      toast(tr(`Generation failed: ${(e as Error).message}`, `Generování selhalo: ${(e as Error).message}`), "error");
+    }
+  };
+
   const generate = () => {
     setLocked(new Set());
-    update(generateNpc(opts));
+    safely(() => generateNpc(opts));
   };
   const onGenerateKey = useEffectEvent(() => generate());
 
   const rerollAll = () => {
     if (!npc) return generate();
-    update(rerollUnlocked(npc, locked, opts));
+    safely(() => rerollUnlocked(npc, locked, opts));
   };
 
   useEffect(() => {
@@ -399,21 +412,21 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
       return next;
     });
 
-  const reroll = (f: NpcField) => npc && update(rerollField(npc, f, { occupationCategory: category, role, keepRole: locked.has("role") || locked.has("stats") }));
+  const reroll = (f: NpcField) => npc && safely(() => rerollField(npc, f, { occupationCategory: category, role, keepRole: locked.has("role") || locked.has("stats") }));
   const patch = (p: Partial<Npc>) => npc && update({ ...npc, ...p });
 
   const setRoleOf = (r: NpcRole) => {
     if (!npc) return;
     const o = pack.origins.find((x) => x.id === npc.origin) ?? pack.origins[0];
-    update({ ...npc, role: r, stats: buildStats(r, o, npc.setting) });
+    safely(() => ({ ...npc, role: r, stats: buildStats(r, o, npc.setting) }));
   };
 
   const copy = async () => {
     if (!npc) return;
-    toast((await copyText(npcToText(npc))) ? "Zkopírováno do schránky" : "Kopírování se nepodařilo", "info");
+    toast((await copyText(npcToText(npc))) ? tr("Copied to clipboard", "Zkopírováno do schránky") : tr("Copy failed", "Kopírování se nepodařilo"), "info");
   };
 
-  const originLabelUi = setting === "bohemia" ? "Stav / původ" : "Rasa";
+  const originLabelUi = setting === "bohemia" ? tr("Estate / origin", "Stav / původ") : tr("Ancestry", "Rasa");
   const L = DOC_LABELS[lang];
   const row = (f: NpcField, label: string, value: string, extra: Partial<Parameters<typeof FieldRow>[0]> = {}) => (
     <FieldRow
@@ -437,43 +450,44 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
               label={originLabelUi}
               value={origin}
               onChange={setOrigin}
-              options={[{ id: "any", label: "Libovolný" }, ...originsFor(setting)]}
+              options={[{ id: "any", label: tr("Any", "Libovolný") }, ...originsFor(setting)]}
             />
             <Select
-              label="Povolání"
+              label={L.occupation}
               value={category}
               onChange={setCategory}
-              options={[{ id: "any", label: "Libovolné" }, ...occupationCategoriesFor(setting)]}
+              options={[{ id: "any", label: tr("Any", "Libovolné") }, ...occupationCategoriesFor(setting)]}
             />
             <Select
-              label="Herní role"
+              label={L.role}
               value={role}
               onChange={(v) => setRole(v as NpcRole | "auto")}
               options={[
-                { id: "auto", label: "Automaticky" },
-                ...rolesForSetting(setting).map((r) => ({ id: r, label: `${roleLabel(r, setting)} (ND ${roleCr(r, setting)})` })),
+                { id: "auto", label: tr("Automatic", "Automaticky") },
+                ...rolesForSetting(setting).map((r) => ({ id: r, label: `${roleLabel(r, setting)} (${tr("CR", "ND")} ${roleCr(r, setting)})` })),
               ]}
             />
             <Select
-              label="Pohlaví"
+              label={tr("Gender", "Pohlaví")}
               value={gender}
               onChange={(v) => setGender(v as Gender | "any")}
               options={[
-                { id: "any", label: "Libovolné" },
-                { id: "m", label: "Muž" },
-                { id: "f", label: "Žena" },
-                ...(setting === "fantasy" ? [{ id: "n", label: "Neutrální (they)" }] : []),
+                { id: "any", label: tr("Any", "Libovolné") },
+                { id: "m", label: tr("Male", "Muž") },
+                { id: "f", label: tr("Female", "Žena") },
+                ...(setting === "fantasy" ? [{ id: "n", label: tr("Neutral (they)", "Neutrální (they)") }] : []),
               ]}
             />
           </div>
           <div className="flex flex-wrap gap-2">
             <button className="btn-primary h-12 flex-1 basis-full text-base sm:basis-auto" onClick={generate}>
-              <Sparkles size={18} /> Generovat postavu
+              <Sparkles size={18} /> {tr("Generate character", "Generovat postavu")}
               <kbd className="ml-1 hidden rounded border border-white/40 px-1.5 text-xs font-normal opacity-80 sm:inline">G</kbd>
             </button>
             {npc && (
-              <button className="btn-outline h-12 flex-1 sm:flex-none" onClick={rerollAll} title="Přehodí všechna nezamčená pole">
-                <Shuffle size={17} /> Přehodit nezamčené{locked.size ? ` (${locked.size} 🔒)` : ""}
+              <button className="btn-outline h-12 flex-1 sm:flex-none" onClick={rerollAll} title={tr("Rerolls every unlocked field", "Přehodí všechna nezamčená pole")}>
+                <Shuffle size={17} /> {tr("Reroll unlocked", "Přehodit nezamčené")}
+                {locked.size ? ` (${locked.size} 🔒)` : ""}
               </button>
             )}
           </div>
@@ -483,8 +497,9 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
           <div className="card flex flex-col items-center gap-3 p-8 text-center">
             <UserRound size={40} className="text-faint" />
             <p className="max-w-sm text-sm text-muted">
-              Klepni na <b>Generovat postavu</b> (nebo stiskni <kbd className="rounded border border-line px-1">G</kbd>). Každé pole pak můžeš
-              přehodit 🎲, zamknout 🔒 nebo klepnutím upravit.
+              {tr("Tap", "Klepni na")} <b>{tr("Generate character", "Generovat postavu")}</b> ({tr("or press", "nebo stiskni")}{" "}
+              <kbd className="rounded border border-line px-1">G</kbd>).{" "}
+              {tr("Then reroll 🎲, lock 🔒 or tap to edit any field.", "Každé pole pak můžeš přehodit 🎲, zamknout 🔒 nebo klepnutím upravit.")}
             </p>
           </div>
         ) : (
@@ -506,21 +521,23 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
                     <span className="chip">
                       {L.hp} {npc.stats.hp}
                     </span>
-                    <span className="chip">ND {npc.stats.cr}</span>
+                    <span className="chip">
+                      {tr("CR", "ND")} {npc.stats.cr}
+                    </span>
                   </div>
                 </div>
-                <RerollButton onClick={() => reroll("name")} label="jméno" disabled={locked.has("name")} />
-                <LockButton locked={locked.has("name")} onToggle={() => toggle("name")} label="jméno" />
+                <RerollButton onClick={() => reroll("name")} label={L.name} disabled={locked.has("name")} />
+                <LockButton locked={locked.has("name")} onToggle={() => toggle("name")} label={L.name} />
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 <button className="btn-outline h-11 flex-col gap-0 px-1 text-xs sm:flex-row sm:gap-1.5 sm:text-sm" onClick={() => setDialog("save")}>
-                  <FilePlus2 size={17} /> <span className="truncate">Uložit jako stránku</span>
+                  <FilePlus2 size={17} /> <span className="truncate">{tr("Save as page", "Uložit jako stránku")}</span>
                 </button>
                 <button className="btn-outline h-11 flex-col gap-0 px-1 text-xs sm:flex-row sm:gap-1.5 sm:text-sm" onClick={() => setDialog("encounter")}>
-                  <Swords size={17} /> <span className="truncate">Přidat do střetnutí</span>
+                  <Swords size={17} /> <span className="truncate">{tr("Add to encounter", "Přidat do střetnutí")}</span>
                 </button>
                 <button className="btn-outline h-11 flex-col gap-0 px-1 text-xs sm:flex-row sm:gap-1.5 sm:text-sm" onClick={() => void copy()}>
-                  <Copy size={17} /> <span className="truncate">Kopírovat</span>
+                  <Copy size={17} /> <span className="truncate">{tr("Copy", "Kopírovat")}</span>
                 </button>
               </div>
             </section>
@@ -528,29 +545,29 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
             <div className="grid gap-3 xl:grid-cols-2 xl:items-start">
               <section className="card overflow-hidden">
                 {row("origin", originLabelUi, npc.originLabel, { editable: false })}
-                {row("age", "Věk", `${ageLabel(lang, npc.age.category, npc.gender)} (${yearsLabel(lang, npc.age.years)})`, { editable: false })}
-                {row("occupation", "Povolání", npc.occupation, { multiline: false, onCommit: (v) => patch({ occupation: v }) })}
-                {row("appearance", "Vzhled", npc.appearance, { onCommit: (v) => patch({ appearance: v }) })}
-                {row("voice", "Hlas", npc.voice, { onCommit: (v) => patch({ voice: v }) })}
-                {row("mannerism", "Zvyk / manýra", npc.mannerism, { onCommit: (v) => patch({ mannerism: v }) })}
-                {row("talent", "Nadání", npc.talent, { onCommit: (v) => patch({ talent: v }) })}
-                {row("interaction", "Jedná s lidmi", npc.interaction.trait, {
+                {row("age", L.age, `${ageLabel(lang, npc.age.category, npc.gender)} (${yearsLabel(lang, npc.age.years)})`, { editable: false })}
+                {row("occupation", L.occupation, npc.occupation, { multiline: false, onCommit: (v) => patch({ occupation: v }) })}
+                {row("appearance", L.appearance, npc.appearance, { onCommit: (v) => patch({ appearance: v }) })}
+                {row("voice", L.voice, npc.voice, { onCommit: (v) => patch({ voice: v }) })}
+                {row("mannerism", L.mannerism, npc.mannerism, { onCommit: (v) => patch({ mannerism: v }) })}
+                {row("talent", L.talent, npc.talent, { onCommit: (v) => patch({ talent: v }) })}
+                {row("interaction", L.interaction, npc.interaction.trait, {
                   sub: <>💡 {npc.interaction.tip}</>,
                   onCommit: (v) => patch({ interaction: { ...npc.interaction, trait: v } }),
                 })}
               </section>
               <section className="card overflow-hidden">
-                {row("ideal", "Ideál", npc.ideal.text, {
-                  chip: <span className="chip h-5">{LEAN_LABELS.cs[npc.ideal.lean]}</span>,
+                {row("ideal", L.ideal, npc.ideal.text, {
+                  chip: <span className="chip h-5">{LEAN_LABELS[lang][npc.ideal.lean]}</span>,
                   onCommit: (v) => patch({ ideal: { ...npc.ideal, text: v } }),
                 })}
-                {row("bond", "Pouto", npc.bond, { onCommit: (v) => patch({ bond: v }) })}
-                {row("flaw", "Slabost", npc.flaw, { onCommit: (v) => patch({ flaw: v }) })}
-                {row("goal", "Cíl", npc.goal, { onCommit: (v) => patch({ goal: v }) })}
-                {row("hook", "Háček pro družinu", npc.hook, { tone: "info", onCommit: (v) => patch({ hook: v }) })}
-                {row("secret", "Tajemství (jen pro PJ)", npc.secret, { tone: "danger", onCommit: (v) => patch({ secret: v }) })}
+                {row("bond", L.bond, npc.bond, { onCommit: (v) => patch({ bond: v }) })}
+                {row("flaw", L.flaw, npc.flaw, { onCommit: (v) => patch({ flaw: v }) })}
+                {row("goal", L.goal, npc.goal, { onCommit: (v) => patch({ goal: v }) })}
+                {row("hook", L.hook, npc.hook, { tone: "info", onCommit: (v) => patch({ hook: v }) })}
+                {row("secret", L.secret, npc.secret, { tone: "danger", onCommit: (v) => patch({ secret: v }) })}
                 <FieldRow
-                  label="Poznámky"
+                  label={L.notes}
                   value={npc.notes ?? ""}
                   onCommit={(v) => patch({ notes: v })}
                 />
@@ -571,22 +588,24 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
       {/* recent */}
       <aside className="card min-w-0 overflow-hidden lg:sticky lg:top-4">
         <div className="flex items-center gap-2 border-b border-line py-1 pl-3 pr-1">
-          <h3 className="flex-1 text-sm font-semibold">Nedávné postavy</h3>
+          <h3 className="flex-1 text-sm font-semibold">{tr("Recent characters", "Nedávné postavy")}</h3>
           {recentHere.length > 0 && (
             <button
               className="btn-ghost h-10 text-xs text-muted"
               onClick={async () => {
-                if (await confirmAction("Vymazat nedávné postavy?", { okLabel: "Vymazat", danger: true })) {
+                if (await confirmAction(tr("Clear recent characters?", "Vymazat nedávné postavy?"), { okLabel: tr("Clear", "Vymazat"), danger: true })) {
                   for (const n of recentHere) forgetNpc(n.id);
                 }
               }}
             >
-              <Trash2 size={14} /> Vymazat
+              <Trash2 size={14} /> {tr("Clear", "Vymazat")}
             </button>
           )}
         </div>
         {recentHere.length === 0 ? (
-          <p className="px-3 py-3 text-sm text-faint">Vygenerované postavy se tu uloží (posledních 20, jen v tomto zařízení).</p>
+          <p className="px-3 py-3 text-sm text-faint">
+            {tr("Generated characters are kept here (last 20, on this device only).", "Vygenerované postavy se tu uloží (posledních 20, jen v tomto zařízení).")}
+          </p>
         ) : (
           <ul className="max-h-[60vh] divide-y divide-line overflow-y-auto">
             {recentHere.map((n) => (
@@ -604,7 +623,7 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
                     {n.occupation} · {n.originLabel}
                   </span>
                 </button>
-                <button type="button" className="icon-btn size-10 shrink-0" aria-label={`Odebrat ${n.name}`} onClick={() => forgetNpc(n.id)}>
+                <button type="button" className="icon-btn size-10 shrink-0" aria-label={tr(`Remove ${n.name}`, `Odebrat ${n.name}`)} onClick={() => forgetNpc(n.id)}>
                   <X size={15} />
                 </button>
               </li>
@@ -647,7 +666,7 @@ function FieldRowName({ npc, onCommit }: { npc: Npc; onCommit: (v: string) => vo
         className="input text-lg font-bold"
         value={draft}
         autoFocus
-        aria-label="Jméno"
+        aria-label={tr("Name", "Jméno")}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => {
           const v = draft.trim();
@@ -665,7 +684,7 @@ function FieldRowName({ npc, onCommit }: { npc: Npc; onCommit: (v: string) => vo
       type="button"
       onClick={() => setDraft(npc.name)}
       className="-mx-1 block max-w-full rounded-md px-1 text-left text-xl font-bold leading-tight [overflow-wrap:anywhere] hover:bg-surface-2"
-      title="Klepni pro úpravu jména"
+      title={tr("Tap to edit the name", "Klepni pro úpravu jména")}
     >
       {npc.name}
     </button>

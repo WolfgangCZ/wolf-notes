@@ -1,0 +1,10 @@
+{
+  "$doc": "Wind.",
+  "items": [
+    "calm",
+    "light breeze",
+    "gusty",
+    "steady wind",
+    "strong wind"
+  ]
+}

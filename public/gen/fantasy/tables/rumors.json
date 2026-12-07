@@ -1,0 +1,197 @@
+{
+  "$doc": "Rumors. truth = true / false / half-true.",
+  "items": [
+    {
+      "text": "The miller's new wife is a witch — the flour has been glowing at night.",
+      "truth": "false"
+    },
+    {
+      "text": "A dragon was seen circling the Grey Hills three nights ago.",
+      "truth": "half-true"
+    },
+    {
+      "text": "{faction} is hiring swords for a job nobody will talk about.",
+      "truth": "true"
+    },
+    {
+      "text": "The old well behind the temple leads to a smugglers' tunnel.",
+      "truth": "true"
+    },
+    {
+      "text": "The Duke is dying and his heirs are already sharpening knives.",
+      "truth": "half-true"
+    },
+    {
+      "text": "Someone has been digging up graves outside {place}, but nothing is missing.",
+      "truth": "true"
+    },
+    {
+      "text": "A merchant pays double for wolf pelts — but only black ones.",
+      "truth": "true"
+    },
+    {
+      "text": "The lighthouse keeper hasn't been seen in a month; the light still burns.",
+      "truth": "true"
+    },
+    {
+      "text": "{rival} cheats at cards using a marked deck from the capital.",
+      "truth": "half-true"
+    },
+    {
+      "text": "Goblins have learned to ride giant boars and are raiding farms.",
+      "truth": "false"
+    },
+    {
+      "text": "A treasure ship sank off the coast and its gold washes up after storms.",
+      "truth": "half-true"
+    },
+    {
+      "text": "The town's founder is buried with a crown under the market square.",
+      "truth": "false"
+    },
+    {
+      "text": "The bridge troll was paid off by the toll collectors to stay away.",
+      "truth": "true"
+    },
+    {
+      "text": "A child in {place} speaks in a dead language while asleep.",
+      "truth": "true"
+    },
+    {
+      "text": "The priest of {deity} hasn't cast a shadow since spring.",
+      "truth": "half-true"
+    },
+    {
+      "text": "Ale prices are going up because the brewers' guild is being blackmailed.",
+      "truth": "true"
+    },
+    {
+      "text": "An elf wizard is buying every mirror in town.",
+      "truth": "true"
+    },
+    {
+      "text": "{creature} have been seen near {place} — closer every night.",
+      "truth": "true"
+    },
+    {
+      "text": "The baron's missing daughter ran off with a traveling bard.",
+      "truth": "half-true"
+    },
+    {
+      "text": "A hidden door in the library opens only on the solstice.",
+      "truth": "false"
+    },
+    {
+      "text": "Iron coins from the mint are cursed; spend them quickly.",
+      "truth": "false"
+    },
+    {
+      "text": "The ferryman refuses to cross after dark since he saw lights under the water.",
+      "truth": "true"
+    },
+    {
+      "text": "Someone poisoned the horses at the coaching inn.",
+      "truth": "true"
+    },
+    {
+      "text": "A famous adventurer is hiding in town under a false name.",
+      "truth": "true"
+    },
+    {
+      "text": "The forest has started moving — the edge is closer to the farms each week.",
+      "truth": "half-true"
+    },
+    {
+      "text": "The thieves' guild has a new master, and nobody knows who.",
+      "truth": "true"
+    },
+    {
+      "text": "Silver is being smuggled out of the mines inside hollowed turnips.",
+      "truth": "true"
+    },
+    {
+      "text": "The bell tower rings by itself at midnight, once a week.",
+      "truth": "half-true"
+    },
+    {
+      "text": "Wolves have learned to open gates — someone must be training them.",
+      "truth": "false"
+    },
+    {
+      "text": "A strange comet means the end of the old king's line.",
+      "truth": "false"
+    },
+    {
+      "text": "{item} was stolen from the temple and sold in the lower market.",
+      "truth": "true"
+    },
+    {
+      "text": "The innkeeper waters the ale, but the stew is honestly the best for miles.",
+      "truth": "true"
+    },
+    {
+      "text": "A sea hag has been bargaining with fishermen's wives.",
+      "truth": "half-true"
+    },
+    {
+      "text": "The magistrate's seal was forged on dozens of land deeds.",
+      "truth": "true"
+    },
+    {
+      "text": "A hermit in the hills can cure any disease — for a price.",
+      "truth": "half-true"
+    },
+    {
+      "text": "The fog that rolls in from the marsh makes people forget their names.",
+      "truth": "half-true"
+    },
+    {
+      "text": "The new tax collector is a disguised devil.",
+      "truth": "false"
+    },
+    {
+      "text": "Mercenaries are gathering at the border; war is coming by harvest.",
+      "truth": "half-true"
+    },
+    {
+      "text": "The cheese from {place} gives people prophetic dreams.",
+      "truth": "false"
+    },
+    {
+      "text": "A ghost ship docks at the old pier every new moon.",
+      "truth": "true"
+    },
+    {
+      "text": "The guild of cartographers is hiding the location of a whole valley.",
+      "truth": "true"
+    },
+    {
+      "text": "An owlbear cub was sold to a noble as a pet; its mother is looking for it.",
+      "truth": "true"
+    },
+    {
+      "text": "The town's water tastes of copper because something died in the reservoir.",
+      "truth": "half-true"
+    },
+    {
+      "text": "A circus arrived, and since then three children have gone missing.",
+      "truth": "half-true"
+    },
+    {
+      "text": "Whoever drinks from the shrine spring at dawn won't age for a year.",
+      "truth": "false"
+    },
+    {
+      "text": "The city watch captain takes bribes in the form of rare teas.",
+      "truth": "true"
+    },
+    {
+      "text": "An ancient golem was unearthed in the quarry and nobody dares move it.",
+      "truth": "true"
+    },
+    {
+      "text": "The old battlefield sings on windy nights.",
+      "truth": "half-true"
+    }
+  ]
+}

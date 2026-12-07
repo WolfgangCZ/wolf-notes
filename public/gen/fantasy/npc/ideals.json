@@ -1,0 +1,157 @@
+{
+  "$doc": "Ideals. lean = good | evil | lawful | chaotic | neutral | any.",
+  "items": [
+    {
+      "text": "Charity — the strong should carry the weak",
+      "lean": "good"
+    },
+    {
+      "text": "Mercy — everyone deserves a second chance",
+      "lean": "good"
+    },
+    {
+      "text": "Protection — no child in this town goes hungry while I live",
+      "lean": "good"
+    },
+    {
+      "text": "Kindness — small good deeds outlast great victories",
+      "lean": "good"
+    },
+    {
+      "text": "Healing — every wound can be mended, given time",
+      "lean": "good"
+    },
+    {
+      "text": "Sacrifice — what I give up makes others whole",
+      "lean": "good"
+    },
+    {
+      "text": "Hope — the dawn always comes, so we must endure the night",
+      "lean": "good"
+    },
+    {
+      "text": "Power — the weak exist to be ruled",
+      "lean": "evil"
+    },
+    {
+      "text": "Greed — gold is the only honest master",
+      "lean": "evil"
+    },
+    {
+      "text": "Revenge — every slight must be repaid in full",
+      "lean": "evil"
+    },
+    {
+      "text": "Domination — I'll own this town, street by street",
+      "lean": "evil"
+    },
+    {
+      "text": "Cruelty — fear is the most reliable form of respect",
+      "lean": "evil"
+    },
+    {
+      "text": "Ambition at any cost — whoever stands in my way is just an obstacle",
+      "lean": "evil"
+    },
+    {
+      "text": "Order — without rules we are beasts",
+      "lean": "lawful"
+    },
+    {
+      "text": "Tradition — the old ways kept us alive for a thousand years",
+      "lean": "lawful"
+    },
+    {
+      "text": "Duty — I keep my oath even when it hurts",
+      "lean": "lawful"
+    },
+    {
+      "text": "Justice — the law must apply to lords and beggars alike",
+      "lean": "lawful"
+    },
+    {
+      "text": "Hierarchy — everyone has a place, and peace comes from knowing it",
+      "lean": "lawful"
+    },
+    {
+      "text": "Loyalty — I never abandon a comrade or a contract",
+      "lean": "lawful"
+    },
+    {
+      "text": "Freedom — no chains, no masters, no exceptions",
+      "lean": "chaotic"
+    },
+    {
+      "text": "Change — the world rots when it stands still",
+      "lean": "chaotic"
+    },
+    {
+      "text": "Independence — I owe nothing to anyone",
+      "lean": "chaotic"
+    },
+    {
+      "text": "Passion — feel everything, regret nothing",
+      "lean": "chaotic"
+    },
+    {
+      "text": "Rebellion — every crown deserves to be knocked off at least once",
+      "lean": "chaotic"
+    },
+    {
+      "text": "Whim — plans are for people with no imagination",
+      "lean": "chaotic"
+    },
+    {
+      "text": "Balance — too much of anything ruins everything",
+      "lean": "neutral"
+    },
+    {
+      "text": "Live and let live — other people's quarrels aren't mine",
+      "lean": "neutral"
+    },
+    {
+      "text": "Pragmatism — whatever works is right enough",
+      "lean": "neutral"
+    },
+    {
+      "text": "Nature — the forest was here first and will be here last",
+      "lean": "neutral"
+    },
+    {
+      "text": "Survival — stay alive today, worry about tomorrow later",
+      "lean": "neutral"
+    },
+    {
+      "text": "Moderation — a calm mind sees further",
+      "lean": "neutral"
+    },
+    {
+      "text": "Knowledge — understanding the world is the highest calling",
+      "lean": "any"
+    },
+    {
+      "text": "Family — blood comes first, always",
+      "lean": "any"
+    },
+    {
+      "text": "Craft — a job worth doing is worth doing perfectly",
+      "lean": "any"
+    },
+    {
+      "text": "Glory — I want songs sung about me",
+      "lean": "any"
+    },
+    {
+      "text": "Faith — the gods have a plan, even if I can't see it",
+      "lean": "any"
+    },
+    {
+      "text": "Honesty — a lie is a debt that grows interest",
+      "lean": "any"
+    },
+    {
+      "text": "Community — this village is my whole world",
+      "lean": "any"
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "$doc": "Seznam tabulek pro prostředí Čechy 14. století. Novou tabulku přidáš tak, že vytvoříš JSON soubor a zapíšeš ho sem (id, file, schema). Viz ../README.md.",
+  "setting": "bohemia",
+  "files": [
+    {
+      "id": "npc.origins",
+      "file": "npc/origins.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "weight": "number",
+        "genders": "enum[]:m|f|n",
+        "ages": "ages",
+        "abilityBonus": "object?",
+        "speed": "number?",
+        "creatureType": "string",
+        "features": "string[]?",
+        "senses": "string?",
+        "languages": "string",
+        "occupationBias": "object?"
+      }
+    },
+    {
+      "id": "npc.occupationCategories",
+      "file": "npc/occupation-categories.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "npc.occupations",
+      "file": "npc/occupations.json",
+      "schema": "records",
+      "fields": {
+        "name": "string",
+        "f": "string?",
+        "gender": "enum?:m|f",
+        "cat": "string",
+        "roles": "enum[]:commoner|guard|bandit|thug|cultist|acolyte|priest|scout|spy|noble|veteran|knight|mage|gladiator|assassin|archmage|berserker|bandit-captain",
+        "origins": "string[]?"
+      }
+    },
+    {
+      "id": "npc.appearance",
+      "file": "npc/appearance.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.voice",
+      "file": "npc/voice.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.mannerisms",
+      "file": "npc/mannerisms.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.interactions",
+      "file": "npc/interactions.json",
+      "schema": "records",
+      "fields": {
+        "trait": "string",
+        "tip": "string"
+      }
+    },
+    {
+      "id": "npc.talents",
+      "file": "npc/talents.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.ideals",
+      "file": "npc/ideals.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "lean": "enum:good|evil|lawful|chaotic|neutral|any"
+      }
+    },
+    {
+      "id": "npc.bonds",
+      "file": "npc/bonds.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.flaws",
+      "file": "npc/flaws.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.secrets",
+      "file": "npc/secrets.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.goals",
+      "file": "npc/goals.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.hooks",
+      "file": "npc/hooks.json",
+      "schema": "strings"
+    },
+    {
+      "id": "npc.fillers",
+      "file": "npc/fillers.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.first",
+      "file": "names/first-names.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.surnamePairs",
+      "file": "names/surnames.json",
+      "schema": "records",
+      "fields": {
+        "type": "enum:trade|trait|noun|patronym",
+        "m": "string",
+        "f": "string"
+      }
+    },
+    {
+      "id": "names.origin",
+      "file": "names/origin-predicates.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.nobleAdj",
+      "file": "names/noble-adjectives.json",
+      "schema": "records",
+      "fields": {
+        "m": "string",
+        "f": "string"
+      }
+    },
+    {
+      "id": "names.noble",
+      "file": "names/nobility.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.german",
+      "file": "names/germans.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.jewish",
+      "file": "names/jews.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.foreign",
+      "file": "names/foreigners.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.nicknames",
+      "file": "names/nicknames.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.signAdj",
+      "file": "names/sign-adjectives.json",
+      "schema": "records",
+      "fields": {
+        "m": "string",
+        "f": "string"
+      }
+    },
+    {
+      "id": "names.tavern",
+      "file": "names/taverns.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.shops",
+      "file": "names/shops.json",
+      "schema": "records",
+      "fields": {
+        "kind": "string",
+        "prefix": "string[]",
+        "signs": "string[]"
+      }
+    },
+    {
+      "id": "names.villages",
+      "file": "names/villages.json",
+      "schema": "lists"
+    },
+    {
+      "id": "names.towns",
+      "file": "names/towns.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.originSingular",
+      "file": "tables/origin-singular.json",
+      "schema": "records",
+      "fields": {
+        "origin": "string",
+        "m": "string",
+        "f": "string"
+      }
+    },
+    {
+      "id": "tables.tavernTypes",
+      "file": "tables/tavern-types.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.tavernAtmosphere",
+      "file": "tables/tavern-atmosphere.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.tavernFood",
+      "file": "tables/tavern-food.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "price": "number"
+      }
+    },
+    {
+      "id": "tables.tavernDrinks",
+      "file": "tables/tavern-drinks.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "price": "number"
+      }
+    },
+    {
+      "id": "tables.tavernPatrons",
+      "file": "tables/tavern-patrons.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.shopKinds",
+      "file": "tables/shop-kinds.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "master": "string",
+        "masterF": "string",
+        "origins": "string[]"
+      }
+    },
+    {
+      "id": "tables.shopItems",
+      "file": "tables/shop-items.json",
+      "schema": "records",
+      "fields": {
+        "kind": "string",
+        "text": "string",
+        "price": "string"
+      }
+    },
+    {
+      "id": "tables.shopGuildNotes",
+      "file": "tables/shop-guild-notes.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.shopQuirks",
+      "file": "tables/shop-quirks.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.rumors",
+      "file": "tables/rumors.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "truth": "enum:pravda|lež|napůl",
+        "note": "string?"
+      }
+    },
+    {
+      "id": "tables.trinkets",
+      "file": "tables/trinkets.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.lootValuables",
+      "file": "tables/loot-valuables.json",
+      "schema": "records",
+      "fields": {
+        "tier": "string",
+        "text": "string",
+        "min": "number",
+        "max": "number"
+      }
+    },
+    {
+      "id": "tables.lootWonders",
+      "file": "tables/loot-wonders.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.lootBands",
+      "file": "tables/loot-bands.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "tier": "string",
+        "extraTier": "string?",
+        "valMin": "number",
+        "valMax": "number",
+        "wonder": "number"
+      }
+    },
+    {
+      "id": "tables.lootCoins",
+      "file": "tables/loot-coins.json",
+      "schema": "records",
+      "fields": {
+        "band": "string",
+        "count": "number",
+        "sides": "number",
+        "unit": "enum:hal|gr|kopa|hrivna|zlaty"
+      }
+    },
+    {
+      "id": "tables.encounterTerrains",
+      "file": "tables/encounter-terrains.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "tables.encounterGroups",
+      "file": "tables/encounter-groups.json",
+      "schema": "records",
+      "fields": {
+        "terrain": "string",
+        "members": {
+          "type": "object[]",
+          "fields": {
+            "count": "dice",
+            "name": "string",
+            "stats": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "tables.encounterDoing",
+      "file": "tables/encounter-doing.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.encounterDoingGeneric",
+      "file": "tables/encounter-doing-generic.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.encounterTwists",
+      "file": "tables/encounter-twists.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.weatherSeasons",
+      "file": "tables/weather-seasons.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "tables.weather",
+      "file": "tables/weather.json",
+      "schema": "records",
+      "fields": {
+        "season": "string",
+        "text": "string",
+        "temp": "string",
+        "note": "string"
+      }
+    },
+    {
+      "id": "tables.weatherWind",
+      "file": "tables/weather-wind.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.weatherSayings",
+      "file": "tables/weather-sayings.json",
+      "schema": "lists"
+    },
+    {
+      "id": "tables.questPatrons",
+      "file": "tables/quest-patrons.json",
+      "schema": "records",
+      "fields": {
+        "origin": "string",
+        "gender": "enum?:m|f",
+        "text": "string"
+      }
+    },
+    {
+      "id": "tables.questTasks",
+      "file": "tables/quest-tasks.json",
+      "schema": "records",
+      "fields": {
+        "title": "string",
+        "text": "string"
+      }
+    },
+    {
+      "id": "tables.questComplications",
+      "file": "tables/quest-complications.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.questRewards",
+      "file": "tables/quest-rewards.json",
+      "schema": "strings"
+    },
+    {
+      "id": "tables.roomKinds",
+      "file": "tables/room-kinds.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string"
+      }
+    },
+    {
+      "id": "tables.roomDetails",
+      "file": "tables/room-details.json",
+      "schema": "lists"
+    }
+  ]
+}

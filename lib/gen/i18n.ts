@@ -1,5 +1,13 @@
-/** Labels for NPC fields, stat blocks and documents in both languages. */
-import type { AgeCategory, Gender, Lang, Lean } from "./types";
+/**
+ * Labels for NPC fields, stat blocks and documents in both languages.
+ * Labels (chrome) follow the app language (`uiLang()`); generated CONTENT stays in the setting's language
+ * (Bohemia → Czech, Fantasy → English).
+ */
+import { getLang, tr } from "@/lib/i18n";
+import type { AgeCategory, Gender, GenKind, GenSetting, Lang, Lean } from "./types";
+
+/** Current app language (Settings → Language). */
+export const uiLang = (): Lang => getLang();
 
 export const LEAN_LABELS: Record<Lang, Record<Lean, string>> = {
   en: { good: "good", evil: "evil", lawful: "lawful", chaotic: "chaotic", neutral: "neutral", any: "any" },
@@ -206,24 +214,107 @@ export const DOC_LABELS: Record<Lang, DocLabels> = {
   },
 };
 
-/** Labels for the NPC card rows in the UI (always Czech chrome; field names also used for fantasy). */
-export const FIELD_LABELS_CS = {
-  name: "Jméno",
-  origin: "Stav / původ",
-  age: "Věk",
-  occupation: "Povolání",
-  appearance: "Vzhled",
-  voice: "Hlas",
-  mannerism: "Zvyk",
-  interaction: "Jedná s lidmi",
-  talent: "Nadání",
-  ideal: "Ideál",
-  bond: "Pouto",
-  flaw: "Slabost",
-  secret: "Tajemství",
-  goal: "Cíl",
-  hook: "Háček",
-  role: "Herní role",
-  stats: "Hodnoty",
-  notes: "Poznámky",
-} as const;
+/** Doc / stat-block labels in the app language. */
+export const docLabels = (): DocLabels => DOC_LABELS[uiLang()];
+
+export interface GeneratorChrome {
+  title: string;
+  description: string;
+  /** Label of the card's option select (kind, challenge, terrain, …). */
+  optionLabel?: string;
+}
+
+/** Quick-table card title / description in the app language. */
+export function generatorChrome(setting: GenSetting, kind: GenKind): GeneratorChrome | undefined {
+  const bohemia = setting === "bohemia";
+  switch (kind) {
+    case "names":
+      return bohemia
+        ? { title: tr("Names", "Jména"), description: tr("Ten names across estates and origins.", "Deset jmen napříč stavy a původem.") }
+        : { title: tr("Names", "Jména"), description: tr("10 random names with ancestry and trade.", "10 náhodných jmen s rasou a řemeslem.") };
+    case "tavern":
+      return bohemia
+        ? { title: tr("Inn", "Krčma"), description: tr("Inn, innkeeper, house special, guests and a rumor.", "Krčma, krčmář, specialita, hosté a klep.") }
+        : {
+            title: tr("Tavern", "Hostinec"),
+            description: tr("Name, mood, owner, food & drink, patrons, a rumor.", "Název, nálada, hostinský, jídlo a pití, hosté, klep."),
+          };
+    case "shop":
+      return bohemia
+        ? {
+            title: tr("Shop & craftsman", "Krám a řemeslník"),
+            description: tr("Master, guild, wares with prices and a quirk.", "Mistr, cech, zboží s cenami a zvláštnost."),
+            optionLabel: tr("Kind", "Druh"),
+          }
+        : {
+            title: tr("Shop", "Obchod"),
+            description: tr("Shop name, owner, wares with prices, a quirk.", "Název, majitel, zboží s cenami, zvláštnost."),
+            optionLabel: tr("Kind", "Druh"),
+          };
+    case "rumor":
+      return bohemia
+        ? { title: tr("Rumors & tales", "Klepy a pověsti"), description: tr("Three rumors — true, false and half-true.", "Tři klepy — pravdivé, lživé i napůl.") }
+        : { title: tr("Rumors", "Klepy"), description: tr("Three rumors, marked true or false.", "Tři klepy s vyznačením, zda jsou pravdivé.") };
+    case "trinket":
+      return bohemia
+        ? {
+            title: tr("Trinkets & finds", "Drobnosti a nálezy"),
+            description: tr("Three small things from a pocket, a chest or the dust.", "Tři drobnosti z kapsy, truhly či prachu."),
+          }
+        : { title: tr("Trinkets", "Drobnosti"), description: tr("Three odd little items.", "Tři podivné drobnosti.") };
+    case "loot":
+      return bohemia
+        ? {
+            title: tr("Loot & finds", "Kořist a nálezy"),
+            description: tr("Coins, valuables and rarely something special.", "Mince, cennosti a vzácně něco zvláštního."),
+            optionLabel: tr("Challenge", "Nebezpečnost"),
+          }
+        : {
+            title: tr("Loot", "Kořist"),
+            description: tr("Coins, gems, art and maybe a magic item.", "Mince, drahokamy, umělecké předměty a možná kouzelný předmět."),
+            optionLabel: tr("Challenge", "Nebezpečnost"),
+          };
+    case "encounter":
+      return bohemia
+        ? {
+            title: tr("Road encounter", "Setkání na cestách"),
+            description: tr("Who, how many, what they are doing and a twist.", "Kdo, kolik, co dělají a jaký je zvrat."),
+            optionLabel: tr("Terrain", "Krajina"),
+          }
+        : {
+            title: tr("Encounter", "Setkání"),
+            description: tr("Creatures, what they're doing and a twist.", "Tvorové, co dělají, a zvrat."),
+            optionLabel: tr("Terrain", "Krajina"),
+          };
+    case "weather":
+      return bohemia
+        ? {
+            title: tr("Weather", "Počasí"),
+            description: tr("Weather by season with a game effect.", "Počasí podle ročního období s herním dopadem."),
+            optionLabel: tr("Season", "Roční období"),
+          }
+        : {
+            title: tr("Weather", "Počasí"),
+            description: tr("Today's weather with a mechanical note.", "Dnešní počasí s herním dopadem."),
+            optionLabel: tr("Season", "Roční období"),
+          };
+    case "quest":
+      return bohemia
+        ? { title: tr("Job / hook", "Zakázka / háček"), description: tr("Patron, task, complication and reward.", "Zadavatel, úkol, komplikace a odměna.") }
+        : { title: tr("Quest hook", "Háček pro výpravu"), description: tr("Patron, task, complication and reward.", "Zadavatel, úkol, komplikace a odměna.") };
+    case "room":
+      return bohemia
+        ? {
+            title: tr("Place description", "Popis místa"),
+            description: tr("What you see, hear and smell, and what is odd.", "Co je vidět, slyšet, cítit a co je divné."),
+            optionLabel: tr("Place", "Místo"),
+          }
+        : {
+            title: tr("Room dressing", "Popis místnosti"),
+            description: tr("Sight, sound, smell, feature and maybe a hazard.", "Co je vidět, slyšet, cítit, zvláštnost a možná nebezpečí."),
+            optionLabel: tr("Place", "Místo"),
+          };
+    default:
+      return undefined;
+  }
+}

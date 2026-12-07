@@ -9,6 +9,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
+import { tr } from "@/lib/i18n";
 import { supabase } from "@/lib/supabase";
 import type { Encounter } from "@/lib/types";
 import { normalizeEncounter } from "./encounter-logic";
@@ -339,7 +340,7 @@ class EncounterSync {
         .select("updated_at")
         .maybeSingle();
       if (error) throw new Error(error.message);
-      if (!data) throw new Error("Encounter not found (deleted?)");
+      if (!data) throw new Error(tr("Encounter not found (deleted?)", "Střetnutí nenalezeno (bylo smazáno?)"));
       this.savedVer = Math.max(this.savedVer, ver);
       this.refreshToken();
       if (this.enc) this.enc = { ...this.enc, updated_at: (data as { updated_at: string }).updated_at };

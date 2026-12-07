@@ -22,6 +22,7 @@ import {
   tagCounts,
   useLivePages,
 } from "./view-utils";
+import { plural, tr } from "@/lib/i18n";
 
 interface SearchRow {
   id: string;
@@ -142,7 +143,7 @@ export default function SearchView() {
 
   return (
     <ViewContainer>
-      <ViewHeader title="Search" icon={<Search size={22} />} />
+      <ViewHeader title={tr("Search", "Hledat")} icon={<Search size={22} />} />
 
       <form
         role="search"
@@ -162,7 +163,7 @@ export default function SearchView() {
           autoComplete="off"
           spellCheck={false}
           className="input h-12 pl-11 pr-11 text-base! md:text-lg!"
-          placeholder="Search all pages…"
+          placeholder={tr("Search all pages…", "Hledat ve všech stránkách…")}
           value={q}
           onChange={(e) => {
             setQ(e.target.value);
@@ -170,13 +171,13 @@ export default function SearchView() {
             setSel(0);
           }}
           onKeyDown={onKeyDown}
-          aria-label="Search all pages"
+          aria-label={tr("Search all pages", "Hledat ve všech stránkách")}
         />
         {q && (
           <button
             type="button"
             className="icon-btn absolute right-1.5 top-1/2 -translate-y-1/2"
-            aria-label="Clear search"
+            aria-label={tr("Clear search", "Vymazat hledání")}
             onClick={() => {
               setQ("");
               syncUrl("");
@@ -194,14 +195,16 @@ export default function SearchView() {
           {rows ? (
             <>
               <SectionTitle>
-                {rows.length === 0 ? "No results" : `${rows.length}${rows.length >= 50 ? "+" : ""} result${rows.length === 1 ? "" : "s"}`}
+                {rows.length === 0
+                  ? tr("No results", "Žádné výsledky")
+                  : `${rows.length}${rows.length >= 50 ? "+" : ""} ${plural(rows.length, ["result", "results"], ["výsledek", "výsledky", "výsledků"], false)}`}
               </SectionTitle>
               {result?.error && (
-                <p className="mb-3 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">Search failed: {result.error}</p>
+                <p className="mb-3 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{tr("Search failed:", "Hledání selhalo:")} {result.error}</p>
               )}
               {rows.length === 0 && !result?.error && (
                 <p className="px-3 py-6 text-center text-sm text-muted">
-                  Nothing matches “{term}”. Try fewer or shorter words.
+                  {tr(`Nothing matches “${term}”. Try fewer or shorter words.`, `Nic neodpovídá „${term}“. Zkuste méně nebo kratší slova.`)}
                 </p>
               )}
               <div className="flex flex-col gap-0.5">
@@ -212,7 +215,7 @@ export default function SearchView() {
                       key={r.id}
                       href={href.page(r.id)}
                       icon={p?.icon}
-                      title={r.title?.trim() || "Untitled"}
+                      title={r.title?.trim() || tr("Untitled", "Bez názvu")}
                       breadcrumb={pageCrumb(r.id)}
                       date={relTime(r.updated_at)}
                       snippetHtml={sanitizeSnippet(r.snippet)}
@@ -225,9 +228,9 @@ export default function SearchView() {
           ) : (
             <>
               <SectionTitle right={<LoaderCircle size={14} className="animate-spin text-faint" />}>
-                Title matches
+                {tr("Title matches", "Shody v názvech")}
               </SectionTitle>
-              {titleMatches.length === 0 && <p className="px-3 py-4 text-sm text-muted">Searching…</p>}
+              {titleMatches.length === 0 && <p className="px-3 py-4 text-sm text-muted">{tr("Searching…", "Hledám…")}</p>}
               <div className="flex flex-col gap-0.5">
                 {titleMatches.map(({ p, m }, i) => (
                   <PageRow
@@ -248,11 +251,11 @@ export default function SearchView() {
         <>
           <SectionTitle>
             <span className="inline-flex items-center gap-1.5">
-              <Clock size={13} /> Recent pages
+              <Clock size={13} /> {tr("Recent pages", "Nedávné stránky")}
             </span>
           </SectionTitle>
           {recent.length === 0 ? (
-            <p className="px-3 py-4 text-sm text-muted">No pages yet.</p>
+            <p className="px-3 py-4 text-sm text-muted">{tr("No pages yet.", "Zatím žádné stránky.")}</p>
           ) : (
             <div className="flex flex-col gap-0.5">
               {recent.map((p) => (
@@ -270,12 +273,13 @@ export default function SearchView() {
 
           <SectionTitle>
             <span className="inline-flex items-center gap-1.5">
-              <Hash size={13} /> Tags
+              <Hash size={13} /> {tr("Tags", "Štítky")}
             </span>
           </SectionTitle>
           {tags.length === 0 ? (
             <p className="px-3 py-2 text-sm text-muted">
-              No tags yet. Type <span className="font-mono text-fg">#something</span> in a page to tag it.
+              {tr("No tags yet. Type", "Zatím žádné štítky. Napište")} <span className="font-mono text-fg">{tr("#something", "#něco")}</span>{" "}
+              {tr("in a page to tag it.", "do stránky a označíte ji štítkem.")}
             </p>
           ) : (
             <TagCloud tags={tags} />

@@ -1,0 +1,69 @@
+{
+  "$doc": "Přídavná jména pro šlechtické přídomky ve 2. pádě: m = k mužským podstatným jménům („Černého“ Hrádku), f = k ženským („Černé“ Hory).",
+  "items": [
+    {
+      "m": "Černého",
+      "f": "Černé"
+    },
+    {
+      "m": "Bílého",
+      "f": "Bílé"
+    },
+    {
+      "m": "Vysokého",
+      "f": "Vysoké"
+    },
+    {
+      "m": "Zeleného",
+      "f": "Zelené"
+    },
+    {
+      "m": "Kamenného",
+      "f": "Kamenné"
+    },
+    {
+      "m": "Starého",
+      "f": "Staré"
+    },
+    {
+      "m": "Nového",
+      "f": "Nové"
+    },
+    {
+      "m": "Vlčího",
+      "f": "Vlčí"
+    },
+    {
+      "m": "Orlího",
+      "f": "Orlí"
+    },
+    {
+      "m": "Sokolího",
+      "f": "Sokolí"
+    },
+    {
+      "m": "Medvědího",
+      "f": "Medvědí"
+    },
+    {
+      "m": "Jeleního",
+      "f": "Jelení"
+    },
+    {
+      "m": "Krkavčího",
+      "f": "Krkavčí"
+    },
+    {
+      "m": "Liščího",
+      "f": "Liščí"
+    },
+    {
+      "m": "Dubového",
+      "f": "Dubové"
+    },
+    {
+      "m": "Červeného",
+      "f": "Červené"
+    }
+  ]
+}

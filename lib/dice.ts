@@ -1,7 +1,9 @@
 /**
  * Dice engine. Supports:  d20, 2d6+3, 1d20+5 adv, 1d20 dis, 4d6kh3, 4d6dl1, 2d20kl1,
  * 3d8 + 1d6 + 2, d%, 1d6! (exploding), plain numbers and +/- between terms.
+ * Advantage / disadvantage also accept the Czech "výh" / "výhoda" and "nevýh" / "nevýhoda".
  */
+import { tr } from "./i18n";
 
 export interface DieTerm {
   kind: "dice";
@@ -43,18 +45,23 @@ const SINGLE_D20 = /(^|[^\d])1?d20(?![\dkdhl!%])/;
 
 export class DiceError extends Error {}
 
+/** Letters/digits for word boundaries (JS `\b` doesn't know Czech diacritics). */
+const W = "a-z0-9áčďéěíňóřšťúůýž";
+const ADV_RE = new RegExp(`(^|[^${W}])(advantage|adv|výhodou|výhoda|výh|vyhodou|vyhoda|vyh)(?![${W}])`);
+const DIS_RE = new RegExp(`(^|[^${W}])(disadvantage|dis|nevýhodou|nevýhoda|nevýh|nevyhodou|nevyhoda|nevyh)(?![${W}])`);
+
 export function roll(formulaRaw: string, label?: string, rng: () => number = Math.random): RollResult {
   let formula = formulaRaw.trim().toLowerCase().replace(/\s+/g, " ");
-  if (!formula) throw new DiceError("Empty formula");
+  if (!formula) throw new DiceError(tr("Empty formula", "Prázdný vzorec"));
 
-  // adv / dis shorthands apply to the first plain d20
+  // adv / dis shorthands (also Czech výh / nevýh) apply to the first plain d20
   let mode: "adv" | "dis" | null = null;
-  if (/\b(advantage|adv)\b/.test(formula)) {
+  if (ADV_RE.test(formula)) {
     mode = "adv";
-    formula = formula.replace(/\b(advantage|adv)\b/, "");
-  } else if (/\b(disadvantage|dis)\b/.test(formula)) {
+    formula = formula.replace(ADV_RE, "$1");
+  } else if (DIS_RE.test(formula)) {
     mode = "dis";
-    formula = formula.replace(/\b(disadvantage|dis)\b/, "");
+    formula = formula.replace(DIS_RE, "$1");
   }
   formula = formula.trim();
   if (mode) {
@@ -65,27 +72,27 @@ export function roll(formulaRaw: string, label?: string, rng: () => number = Mat
   }
 
   const compact = formula.replace(/\s+/g, "");
-  if (!compact) throw new DiceError("Empty formula");
+  if (!compact) throw new DiceError(tr("Empty formula", "Prázdný vzorec"));
   const tokens = compact.match(/[+-]?[^+-]+/g);
   // every character must belong to a token (rejects "2d6+", "1d8++2", "+-3")
-  if (!tokens || tokens.join("") !== compact) throw new DiceError("Can't parse");
-  if (tokens.length > 50) throw new DiceError("Too many terms");
+  if (!tokens || tokens.join("") !== compact) throw new DiceError(tr("Can't parse", "Vzorci nerozumím"));
+  if (tokens.length > 50) throw new DiceError(tr("Too many terms", "Příliš mnoho členů"));
 
   const terms: Term[] = [];
   for (const tok of tokens) {
     const sign: 1 | -1 = tok.startsWith("-") ? -1 : 1;
     const body = tok.replace(/^[+-]/, "");
     if (/^\d+$/.test(body)) {
-      if (body.length > 7) throw new DiceError("Number too big");
+      if (body.length > 7) throw new DiceError(tr("Number too big", "Příliš velké číslo"));
       terms.push({ kind: "num", sign, value: parseInt(body, 10), label: body });
       continue;
     }
     const m = body.match(TERM_RE);
-    if (!m) throw new DiceError(`Bad term "${body}"`);
+    if (!m) throw new DiceError(tr(`Bad term "${body}"`, `Neplatný člen „${body}“`));
     const count = m[1] ? parseInt(m[1], 10) : 1;
     const sides = m[2] === "%" ? 100 : parseInt(m[2], 10);
-    if (count < 1 || count > 200) throw new DiceError("1–200 dice please");
-    if (sides < 2 || sides > 1000) throw new DiceError("Dice need 2–1000 sides");
+    if (count < 1 || count > 200) throw new DiceError(tr("1–200 dice please", "Zadejte 1–200 kostek"));
+    if (sides < 2 || sides > 1000) throw new DiceError(tr("Dice need 2–1000 sides", "Kostka musí mít 2–1000 stěn"));
     const explode = !!m[4];
     const rolls: number[] = [];
     const rollOne = () => 1 + Math.floor(rng() * sides);

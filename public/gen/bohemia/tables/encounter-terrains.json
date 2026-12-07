@@ -1,0 +1,37 @@
+{
+  "$doc": "Krajiny pro setkání (výběr v menu).",
+  "items": [
+    {
+      "id": "les",
+      "label": "Les a hvozd"
+    },
+    {
+      "id": "hory",
+      "label": "Hory (Krkonoše, Šumava)"
+    },
+    {
+      "id": "bazina",
+      "label": "Bažiny a rybníky"
+    },
+    {
+      "id": "cesta",
+      "label": "Cesta a silnice"
+    },
+    {
+      "id": "mesto",
+      "label": "Město"
+    },
+    {
+      "id": "vesnice",
+      "label": "Vesnice"
+    },
+    {
+      "id": "dul",
+      "label": "Důl"
+    },
+    {
+      "id": "hrad",
+      "label": "Hrad a tvrz"
+    }
+  ]
+}

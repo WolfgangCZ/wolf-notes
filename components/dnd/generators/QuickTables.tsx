@@ -19,12 +19,14 @@ import {
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "@/components/ui/toast";
+import { generatorChrome } from "@/lib/gen/i18n";
 import { pick } from "@/lib/gen/random";
 import { generatorsFor } from "@/lib/gen/tables";
 import { generatorToDoc, generatorToText } from "@/lib/gen/to-doc";
 import type { GeneratorDef, GenKind, GenLine, GenResult, GenSetting } from "@/lib/gen/types";
 import { DiceText } from "./DiceText";
 import { SavePageDialog } from "./SaveDialogs";
+import { tr } from "@/lib/i18n";
 import { copyText } from "./storage";
 
 const ICONS: Record<GenKind, LucideIcon> = {
@@ -91,7 +93,8 @@ function ResultPanel({
   onSave: () => void;
   onClose: () => void;
 }) {
-  const copy = async () => toast((await copyText(generatorToText(result))) ? "Zkopírováno do schránky" : "Kopírování se nepodařilo", "info");
+  const copy = async () =>
+    toast((await copyText(generatorToText(result))) ? tr("Copied to clipboard", "Zkopírováno do schránky") : tr("Copy failed", "Kopírování se nepodařilo"), "info");
   return (
     <section className="card overflow-hidden" aria-live="polite">
       <div className="border-b border-line px-3 py-2.5">
@@ -101,7 +104,7 @@ function ResultPanel({
             {result.subtitle && <p className="mt-0.5 text-sm text-muted">{result.subtitle}</p>}
           </div>
           <button type="button" className="btn-ghost h-10 shrink-0 text-muted lg:hidden" onClick={onClose}>
-            Zavřít
+            {tr("Close", "Zavřít")}
           </button>
         </div>
       </div>
@@ -112,13 +115,13 @@ function ResultPanel({
       </div>
       <div className="grid grid-cols-3 gap-2 border-t border-line p-3">
         <button className="btn-primary h-11 px-1" onClick={onReroll}>
-          <Dices size={17} /> Přehodit
+          <Dices size={17} /> {tr("Reroll", "Přehodit")}
         </button>
         <button className="btn-outline h-11 px-1" onClick={() => void copy()}>
-          <Copy size={16} /> Kopírovat
+          <Copy size={16} /> {tr("Copy", "Kopírovat")}
         </button>
         <button className="btn-outline h-11 px-1" onClick={onSave}>
-          <FilePlus2 size={16} /> <span className="truncate">Uložit</span>
+          <FilePlus2 size={16} /> <span className="truncate">{tr("Save", "Uložit")}</span>
         </button>
       </div>
     </section>
@@ -132,14 +135,20 @@ export default function QuickTables({ setting }: { setting: GenSetting }) {
   const [saving, setSaving] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const run = (def: GeneratorDef) => {
-    const option = options[def.kind] ?? RANDOM;
+  /** Run a generator; a broken table must not crash the page. */
+  const attempt = (def: GeneratorDef, option: string): boolean => {
     try {
       setCurrent({ def, option, result: runWith(def, option) });
+      return true;
     } catch (e) {
-      toast(`Generátor selhal: ${(e as Error).message}`, "error");
-      return;
+      console.error("[gen] generator failed", def.kind, e);
+      toast(tr(`Generator failed: ${(e as Error).message}`, `Generátor selhal: ${(e as Error).message}`), "error");
+      return false;
     }
+  };
+
+  const run = (def: GeneratorDef) => {
+    if (!attempt(def, options[def.kind] ?? RANDOM)) return;
     // phones: the panel sits above the grid – bring it into view
     requestAnimationFrame(() => {
       if (window.innerWidth < 1024) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -152,21 +161,22 @@ export default function QuickTables({ setting }: { setting: GenSetting }) {
         {current ? (
           <ResultPanel
             result={current.result}
-            onReroll={() => setCurrent({ ...current, result: runWith(current.def, current.option) })}
+            onReroll={() => attempt(current.def, current.option)}
             onSave={() => setSaving(true)}
             onClose={() => setCurrent(null)}
           />
         ) : (
           <div className="card flex flex-col items-center gap-2 p-8 text-center text-sm text-muted">
             <MapIcon size={36} className="text-faint" />
-            Vyber tabulku vlevo a klepni na ni. Výsledek se objeví tady.
+            {tr("Pick a table on the left and tap it. The result shows up here.", "Vyber tabulku vlevo a klepni na ni. Výsledek se objeví tady.")}
           </div>
         )}
       </div>
 
       <ul className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:order-1">
         {defs.map((def) => {
-          const Icon = ICONS[def.kind];
+          const Icon = ICONS[def.kind] ?? Dices;
+          const ui = generatorChrome(setting, def.kind);
           const active = current?.def.kind === def.kind;
           return (
             <li key={def.kind} className={clsx("card flex flex-col overflow-hidden", active && "border-accent")}>
@@ -175,21 +185,21 @@ export default function QuickTables({ setting }: { setting: GenSetting }) {
                   <Icon size={18} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{def.title}</span>
-                  <span className="block text-xs leading-snug text-muted">{def.description}</span>
+                  <span className="block font-semibold">{ui?.title ?? def.title}</span>
+                  <span className="block text-xs leading-snug text-muted">{ui?.description ?? def.description}</span>
                 </span>
                 <Dices size={18} className="mt-1 shrink-0 text-faint" />
               </button>
               {def.option && (
                 <div className="border-t border-line px-3 py-2">
                   <label className="flex items-center gap-2">
-                    <span className="shrink-0 text-xs font-medium text-muted">{def.option.label}</span>
+                    <span className="shrink-0 text-xs font-medium text-muted">{ui?.optionLabel ?? def.option.label}</span>
                     <select
                       className="input h-10 min-w-0 flex-1"
                       value={options[def.kind] ?? RANDOM}
                       onChange={(e) => setOptions((o) => ({ ...o, [def.kind]: e.target.value }))}
                     >
-                      <option value={RANDOM}>Náhodně</option>
+                      <option value={RANDOM}>{tr("Random", "Náhodně")}</option>
                       {def.option.values.map((v) => (
                         <option key={v.id} value={v.id}>
                           {v.label}

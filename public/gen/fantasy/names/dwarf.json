@@ -1,0 +1,158 @@
+{
+  "$doc": "Names (dwarf): first.m/f/n = curated first names (n = neutral), syl.* = syllables for generated names (start + optional mid + end per gender), plus: clanA, clanB.",
+  "items": [
+    {
+      "key": "first.m",
+      "values": [
+        "Bardrin",
+        "Dolgar",
+        "Durnik",
+        "Gorrim",
+        "Harnek",
+        "Korgun",
+        "Morduin",
+        "Ruvak",
+        "Thorbek",
+        "Ulgrim",
+        "Vondrel",
+        "Brokk",
+        "Dagnir",
+        "Orsgar"
+      ]
+    },
+    {
+      "key": "first.f",
+      "values": [
+        "Bryndis",
+        "Dagna",
+        "Gunnhild",
+        "Helgra",
+        "Kethra",
+        "Mardis",
+        "Ragnhild",
+        "Thorga",
+        "Vistrid",
+        "Yrsa",
+        "Edda",
+        "Hlenna",
+        "Orlagh",
+        "Torvella"
+      ]
+    },
+    {
+      "key": "first.n",
+      "values": [
+        "Brakk",
+        "Durr",
+        "Hask",
+        "Orrin",
+        "Tamm",
+        "Grudd"
+      ]
+    },
+    {
+      "key": "syl.start",
+      "values": [
+        "Bar",
+        "Dol",
+        "Dur",
+        "Gor",
+        "Har",
+        "Kor",
+        "Mor",
+        "Ru",
+        "Thor",
+        "Ul",
+        "Von",
+        "Bro",
+        "Dag",
+        "Ors"
+      ]
+    },
+    {
+      "key": "syl.mid",
+      "values": [
+        "in",
+        "a",
+        "u",
+        "e"
+      ]
+    },
+    {
+      "key": "syl.end.m",
+      "values": [
+        "din",
+        "gar",
+        "nik",
+        "rim",
+        "nek",
+        "gun",
+        "dain",
+        "bek"
+      ]
+    },
+    {
+      "key": "syl.end.f",
+      "values": [
+        "dis",
+        "na",
+        "hild",
+        "ra",
+        "tha",
+        "dred",
+        "gra",
+        "vi"
+      ]
+    },
+    {
+      "key": "syl.end.n",
+      "values": [
+        "rr",
+        "k",
+        "dd",
+        "im",
+        "ak"
+      ]
+    },
+    {
+      "key": "clanA",
+      "values": [
+        "Iron",
+        "Stone",
+        "Granite",
+        "Coal",
+        "Copper",
+        "Deep",
+        "Anvil",
+        "Flint",
+        "Silver",
+        "Ember",
+        "Hammer",
+        "Gold",
+        "Basalt",
+        "Bronze",
+        "Black"
+      ]
+    },
+    {
+      "key": "clanB",
+      "values": [
+        "mantle",
+        "beard",
+        "fist",
+        "forge",
+        "delve",
+        "shield",
+        "helm",
+        "brow",
+        "vein",
+        "hearth",
+        "axe",
+        "tongs",
+        "crown",
+        "shaft",
+        "boot"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$doc": "Quest rewards; {gold} = a rolled gold amount.",
+  "items": [
+    "{gold} gp",
+    "{gold} gp and a favor from {faction}",
+    "a deed to a small house in town",
+    "{item}",
+    "a horse for each party member",
+    "free lodging for life at the patron's inn",
+    "a minor magic item (roll on the loot table)",
+    "membership in {faction}",
+    "a map to a forgotten treasure",
+    "training from a master swordsman",
+    "a noble title (minor, mostly ceremonial)",
+    "information about a party member's past",
+    "{gold} gp, half up front",
+    "a ship passage anywhere",
+    "an introduction to the royal court",
+    "a blessing from {deity}"
+  ]
+}

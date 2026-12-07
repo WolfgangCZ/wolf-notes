@@ -1,0 +1,55 @@
+{
+  "$doc": "Jak se stav píše u jedné osoby (m/f), např. „šlechtic“ / „šlechtična“. origin = id z npc/origins.json.",
+  "items": [
+    {
+      "origin": "slechta",
+      "m": "šlechtic",
+      "f": "šlechtična"
+    },
+    {
+      "origin": "duchovenstvo",
+      "m": "duchovní",
+      "f": "řeholnice"
+    },
+    {
+      "origin": "mestane",
+      "m": "měšťan",
+      "f": "měšťka"
+    },
+    {
+      "origin": "poddani",
+      "m": "poddaný",
+      "f": "poddaná"
+    },
+    {
+      "origin": "haviri",
+      "m": "z hornické rodiny",
+      "f": "z hornické rodiny"
+    },
+    {
+      "origin": "nemci",
+      "m": "Němec",
+      "f": "Němka"
+    },
+    {
+      "origin": "zide",
+      "m": "Žid",
+      "f": "Židovka"
+    },
+    {
+      "origin": "cizinci",
+      "m": "cizinec",
+      "f": "cizinka"
+    },
+    {
+      "origin": "lapkove",
+      "m": "lapka",
+      "f": "z lapkovské tlupy"
+    },
+    {
+      "origin": "potulni",
+      "m": "tulák",
+      "f": "tulačka"
+    }
+  ]
+}

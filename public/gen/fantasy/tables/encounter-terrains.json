@@ -1,0 +1,45 @@
+{
+  "$doc": "Terrains (menu).",
+  "items": [
+    {
+      "id": "forest",
+      "label": "Forest"
+    },
+    {
+      "id": "mountains",
+      "label": "Mountains"
+    },
+    {
+      "id": "swamp",
+      "label": "Swamp"
+    },
+    {
+      "id": "desert",
+      "label": "Desert"
+    },
+    {
+      "id": "coast",
+      "label": "Coast"
+    },
+    {
+      "id": "underdark",
+      "label": "Underdark"
+    },
+    {
+      "id": "urban",
+      "label": "Urban"
+    },
+    {
+      "id": "arctic",
+      "label": "Arctic"
+    },
+    {
+      "id": "grassland",
+      "label": "Grassland"
+    },
+    {
+      "id": "road",
+      "label": "Road"
+    }
+  ]
+}

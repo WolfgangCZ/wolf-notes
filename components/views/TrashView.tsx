@@ -9,6 +9,7 @@ import { PAGE_META_COLUMNS, pageTitle, useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import type { Notebook, PageMeta, Section } from "@/lib/types";
 import { SectionTitle, ViewContainer, ViewHeader, daysSince, fmtDateTime } from "./view-utils";
+import { plural, tr } from "@/lib/i18n";
 
 const RETENTION_DAYS = 30;
 const SAME_BATCH_MS = 5000;
@@ -40,8 +41,6 @@ function check<T>(res: { data: T | null; error: { message: string } | null }): T
   if (res.error) throw new Error(res.error.message);
   return res.data as T;
 }
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const sameBatch = (a: string | null, b: string | null) =>
   !!a && !!b && Math.abs(new Date(a).getTime() - new Date(b).getTime()) <= SAME_BATCH_MS;
@@ -144,7 +143,7 @@ export default function TrashView() {
       await fn();
       if (ok) toast(ok, "success");
     } catch (e) {
-      toast((e as Error).message || "Something went wrong", "error");
+      toast((e as Error).message || tr("Something went wrong", "Něco se pokazilo"), "error");
     } finally {
       setBusy(null);
       reload();
@@ -192,18 +191,24 @@ export default function TrashView() {
         } else await undelete("encounter", [id]);
         await useTree.getState().loadTree();
       },
-      "Restored",
+      tr("Restored", "Obnoveno"),
     );
 
   const deleteForever = async (kind: Kind, id: string, label: string) => {
-    const ok = await confirmAction(`Delete “${label}” forever?`, {
+    const ok = await confirmAction(tr(`Delete “${label}” forever?`, `Smazat „${label}“ natrvalo?`), {
       message:
         kind === "notebook"
-          ? "The notebook with all its sections and pages will be permanently deleted. This cannot be undone."
+          ? tr(
+              "The notebook with all its sections and pages will be permanently deleted. This cannot be undone.",
+              "Sešit se všemi oddíly a stránkami bude trvale smazán. Tuto akci nelze vrátit.",
+            )
           : kind === "section"
-            ? "The section with all its pages will be permanently deleted. This cannot be undone."
-            : "This cannot be undone.",
-      okLabel: "Delete forever",
+            ? tr(
+                "The section with all its pages will be permanently deleted. This cannot be undone.",
+                "Oddíl se všemi stránkami bude trvale smazán. Tuto akci nelze vrátit.",
+              )
+            : tr("This cannot be undone.", "Tuto akci nelze vrátit."),
+      okLabel: tr("Delete forever", "Smazat natrvalo"),
       danger: true,
     });
     if (!ok) return;
@@ -217,14 +222,17 @@ export default function TrashView() {
         }
         check(await supabase().from(TABLE[kind]).delete().in("id", ids));
       },
-      "Deleted forever",
+      tr("Deleted forever", "Natrvalo smazáno"),
     );
   };
 
   const emptyTrash = async () => {
-    const ok = await confirmAction("Empty trash?", {
-      message: `All ${total} item${total === 1 ? "" : "s"} in the trash will be permanently deleted. This cannot be undone.`,
-      okLabel: "Empty trash",
+    const ok = await confirmAction(tr("Empty trash?", "Vysypat koš?"), {
+      message: tr(
+        `All ${total} item${total === 1 ? "" : "s"} in the trash will be permanently deleted. This cannot be undone.`,
+        `Všechny položky v koši (${total}) budou trvale smazány. Tuto akci nelze vrátit.`,
+      ),
+      okLabel: tr("Empty trash", "Vysypat koš"),
       danger: true,
     });
     if (!ok) return;
@@ -236,88 +244,100 @@ export default function TrashView() {
         for (const t of ["encounters", "pages", "sections", "notebooks"])
           check(await sb.from(t).delete().not("deleted_at", "is", null));
       },
-      "Trash emptied",
+      tr("Trash emptied", "Koš vysypán"),
     );
   };
 
-  const notebookTitle = (id: string | undefined) => (id && lookup.notebooks.get(id)?.title) || "Unknown notebook";
+  const notebookTitle = (id: string | undefined) => (id && lookup.notebooks.get(id)?.title) || tr("Unknown notebook", "Neznámý sešit");
   const sectionCrumb = (sectionId: string) => {
     const s = lookup.sections.get(sectionId);
-    return s ? `${notebookTitle(s.notebook_id)} › ${s.title}` : "Unknown section";
+    return s ? `${notebookTitle(s.notebook_id)} › ${s.title}` : tr("Unknown section", "Neznámý oddíl");
   };
 
   return (
     <ViewContainer>
       <ViewHeader
-        title="Trash"
+        title={tr("Trash", "Koš")}
         icon={<Trash2 size={22} />}
-        subtitle={`Items are permanently deleted ${RETENTION_DAYS} days after being moved here.`}
+        subtitle={tr(
+          `Items are permanently deleted ${RETENTION_DAYS} days after being moved here.`,
+          `Položky se trvale smažou ${RETENTION_DAYS} dní po přesunutí sem.`,
+        )}
         actions={
           <>
-            <button className="icon-btn" onClick={reload} aria-label="Refresh" title="Refresh">
+            <button className="icon-btn" onClick={reload} aria-label={tr("Refresh", "Obnovit")} title={tr("Refresh", "Obnovit")}>
               <RefreshCw size={18} />
             </button>
             <button className="btn-outline text-danger" disabled={!total || busy !== null} onClick={emptyTrash}>
               {busy === "empty" ? <LoaderCircle size={16} className="animate-spin" /> : <Trash2 size={16} />}
-              Empty trash
+              {tr("Empty trash", "Vysypat koš")}
             </button>
           </>
         }
       />
 
-      {error && <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">Could not load trash: {error}</p>}
+      {error && <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{tr("Could not load trash:", "Koš se nepodařilo načíst:")} {error}</p>}
 
       {!data && !error && (
         <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
-          <LoaderCircle size={18} className="animate-spin" /> Loading…
+          <LoaderCircle size={18} className="animate-spin" /> {tr("Loading…", "Načítání…")}
         </div>
       )}
 
       {data && total === 0 && (
         <div className="card flex flex-col items-center gap-2 px-4 py-12 text-center">
           <Trash2 size={32} className="text-faint" />
-          <p className="font-medium text-fg">Trash is empty</p>
-          <p className="text-sm text-muted">Deleted notebooks, sections, pages and encounters show up here.</p>
+          <p className="font-medium text-fg">{tr("Trash is empty", "Koš je prázdný")}</p>
+          <p className="text-sm text-muted">
+            {tr(
+              "Deleted notebooks, sections, pages and encounters show up here.",
+              "Zde se zobrazí smazané sešity, oddíly, stránky a střetnutí.",
+            )}
+          </p>
         </div>
       )}
 
       {data && data.notebooks.length > 0 && (
-        <Group title="Notebooks" count={data.notebooks.length}>
+        <Group title={tr("Notebooks", "Sešity")} count={data.notebooks.length}>
           {data.notebooks.map((n) => (
             <TrashRow
               key={n.id}
               icon={<BookOpen size={18} />}
-              title={n.title || "Untitled notebook"}
+              title={n.title || tr("Untitled notebook", "Sešit bez názvu")}
               detail={plural(
                 liveSections.filter((s) => s.notebook_id === n.id).length +
                   data.sections.filter((s) => s.notebook_id === n.id).length,
-                "section",
+                ["section", "sections"],
+                ["oddíl", "oddíly", "oddílů"],
               )}
               deletedAt={n.deleted_at!}
               busy={busy}
               id={n.id}
               onRestore={() => restore("notebook", n.id)}
-              onDelete={() => deleteForever("notebook", n.id, n.title || "Untitled notebook")}
+              onDelete={() => deleteForever("notebook", n.id, n.title || tr("Untitled notebook", "Sešit bez názvu"))}
             />
           ))}
         </Group>
       )}
 
       {data && data.sections.length > 0 && (
-        <Group title="Sections" count={data.sections.length}>
+        <Group title={tr("Sections", "Oddíly")} count={data.sections.length}>
           {data.sections.map((s) => {
             const nbTrashed = data.notebooks.some((n) => n.id === s.notebook_id);
             return (
               <TrashRow
                 key={s.id}
                 icon={<Layers size={18} />}
-                title={s.title || "Untitled section"}
-                detail={`in ${notebookTitle(s.notebook_id)}${nbTrashed ? " (also in trash – restored with it)" : ""}`}
+                title={s.title || tr("Untitled section", "Oddíl bez názvu")}
+                detail={tr(
+                  `in ${notebookTitle(s.notebook_id)}${nbTrashed ? " (also in trash – restored with it)" : ""}`,
+                  `v sešitu ${notebookTitle(s.notebook_id)}${nbTrashed ? " (také v koši – obnoví se s ním)" : ""}`,
+                )}
                 deletedAt={s.deleted_at!}
                 busy={busy}
                 id={s.id}
                 onRestore={() => restore("section", s.id)}
-                onDelete={() => deleteForever("section", s.id, s.title || "Untitled section")}
+                onDelete={() => deleteForever("section", s.id, s.title || tr("Untitled section", "Oddíl bez názvu"))}
               />
             );
           })}
@@ -325,7 +345,7 @@ export default function TrashView() {
       )}
 
       {data && pageGroups.length > 0 && (
-        <Group title="Pages" count={pageGroups.length}>
+        <Group title={tr("Pages", "Stránky")} count={pageGroups.length}>
           {pageGroups.map(({ page, children }) => {
             const sec = lookup.sections.get(page.section_id);
             const parentTrashed = sec?.deleted_at || (sec && data.notebooks.some((n) => n.id === sec.notebook_id));
@@ -336,8 +356,13 @@ export default function TrashView() {
                 title={pageTitle(page)}
                 detail={
                   `${sectionCrumb(page.section_id)}` +
-                  (children.length ? ` · +${children.length} sub-page${children.length === 1 ? "" : "s"}` : "") +
-                  (parentTrashed ? " · section/notebook restored too" : "")
+                  (children.length
+                    ? tr(
+                        ` · +${children.length} sub-page${children.length === 1 ? "" : "s"}`,
+                        ` · +${plural(children.length, ["", ""], ["podstránka", "podstránky", "podstránek"])}`,
+                      )
+                    : "") +
+                  (parentTrashed ? tr(" · section/notebook restored too", " · obnoví se i oddíl/sešit") : "")
                 }
                 deletedAt={page.deleted_at!}
                 busy={busy}
@@ -351,18 +376,22 @@ export default function TrashView() {
       )}
 
       {data && data.encounters.length > 0 && (
-        <Group title="Encounters" count={data.encounters.length}>
+        <Group title={tr("Encounters", "Střetnutí")} count={data.encounters.length}>
           {data.encounters.map((e) => (
             <TrashRow
               key={e.id}
               icon={<Swords size={18} />}
-              title={e.title || "Encounter"}
-              detail={plural(Array.isArray(e.combatants) ? e.combatants.length : 0, "combatant")}
+              title={e.title || tr("Encounter", "Střetnutí")}
+              detail={plural(
+                Array.isArray(e.combatants) ? e.combatants.length : 0,
+                ["combatant", "combatants"],
+                ["bojovník", "bojovníci", "bojovníků"],
+              )}
               deletedAt={e.deleted_at}
               busy={busy}
               id={e.id}
               onRestore={() => restore("encounter", e.id)}
-              onDelete={() => deleteForever("encounter", e.id, e.title || "Encounter")}
+              onDelete={() => deleteForever("encounter", e.id, e.title || tr("Encounter", "Střetnutí"))}
             />
           ))}
         </Group>
@@ -411,9 +440,18 @@ function TrashRow({
           <p className="truncate font-medium text-fg">{title}</p>
           {detail && <p className="truncate text-xs text-muted">{detail}</p>}
           <p className="mt-0.5 text-xs text-faint" title={fmtDateTime(deletedAt)}>
-            Deleted {ago === 0 ? "today" : ago === 1 ? "yesterday" : `${ago} days ago`} ·{" "}
+            {tr(
+              `Deleted ${ago === 0 ? "today" : ago === 1 ? "yesterday" : `${ago} days ago`}`,
+              `Smazáno ${ago === 0 ? "dnes" : ago === 1 ? "včera" : `před ${ago} dny`}`,
+            )}{" "}
+            ·{" "}
             <span className={clsx(left <= 3 && "text-danger")}>
-              {left === 0 ? "purged tonight" : `purged in ${left} day${left === 1 ? "" : "s"}`}
+              {left === 0
+                ? tr("purged tonight", "odstraní se dnes v noci")
+                : tr(
+                    `purged in ${left} day${left === 1 ? "" : "s"}`,
+                    `odstraní se za ${plural(left, ["day", "days"], ["den", "dny", "dní"])}`,
+                  )}
             </span>
           </p>
         </div>
@@ -421,12 +459,12 @@ function TrashRow({
       <div className="flex shrink-0 gap-2 pl-8 sm:pl-0">
         <button className="btn-outline" disabled={busy !== null} onClick={onRestore}>
           {restoring ? <LoaderCircle size={16} className="animate-spin" /> : <RotateCcw size={16} />}
-          Restore
+          {tr("Restore", "Obnovit")}
         </button>
-        <button className="btn-ghost text-danger" disabled={busy !== null} onClick={onDelete} aria-label={`Delete ${title} forever`}>
+        <button className="btn-ghost text-danger" disabled={busy !== null} onClick={onDelete} aria-label={tr(`Delete ${title} forever`, `Smazat ${title} natrvalo`)}>
           {deleting ? <LoaderCircle size={16} className="animate-spin" /> : <Trash2 size={16} />}
-          <span className="hidden sm:inline">Delete forever</span>
-          <span className="sm:hidden">Delete</span>
+          <span className="hidden sm:inline">{tr("Delete forever", "Smazat natrvalo")}</span>
+          <span className="sm:hidden">{tr("Delete", "Smazat")}</span>
         </button>
       </div>
     </div>

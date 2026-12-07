@@ -1,0 +1,228 @@
+{
+  "$doc": "Klepy a pověsti. truth = pravda / lež / napůl, note = co je ve skutečnosti (pro PJ).",
+  "items": [
+    {
+      "text": "Na Kutné Hoře prý narazili na žílu tak bohatou, že havíři nosí stříbro domů v čepicích.",
+      "truth": "napůl",
+      "note": "žíla je bohatá, ale perkmistr hlídá každý kousek"
+    },
+    {
+      "text": "Král chystá novou jízdu do Říma a vybere zvláštní berni z každého lánu.",
+      "truth": "napůl",
+      "note": "berně bude, jízda zatím ne"
+    },
+    {
+      "text": "Pán z blízkého hradu se vadí se sousedem o rybník a oba už najímají žoldnéře.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Ve mlýně pod jezem bydlí vodník a schovává dušičky utopenců pod hrnečky.",
+      "truth": "lež",
+      "note": "mlynář si tak chrání pytle s moukou před zloději"
+    },
+    {
+      "text": "Kazatel na Starém Městě hřímá proti lichvě a nádheře; ženy po kázání pálí své drahé závoje.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Mor se vrátil do Vídně a kupci ze Rakous ho sem přinesou do dvou neděl.",
+      "truth": "napůl",
+      "note": "ve Vídni řádí nemoc, ale kupci zatím nejedou"
+    },
+    {
+      "text": "Židovský věřitel z pražského města odpustil dluh vdově po královském zbrojnoši — ostatní věřitelé zuří.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Vlašský mincíř prý přimíchává do grošů víc mědi, než má.",
+      "truth": "napůl",
+      "note": "mince jsou lehčí, ale vinu nese někdo jiný z mincovny"
+    },
+    {
+      "text": "Na rozcestí u Boží muky se o půlnoci zjevuje světlonoš a vodí pocestné do bažin.",
+      "truth": "lež",
+      "note": "světlo nosí pašerák soli"
+    },
+    {
+      "text": "Polednice si vzala dítě, které matka nechala v poledne na poli.",
+      "truth": "lež",
+      "note": "dítě odvedli kejklíři, kteří táhnou krajem"
+    },
+    {
+      "text": "Mistři pražského učení se hádají o hlasy národů; čeští žáci chystají rvačku s Bavory.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Hejtman lapků z hvozdů nosí rytířský plášť — je to vyhnaný panoš z dobrého rodu.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Opat zatajil před vizitátorem truhlu s penězi a schoval ji v kryptě.",
+      "truth": "napůl",
+      "note": "truhla existuje, ale jsou v ní listiny, ne peníze"
+    },
+    {
+      "text": "O Velkém pátku se v rozvalinách tvrze otevírá skála a hoří v ní poklad.",
+      "truth": "lež"
+    },
+    {
+      "text": "Celník na mostě bere dvojí clo a polovinu si strká do měšce.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Nová berně se bude vybírat i z kostelních zvonů.",
+      "truth": "lež"
+    },
+    {
+      "text": "Biskup dá celou ves do klatby, protože sedláci odmítli platit desátek.",
+      "truth": "napůl",
+      "note": "hrozí jim, ale farář se za ně přimlouvá"
+    },
+    {
+      "text": "Na stavbu mostu v Praze se vozí vejce do malty a kdo přiveze plný vůz, dostane odpustky.",
+      "truth": "napůl",
+      "note": "vejce vozí, odpustky nikdo neslíbil"
+    },
+    {
+      "text": "Ve vsi za lesem se narodilo tele se dvěma hlavami — znamení, že přijde hlad.",
+      "truth": "napůl",
+      "note": "tele je pravda, s úrodou nemá nic společného"
+    },
+    {
+      "text": "Kovář z městečka kuje v noci klíče pro lapky.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Purkmistr bere úplatky od soukeníků, aby zakázal prodej cizího sukna.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Mladá paní z hradu utekla s pištcem a pán to tají.",
+      "truth": "napůl",
+      "note": "utekla, ale do kláštera ke své sestře"
+    },
+    {
+      "text": "Jeden z konšelů je ve skutečnosti uprchlý nevolník z Míšně.",
+      "truth": "pravda"
+    },
+    {
+      "text": "V klášterním rybníce žije štika tak stará, že jí na hlavě roste mech.",
+      "truth": "lež"
+    },
+    {
+      "text": "Hejkal v hvozdě se směje drvoštěpům a vábí je do roklí.",
+      "truth": "lež",
+      "note": "v rokli se schovává zběhlý zbrojnoš a straší, aby ho nechali být"
+    },
+    {
+      "text": "Ve sklepě pod radnicí drží vězně, o kterém se nesmí mluvit — prý panského levobočka.",
+      "truth": "napůl",
+      "note": "vězeň tam je, ale je to falešný posel"
+    },
+    {
+      "text": "Od Moravy táhnou flagelanti a kudy jdou, tam prý přijde mor.",
+      "truth": "napůl",
+      "note": "flagelanti jdou, mor nesou spíš krysy na vozech"
+    },
+    {
+      "text": "Kupecká karavana s pepřem a šafránem čeká v Plzni na doprovod a platí dobře.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Farář ve vsi má ženu a tři děti — a biskup o tom ví.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Havíři chtějí složit práci, pokud jim perkmistr nezvýší mzdu.",
+      "truth": "pravda"
+    },
+    {
+      "text": "K mladému mlynáři chodí v noci můra a dusí ho; proto chřadne.",
+      "truth": "lež",
+      "note": "má souchotiny a potřebuje ranhojiče"
+    },
+    {
+      "text": "Rytíř, který se vrátil z tažení do Prus, nosí relikvii, co léčí horečku.",
+      "truth": "napůl",
+      "note": "relikvii nosí, zda léčí, je otázka víry"
+    },
+    {
+      "text": "Na svatbě u rychtáře se host otrávil houbovou omáčkou — a někdo tomu pomohl.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Císař leží nemocen v Norimberku a knížata už se dohadují o nástupci.",
+      "truth": "lež"
+    },
+    {
+      "text": "Ve starém dole se ozývá klepání — prý permoník ukazuje novou žílu.",
+      "truth": "napůl",
+      "note": "klepe zavalený havíř, který ještě žije"
+    },
+    {
+      "text": "Klekánice odnáší děti, které nejsou po klekání doma.",
+      "truth": "lež"
+    },
+    {
+      "text": "Bludičky nad rašeliništěm jsou duše nekřtěňátek.",
+      "truth": "lež",
+      "note": "jsou to bahenní plyny, ale kdo jde za nimi, utone"
+    },
+    {
+      "text": "Židovské město zavřelo brány, protože se bojí výtržností po nedělním kázání.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Vladyka ze Lhoty prodává ves klášteru, aby zaplatil výkupné za syna.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Ve městě kolují falešné groše — jsou lehčí a při skousnutí se ohnou.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Kdo přespí v kapli svaté Markéty, uvidí ve snu svou budoucí ženu.",
+      "truth": "lež"
+    },
+    {
+      "text": "Kat hledá pomocníka a platí groš denně.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Z kláštera prý utekla mladá jeptiška s kořenářkou a abatyše to vydává za nemoc.",
+      "truth": "napůl",
+      "note": "utekla sama — a kořenářka ji schovává"
+    },
+    {
+      "text": "Kometa nad Prahou věstí smrt velkého pána.",
+      "truth": "napůl",
+      "note": "kometu viděli všichni, co věstí, ví jen Bůh"
+    },
+    {
+      "text": "Lapkové nechávají na pokoji vozy se znamením pánů ze Skály — prý jim platí podíl.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Studna na náměstí je otrávená a lidé už ukazují na Židy.",
+      "truth": "lež",
+      "note": "do studny spadla zdechlina; pomluva ale může vést k násilí, které lze zastavit"
+    },
+    {
+      "text": "Kdo umí zpaměti celý žaltář, toho přijme pražské učení zdarma.",
+      "truth": "lež"
+    },
+    {
+      "text": "V krčmě U Tří kaprů se dá zaplatit za nocleh i dobrou historkou.",
+      "truth": "pravda"
+    },
+    {
+      "text": "Purkrabí na hradě nechal zazdít okno, ze kterého prý vypadla jeho první žena.",
+      "truth": "napůl",
+      "note": "okno zazdil, ale žena odjela živá k rodině do Uher"
+    },
+    {
+      "text": "Vodník z tůně pod mostem bere každý rok jednoho utopence — letos ještě nikoho.",
+      "truth": "lež"
+    }
+  ]
+}

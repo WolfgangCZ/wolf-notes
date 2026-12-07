@@ -26,7 +26,8 @@ import type { Notebook, Section } from "@/lib/types";
 import { confirmAction, promptText } from "@/components/ui/Dialog";
 import { Menu, type MenuEntry } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
-import { ITEM_COLORS, colorFor, moveInList } from "./colors";
+import { itemColors, colorFor, moveInList } from "./colors";
+import { tr } from "@/lib/i18n";
 
 const EXPANDED_KEY = "wolf.expandedNotebooks";
 
@@ -82,11 +83,11 @@ export default function Sidebar({
   };
 
   async function newNotebook() {
-    const title = await promptText("New notebook", "", { placeholder: "e.g. Curse of Strahd", okLabel: "Create" });
+    const title = await promptText(tr("New notebook", "Nový sešit"), "", { placeholder: tr("e.g. Curse of Strahd", "např. Prokletí Strahdovo"), okLabel: tr("Create", "Vytvořit") });
     if (!title) return;
     try {
       const nb = await useTree.getState().createNotebook(title);
-      const sec = await useTree.getState().createSection(nb.id, "General");
+      const sec = await useTree.getState().createSection(nb.id, tr("General", "Obecné"));
       setExpanded(new Set(expanded).add(nb.id));
       go(href.section(sec.id));
     } catch (e) {
@@ -95,7 +96,7 @@ export default function Sidebar({
   }
 
   async function newSection(nb: Notebook) {
-    const title = await promptText(`New section in ${nb.title}`, "", { placeholder: "e.g. NPCs", okLabel: "Create" });
+    const title = await promptText(tr(`New section in ${nb.title}`, `Nový oddíl v sešitu ${nb.title}`), "", { placeholder: tr("e.g. NPCs", "např. Postavy"), okLabel: tr("Create", "Vytvořit") });
     if (!title) return;
     try {
       const sec = await useTree.getState().createSection(nb.id, title);
@@ -114,25 +115,25 @@ export default function Sidebar({
   ) => moveInList(list, item.id, dir, update).catch((e) => toast((e as Error).message, "error"));
 
   const notebookMenu = (nb: Notebook, i: number): MenuEntry[] => [
-    { label: "New section", icon: <FolderPlus />, onSelect: () => newSection(nb) },
+    { label: tr("New section", "Nový oddíl"), icon: <FolderPlus />, onSelect: () => newSection(nb) },
     {
-      label: "Rename",
+      label: tr("Rename", "Přejmenovat"),
       icon: <Pencil />,
       onSelect: async () => {
-        const t = await promptText("Rename notebook", nb.title);
+        const t = await promptText(tr("Rename notebook", "Přejmenovat sešit"), nb.title);
         if (t) useTree.getState().updateNotebook(nb.id, { title: t }).catch((e) => toast(e.message, "error"));
       },
     },
-    { label: "Color…", icon: <Palette />, onSelect: () => pickColor((c) => useTree.getState().updateNotebook(nb.id, { color: c })) },
-    { label: "Move up", icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(notebooks, nb, -1, useTree.getState().updateNotebook) },
-    { label: "Move down", icon: <ArrowDown />, disabled: i === notebooks.length - 1, onSelect: () => swap(notebooks, nb, 1, useTree.getState().updateNotebook) },
+    { label: tr("Color…", "Barva…"), icon: <Palette />, onSelect: () => pickColor((c) => useTree.getState().updateNotebook(nb.id, { color: c })) },
+    { label: tr("Move up", "Posunout nahoru"), icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(notebooks, nb, -1, useTree.getState().updateNotebook) },
+    { label: tr("Move down", "Posunout dolů"), icon: <ArrowDown />, disabled: i === notebooks.length - 1, onSelect: () => swap(notebooks, nb, 1, useTree.getState().updateNotebook) },
     "separator",
     {
-      label: "Delete notebook",
+      label: tr("Delete notebook", "Smazat sešit"),
       icon: <Trash2 />,
       danger: true,
       onSelect: async () => {
-        if (await confirmAction(`Delete “${nb.title}”?`, { message: "It goes to the trash with all sections and pages. You can restore it for 30 days.", okLabel: "Delete", danger: true })) {
+        if (await confirmAction(tr(`Delete “${nb.title}”?`, `Smazat „${nb.title}“?`), { message: tr("It goes to the trash with all sections and pages. You can restore it for 30 days.", "Přesune se do koše se všemi oddíly a stránkami. Po dobu 30 dnů ho můžete obnovit."), okLabel: tr("Delete", "Smazat"), danger: true })) {
           await useTree.getState().trashNotebook(nb.id).catch((e) => toast(e.message, "error"));
           if (activeNotebookId === nb.id) go(href.home());
         }
@@ -142,31 +143,31 @@ export default function Sidebar({
 
   const sectionMenu = (sec: Section, list: Section[], i: number): MenuEntry[] => [
     {
-      label: "Rename",
+      label: tr("Rename", "Přejmenovat"),
       icon: <Pencil />,
       onSelect: async () => {
-        const t = await promptText("Rename section", sec.title);
+        const t = await promptText(tr("Rename section", "Přejmenovat oddíl"), sec.title);
         if (t) useTree.getState().updateSection(sec.id, { title: t }).catch((e) => toast(e.message, "error"));
       },
     },
-    { label: "Color…", icon: <Palette />, onSelect: () => pickColor((c) => useTree.getState().updateSection(sec.id, { color: c })) },
-    { label: "Move up", icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(list, sec, -1, useTree.getState().updateSection) },
-    { label: "Move down", icon: <ArrowDown />, disabled: i === list.length - 1, onSelect: () => swap(list, sec, 1, useTree.getState().updateSection) },
+    { label: tr("Color…", "Barva…"), icon: <Palette />, onSelect: () => pickColor((c) => useTree.getState().updateSection(sec.id, { color: c })) },
+    { label: tr("Move up", "Posunout nahoru"), icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(list, sec, -1, useTree.getState().updateSection) },
+    { label: tr("Move down", "Posunout dolů"), icon: <ArrowDown />, disabled: i === list.length - 1, onSelect: () => swap(list, sec, 1, useTree.getState().updateSection) },
     ...notebooks
       .filter((n) => n.id !== sec.notebook_id)
       .slice(0, 8)
       .map<MenuEntry>((n) => ({
-        label: `Move to ${n.title}`,
+        label: tr(`Move to ${n.title}`, `Přesunout do sešitu ${n.title}`),
         icon: <ChevronRight />,
         onSelect: () => useTree.getState().updateSection(sec.id, { notebook_id: n.id }).catch((e) => toast(e.message, "error")),
       })),
     "separator",
     {
-      label: "Delete section",
+      label: tr("Delete section", "Smazat oddíl"),
       icon: <Trash2 />,
       danger: true,
       onSelect: async () => {
-        if (await confirmAction(`Delete “${sec.title}”?`, { message: "It goes to the trash with all its pages. You can restore it for 30 days.", okLabel: "Delete", danger: true })) {
+        if (await confirmAction(tr(`Delete “${sec.title}”?`, `Smazat „${sec.title}“?`), { message: tr("It goes to the trash with all its pages. You can restore it for 30 days.", "Přesune se do koše se všemi stránkami. Po dobu 30 dnů ho můžete obnovit."), okLabel: tr("Delete", "Smazat"), danger: true })) {
           await useTree.getState().trashSection(sec.id).catch((e) => toast(e.message, "error"));
           if (activeSectionId === sec.id) go(href.notebook(sec.notebook_id));
         }
@@ -205,20 +206,20 @@ export default function Sidebar({
         }}
         className="mx-3 mb-2 flex h-10 items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 text-sm text-faint hover:text-muted lg:h-9"
       >
-        <Search size={16} /> <span className="flex-1 text-left">Jump to page…</span>
+        <Search size={16} /> <span className="flex-1 text-left">{tr("Jump to page…", "Přejít na stránku…")}</span>
         <kbd className="hidden text-xs lg:inline">Ctrl K</kbd>
       </button>
 
       <nav className="space-y-0.5 px-2">
-        {navItem(href.home(), <Home />, "Home", route.kind === "home")}
-        {navItem(href.search(), <Search />, "Search", route.kind === "search" || route.kind === "tag")}
-        {navItem(href.encounters(), <Swords />, "Combat tracker", route.kind === "encounters" || route.kind === "encounter")}
-        {navItem(href.generators(), <Sparkles />, "Postavy a generátory", route.kind === "generators")}
+        {navItem(href.home(), <Home />, tr("Home", "Domů"), route.kind === "home")}
+        {navItem(href.search(), <Search />, tr("Search", "Hledat"), route.kind === "search" || route.kind === "tag")}
+        {navItem(href.encounters(), <Swords />, tr("Combat tracker", "Boj (iniciativa)"), route.kind === "encounters" || route.kind === "encounter")}
+        {navItem(href.generators(), <Sparkles />, tr("NPCs & generators", "Postavy a generátory"), route.kind === "generators")}
       </nav>
 
       <div className="mt-4 flex items-center px-4 pb-1">
-        <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-faint">Notebooks</span>
-        <button className="icon-btn size-8" onClick={newNotebook} title="New notebook" aria-label="New notebook">
+        <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-faint">{tr("Notebooks", "Sešity")}</span>
+        <button className="icon-btn size-8" onClick={newNotebook} title={tr("New notebook", "Nový sešit")} aria-label={tr("New notebook", "Nový sešit")}>
           <BookPlus size={16} />
         </button>
       </div>
@@ -226,7 +227,7 @@ export default function Sidebar({
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
         {notebooks.length === 0 && (
           <button onClick={newNotebook} className="btn-outline mt-2 w-full">
-            <Plus size={16} /> Create your first notebook
+            <Plus size={16} /> {tr("Create your first notebook", "Vytvořte svůj první sešit")}
           </button>
         )}
         {notebooks.map((nb, i) => {
@@ -243,7 +244,7 @@ export default function Sidebar({
                 <button
                   className="flex h-full w-8 shrink-0 items-center justify-center text-faint"
                   onClick={() => toggle(nb.id)}
-                  aria-label={open ? "Collapse" : "Expand"}
+                  aria-label={open ? tr("Collapse", "Sbalit") : tr("Expand", "Rozbalit")}
                 >
                   <ChevronRight size={16} className={clsx("transition-transform", open && "rotate-90")} />
                 </button>
@@ -279,7 +280,7 @@ export default function Sidebar({
                     onClick={() => newSection(nb)}
                     className="flex h-9 w-full items-center gap-2 rounded-lg pl-2 text-sm text-faint hover:bg-surface-2 hover:text-muted lg:h-8"
                   >
-                    <Plus size={14} /> Add section
+                    <Plus size={14} /> {tr("Add section", "Přidat oddíl")}
                   </button>
                 </div>
               )}
@@ -289,8 +290,8 @@ export default function Sidebar({
       </div>
 
       <div className="space-y-0.5 border-t border-line px-2 py-2 safe-bottom">
-        {navItem(href.trash(), <Trash2 />, "Trash", route.kind === "trash")}
-        {navItem(href.settings(), <Settings />, "Settings & backup", route.kind === "settings")}
+        {navItem(href.trash(), <Trash2 />, tr("Trash", "Koš"), route.kind === "trash")}
+        {navItem(href.settings(), <Settings />, tr("Settings & backup", "Nastavení a zálohy"), route.kind === "settings")}
       </div>
 
       {colorPicker && (
@@ -310,9 +311,9 @@ function ColorPickerSheet({ onPick, onClose }: { onPick: (c: string) => void; on
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/40 sm:items-center" onClick={onClose}>
       <div className="card w-full p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:w-auto sm:pb-4" onClick={(e) => e.stopPropagation()}>
-        <p className="mb-3 text-sm font-medium">Pick a color</p>
+        <p className="mb-3 text-sm font-medium">{tr("Pick a color", "Vyberte barvu")}</p>
         <div className="grid grid-cols-5 gap-3">
-          {ITEM_COLORS.map((c) => (
+          {itemColors().map((c) => (
             <button
               key={c.value}
               title={c.name}

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { ExternalLink, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { tr } from "@/lib/i18n";
 
 /** Full-screen image viewer. Pinch-zoom is native; click/tap the image toggles 1:1 size on desktop. */
 export function Lightbox({ url, onClose }: { url: string; onClose: () => void }) {
@@ -31,14 +32,14 @@ export function Lightbox({ url, onClose }: { url: string; onClose: () => void })
       className="wolf-lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label="Image viewer"
+      aria-label={tr("Image viewer", "Prohlížeč obrázků")}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="wolf-lightbox-bar">
-        <a className="wolf-lightbox-btn" href={url} target="_blank" rel="noopener noreferrer" aria-label="Open original" title="Open original">
+        <a className="wolf-lightbox-btn" href={url} target="_blank" rel="noopener noreferrer" aria-label={tr("Open original", "Otevřít originál")} title={tr("Open original", "Otevřít originál")}>
           <ExternalLink size={20} />
         </a>
-        <button type="button" className="wolf-lightbox-btn" onClick={onClose} aria-label="Close" title="Close">
+        <button type="button" className="wolf-lightbox-btn" onClick={onClose} aria-label={tr("Close", "Zavřít")} title={tr("Close", "Zavřít")}>
           <X size={22} />
         </button>
       </div>

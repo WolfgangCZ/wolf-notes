@@ -1,0 +1,21 @@
+{
+  "$doc": "Shop quirks.",
+  "items": [
+    "Everything is priced in a foreign currency; conversions are 'creative'.",
+    "The owner refuses to sell to anyone who hasn't told a joke first.",
+    "A cat sleeps on the most expensive item and bites anyone who reaches for it.",
+    "The shop is closed every hour on the hour for a short prayer.",
+    "Half the stock is secretly second-hand from dead adventurers.",
+    "The owner's apprentice keeps undercutting the prices when the boss isn't looking.",
+    "Haggling is considered rude; asking for a discount doubles the price.",
+    "There's a back room for 'special customers' — the password changes daily.",
+    "The shop is moving tomorrow and everything is 20% off.",
+    "A parrot repeats the last price anyone mentioned, loudly.",
+    "The owner only accepts payment in coins minted before the current king.",
+    "Every purchase comes with a free, unsolicited fortune.",
+    "The floor creaks in a pattern — the owner says it's a code.",
+    "The owner is in debt to the thieves' guild; a thug lounges by the door.",
+    "Items are arranged by color, not by type.",
+    "A suit of armor in the corner occasionally turns its head."
+  ]
+}

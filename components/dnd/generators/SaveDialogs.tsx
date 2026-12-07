@@ -10,6 +10,7 @@ import { analyzeDoc } from "@/lib/doc-utils";
 import { href } from "@/lib/nav";
 import { useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
+import { plural, tr } from "@/lib/i18n";
 import type { Encounter, JSONContent } from "@/lib/types";
 import { addCombatants, makeCombatant, normalizeEncounter, numberedNames } from "../encounter-logic";
 import { readKey, SECTION_KEY, writeKey } from "./storage";
@@ -59,17 +60,17 @@ export function SavePageDialog({
     let nbId = notebookId;
     try {
       if (!nbId) {
-        const nbTitle = await promptText("Nový sešit", "Kampaň", { okLabel: "Vytvořit" });
+        const nbTitle = await promptText(tr("New notebook", "Nový sešit"), tr("Campaign", "Kampaň"), { okLabel: tr("Create", "Vytvořit") });
         if (!nbTitle) return;
         nbId = (await useTree.getState().createNotebook(nbTitle)).id;
         setNotebookId(nbId);
       }
-      const t = await promptText("Nová sekce", "Postavy", { okLabel: "Vytvořit" });
+      const t = await promptText(tr("New section", "Nová sekce"), tr("Characters", "Postavy"), { okLabel: tr("Create", "Vytvořit") });
       if (!t) return;
       const s = await useTree.getState().createSection(nbId, t);
       setSectionId(s.id);
     } catch (e) {
-      toast(`Nepodařilo se vytvořit: ${(e as Error).message}`, "error");
+      toast(tr(`Could not create: ${(e as Error).message}`, `Nepodařilo se vytvořit: ${(e as Error).message}`), "error");
     }
   };
 
@@ -87,11 +88,11 @@ export function SavePageDialog({
         .eq("id", page.id);
       writeKey(SECTION_KEY, sectionId);
       onSaved?.(page.id);
-      toast("Uloženo jako stránka", "success");
+      toast(tr("Saved as a page", "Uloženo jako stránka"), "success");
       onClose();
       router.push(href.page(page.id));
     } catch (e) {
-      toast(`Uložení selhalo: ${(e as Error).message}`, "error");
+      toast(tr(`Saving failed: ${(e as Error).message}`, `Uložení selhalo: ${(e as Error).message}`), "error");
       setBusy(false);
     }
   };
@@ -100,14 +101,14 @@ export function SavePageDialog({
     <Dialog
       open
       onClose={onClose}
-      title="Uložit jako stránku"
+      title={tr("Save as page", "Uložit jako stránku")}
       footer={
         <>
           <button className="btn-ghost h-10" onClick={onClose}>
-            Zrušit
+            {tr("Cancel", "Zrušit")}
           </button>
           <button className="btn-primary h-10" onClick={() => void save()} disabled={!sectionId || busy}>
-            {busy ? <Loader2 size={16} className="animate-spin" /> : <FilePlus2 size={16} />} Uložit
+            {busy ? <Loader2 size={16} className="animate-spin" /> : <FilePlus2 size={16} />} {tr("Save", "Uložit")}
           </button>
         </>
       }
@@ -120,23 +121,23 @@ export function SavePageDialog({
         }}
       >
         <label className="block">
-          <Label>Název stránky</Label>
+          <Label>{tr("Page title", "Název stránky")}</Label>
           <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
         </label>
         {notebooks.length > 0 && (
           <label className="block">
-            <Label>Sešit</Label>
+            <Label>{tr("Notebook", "Sešit")}</Label>
             <select className="input" value={notebookId} onChange={(e) => chooseNotebook(e.target.value)}>
               {notebooks.map((n) => (
                 <option key={n.id} value={n.id}>
-                  {n.title || "Bez názvu"}
+                  {n.title || tr("Untitled", "Bez názvu")}
                 </option>
               ))}
             </select>
           </label>
         )}
         <div>
-          <Label>Sekce</Label>
+          <Label>{tr("Section", "Sekce")}</Label>
           {nbSections.length > 0 ? (
             <ul className="max-h-56 space-y-1 overflow-y-auto">
               {nbSections.map((s) => (
@@ -150,17 +151,17 @@ export function SavePageDialog({
                     )}
                   >
                     <span className="size-2.5 shrink-0 rounded-full" style={{ background: s.color ?? "var(--surface-3)" }} />
-                    <span className="min-w-0 flex-1 truncate">{s.title || "Bez názvu"}</span>
+                    <span className="min-w-0 flex-1 truncate">{s.title || tr("Untitled", "Bez názvu")}</span>
                     {s.id === sectionId && <Check size={16} />}
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-faint">{notebooks.length ? "Tento sešit nemá žádnou sekci." : "Zatím nemáš žádný sešit."}</p>
+            <p className="text-sm text-faint">{notebooks.length ? tr("This notebook has no sections.", "Tento sešit nemá žádnou sekci.") : tr("You have no notebooks yet.", "Zatím nemáš žádný sešit.")}</p>
           )}
           <button type="button" className="btn-ghost mt-2 h-10" onClick={() => void newSection()}>
-            <FolderPlus size={16} /> {notebooks.length ? "Nová sekce…" : "Nový sešit a sekce…"}
+            <FolderPlus size={16} /> {notebooks.length ? tr("New section…", "Nová sekce…") : tr("New notebook and section…", "Nový sešit a sekce…")}
           </button>
         </div>
         <button type="submit" hidden />
@@ -188,7 +189,7 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
   const [list, setList] = useState<EncRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [target, setTarget] = useState<string>("new");
-  const [newTitle, setNewTitle] = useState(`Střetnutí – ${seed.name}`);
+  const [newTitle, setNewTitle] = useState(() => tr(`Encounter – ${seed.name}`, `Střetnutí – ${seed.name}`));
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<{ id: string; title: string } | null>(null);
@@ -237,23 +238,23 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
     const sb = supabase();
     try {
       if (target === "new") {
-        const title = newTitle.trim() || `Střetnutí – ${seed.name}`;
+        const title = newTitle.trim() || tr(`Encounter – ${seed.name}`, `Střetnutí – ${seed.name}`);
         const { data, error: err } = await sb.from("encounters").insert({ title, combatants: build([]) }).select("id").single();
-        if (err || !data) throw new Error(err?.message ?? "neznámá chyba");
+        if (err || !data) throw new Error(err?.message ?? tr("unknown error", "neznámá chyba"));
         setDone({ id: (data as { id: string }).id, title });
       } else {
         // re-read the latest state so we don't overwrite changes made meanwhile
         const { data, error: err } = await sb.from("encounters").select("*").eq("id", target).maybeSingle();
-        if (err || !data) throw new Error(err?.message ?? "střetnutí nenalezeno");
+        if (err || !data) throw new Error(err?.message ?? tr("encounter not found", "střetnutí nenalezeno"));
         const enc = normalizeEncounter(data as Encounter);
         const next = addCombatants(enc, build(enc.combatants));
         const { error: e2 } = await sb.from("encounters").update({ combatants: next.combatants, turn: next.turn }).eq("id", target);
         if (e2) throw new Error(e2.message);
         setDone({ id: target, title: enc.title });
       }
-      toast(qty > 1 ? `Přidáno ${qty}× do střetnutí` : "Přidáno do střetnutí", "success");
+      toast(qty > 1 ? tr(`Added ${qty}× to the encounter`, `Přidáno ${qty}× do střetnutí`) : tr("Added to the encounter", "Přidáno do střetnutí"), "success");
     } catch (e) {
-      toast(`Přidání selhalo: ${(e as Error).message}`, "error");
+      toast(tr(`Adding failed: ${(e as Error).message}`, `Přidání selhalo: ${(e as Error).message}`), "error");
     } finally {
       setBusy(false);
     }
@@ -264,11 +265,11 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
       <Dialog
         open
         onClose={onClose}
-        title="Přidáno do střetnutí"
+        title={tr("Added to the encounter", "Přidáno do střetnutí")}
         footer={
           <>
             <button className="btn-ghost h-10" onClick={onClose}>
-              Zavřít
+              {tr("Close", "Zavřít")}
             </button>
             <button
               className="btn-primary h-10"
@@ -277,14 +278,14 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
                 router.push(href.encounter(done.id));
               }}
             >
-              <ExternalLink size={16} /> Otevřít střetnutí
+              <ExternalLink size={16} /> {tr("Open encounter", "Otevřít střetnutí")}
             </button>
           </>
         }
       >
         <p className="text-sm">
           <b>{seed.name}</b>
-          {qty > 1 ? ` (${qty}×)` : ""} je ve střetnutí „{done.title}“.
+          {qty > 1 ? ` (${qty}×)` : ""} {tr("is in the encounter", "je ve střetnutí")} „{done.title}“.
         </p>
       </Dialog>
     );
@@ -293,14 +294,14 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
     <Dialog
       open
       onClose={onClose}
-      title="Přidat do střetnutí"
+      title={tr("Add to encounter", "Přidat do střetnutí")}
       footer={
         <>
           <button className="btn-ghost h-10" onClick={onClose}>
-            Zrušit
+            {tr("Cancel", "Zrušit")}
           </button>
           <button className="btn-primary h-10" onClick={() => void add()} disabled={busy || list === null}>
-            {busy ? <Loader2 size={16} className="animate-spin" /> : <Swords size={16} />} Přidat
+            {busy ? <Loader2 size={16} className="animate-spin" /> : <Swords size={16} />} {tr("Add", "Přidat")}
           </button>
         </>
       }
@@ -309,23 +310,27 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
         <div className="flex items-center gap-3 rounded-xl bg-surface-2 px-3 py-2 text-sm">
           <span className="min-w-0 flex-1 truncate font-medium">{seed.name}</span>
           <span className="shrink-0 tabular-nums text-muted">
-            OČ {seed.ac} · Životy {seed.maxHp} · Init {seed.initMod >= 0 ? "+" : ""}
+            {tr("AC", "OČ")} {seed.ac} · {tr("HP", "Životy")} {seed.maxHp} · {tr("Init", "Inic.")} {seed.initMod >= 0 ? "+" : ""}
             {seed.initMod}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="flex-1 text-sm text-muted">Počet</span>
-          <button type="button" className="icon-btn size-10 border border-line" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Méně">
+          <span className="flex-1 text-sm text-muted">{tr("Count", "Počet")}</span>
+          <button type="button" className="icon-btn size-10 border border-line" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label={tr("Fewer", "Méně")}>
             <Minus size={16} />
           </button>
           <span className="w-8 text-center font-semibold tabular-nums">{qty}</span>
-          <button type="button" className="icon-btn size-10 border border-line" onClick={() => setQty((q) => Math.min(12, q + 1))} aria-label="Více">
+          <button type="button" className="icon-btn size-10 border border-line" onClick={() => setQty((q) => Math.min(12, q + 1))} aria-label={tr("More", "Více")}>
             <Plus size={16} />
           </button>
         </div>
-        {error && <p className="text-sm text-danger">Nepodařilo se načíst střetnutí: {error}</p>}
+        {error && (
+          <p className="text-sm text-danger">
+            {tr("Could not load encounters", "Nepodařilo se načíst střetnutí")}: {error}
+          </p>
+        )}
         <div>
-          <Label>Kam</Label>
+          <Label>{tr("Where", "Kam")}</Label>
           <ul className="max-h-64 space-y-1 overflow-y-auto">
             <li>
               <button
@@ -337,7 +342,7 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
                 )}
               >
                 <Plus size={16} className="shrink-0" />
-                <span className="flex-1">Nové střetnutí</span>
+                <span className="flex-1">{tr("New encounter", "Nové střetnutí")}</span>
                 {target === "new" && <Check size={16} />}
               </button>
             </li>
@@ -357,7 +362,8 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
                     <Swords size={16} className="shrink-0" />
                     <span className="min-w-0 flex-1 truncate">{e.title}</span>
                     <span className="shrink-0 text-xs text-muted">
-                      {Array.isArray(e.combatants) ? e.combatants.length : 0} · {e.started ? `kolo ${e.round}` : "nezačalo"}
+                      {plural(Array.isArray(e.combatants) ? e.combatants.length : 0, ["combatant", "combatants"], ["účastník", "účastníci", "účastníků"])} ·{" "}
+                      {e.started ? tr(`round ${e.round}`, `kolo ${e.round}`) : tr("not started", "nezačalo")}
                     </span>
                     {target === e.id && <Check size={16} className="shrink-0" />}
                   </button>
@@ -368,7 +374,7 @@ export function AddToEncounterDialog({ seed, onClose }: { seed: CombatantSeed; o
         </div>
         {target === "new" && (
           <label className="block">
-            <Label>Název nového střetnutí</Label>
+            <Label>{tr("New encounter title", "Název nového střetnutí")}</Label>
             <input className="input" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} maxLength={80} />
           </label>
         )}

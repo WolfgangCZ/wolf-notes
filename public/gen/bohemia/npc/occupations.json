@@ -1,0 +1,1295 @@
+{
+  "$doc": "Povolání. name = mužský tvar, f = ženský tvar (bez něj jen pro muže), gender = jen pro dané pohlaví (m/f), cat = kategorie, roles = herní role statistik (první je nejčastější), origins = jen pro tyto stavy.",
+  "items": [
+    {
+      "name": "švec",
+      "f": "ševcová, vede dílnu po muži",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ],
+      "origins": [
+        "mestane",
+        "nemci",
+        "poddani",
+        "haviri",
+        "potulni"
+      ]
+    },
+    {
+      "name": "kovář",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "kolář",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "sladovník",
+      "f": "sladovnice",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "sládek",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "krčmář",
+      "f": "krčmářka",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "řezník",
+      "cat": "mesto",
+      "roles": [
+        "thug",
+        "commoner"
+      ]
+    },
+    {
+      "name": "pekař",
+      "f": "pekařka",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "tkadlec",
+      "f": "tkadlena",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "soukeník",
+      "f": "soukeníkova vdova",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "noble"
+      ],
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "name": "zlatník",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "spy"
+      ],
+      "origins": [
+        "mestane",
+        "nemci",
+        "cizinci"
+      ]
+    },
+    {
+      "name": "kameník z katedrální huti",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "stavitel mostu",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "noble"
+      ],
+      "origins": [
+        "mestane",
+        "nemci",
+        "cizinci"
+      ]
+    },
+    {
+      "name": "tesař",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "bednář",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "kupec",
+      "f": "kupcova vdova",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "noble",
+        "spy"
+      ],
+      "origins": [
+        "mestane",
+        "nemci",
+        "cizinci",
+        "zide"
+      ]
+    },
+    {
+      "name": "kramář",
+      "f": "kramářka",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "švadlena",
+      "gender": "f",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "pradlena",
+      "gender": "f",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "lazebník",
+      "f": "lazebnice",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "havíř",
+      "f": "havířova žena, přebírá rudu",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ],
+      "origins": [
+        "haviri",
+        "poddani"
+      ]
+    },
+    {
+      "name": "perkmistr",
+      "cat": "mesto",
+      "roles": [
+        "noble",
+        "commoner"
+      ],
+      "origins": [
+        "nemci",
+        "mestane",
+        "haviri"
+      ]
+    },
+    {
+      "name": "hutník",
+      "cat": "mesto",
+      "roles": [
+        "thug",
+        "commoner"
+      ],
+      "origins": [
+        "haviri",
+        "nemci"
+      ]
+    },
+    {
+      "name": "mincíř",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "noble"
+      ],
+      "origins": [
+        "cizinci",
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "name": "purkmistr",
+      "cat": "mesto",
+      "roles": [
+        "noble"
+      ],
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "name": "konšel",
+      "cat": "mesto",
+      "roles": [
+        "noble",
+        "commoner"
+      ],
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "name": "zámožná měšťka",
+      "gender": "f",
+      "cat": "mesto",
+      "roles": [
+        "noble"
+      ],
+      "origins": [
+        "mestane",
+        "nemci"
+      ]
+    },
+    {
+      "name": "ponocný",
+      "cat": "mesto",
+      "roles": [
+        "guard"
+      ]
+    },
+    {
+      "name": "biřic",
+      "cat": "mesto",
+      "roles": [
+        "guard",
+        "thug"
+      ]
+    },
+    {
+      "name": "kat",
+      "cat": "mesto",
+      "roles": [
+        "thug",
+        "veteran"
+      ]
+    },
+    {
+      "name": "ras (pohodný)",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "městský pištec",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "svíčkař",
+      "f": "svíčkařka",
+      "cat": "mesto",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "lichvář",
+      "f": "vdova, která půjčuje na zástavy",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "spy"
+      ],
+      "origins": [
+        "zide",
+        "cizinci",
+        "mestane"
+      ]
+    },
+    {
+      "name": "platnéř",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "veteran"
+      ]
+    },
+    {
+      "name": "koželuh",
+      "cat": "mesto",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "sedlák",
+      "f": "selka",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ],
+      "origins": [
+        "poddani"
+      ]
+    },
+    {
+      "name": "chalupník",
+      "f": "chalupnice",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ],
+      "origins": [
+        "poddani"
+      ]
+    },
+    {
+      "name": "podruh",
+      "f": "podruhyně",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ],
+      "origins": [
+        "poddani",
+        "potulni"
+      ]
+    },
+    {
+      "name": "mlynář",
+      "f": "mlynářka",
+      "cat": "venkov",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "rychtář",
+      "cat": "venkov",
+      "roles": [
+        "commoner",
+        "guard"
+      ],
+      "origins": [
+        "poddani",
+        "mestane"
+      ]
+    },
+    {
+      "name": "rybníkář",
+      "cat": "venkov",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "ovčák",
+      "f": "ovčačka",
+      "cat": "venkov",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "pasák vepřů",
+      "f": "pasačka husí",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "brtník",
+      "cat": "venkov",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "vinař z mělnických vinic",
+      "f": "vinařka",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "chmelař",
+      "f": "chmelařka",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "přadlena",
+      "gender": "f",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "porodní bába",
+      "gender": "f",
+      "cat": "venkov",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "vrchnostenský dráb",
+      "cat": "venkov",
+      "roles": [
+        "guard",
+        "thug"
+      ]
+    },
+    {
+      "name": "hrobník",
+      "f": "hrobníkova vdova",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "dojička",
+      "gender": "f",
+      "cat": "venkov",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "uhlíř",
+      "f": "uhlířka",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "dřevař",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "myslivec",
+      "cat": "cesty",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "hajný",
+      "cat": "cesty",
+      "roles": [
+        "scout",
+        "guard"
+      ]
+    },
+    {
+      "name": "sklář z lesní huti",
+      "cat": "cesty",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "smolař",
+      "cat": "cesty",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "převozník",
+      "f": "převoznice",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "forman",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "poutník",
+      "f": "poutnice",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "posel",
+      "cat": "cesty",
+      "roles": [
+        "scout",
+        "spy"
+      ]
+    },
+    {
+      "name": "mýtný na zemské stezce",
+      "cat": "cesty",
+      "roles": [
+        "guard",
+        "noble"
+      ]
+    },
+    {
+      "name": "podomní obchodník",
+      "f": "podomní obchodnice",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "vorař",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "thug"
+      ]
+    },
+    {
+      "name": "kejklíř",
+      "f": "kejklířka",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "potulný šumař",
+      "f": "zpěvačka písní",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "medvědář",
+      "cat": "cesty",
+      "roles": [
+        "thug",
+        "commoner"
+      ]
+    },
+    {
+      "name": "mastičkář",
+      "f": "mastičkářka",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "solný soumar",
+      "cat": "cesty",
+      "roles": [
+        "commoner",
+        "scout"
+      ]
+    },
+    {
+      "name": "vladyka",
+      "f": "paní na tvrzi",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "knight"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "rytíř",
+      "gender": "m",
+      "cat": "dvur",
+      "roles": [
+        "knight",
+        "veteran"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "panoše",
+      "gender": "m",
+      "cat": "dvur",
+      "roles": [
+        "guard",
+        "scout"
+      ],
+      "origins": [
+        "slechta",
+        "mestane"
+      ]
+    },
+    {
+      "name": "purkrabí",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "knight",
+        "veteran"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "krajský hejtman",
+      "cat": "dvur",
+      "roles": [
+        "knight",
+        "veteran"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "dvořan",
+      "f": "dvorní dáma",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "spy"
+      ],
+      "origins": [
+        "slechta",
+        "cizinci"
+      ]
+    },
+    {
+      "name": "šlechtična",
+      "gender": "f",
+      "cat": "dvur",
+      "roles": [
+        "noble"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "komorník",
+      "f": "komorná",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "spy"
+      ]
+    },
+    {
+      "name": "lovčí",
+      "cat": "dvur",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "sokolník",
+      "cat": "dvur",
+      "roles": [
+        "scout"
+      ]
+    },
+    {
+      "name": "dvorní šašek",
+      "cat": "dvur",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "hradní kuchař",
+      "f": "hradní kuchařka",
+      "cat": "dvur",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "královský posel",
+      "cat": "dvur",
+      "roles": [
+        "scout",
+        "spy"
+      ]
+    },
+    {
+      "name": "úředník královské komory",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "spy"
+      ],
+      "origins": [
+        "slechta",
+        "mestane",
+        "nemci",
+        "cizinci"
+      ]
+    },
+    {
+      "name": "farář",
+      "cat": "cirkev",
+      "roles": [
+        "priest"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "kaplan",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte",
+        "priest"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "kanovník",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "priest",
+        "noble"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "mnich",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "jeptiška",
+      "gender": "f",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "abatyše",
+      "gender": "f",
+      "cat": "cirkev",
+      "roles": [
+        "priest",
+        "noble"
+      ],
+      "origins": [
+        "duchovenstvo",
+        "slechta"
+      ]
+    },
+    {
+      "name": "opat",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "priest",
+        "noble"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "žebravý mnich",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte",
+        "priest"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "reformní kazatel",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "priest"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "kostelník",
+      "f": "kostelnice",
+      "cat": "cirkev",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "bekyně",
+      "gender": "f",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "flagelant",
+      "f": "flagelantka",
+      "cat": "cirkev",
+      "roles": [
+        "cultist"
+      ]
+    },
+    {
+      "name": "tajný valdenský kazatel",
+      "f": "valdenská sestra",
+      "cat": "cirkev",
+      "roles": [
+        "cultist",
+        "priest"
+      ]
+    },
+    {
+      "name": "poustevník",
+      "f": "poustevnice",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte"
+      ]
+    },
+    {
+      "name": "ministrant",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "acolyte",
+        "commoner"
+      ]
+    },
+    {
+      "name": "pomocník inkvizitora",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "spy",
+        "priest"
+      ],
+      "origins": [
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "kvestor s odpustky",
+      "gender": "m",
+      "cat": "cirkev",
+      "roles": [
+        "spy",
+        "commoner"
+      ]
+    },
+    {
+      "name": "lapka",
+      "f": "lapkyně",
+      "cat": "podsveti",
+      "roles": [
+        "bandit"
+      ]
+    },
+    {
+      "name": "hejtman lapků",
+      "f": "vůdkyně lapků",
+      "cat": "podsveti",
+      "roles": [
+        "bandit-captain"
+      ],
+      "origins": [
+        "lapkove",
+        "slechta",
+        "poddani"
+      ]
+    },
+    {
+      "name": "hrdlořez",
+      "cat": "podsveti",
+      "roles": [
+        "thug"
+      ]
+    },
+    {
+      "name": "vyhazovač z krčmy",
+      "cat": "podsveti",
+      "roles": [
+        "thug"
+      ]
+    },
+    {
+      "name": "kapsář",
+      "f": "kapsářka",
+      "cat": "podsveti",
+      "roles": [
+        "spy",
+        "bandit"
+      ]
+    },
+    {
+      "name": "falešný hráč v kostky",
+      "cat": "podsveti",
+      "roles": [
+        "spy",
+        "commoner"
+      ]
+    },
+    {
+      "name": "paserák",
+      "f": "paserka",
+      "cat": "podsveti",
+      "roles": [
+        "spy",
+        "commoner"
+      ]
+    },
+    {
+      "name": "nájemný vrah",
+      "f": "travička",
+      "cat": "podsveti",
+      "roles": [
+        "assassin"
+      ]
+    },
+    {
+      "name": "pašerák soli",
+      "cat": "podsveti",
+      "roles": [
+        "bandit",
+        "scout"
+      ]
+    },
+    {
+      "name": "penězokaz",
+      "cat": "podsveti",
+      "roles": [
+        "spy",
+        "commoner"
+      ]
+    },
+    {
+      "name": "žebrák",
+      "f": "žebračka",
+      "cat": "podsveti",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "loupeživý rytíř",
+      "gender": "m",
+      "cat": "podsveti",
+      "roles": [
+        "bandit-captain",
+        "knight"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "písař",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    },
+    {
+      "name": "kantor",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "potulný žák",
+      "gender": "m",
+      "cat": "uceni",
+      "roles": [
+        "acolyte",
+        "commoner"
+      ]
+    },
+    {
+      "name": "bakalář pražského učení",
+      "gender": "m",
+      "cat": "uceni",
+      "roles": [
+        "acolyte",
+        "commoner"
+      ]
+    },
+    {
+      "name": "mistr svobodných umění",
+      "gender": "m",
+      "cat": "uceni",
+      "roles": [
+        "mage",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "alchymista",
+      "f": "alchymistova žena a pomocnice",
+      "cat": "uceni",
+      "roles": [
+        "mage"
+      ]
+    },
+    {
+      "name": "astrolog",
+      "cat": "uceni",
+      "roles": [
+        "mage",
+        "spy"
+      ]
+    },
+    {
+      "name": "ranhojič",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "lékař (fysik)",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "mage"
+      ],
+      "origins": [
+        "zide",
+        "cizinci",
+        "mestane",
+        "duchovenstvo"
+      ]
+    },
+    {
+      "name": "iluminátor",
+      "cat": "uceni",
+      "roles": [
+        "commoner"
+      ]
+    },
+    {
+      "name": "notář",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "spy"
+      ],
+      "origins": [
+        "mestane",
+        "nemci",
+        "duchovenstvo",
+        "cizinci"
+      ]
+    },
+    {
+      "name": "lékárník",
+      "f": "lékárníkova vdova",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "mage"
+      ]
+    },
+    {
+      "name": "kořenář",
+      "f": "bába kořenářka",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "kronikář",
+      "cat": "uceni",
+      "roles": [
+        "commoner",
+        "acolyte"
+      ]
+    },
+    {
+      "name": "zbrojnoš",
+      "cat": "valka",
+      "roles": [
+        "guard"
+      ]
+    },
+    {
+      "name": "žoldnéř",
+      "cat": "valka",
+      "roles": [
+        "veteran",
+        "thug"
+      ]
+    },
+    {
+      "name": "vysloužilec od Kresčaku",
+      "cat": "valka",
+      "roles": [
+        "veteran"
+      ]
+    },
+    {
+      "name": "kušiník",
+      "cat": "valka",
+      "roles": [
+        "guard",
+        "scout"
+      ]
+    },
+    {
+      "name": "mistr šermu",
+      "cat": "valka",
+      "roles": [
+        "gladiator"
+      ]
+    },
+    {
+      "name": "zuřivý rváč",
+      "f": "rváčka z krčem",
+      "cat": "valka",
+      "roles": [
+        "berserker"
+      ]
+    },
+    {
+      "name": "hradní strážný",
+      "cat": "valka",
+      "roles": [
+        "guard"
+      ]
+    },
+    {
+      "name": "velitel hradní posádky",
+      "cat": "valka",
+      "roles": [
+        "veteran",
+        "knight"
+      ]
+    },
+    {
+      "name": "turnajový rytíř",
+      "gender": "m",
+      "cat": "valka",
+      "roles": [
+        "knight",
+        "gladiator"
+      ],
+      "origins": [
+        "slechta"
+      ]
+    },
+    {
+      "name": "vyzvědač",
+      "f": "vyzvědačka",
+      "cat": "valka",
+      "roles": [
+        "spy"
+      ]
+    },
+    {
+      "name": "markytánka",
+      "gender": "f",
+      "cat": "valka",
+      "roles": [
+        "commoner",
+        "spy"
+      ]
+    }
+  ]
+}

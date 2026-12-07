@@ -5,6 +5,7 @@ import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tip
 import clsx from "clsx";
 import { FileText, Loader } from "lucide-react";
 import { href } from "@/lib/nav";
+import { tr } from "@/lib/i18n";
 import { pageTitle, useTree } from "@/lib/store";
 import { useBridge } from "../bridge";
 import { useTap } from "../useTap";
@@ -56,12 +57,12 @@ export const PageLink = Node.create({
     return [
       "a",
       mergeAttributes({ "data-page-link": "", href: href.page(String(node.attrs.pageId ?? "")), class: "page-link" }, HTMLAttributes),
-      String(node.attrs.label || "Untitled"),
+      String(node.attrs.label || tr("Untitled", "Bez názvu")),
     ];
   },
 
   renderText({ node }) {
-    return String(node.attrs.label || "Untitled");
+    return String(node.attrs.label || tr("Untitled", "Bez názvu"));
   },
 
   addCommands() {
@@ -89,7 +90,7 @@ function PageLinkView({ node, selected }: NodeViewProps) {
   const bridge = useBridge();
   const pending = pageId.startsWith(PENDING_PREFIX);
   const missing = !pending && (!pageId || (loaded && !page));
-  const title = page ? pageTitle(page) : label || "Untitled";
+  const title = page ? pageTitle(page) : label || tr("Untitled", "Bez názvu");
   const url = href.page(pageId);
   const tap = useTap((m) => {
     if (m.ctrlKey || m.metaKey || m.shiftKey) {
@@ -108,7 +109,7 @@ function PageLinkView({ node, selected }: NodeViewProps) {
         contentEditable={false}
         suppressContentEditableWarning
         className={clsx("page-link", missing && "is-missing", pending && "is-pending", selected && "is-selected")}
-        title={missing ? "This page no longer exists" : title}
+        title={missing ? tr("This page no longer exists", "Tato stránka už neexistuje") : title}
         onPointerDown={tap.onPointerDown}
         onClick={tap.onClick}
         onAuxClick={(e) => {
@@ -120,7 +121,7 @@ function PageLinkView({ node, selected }: NodeViewProps) {
       >
         {pending ? <Loader size={13} className="animate-spin" /> : <FileText size={13} />}
         <span className="page-link-text">{title}</span>
-        {missing && <span className="page-link-missing">missing page</span>}
+        {missing && <span className="page-link-missing">{tr("missing page", "chybějící stránka")}</span>}
       </a>
     </NodeViewWrapper>
   );

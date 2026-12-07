@@ -43,10 +43,11 @@ import {
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { type MenuEntry, MenuPopover } from "@/components/ui/Menu";
+import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink, insertDice, openPagePicker, todayText } from "./commands";
 import { Floating } from "./Floating";
-import { HIGHLIGHT_COLORS, TEXT_COLORS } from "./palette";
+import { highlightColors, textColors } from "./palette";
 
 type MenuId = "block" | "align" | "insert" | "more" | "table";
 type PopId = "color" | "highlight";
@@ -177,64 +178,64 @@ export function Toolbar({
 
   const menus: Record<MenuId, MenuEntry[]> = {
     block: [
-      { label: "Text", icon: <span className="wolf-menu-glyph">¶</span>, onSelect: () => c().setParagraph().run() },
-      { label: "Heading 1", icon: <span className="wolf-menu-glyph">H1</span>, onSelect: () => c().setHeading({ level: 1 }).run() },
-      { label: "Heading 2", icon: <span className="wolf-menu-glyph">H2</span>, onSelect: () => c().setHeading({ level: 2 }).run() },
-      { label: "Heading 3", icon: <span className="wolf-menu-glyph">H3</span>, onSelect: () => c().setHeading({ level: 3 }).run() },
+      { label: tr("Text", "Text"), icon: <span className="wolf-menu-glyph">¶</span>, onSelect: () => c().setParagraph().run() },
+      { label: tr("Heading 1", "Nadpis 1"), icon: <span className="wolf-menu-glyph">H1</span>, onSelect: () => c().setHeading({ level: 1 }).run() },
+      { label: tr("Heading 2", "Nadpis 2"), icon: <span className="wolf-menu-glyph">H2</span>, onSelect: () => c().setHeading({ level: 2 }).run() },
+      { label: tr("Heading 3", "Nadpis 3"), icon: <span className="wolf-menu-glyph">H3</span>, onSelect: () => c().setHeading({ level: 3 }).run() },
       "separator",
-      { label: s.quote ? "Remove quote" : "Quote", icon: <Quote />, onSelect: () => c().toggleBlockquote().run() },
-      { label: s.block === "Code" ? "Remove code block" : "Code block", icon: <Code />, onSelect: () => c().toggleCodeBlock().run() },
-      { label: "Callout", icon: <Info />, onSelect: () => c().setCallout("info").run() },
+      { label: s.quote ? tr("Remove quote", "Zrušit citaci") : tr("Quote", "Citace"), icon: <Quote />, onSelect: () => c().toggleBlockquote().run() },
+      { label: s.block === "Code" ? tr("Remove code block", "Zrušit blok kódu") : tr("Code block", "Blok kódu"), icon: <Code />, onSelect: () => c().toggleCodeBlock().run() },
+      { label: tr("Callout", "Poznámkový box"), icon: <Info />, onSelect: () => c().setCallout("info").run() },
     ],
     align: [
-      { label: "Align left", icon: <AlignLeft />, onSelect: () => c().setTextAlign("left").run() },
-      { label: "Align center", icon: <AlignCenter />, onSelect: () => c().setTextAlign("center").run() },
-      { label: "Align right", icon: <AlignRight />, onSelect: () => c().setTextAlign("right").run() },
-      { label: "Justify", icon: <AlignJustify />, onSelect: () => c().setTextAlign("justify").run() },
+      { label: tr("Align left", "Zarovnat doleva"), icon: <AlignLeft />, onSelect: () => c().setTextAlign("left").run() },
+      { label: tr("Align center", "Zarovnat na střed"), icon: <AlignCenter />, onSelect: () => c().setTextAlign("center").run() },
+      { label: tr("Align right", "Zarovnat doprava"), icon: <AlignRight />, onSelect: () => c().setTextAlign("right").run() },
+      { label: tr("Justify", "Zarovnat do bloku"), icon: <AlignJustify />, onSelect: () => c().setTextAlign("justify").run() },
     ],
     insert: [
-      { label: "Image", icon: <ImagePlus />, onSelect: () => bridge.pickImage(false) },
-      { label: "Camera", icon: <Camera />, hidden: !coarse, onSelect: () => bridge.pickImage(true) },
-      { label: "Table (3×3)", icon: <Table />, onSelect: () => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
-      { label: "Link to page", icon: <FileText />, onSelect: () => openPagePicker(editor) },
-      { label: "Checklist", icon: <ListTodo />, onSelect: () => c().toggleTaskList().run() },
-      { label: "Callout", icon: <Info />, onSelect: () => c().setCallout("info").run() },
-      { label: "Dice roll", icon: <Dices />, onSelect: () => void insertDice(editor) },
-      { label: "Divider", icon: <Minus />, onSelect: () => c().setHorizontalRule().run() },
-      { label: "Today's date", icon: <Calendar />, onSelect: () => c().insertContent(todayText() + " ").run() },
+      { label: tr("Image", "Obrázek"), icon: <ImagePlus />, onSelect: () => bridge.pickImage(false) },
+      { label: tr("Camera", "Fotoaparát"), icon: <Camera />, hidden: !coarse, onSelect: () => bridge.pickImage(true) },
+      { label: tr("Table (3×3)", "Tabulka (3×3)"), icon: <Table />, onSelect: () => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
+      { label: tr("Link to page", "Odkaz na stránku"), icon: <FileText />, onSelect: () => openPagePicker(editor) },
+      { label: tr("Checklist", "Zaškrtávací seznam"), icon: <ListTodo />, onSelect: () => c().toggleTaskList().run() },
+      { label: tr("Callout", "Poznámkový box"), icon: <Info />, onSelect: () => c().setCallout("info").run() },
+      { label: tr("Dice roll", "Hod kostkou"), icon: <Dices />, onSelect: () => void insertDice(editor) },
+      { label: tr("Divider", "Oddělovač"), icon: <Minus />, onSelect: () => c().setHorizontalRule().run() },
+      { label: tr("Today's date", "Dnešní datum"), icon: <Calendar />, onSelect: () => c().insertContent(todayText() + " ").run() },
     ],
     more: [
-      { label: "Inline code", icon: <Code />, onSelect: () => c().toggleCode().run() },
-      { label: "Subscript", icon: <Subscript />, onSelect: () => c().toggleSubscript().run() },
-      { label: "Superscript", icon: <Superscript />, onSelect: () => c().toggleSuperscript().run() },
+      { label: tr("Inline code", "Kód v řádku"), icon: <Code />, onSelect: () => c().toggleCode().run() },
+      { label: tr("Subscript", "Dolní index"), icon: <Subscript />, onSelect: () => c().toggleSubscript().run() },
+      { label: tr("Superscript", "Horní index"), icon: <Superscript />, onSelect: () => c().toggleSuperscript().run() },
       "separator",
-      { label: "Clear formatting", icon: <RemoveFormatting />, onSelect: () => c().unsetAllMarks().clearNodes().run() },
+      { label: tr("Clear formatting", "Vymazat formátování"), icon: <RemoveFormatting />, onSelect: () => c().unsetAllMarks().clearNodes().run() },
     ],
     table: [
-      { label: "Add row above", icon: <Plus />, onSelect: () => c().addRowBefore().run() },
-      { label: "Add row below", icon: <Plus />, onSelect: () => c().addRowAfter().run() },
-      { label: "Add column left", icon: <Plus />, onSelect: () => c().addColumnBefore().run() },
-      { label: "Add column right", icon: <Plus />, onSelect: () => c().addColumnAfter().run() },
+      { label: tr("Add row above", "Vložit řádek nad"), icon: <Plus />, onSelect: () => c().addRowBefore().run() },
+      { label: tr("Add row below", "Vložit řádek pod"), icon: <Plus />, onSelect: () => c().addRowAfter().run() },
+      { label: tr("Add column left", "Vložit sloupec vlevo"), icon: <Plus />, onSelect: () => c().addColumnBefore().run() },
+      { label: tr("Add column right", "Vložit sloupec vpravo"), icon: <Plus />, onSelect: () => c().addColumnAfter().run() },
       "separator",
-      { label: "Delete row", icon: <Minus />, onSelect: () => c().deleteRow().run() },
-      { label: "Delete column", icon: <Minus />, onSelect: () => c().deleteColumn().run() },
+      { label: tr("Delete row", "Odstranit řádek"), icon: <Minus />, onSelect: () => c().deleteRow().run() },
+      { label: tr("Delete column", "Odstranit sloupec"), icon: <Minus />, onSelect: () => c().deleteColumn().run() },
       "separator",
-      { label: "Toggle header row", icon: <Table />, onSelect: () => c().toggleHeaderRow().run() },
-      { label: "Toggle header column", icon: <Table />, onSelect: () => c().toggleHeaderColumn().run() },
-      { label: "Merge / split cells", icon: <Table />, disabled: !editor.can().mergeOrSplit(), onSelect: () => c().mergeOrSplit().run() },
+      { label: tr("Toggle header row", "Zapnout/vypnout řádek záhlaví"), icon: <Table />, onSelect: () => c().toggleHeaderRow().run() },
+      { label: tr("Toggle header column", "Zapnout/vypnout sloupec záhlaví"), icon: <Table />, onSelect: () => c().toggleHeaderColumn().run() },
+      { label: tr("Merge / split cells", "Sloučit / rozdělit buňky"), icon: <Table />, disabled: !editor.can().mergeOrSplit(), onSelect: () => c().mergeOrSplit().run() },
       "separator",
-      { label: "Delete table", icon: <Trash2 />, danger: true, onSelect: () => c().deleteTable().run() },
+      { label: tr("Delete table", "Odstranit tabulku"), icon: <Trash2 />, danger: true, onSelect: () => c().deleteTable().run() },
     ],
   };
 
-  const colorList = pop?.id === "color" ? TEXT_COLORS : HIGHLIGHT_COLORS;
+  const colorList = pop?.id === "color" ? textColors() : highlightColors();
   const activeColor = pop?.id === "color" ? s.color : s.highlight;
 
   return (
     <div
       className={clsx("wolf-toolbar", isPhone ? "is-phone" : "is-desktop")}
       role="toolbar"
-      aria-label="Formatting"
+      aria-label={tr("Formatting", "Formátování")}
       onMouseDown={(e) => {
         if ((e.target as HTMLElement).tagName !== "INPUT") e.preventDefault();
       }}
@@ -242,33 +243,35 @@ export function Toolbar({
       <div className="wolf-toolbar-scroll">
         {s.table && (
           <>
-            <Btn label="Table options" active onClick={(e) => openMenu("table", e.currentTarget)} className="wolf-tb-wide">
+            <Btn label={tr("Table options", "Možnosti tabulky")} active onClick={(e) => openMenu("table", e.currentTarget)} className="wolf-tb-wide">
               <Table size={18} />
-              <span className="wolf-tb-label">Table</span>
+              <span className="wolf-tb-label">{tr("Table", "Tabulka")}</span>
               <ChevronDown size={14} />
             </Btn>
             <Sep />
           </>
         )}
-        <Btn icon={Undo2} label="Undo (Ctrl+Z)" disabled={!s.canUndo} onClick={() => c().undo().run()} />
-        <Btn icon={Redo2} label="Redo (Ctrl+Shift+Z)" disabled={!s.canRedo} onClick={() => c().redo().run()} />
+        <Btn icon={Undo2} label={tr("Undo (Ctrl+Z)", "Zpět (Ctrl+Z)")} disabled={!s.canUndo} onClick={() => c().undo().run()} />
+        <Btn icon={Redo2} label={tr("Redo (Ctrl+Shift+Z)", "Znovu (Ctrl+Shift+Z)")} disabled={!s.canRedo} onClick={() => c().redo().run()} />
         <Sep />
-        <Btn label="Text style" onClick={(e) => openMenu("block", e.currentTarget)} className="wolf-tb-wide">
-          <span className="wolf-tb-label">{s.block}</span>
+        <Btn label={tr("Text style", "Styl textu")} onClick={(e) => openMenu("block", e.currentTarget)} className="wolf-tb-wide">
+          <span className="wolf-tb-label">
+            {s.block === "Code" ? tr("Code", "Kód") : s.block === "Text" ? tr("Text", "Text") : s.block}
+          </span>
           <ChevronDown size={14} />
         </Btn>
         <Sep />
-        <Btn icon={Bold} label="Bold (Ctrl+B)" active={s.bold} onClick={() => c().toggleBold().run()} />
-        <Btn icon={Italic} label="Italic (Ctrl+I)" active={s.italic} onClick={() => c().toggleItalic().run()} />
-        <Btn icon={Underline} label="Underline (Ctrl+U)" active={s.underline} onClick={() => c().toggleUnderline().run()} />
-        <Btn icon={Strikethrough} label="Strikethrough" active={s.strike} onClick={() => c().toggleStrike().run()} />
-        <Btn label="Text color" active={pop?.id === "color"} onClick={(e) => togglePop("color", e.currentTarget)}>
+        <Btn icon={Bold} label={tr("Bold (Ctrl+B)", "Tučné (Ctrl+B)")} active={s.bold} onClick={() => c().toggleBold().run()} />
+        <Btn icon={Italic} label={tr("Italic (Ctrl+I)", "Kurzíva (Ctrl+I)")} active={s.italic} onClick={() => c().toggleItalic().run()} />
+        <Btn icon={Underline} label={tr("Underline (Ctrl+U)", "Podtržené (Ctrl+U)")} active={s.underline} onClick={() => c().toggleUnderline().run()} />
+        <Btn icon={Strikethrough} label={tr("Strikethrough", "Přeškrtnuté")} active={s.strike} onClick={() => c().toggleStrike().run()} />
+        <Btn label={tr("Text color", "Barva textu")} active={pop?.id === "color"} onClick={(e) => togglePop("color", e.currentTarget)}>
           <span className="wolf-tb-color">
             <Baseline size={18} />
             <span className="wolf-tb-color-bar" style={{ background: s.color ?? "currentColor" }} />
           </span>
         </Btn>
-        <Btn label="Highlight" active={pop?.id === "highlight"} onClick={(e) => togglePop("highlight", e.currentTarget)}>
+        <Btn label={tr("Highlight", "Zvýraznění")} active={pop?.id === "highlight"} onClick={(e) => togglePop("highlight", e.currentTarget)}>
           <span className="wolf-tb-color">
             <Highlighter size={18} />
             <span
@@ -278,27 +281,26 @@ export function Toolbar({
           </span>
         </Btn>
         <Sep />
-        <Btn icon={List} label="Bullet list" active={s.bullet} onClick={() => c().toggleBulletList().run()} />
-        <Btn icon={ListOrdered} label="Numbered list" active={s.ordered} onClick={() => c().toggleOrderedList().run()} />
-        <Btn icon={ListTodo} label="Checklist" active={s.task} onClick={() => c().toggleTaskList().run()} />
-        <Btn icon={ListIndentDecrease} label="Outdent (Shift+Tab)" disabled={!s.canLift} onClick={outdent} />
-        <Btn icon={ListIndentIncrease} label="Indent (Tab)" disabled={!s.canSink} onClick={indent} />
+        <Btn icon={List} label={tr("Bullet list", "Odrážky")} active={s.bullet} onClick={() => c().toggleBulletList().run()} />
+        <Btn icon={ListOrdered} label={tr("Numbered list", "Číslovaný seznam")} active={s.ordered} onClick={() => c().toggleOrderedList().run()} />
+        <Btn icon={ListTodo} label={tr("Checklist", "Zaškrtávací seznam")} active={s.task} onClick={() => c().toggleTaskList().run()} />
+        <Btn icon={ListIndentDecrease} label={tr("Outdent (Shift+Tab)", "Zmenšit odsazení (Shift+Tab)")} disabled={!s.canLift} onClick={outdent} />
+        <Btn icon={ListIndentIncrease} label={tr("Indent (Tab)", "Zvětšit odsazení (Tab)")} disabled={!s.canSink} onClick={indent} />
         <Sep />
         <Btn
-          label="Alignment"
-         
+          label={tr("Alignment", "Zarovnání")}
           onClick={(e) => openMenu("align", e.currentTarget)}
           icon={s.align === "center" ? AlignCenter : s.align === "right" ? AlignRight : s.align === "justify" ? AlignJustify : AlignLeft}
         />
-        <Btn icon={Link} label="Link (Ctrl+K)" active={s.link} onClick={() => void editLink(editor)} />
-        <Btn icon={FileText} label="Link to page ([[)" onClick={() => openPagePicker(editor)} />
-        <Btn icon={ImagePlus} label="Insert image" onClick={() => bridge.pickImage(false)} />
-        {coarse && <Btn icon={Camera} label="Take photo" onClick={() => bridge.pickImage(true)} />}
+        <Btn icon={Link} label={tr("Link (Ctrl+K)", "Odkaz (Ctrl+K)")} active={s.link} onClick={() => void editLink(editor)} />
+        <Btn icon={FileText} label={tr("Link to page ([[)", "Odkaz na stránku ([[)")} onClick={() => openPagePicker(editor)} />
+        <Btn icon={ImagePlus} label={tr("Insert image", "Vložit obrázek")} onClick={() => bridge.pickImage(false)} />
+        {coarse && <Btn icon={Camera} label={tr("Take photo", "Vyfotit")} onClick={() => bridge.pickImage(true)} />}
         {!s.table && (
-          <Btn icon={Table} label="Insert table" onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
+          <Btn icon={Table} label={tr("Insert table", "Vložit tabulku")} onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
         )}
-        <Btn icon={Plus} label="Insert…" onClick={(e) => openMenu("insert", e.currentTarget)} />
-        <Btn icon={Ellipsis} label="More formatting" onClick={(e) => openMenu("more", e.currentTarget)} />
+        <Btn icon={Plus} label={tr("Insert…", "Vložit…")} onClick={(e) => openMenu("insert", e.currentTarget)} />
+        <Btn icon={Ellipsis} label={tr("More formatting", "Další formátování")} onClick={(e) => openMenu("more", e.currentTarget)} />
       </div>
 
       {menu && <MenuPopover anchor={menu.anchor} items={menus[menu.id]} align="start" onClose={closeMenu} />}
@@ -308,13 +310,13 @@ export function Toolbar({
           anchor={() => pop.anchor.getBoundingClientRect()}
           onClose={closePop}
           ignore={[pop.anchor]}
-          label={pop.id === "color" ? "Text color" : "Highlight color"}
+          label={pop.id === "color" ? tr("Text color", "Barva textu") : tr("Highlight color", "Barva zvýraznění")}
           className="wolf-colors"
         >
           <div className="wolf-colors-head">
-            <span>{pop.id === "color" ? "Text color" : "Highlight"}</span>
+            <span>{pop.id === "color" ? tr("Text color", "Barva textu") : tr("Highlight", "Zvýraznění")}</span>
             {isPhone && (
-              <button type="button" className="icon-btn" aria-label="Close" onClick={closePop}>
+              <button type="button" className="icon-btn" aria-label={tr("Close", "Zavřít")} onClick={closePop}>
                 <X size={18} />
               </button>
             )}
@@ -352,7 +354,7 @@ export function Toolbar({
               closePop();
             }}
           >
-            <RemoveFormatting size={16} /> Remove color
+            <RemoveFormatting size={16} /> {tr("Remove color", "Odebrat barvu")}
           </button>
         </Floating>
       )}

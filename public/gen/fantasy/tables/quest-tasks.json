@@ -1,0 +1,21 @@
+{
+  "$doc": "Quest tasks; may use {item}, {place}, {creature}… from npc/fillers.json.",
+  "items": [
+    "retrieve {item} from {place}",
+    "escort a caravan through bandit country",
+    "rescue {relative} of the patron from {creature}",
+    "investigate disappearances near {place}",
+    "deliver a sealed message to {faction}",
+    "clear {creature} out of {place}",
+    "find proof that {rival} is a traitor",
+    "guard a festival from saboteurs",
+    "track down a stolen prize horse",
+    "map the caves beneath {place}",
+    "negotiate a truce between two feuding villages",
+    "steal back a stolen relic from a noble's vault",
+    "destroy a cursed object in a volcanic forge",
+    "find a missing shipment of medicine",
+    "protect a witness until trial",
+    "hunt the beast that has been killing cattle"
+  ]
+}

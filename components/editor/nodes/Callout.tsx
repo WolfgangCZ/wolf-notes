@@ -5,19 +5,22 @@ import { NodeViewContent, NodeViewWrapper, ReactNodeViewRenderer, type NodeViewP
 import { CircleCheck, Info, OctagonAlert, StickyNote, TriangleAlert, X } from "lucide-react";
 import { useState } from "react";
 import { MenuPopover } from "@/components/ui/Menu";
+import { tr } from "@/lib/i18n";
 import { useEditorUI } from "../bridge";
 
 export type CalloutVariant = "info" | "warning" | "danger" | "success" | "note";
 
-export const CALLOUT_VARIANTS: { value: CalloutVariant; label: string; Icon: typeof Info }[] = [
-  { value: "info", label: "Info", Icon: Info },
-  { value: "warning", label: "Warning", Icon: TriangleAlert },
-  { value: "danger", label: "Danger", Icon: OctagonAlert },
-  { value: "success", label: "Success", Icon: CircleCheck },
-  { value: "note", label: "Note", Icon: StickyNote },
+/** Built at call time so labels follow the current UI language. */
+export const calloutVariants = (): { value: CalloutVariant; label: string; Icon: typeof Info }[] => [
+  { value: "info", label: tr("Info", "Info"), Icon: Info },
+  { value: "warning", label: tr("Warning", "Varování"), Icon: TriangleAlert },
+  { value: "danger", label: tr("Danger", "Nebezpečí"), Icon: OctagonAlert },
+  { value: "success", label: tr("Success", "Úspěch"), Icon: CircleCheck },
+  { value: "note", label: tr("Note", "Poznámka"), Icon: StickyNote },
 ];
 
-const isVariant = (v: unknown): v is CalloutVariant => CALLOUT_VARIANTS.some((x) => x.value === v);
+const VARIANT_IDS: readonly string[] = ["info", "warning", "danger", "success", "note"];
+const isVariant = (v: unknown): v is CalloutVariant => typeof v === "string" && VARIANT_IDS.includes(v);
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
@@ -93,7 +96,8 @@ export const Callout = Node.create({
 
 function CalloutView({ node, editor, updateAttributes, getPos }: NodeViewProps) {
   const variant: CalloutVariant = isVariant(node.attrs.variant) ? node.attrs.variant : "info";
-  const v = CALLOUT_VARIANTS.find((x) => x.value === variant)!;
+  const variants = calloutVariants();
+  const v = variants.find((x) => x.value === variant)!;
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const { editable } = useEditorUI();
 
@@ -113,8 +117,8 @@ function CalloutView({ node, editor, updateAttributes, getPos }: NodeViewProps) 
         type="button"
         contentEditable={false}
         className="callout-icon"
-        title={editable ? "Change callout style" : v.label}
-        aria-label={editable ? "Change callout style" : v.label}
+        title={editable ? tr("Change callout style", "Změnit styl poznámkového boxu") : v.label}
+        aria-label={editable ? tr("Change callout style", "Změnit styl poznámkového boxu") : v.label}
         disabled={!editable}
         onMouseDown={(e) => e.preventDefault()}
         onClick={(e) => {
@@ -132,7 +136,7 @@ function CalloutView({ node, editor, updateAttributes, getPos }: NodeViewProps) 
           align="start"
           onClose={() => setAnchor(null)}
           items={[
-            ...CALLOUT_VARIANTS.map((x) => ({
+            ...variants.map((x) => ({
               label: x.label + (x.value === variant ? "  ✓" : ""),
               icon: <x.Icon />,
               onSelect: () => {
@@ -141,7 +145,7 @@ function CalloutView({ node, editor, updateAttributes, getPos }: NodeViewProps) 
               },
             })),
             "separator" as const,
-            { label: "Remove callout", icon: <X />, danger: true, onSelect: unwrap },
+            { label: tr("Remove callout", "Zrušit poznámkový box"), icon: <X />, danger: true, onSelect: unwrap },
           ]}
         />
       )}

@@ -1,0 +1,175 @@
+{
+  "$doc": "Creature groups per terrain (key = terrain id). Start with a dice count: '2d4 wolves (CR 1/4)'.",
+  "items": [
+    {
+      "key": "forest",
+      "values": [
+        "2d4 wolves (CR 1/4)",
+        "1d6+2 goblins (CR 1/4) with a worg (CR 1/2)",
+        "1 owlbear (CR 3)",
+        "1d4 giant spiders (CR 1)",
+        "1d3 dryad-charmed woodcutters (commoners) and 1 dryad (CR 1)",
+        "2d4 bandits (CR 1/8) led by a bandit captain (CR 2)",
+        "1 brown bear (CR 1)",
+        "1d4 elk (CR 1/4) fleeing something",
+        "1d6 blights (twig blights, CR 1/8)",
+        "1 green hag (CR 3) disguised as a lost grandmother",
+        "1d4+1 pixies (CR 1/4)",
+        "1d2 ettercaps (CR 2) with 1d4 giant wolf spiders"
+      ]
+    },
+    {
+      "key": "mountains",
+      "values": [
+        "1d4 giant goats (CR 1/2)",
+        "1 hill giant (CR 5)",
+        "2d4 orcs (CR 1/2) on a war band",
+        "1d3 griffons (CR 2)",
+        "1 young red dragon (CR 10) — very rare",
+        "1d4 harpies (CR 1)",
+        "1d6 dwarf prospectors (commoners) and 1 veteran (CR 3)",
+        "1 manticore (CR 3)",
+        "1d4 ogres (CR 2)",
+        "2d6 kobolds (CR 1/8) guarding a pass",
+        "1 roc (CR 11) circling high above",
+        "1d3 perytons (CR 2)"
+      ]
+    },
+    {
+      "key": "swamp",
+      "values": [
+        "1d4 lizardfolk (CR 1/2) hunting",
+        "2d6 stirges (CR 1/8)",
+        "1 giant crocodile (CR 5)",
+        "1d4 bullywugs (CR 1/4) and a giant frog",
+        "1 black dragon wyrmling (CR 2)",
+        "1d3 will-o'-wisps (CR 2)",
+        "1 hag coven's servant: 1d4 ghouls (CR 1)",
+        "1d6 giant frogs (CR 1/4)",
+        "1 shambling mound (CR 5)",
+        "1d4 swarms of insects (CR 1/2)",
+        "1d2 trolls (CR 5)",
+        "1d6 bandits (CR 1/8) poling a flat boat"
+      ]
+    },
+    {
+      "key": "desert",
+      "values": [
+        "1d6 gnolls (CR 1/2)",
+        "1 giant scorpion (CR 3)",
+        "2d4 jackals (CR 0) and a jackalwere (CR 1/2)",
+        "1d4 dust mephits (CR 1/2)",
+        "1 mummy (CR 3) roused by a storm",
+        "1d6 nomad riders (scouts, CR 1/2)",
+        "1 lamia (CR 4)",
+        "1d3 giant vultures (CR 1)",
+        "1 blue dragon wyrmling (CR 3)",
+        "1d4 giant lizards (CR 1/4)",
+        "1d8 skeletons (CR 1/4) marching in formation",
+        "1 sphinx's riddling guardian — a gynosphinx (CR 11), very rare"
+      ]
+    },
+    {
+      "key": "coast",
+      "values": [
+        "1d6 merfolk (CR 1/8)",
+        "2d4 sahuagin (CR 1/2)",
+        "1d4 giant crabs (CR 1/8)",
+        "1 sea hag (CR 2)",
+        "1d6+2 pirates (bandits, CR 1/8) and a bandit captain",
+        "1d4 harpies (CR 1)",
+        "1 giant octopus (CR 1) in a tide pool",
+        "1d3 reef sharks (CR 1/2) near a wreck",
+        "1d4 smugglers (thugs, CR 1/2)",
+        "1 water elemental (CR 5) disturbed by a ritual",
+        "2d6 seagulls (harmless) and a pseudodragon (CR 1/4)",
+        "1d4 ghouls (CR 1) from a drowned ship"
+      ]
+    },
+    {
+      "key": "underdark",
+      "values": [
+        "1d6 drow (CR 1/4) on patrol",
+        "2d4 duergar (CR 1)",
+        "1 hook horror (CR 3)",
+        "1d4 grimlocks (CR 1/4)",
+        "1 carrion crawler (CR 2)",
+        "1d4 myconid sprouts (CR 0) and a myconid adult (CR 1/2)",
+        "1 gelatinous cube (CR 2)",
+        "1d6 troglodytes (CR 1/4)",
+        "1 umber hulk (CR 5)",
+        "1d4 quaggoths (CR 2)",
+        "1d3 gricks (CR 2)",
+        "1 mind flayer (CR 7) with 1d4 thralls — very rare"
+      ]
+    },
+    {
+      "key": "urban",
+      "values": [
+        "1d6 thugs (CR 1/2) collecting 'protection'",
+        "1d4+1 guards (CR 1/8) chasing a thief",
+        "2d4 commoners rioting over bread prices",
+        "1 spy (CR 1) tailing the party",
+        "1d4 cultists (CR 1/8) and an acolyte",
+        "1d8 giant rats (CR 1/8) in an alley",
+        "1 noble (CR 1/8) and 1d4 bodyguards (guards)",
+        "1 assassin (CR 8) — not here for the party… probably",
+        "1d6 street urchins (commoners) picking pockets",
+        "1 veteran (CR 3) drunk and looking for a fight",
+        "1d3 wererats (CR 2) disguised as beggars",
+        "1 mage (CR 6) whose experiment just escaped"
+      ]
+    },
+    {
+      "key": "arctic",
+      "values": [
+        "1d4 winter wolves (CR 3)",
+        "1 yeti (CR 3)",
+        "2d4 tribal hunters (scouts, CR 1/2)",
+        "1 polar bear (CR 2)",
+        "1d6 ice mephits (CR 1/2)",
+        "1 white dragon wyrmling (CR 2)",
+        "1d3 saber-toothed tigers (CR 2)",
+        "1 frost giant (CR 8) — rare",
+        "1d4 ghouls (CR 1) frozen in the ice, thawing",
+        "1d6 seals (harmless) and a killer whale offshore",
+        "1d4 berserkers (CR 2) from a raiding longship",
+        "1 remorhaz (CR 11) — very rare"
+      ]
+    },
+    {
+      "key": "grassland",
+      "values": [
+        "2d6 gnolls (CR 1/2) hunting",
+        "1d4 lions (CR 1)",
+        "1d6 centaurs (CR 2) on migration",
+        "1d4 hobgoblins (CR 1/2) scouting",
+        "1 bulette (CR 5)",
+        "1d8 riding horses (CR 1/4), wild",
+        "1d4 hyenas (CR 0) and a giant hyena (CR 1)",
+        "1d6 orc raiders (CR 1/2) on boars",
+        "1 ankheg (CR 2)",
+        "1d4 wereboars (CR 4) disguised as herders",
+        "1d6 cultists (CR 1/8) at a standing stone",
+        "1 chimera (CR 6) — rare"
+      ]
+    },
+    {
+      "key": "road",
+      "values": [
+        "1d6+2 bandits (CR 1/8) at a fallen tree",
+        "1 merchant caravan: 1d4 guards (CR 1/8) and 1d3 merchants (commoners)",
+        "1d4 pilgrims (acolytes, CR 1/4)",
+        "1 knight (CR 3) and a squire, demanding a toll",
+        "1d4 thugs (CR 1/2) posing as tax collectors",
+        "1 ogre (CR 2) blocking a bridge",
+        "1d6 goblins (CR 1/4) stealing from a broken cart",
+        "1 noble's carriage with 1d4 guards (CR 1/8)",
+        "1 bounty hunter (veteran, CR 3) asking questions",
+        "1d4 wolves (CR 1/4) following a wounded traveler",
+        "1d4 traveling performers (commoners) and a bard",
+        "1 hidden scout (CR 1/2) watching the road for 1d6 bandits"
+      ]
+    }
+  ]
+}

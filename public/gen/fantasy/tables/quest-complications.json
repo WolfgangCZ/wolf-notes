@@ -1,0 +1,21 @@
+{
+  "$doc": "Quest complications.",
+  "items": [
+    "The patron is lying about why they want it.",
+    "A rival party has been hired for the same job.",
+    "The target is innocent — or at least sympathetic.",
+    "The road there is washed out; a long detour is needed.",
+    "{faction} wants it to fail and will interfere.",
+    "The item is cursed.",
+    "The patron dies before paying.",
+    "Someone in the party is recognized and blamed for an old crime.",
+    "There's a deadline: three days.",
+    "The monster is actually guarding something worse.",
+    "The local lord forbids anyone to go there.",
+    "The patron's enemies follow the party.",
+    "A storm traps everyone at the destination.",
+    "A fellow traveler is a spy.",
+    "The reward has already been promised to someone else.",
+    "The thing they seek has been split into three pieces."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$doc": "Art objects by value in gp.",
+  "items": [
+    {
+      "value": 25,
+      "text": "a silver hair comb shaped like a heron"
+    },
+    {
+      "value": 25,
+      "text": "a carved bone flute"
+    },
+    {
+      "value": 25,
+      "text": "a small brass icon of a saint"
+    },
+    {
+      "value": 25,
+      "text": "a painted wooden mask"
+    },
+    {
+      "value": 25,
+      "text": "an embroidered silk purse"
+    },
+    {
+      "value": 250,
+      "text": "a gold bracelet set with river pearls"
+    },
+    {
+      "value": 250,
+      "text": "a bronze statuette of a rearing horse"
+    },
+    {
+      "value": 250,
+      "text": "a silver chalice with vine engravings"
+    },
+    {
+      "value": 250,
+      "text": "a tapestry of a hunting scene"
+    },
+    {
+      "value": 250,
+      "text": "a jeweled dagger sheath (no dagger)"
+    },
+    {
+      "value": 750,
+      "text": "a gilded music box playing a court dance"
+    },
+    {
+      "value": 750,
+      "text": "a silver crown fit for a minor lord"
+    },
+    {
+      "value": 750,
+      "text": "an obsidian chess set with gold inlay"
+    },
+    {
+      "value": 750,
+      "text": "a portrait of a forgotten queen in a gilt frame"
+    },
+    {
+      "value": 2500,
+      "text": "a gold ceremonial mask with sapphire eyes"
+    },
+    {
+      "value": 2500,
+      "text": "a dragon-shaped censer of platinum"
+    },
+    {
+      "value": 2500,
+      "text": "a jeweled reliquary holding a saint's finger bone"
+    },
+    {
+      "value": 7500,
+      "text": "a crown of the old empire, set with rubies"
+    },
+    {
+      "value": 7500,
+      "text": "a platinum orrery with gem planets"
+    },
+    {
+      "value": 7500,
+      "text": "a solid gold idol of a forgotten god"
+    }
+  ]
+}

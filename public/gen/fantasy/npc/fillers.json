@@ -1,0 +1,117 @@
+{
+  "$doc": "Random values for {key} placeholders in texts (key = placeholder name).",
+  "items": [
+    {
+      "key": "place",
+      "values": [
+        "the Old Mill",
+        "Briarford",
+        "the Sunken Abbey",
+        "Ravenmoor",
+        "the salt marshes",
+        "the Whispering Woods",
+        "Kettlecove",
+        "the Grey Hills",
+        "the ruined watchtower",
+        "the lower docks",
+        "Thornwell",
+        "the Blackwater ford",
+        "the Duke's hunting lodge",
+        "the copper mines",
+        "the frontier fort"
+      ]
+    },
+    {
+      "key": "faction",
+      "values": [
+        "the Thieves' Guild",
+        "the Merchant Consortium",
+        "the City Watch",
+        "the Order of the Silver Flame",
+        "the Crimson Hand",
+        "the Harbor Masters",
+        "the Mages' Collegium",
+        "the Duke's court",
+        "the Greenwardens",
+        "the Smugglers of the Low Tide",
+        "the Ashen Brotherhood",
+        "the Gravediggers' Union"
+      ]
+    },
+    {
+      "key": "item",
+      "values": [
+        "a silver locket with a portrait inside",
+        "a ring carved from black bone",
+        "a ledger of secret debts",
+        "a pearl-handled dagger",
+        "a sealed scroll case",
+        "a music box that plays a funeral dirge",
+        "an old war banner",
+        "a jade figurine of a tortoise",
+        "a book written in a dead language",
+        "a key that fits no known lock",
+        "a vial of glowing blue liquid",
+        "a deed to a forgotten estate"
+      ]
+    },
+    {
+      "key": "rival",
+      "values": [
+        "a smug guild master",
+        "a charming swindler",
+        "a disgraced knight",
+        "the local tax collector",
+        "a jealous cousin",
+        "a halfling crime boss",
+        "a retired mercenary captain",
+        "a gossipy priest",
+        "a rival merchant from the capital",
+        "a sharp-tongued alchemist"
+      ]
+    },
+    {
+      "key": "relative",
+      "values": [
+        "a younger brother",
+        "an elder sister",
+        "a widowed mother",
+        "an estranged father",
+        "a beloved niece",
+        "a reckless cousin",
+        "a grandparent",
+        "an adopted son",
+        "a stepdaughter",
+        "a twin"
+      ]
+    },
+    {
+      "key": "creature",
+      "values": [
+        "giant rats",
+        "goblins",
+        "wolves",
+        "ghouls",
+        "stirges",
+        "kobolds",
+        "a bugbear",
+        "giant spiders",
+        "a restless ghost",
+        "an owlbear"
+      ]
+    },
+    {
+      "key": "deity",
+      "values": [
+        "the Dawnmother",
+        "the Lord of Tides",
+        "the Harvest Queen",
+        "the Silent Judge",
+        "the Smith Below",
+        "the Wandering Star",
+        "the Lady of Mercy",
+        "the Raven of Endings"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$doc": "Cizinci: it = Italové, hu = Uhři, pl = Poláci, other = celá jména jiných cizinců; M/F = muži/ženy.",
+  "items": [
+    {
+      "key": "itM",
+      "values": [
+        "Renier",
+        "Lapo",
+        "Tommaso",
+        "Bernardo",
+        "Vanni",
+        "Niccolò",
+        "Bonaccorso",
+        "Ruggero",
+        "Cino",
+        "Guido",
+        "Filippo",
+        "Andrea",
+        "Matteo",
+        "Bindo"
+      ]
+    },
+    {
+      "key": "itF",
+      "values": [
+        "Giovanna",
+        "Bice",
+        "Lapa",
+        "Tessa",
+        "Caterina",
+        "Margherita",
+        "Nanna"
+      ]
+    },
+    {
+      "key": "huM",
+      "values": [
+        "Mikloš",
+        "Pál",
+        "Laczko",
+        "Ištvan",
+        "Jánoš",
+        "Bálint",
+        "Benedek"
+      ]
+    },
+    {
+      "key": "huF",
+      "values": [
+        "Ilona",
+        "Katalin",
+        "Ágota",
+        "Piroška"
+      ]
+    },
+    {
+      "key": "plM",
+      "values": [
+        "Stanko",
+        "Mikolaj",
+        "Jaśko",
+        "Wojciech",
+        "Przecław",
+        "Bolko"
+      ]
+    },
+    {
+      "key": "plF",
+      "values": [
+        "Jadwiga",
+        "Małgorzata",
+        "Dobrochna",
+        "Świętosława"
+      ]
+    },
+    {
+      "key": "otherM",
+      "values": [
+        "Gerhard z Kolína nad Rýnem",
+        "Jean Francouz",
+        "Hanuš Sas",
+        "Rudolf Rakušan",
+        "Hainrich Bavor",
+        "Arnošt z Míšně"
+      ]
+    },
+    {
+      "key": "otherF",
+      "values": [
+        "Isabela Francouzka",
+        "Gertruda ze Saska",
+        "Klára Rakušanka",
+        "Adéla z Míšně"
+      ]
+    }
+  ]
+}
