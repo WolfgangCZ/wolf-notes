@@ -152,7 +152,7 @@ Soubor, který v `index.json` není, se nenačte (`check:gen` na to upozorní).
 | `npc/goals.json` | strings | 34 | Cíle a touhy. |
 | `npc/hooks.json` | strings | 36 | Háčky pro družinu. |
 | `npc/fillers.json` | lists | 102 | Náhodné výplně pro {klíč} v textech (key = název klíče). |
-| `names/first-names.json` | lists | 117 | Křestní jména. |
+| `names/first-names.json` | lists | 154 | Křestní jména (m = mužská, f = ženská; jen jména užívaná v Čechách do 14. stol.). |
 | `names/surnames.json` | records | 78 | Příjmení a přízviska (m = mužský, f = ženský tvar). |
 | `names/origin-predicates.json` | lists | 93 | Přídomky podle původu. |
 | `names/noble-adjectives.json` | records | 16 | Přídavná jména pro šlechtické přídomky ve 2. |
