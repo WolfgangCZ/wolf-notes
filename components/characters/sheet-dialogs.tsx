@@ -1,8 +1,8 @@
 "use client";
 
 import clsx from "clsx";
-import { Plus, Trash2 } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { Minus, Plus, Trash2 } from "lucide-react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Dialog, confirmAction } from "@/components/ui/Dialog";
 import {
   ABILITY_KEYS,
@@ -16,8 +16,15 @@ import {
   type ProfLevel,
   type SheetItem,
   type WeaponAbility,
+  COINS,
+  COIN_VALUE,
+  type Coin,
   abilityShort,
+  coinName,
+  coinShort,
+  formatCoins,
   isValidModValue,
+  splitCoins,
   modTargets,
   uid,
 } from "@/lib/character";
@@ -544,5 +551,108 @@ export function AttackDialog({ attack, onClose, onSave, onDelete }: { attack: Cu
         <textarea className="input min-h-20 py-2" value={a.text} onChange={(e) => p({ text: e.target.value })} />
       </Field>
     </EditDialog>
+  );
+}
+
+// ------------------------------------------------------------------ money
+
+const COIN_STYLE: Record<Coin, string> = {
+  gold: "border-warn bg-warn-soft text-warn",
+  silver: "border-line bg-surface-3 text-fg",
+  bronze: "border-danger/40 bg-danger-soft text-danger",
+};
+
+/** Calculator: amount + coin, then add or pay. Coins exchange automatically (1 zl = 10 st = 100 br). */
+export function MoneyDialog({ total, onClose, onApply }: { total: number; onClose: () => void; onApply: (total: number) => void }) {
+  const [val, setVal] = useState("");
+  const [coin, setCoin] = useState<Coin>("silver");
+  const n = val ? parseInt(val, 10) : 0;
+  const delta = n * COIN_VALUE[coin];
+  const short = delta > total;
+
+  const press = (k: string) => setVal((v) => (k === "C" ? "" : k === "⌫" ? v.slice(0, -1) : (v + k).replace(/^0+(?=\d)/, "").slice(0, 6)));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (/^\d$/.test(e.key)) setVal((v) => (v + e.key).replace(/^0+(?=\d)/, "").slice(0, 6));
+      else if (e.key === "Backspace") setVal((v) => v.slice(0, -1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const apply = (sign: 1 | -1) => {
+    if (!n || (sign < 0 && short)) return;
+    onApply(total + sign * delta);
+    onClose();
+  };
+
+  return (
+    <Dialog open onClose={onClose} title={tr("Money", "Peníze")}>
+      <div className="mb-3 flex flex-wrap items-center gap-1.5">
+        <span className="text-sm text-muted">{tr("Purse", "Měšec")}:</span>
+        <CoinChips total={total} />
+      </div>
+      <div className="mb-2 flex h-16 items-center justify-end gap-2 rounded-xl border border-line bg-surface-2 px-4 text-4xl font-bold tabular-nums">
+        {val || <span className="text-faint">0</span>}
+        <span className="text-xl text-muted">{coinShort(coin)}</span>
+      </div>
+      <div className="mb-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={tr("Coin", "Mince")}>
+        {COINS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            role="radio"
+            aria-checked={coin === c}
+            onClick={() => setCoin(c)}
+            className={clsx("h-10 rounded-lg border text-sm font-semibold", coin === c ? COIN_STYLE[c] : "border-line text-muted")}
+          >
+            {coinName(c)}
+          </button>
+        ))}
+      </div>
+      <div className="mb-3 grid grid-cols-3 gap-2">
+        {["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "⌫"].map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => press(k)}
+            className={clsx("h-12 rounded-xl text-xl font-semibold active:scale-95 active:bg-surface-3", k === "C" || k === "⌫" ? "bg-surface-2 text-muted" : "bg-surface-2 text-fg")}
+            aria-label={k === "⌫" ? tr("Backspace", "Smazat znak") : k === "C" ? tr("Clear", "Vymazat") : k}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" className="btn h-12 bg-success text-base text-white hover:opacity-90" disabled={!n} onClick={() => apply(1)}>
+          <Plus size={18} /> {tr("Add", "Přidat")}
+        </button>
+        <button type="button" className="btn-danger h-12 text-base" disabled={!n || short} onClick={() => apply(-1)}>
+          <Minus size={18} /> {tr("Pay", "Zaplatit")}
+        </button>
+      </div>
+      <p className={clsx("mt-2 text-xs", short && n ? "text-danger" : "text-muted")}>
+        {short && n
+          ? tr("Not enough money.", "Tolik peněz nemáš.")
+          : n
+            ? `${tr("After adding", "Po přidání")}: ${formatCoins(total + delta)} · ${tr("after paying", "po zaplacení")}: ${formatCoins(total - delta)}`
+            : tr("1 gold = 10 silver = 100 bronze – coins are exchanged automatically.", "1 zlatý = 10 stříbrných = 100 bronzových – mince se rozmění samy.")}
+      </p>
+    </Dialog>
+  );
+}
+
+export function CoinChips({ total, className }: { total: number; className?: string }) {
+  const s = splitCoins(total);
+  return (
+    <span className={clsx("inline-flex flex-wrap items-center gap-1.5", className)}>
+      {COINS.map((c) => (
+        <span key={c} className={clsx("inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-sm font-bold tabular-nums", s[c] ? COIN_STYLE[c] : "border-line text-faint")}>
+          {s[c]} <span className="text-xs font-medium">{coinShort(c)}</span>
+        </span>
+      ))}
+    </span>
   );
 }

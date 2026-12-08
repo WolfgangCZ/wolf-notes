@@ -25,6 +25,7 @@ import {
   bonusText,
   characterSubtitle,
   context,
+  formatCoins,
   customSkillCheck,
   featureOn,
   featureRoll,
@@ -42,6 +43,8 @@ import { askRoll } from "@/lib/dice";
 import { tr } from "@/lib/i18n";
 import {
   AttackDialog,
+  CoinChips,
+  MoneyDialog,
   FeatureDialog,
   Field,
   ItemDialog,
@@ -61,6 +64,7 @@ type Dlg =
   | { kind: "skill"; skill: CustomSkill; isNew: boolean }
   | { kind: "attack"; attack: CustomAttack; isNew: boolean }
   | { kind: "hp" }
+  | { kind: "money" }
   | null;
 
 const upsert = <T extends { id: string }>(list: T[], x: T) => (list.some((y) => y.id === x.id) ? list.map((y) => (y.id === x.id ? x : y)) : [...list, x]);
@@ -673,9 +677,21 @@ export default function CharacterSheet({
             ))}
           </ul>
         )}
-        <div className="border-t border-line p-3">
-          <Field label={tr("Money", "Peníze")}>
-            <input className="input" value={d.money} onChange={(e) => set({ money: e.target.value })} placeholder={tr("e.g. 15 gp 4 sp", "např. 2 kopy 15 grošů")} />
+        <div className="space-y-2 border-t border-line p-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-muted">{tr("Money", "Peníze")}</span>
+            <button
+              type="button"
+              className="flex min-h-10 flex-1 flex-wrap items-center gap-2 rounded-lg px-1 text-left hover:bg-surface-2"
+              onClick={() => setDlg({ kind: "money" })}
+              aria-label={`${tr("Money", "Peníze")}: ${formatCoins(d.coins)}. ${tr("Tap to add or pay.", "Klepnutím přidáte nebo zaplatíte.")}`}
+            >
+              <CoinChips total={d.coins} />
+              <span className="ml-auto text-xs text-accent">{tr("Add / pay", "Přidat / zaplatit")}</span>
+            </button>
+          </div>
+          <Field label={tr("Other valuables", "Jiné cennosti")}>
+            <input className="input" value={d.money} onChange={(e) => set({ money: e.target.value })} placeholder={tr("gems, promissory notes…", "drahokamy, dlužní úpisy…")} />
           </Field>
         </div>
       </Card>
@@ -710,6 +726,7 @@ export default function CharacterSheet({
           onApply={(kind, n) => update((cur) => ({ ...cur, ...applyHp(cur, kind, n) }))}
         />
       )}
+      {dlg?.kind === "money" && <MoneyDialog total={d.coins} onClose={() => setDlg(null)} onApply={(coins) => update((cur) => ({ ...cur, coins: Math.max(0, coins) }))} />}
       {dlg?.kind === "item" && (
         <ItemDialog
           item={dlg.item}

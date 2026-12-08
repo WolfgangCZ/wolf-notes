@@ -120,6 +120,9 @@ export interface CharacterData {
   items: SheetItem[];
   features: Feature[];
   attacks: CustomAttack[];
+  /** Money in bronze coins (1 gold = 10 silver = 100 bronze); shown split into the largest coins. */
+  coins: number;
+  /** Other valuables (gems, promissory notes …). */
   money: string;
   /** Proficiencies (armor, weapons, tools) and languages. */
   profs: string;
@@ -239,6 +242,7 @@ export function newCharacterData(): CharacterData {
     items: [],
     features: [],
     attacks: [],
+    coins: 0,
     money: "",
     profs: "",
     notes: "",
@@ -349,6 +353,7 @@ export function normalizeCharacter(raw: unknown): CharacterData {
       type: str(a.type),
       text: str(a.text),
     })),
+    coins: int(raw.coins, 0, 0, 999_999_999),
     money: str(raw.money),
     profs: str(raw.profs),
     notes: str(raw.notes),
@@ -744,3 +749,25 @@ export function combatValues(d: CharacterData) {
 
 export const characterSubtitle = (d: CharacterData) =>
   [d.klass ? `${d.klass} ${d.level}` : `${tr("Level", "Úroveň")} ${d.level}`, d.ancestry, d.background].filter(Boolean).join(" · ");
+
+// ------------------------------------------------------------------ money
+
+export type Coin = "gold" | "silver" | "bronze";
+/** Value of one coin in bronze. */
+export const COIN_VALUE: Record<Coin, number> = { gold: 100, silver: 10, bronze: 1 };
+export const COINS: Coin[] = ["gold", "silver", "bronze"];
+export const coinShort = (c: Coin) => tr({ gold: "gp", silver: "sp", bronze: "bp" }[c], { gold: "zl", silver: "st", bronze: "br" }[c]);
+export const coinName = (c: Coin) => tr({ gold: "Gold", silver: "Silver", bronze: "Bronze" }[c], { gold: "Zlaté", silver: "Stříbrné", bronze: "Bronzové" }[c]);
+
+/** Total in bronze → the fewest coins (automatic exchange). */
+export function splitCoins(total: number): Record<Coin, number> {
+  const t = Math.max(0, Math.floor(total));
+  return { gold: Math.floor(t / 100), silver: Math.floor((t % 100) / 10), bronze: t % 10 };
+}
+
+/** "12 zl 3 st 5 br" (zero coins left out; "0 br" when empty). */
+export function formatCoins(total: number): string {
+  const s = splitCoins(total);
+  const parts = COINS.filter((c) => s[c]).map((c) => `${s[c]} ${coinShort(c)}`);
+  return parts.length ? parts.join(" ") : `0 ${coinShort("bronze")}`;
+}
