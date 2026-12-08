@@ -66,6 +66,9 @@ export interface Feature {
   level?: number;
   /** Optional roll of the feature (modifier syntax, may use "+level"): "1d10+level" for Second Wind. */
   roll?: string;
+  /** Ability Score Improvement: two picks, each +1 ("" = not chosen yet; the same ability twice = +2).
+   *  Counts automatically once the level is reached (scores capped at 20). */
+  asi?: (AbilityKey | "")[];
 }
 
 export interface CustomSkill {
@@ -114,7 +117,10 @@ export interface CharacterData {
   hp: number;
   maxHp: number;
   tempHp: number;
+  /** Hit die per level, e.g. "1d10". */
   hitDice: string;
+  /** Hit dice spent since the last long rest (pool = level). */
+  hitDiceUsed: number;
   speed: string;
   /** Fixed AC; null = computed from armor, shield, DEX and modifiers. */
   acOverride: number | null;
@@ -246,6 +252,7 @@ export function newCharacterData(): CharacterData {
     maxHp: 10,
     tempHp: 0,
     hitDice: "1d10",
+    hitDiceUsed: 0,
     speed: tr("30 ft.", "9 m"),
     acOverride: null,
     deathSaves: { success: 0, fail: 0 },
@@ -339,6 +346,7 @@ export function normalizeCharacter(raw: unknown): CharacterData {
     maxHp: int(raw.maxHp, d.maxHp, 0),
     tempHp: int(raw.tempHp, 0, 0),
     hitDice: str(raw.hitDice, d.hitDice),
+    hitDiceUsed: int(raw.hitDiceUsed, 0, 0, 20),
     speed: str(raw.speed, d.speed),
     acOverride: raw.acOverride === null || raw.acOverride === undefined ? null : int(raw.acOverride, 10, 0, 50),
     deathSaves: { success: int(ds.success, 0, 0, 3), fail: int(ds.fail, 0, 0, 3) },
@@ -353,6 +361,7 @@ export function normalizeCharacter(raw: unknown): CharacterData {
       uses: uses(f.uses),
       ...(typeof f.level === "number" && f.level > 1 ? { level: int(f.level, 1, 1, 20) } : {}),
       ...(str(f.roll) ? { roll: str(f.roll) } : {}),
+      ...(Array.isArray(f.asi) ? { asi: [0, 1].map((i) => (isAb((f.asi as unknown[])[i]) ? ((f.asi as unknown[])[i] as AbilityKey) : "")) } : {}),
     })),
     attacks: arr(raw.attacks, (a) => ({
       id: str(a.id) || uid(),
@@ -467,9 +476,29 @@ export const bonusFormula = (b: Bonus) => formulaOf("", { ...b, adv: false, dis:
 
 // ------------------------------------------------------------------ computed values
 
+/** +1 per chosen pick of the ability score improvements the character has reached. */
+export function asiBonus(d: CharacterData): Record<AbilityKey, number> {
+  const out = Object.fromEntries(ABILITY_KEYS.map((a) => [a, 0])) as Record<AbilityKey, number>;
+  for (const f of d.features) if (f.asi && featureOn(d, f)) for (const a of f.asi) if (a) out[a] += 1;
+  return out;
+}
+
+/** Ability scores with the improvements (an improvement never lifts a score above 20). */
+export function abilityScores(d: CharacterData): Record<AbilityKey, number> {
+  const bonus = asiBonus(d);
+  return Object.fromEntries(ABILITY_KEYS.map((a) => [a, bonus[a] ? Math.max(d.abilities[a], Math.min(20, d.abilities[a] + bonus[a])) : d.abilities[a]])) as Record<
+    AbilityKey,
+    number
+  >;
+}
+
+/** Improvements reached but not chosen yet (the sheet reminds about them). */
+export const pendingAsi = (d: CharacterData) => d.features.filter((f) => f.asi && featureOn(d, f) && f.asi.some((a) => !a));
+
 export function context(d: CharacterData): Ctx {
+  const scores = abilityScores(d);
   return {
-    mods: Object.fromEntries(ABILITY_KEYS.map((a) => [a, abilityMod(d.abilities[a])])) as Record<AbilityKey, number>,
+    mods: Object.fromEntries(ABILITY_KEYS.map((a) => [a, abilityMod(scores[a])])) as Record<AbilityKey, number>,
     prof: d.profBonus ?? profForLevel(d.level),
     level: d.level,
   };
@@ -600,7 +629,27 @@ export function featureRoll(d: CharacterData, f: Feature): string | null {
   return b ? bonusFormula(b) : null;
 }
 
-export const maxHp = (d: CharacterData) => d.maxHp + collect(d, ["hpmax"]).bonus.flat;
+/** Sides of the hit die ("1d10" → 10; default 8). */
+export const hitDie = (d: CharacterData) => {
+  const m = d.hitDice.match(/[dk]\s*(\d+)/i);
+  return m ? Math.max(4, Math.min(20, parseInt(m[1], 10))) : 8;
+};
+export const hitDiceLeft = (d: CharacterData) => Math.max(0, d.level - d.hitDiceUsed);
+
+/** Long rest: full HP, half the hit dice back (at least one), all feature uses restored, death saves cleared. */
+export function longRest(d: CharacterData): Partial<CharacterData> {
+  return {
+    hp: maxHp(d),
+    tempHp: 0,
+    deathSaves: { success: 0, fail: 0 },
+    hitDiceUsed: Math.max(0, d.hitDiceUsed - Math.max(1, Math.floor(d.level / 2))),
+    features: d.features.map((f) => (f.uses ? { ...f, uses: { ...f.uses, used: 0 } } : f)),
+  };
+}
+
+/** Max HP: the entered value + modifiers + level × the CON modifier gained from ability improvements. */
+export const maxHp = (d: CharacterData) =>
+  d.maxHp + collect(d, ["hpmax"]).bonus.flat + d.level * (abilityMod(abilityScores(d).con) - abilityMod(d.abilities.con));
 
 export interface AttackInfo {
   id: string;

@@ -20,6 +20,7 @@ import {
   COIN_VALUE,
   type Coin,
   abilityMod,
+  abilityName,
   abilityShort,
   coinName,
   coinShort,
@@ -482,6 +483,9 @@ export function FeatureDialog({
         <Check checked={!!f.uses} onChange={(v) => p({ uses: v ? { max: 1, used: 0 } : null })}>
           {tr("Limited uses", "Omezený počet použití")}
         </Check>
+        <Check checked={!!f.asi} onChange={(v) => p({ asi: v ? (f.asi ?? ["", ""]) : undefined })}>
+          {tr("Ability score improvement (2× +1)", "Zvýšení vlastností (2× +1)")}
+        </Check>
         {f.uses && (
           <Field label={tr("Uses", "Použití")} className="w-24">
             <NumField value={f.uses.max} min={1} max={99} label={tr("Uses", "Použití")} onChange={(v) => p({ uses: { max: v ?? 1, used: Math.min(f.uses!.used, v ?? 1) } })} />
@@ -741,5 +745,34 @@ export function CoinChips({ total, className }: { total: number; className?: str
         </span>
       ))}
     </span>
+  );
+}
+
+// ------------------------------------------------------------------ ability score improvement
+
+/** Two +1 picks of an ability score improvement (the same ability twice = +2). */
+export function AsiPicker({ picks, pending, onChange }: { picks: (AbilityKey | "")[]; pending: boolean; onChange: (p: (AbilityKey | "")[]) => void }) {
+  return (
+    <div className="flex basis-full flex-wrap items-center gap-1.5 pb-1 pl-10">
+      {[0, 1].map((i) => (
+        <label key={i} className="flex items-center gap-1 text-sm">
+          <span className="font-semibold text-muted">+1</span>
+          <select
+            className={clsx("input h-9 w-auto py-0 pr-8 text-sm", pending && !picks[i] && "border-warn")}
+            value={picks[i] ?? ""}
+            onChange={(e) => onChange([0, 1].map((j) => (j === i ? (e.target.value as AbilityKey | "") : (picks[j] ?? ""))))}
+            aria-label={tr(`Improvement ${i + 1}`, `Zvýšení ${i + 1}`)}
+          >
+            <option value="">{tr("choose…", "vyber…")}</option>
+            {ABILITY_KEYS.map((a) => (
+              <option key={a} value={a}>
+                {abilityName(a)}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+      {pending && <span className="chip h-6 border border-warn bg-warn-soft text-warn">{tr("not chosen", "nevybráno")}</span>}
+    </div>
   );
 }

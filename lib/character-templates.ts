@@ -25,6 +25,16 @@ const feat = (name: string, text: string, opts: Partial<Feature> = {}): Feature 
   ...opts,
 });
 
+/** Ability score improvements at these levels: two +1 picks chosen on the sheet, counted automatically. */
+const asi = (...levels: number[]): Feature[] =>
+  levels.map((level) =>
+    feat(
+      "Zvýšení vlastností",
+      "Zvyš jednu vlastnost o 2, nebo dvě vlastnosti o 1 (nejvýš na 20). Vyber je níže – do deníku se započítají samy.",
+      { level, asi: ["", ""] },
+    ),
+  );
+
 /** Features in level order (stable: same-level features keep their order). */
 const byLevel = (fs: Feature[]): Feature[] => [...fs].sort((a, b) => (a.level ?? 1) - (b.level ?? 1));
 
@@ -78,6 +88,7 @@ function warrior(): Partial<CharacterData> {
       feat("Tvrdá hlava", "Když tě zasáhne kritický zásah, můžeš z něj udělat obyčejný zásah. Jednou za den.", { level: 14, uses: { max: 1, used: 0 } }),
       feat("Neúnavný", "Pochod ani noc beze spánku tě nevyčerpají. Při krátkém odpočinku si navíc vyléčíš životy podle hodu.", { level: 16, roll: "level" }),
       feat("Pán bojiště", "Akční vlnu můžeš použít dvakrát za odpočinek (uprav maximum u Akční vlny).", { level: 19 }),
+      ...asi(4, 6, 8, 12, 14, 16, 19),
     ]),
   };
 }
@@ -128,6 +139,7 @@ function rogue(): Partial<CharacterData> {
         mods: [mod("damage", "2d6", "jed na čepeli")],
       }),
       feat("Ve stínu města", "V každém větším městě najdeš překupníka a donašeče: prodá kořist, sežene zprávy i úkryt (za peníze nebo za službu).", { level: 19 }),
+      ...asi(4, 8, 10, 12, 16, 19),
     ]),
   };
 }
@@ -159,7 +171,7 @@ function monk(): Partial<CharacterData> {
         text: "Kostka roste s úrovní: 1k6 → 1k8 (4.) → 1k10 (8.) → 2k6 (12.) → 2k8 (16.) → 2k10 (20.). Uprav ji v útoku.",
       },
     ],
-    features: [
+    features: byLevel([
       feat("Obrana bez zbroje", `K obrannému číslu si přičítáš opravu moudrosti – uhýbáš dřív, než protivník dokončí nápřah.\n${noArmor}`, {
         mods: [mod("ac", "+wis")],
       }),
@@ -226,7 +238,8 @@ function monk(): Partial<CharacterData> {
       feat("Mistr řádu", "Zvyš si obratnost a moudrost o 4 (nejvýš na 24). Když hodíš iniciativu a nemáš žádné použití Úderu do nervu, jedno se ti vrátí.", {
         level: 20,
       }),
-    ],
+      ...asi(4, 8, 12, 16, 19),
+    ]),
   };
 }
 
@@ -244,7 +257,7 @@ function barbarian(): Partial<CharacterData> {
     maxHp: 12,
     saves: ["str", "con"],
     profs: "Lehká a střední zbroj, štíty; jednoduché i válečné zbraně.",
-    features: [
+    features: byLevel([
       feat(
         "Zuřivost",
         "Bonusovou akcí propadneš zuřivosti na 1 minutu (zaškrtni, ať platí účinky): +2 ke zranění útoky na blízko silou (u střelby si ho odečti) (od 9. úrovně +3, od 16. +4 – uprav), výhoda na ověření a záchrany síly, sečné, bodné a drtivé zranění se ti snižuje na polovinu. Na začátku získáš dočasné životy podle hodu. Za zuřivosti nemůžeš soustředit se na nic jemného (číst, smlouvat). Použití za den: 2 (od 3. úrovně 3, od 6. 4, od 12. 5, od 17. 6).",
@@ -287,7 +300,8 @@ function barbarian(): Partial<CharacterData> {
       feat("Neúnavná zuřivost", "Zuřivost končí jen tehdy, když chceš, nebo když upadneš do bezvědomí. Po ní nejsi vyčerpaný.", { level: 15 }),
       feat("Nezdolná síla", "Když je výsledek tvého ověření síly menší než tvoje hodnota síly, použij místo něj hodnotu síly.", { level: 18 }),
       feat("Živoucí legenda", "Zvyš si sílu a odolnost o 4 (nejvýš na 24). O tvých činech se zpívá od Šumavy po Krakov.", { level: 20 }),
-    ],
+      ...asi(4, 8, 12, 16, 19),
+    ]),
   };
 }
 

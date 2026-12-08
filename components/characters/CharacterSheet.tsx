@@ -1,8 +1,9 @@
 "use client";
 
 import clsx from "clsx";
-import { Check as CheckIcon, Eye, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2 } from "lucide-react";
+import { ArrowUpCircle, Check as CheckIcon, Dices, Eye, Moon, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2 } from "lucide-react";
 import { confirmAction } from "@/components/ui/Dialog";
+import { LevelUpDialog } from "./LevelUpDialog";
 import { type ReactNode, useState } from "react";
 import { HpSheet } from "@/components/dnd/tracker-dialogs";
 import { makeCombatant } from "@/components/dnd/encounter-logic";
@@ -19,6 +20,11 @@ import {
   type SheetItem,
   abilityCheck,
   abilityName,
+  abilityScores,
+  hitDiceLeft,
+  hitDie,
+  longRest,
+  pendingAsi,
   abilityShort,
   applyHp,
   armorClass,
@@ -45,6 +51,7 @@ import {
 import { askRoll } from "@/lib/dice";
 import { tr } from "@/lib/i18n";
 import {
+  AsiPicker,
   AttackDialog,
   CoinChips,
   MoneyDialog,
@@ -69,6 +76,7 @@ type Dlg =
   | { kind: "attack"; attack: CustomAttack; isNew: boolean }
   | { kind: "hp" }
   | { kind: "money" }
+  | { kind: "levelup" }
   | null;
 
 const upsert = <T extends { id: string }>(list: T[], x: T) => (list.some((y) => y.id === x.id) ? list.map((y) => (y.id === x.id ? x : y)) : [...list, x]);
@@ -235,6 +243,9 @@ export default function CharacterSheet({
   const max = maxHp(d);
   const init = initiative(d);
   const atks = attacks(d);
+  const hdLeft = hitDiceLeft(d);
+  const scores = abilityScores(d);
+  const pending = pendingAsi(d);
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-3 px-3 py-3 sm:px-4">
@@ -247,7 +258,14 @@ export default function CharacterSheet({
             ) : (
               <>
                 <h1 className="truncate text-xl font-bold">{name || tr("Unnamed", "Bez jména")}</h1>
-                <p className="text-sm text-muted">{characterSubtitle(d)}</p>
+                <div className="flex flex-wrap items-center gap-x-2">
+                  <p className="text-sm text-muted">{characterSubtitle(d)}</p>
+                  {d.level < 20 && (
+                    <button type="button" className="inline-flex h-9 items-center gap-1 rounded-lg px-1 text-xs font-medium text-accent hover:bg-accent-soft" onClick={() => setDlg({ kind: "levelup" })}>
+                      <ArrowUpCircle size={15} /> {tr("Level up", "Nová úroveň")}
+                    </button>
+                  )}
+                </div>
                 {d.player && <p className="text-xs text-faint">{tr("Player", "Hráč")}: {d.player}</p>}
               </>
             )}
@@ -304,10 +322,51 @@ export default function CharacterSheet({
               </Field>
             </div>
           )}
-          {!editing && d.hitDice && (
-            <p className="mt-2 text-xs text-muted">
-              {tr("Hit dice", "Kostky životů")}: <span className="font-mono text-fg">{d.hitDice}</span>
-            </p>
+          {!editing && (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-muted">
+                {tr("Hit dice", "Kostky životů")}:{" "}
+                <span className={clsx("font-semibold tabular-nums", hdLeft ? "text-fg" : "text-danger")}>
+                  {hdLeft}/{d.level}
+                </span>{" "}
+                <span className="font-mono">
+                  × {tr("d", "k")}
+                  {hitDie(d)}
+                </span>
+              </span>
+              <button
+                type="button"
+                className="btn-outline h-9 px-2.5 text-xs"
+                disabled={!hdLeft || d.hp >= max}
+                title={tr("Short rest: spend a hit die and heal", "Krátký odpočinek: utratit kostku a vyléčit se")}
+                onClick={() => {
+                  const con = context(d).mods.con;
+                  askRoll(`1d${hitDie(d)}${con ? signed(con) : ""}`, tr("Hit die (short rest)", "Kostka životů (krátký odpočinek)"), {
+                    resultLabel: tr("Heal by this", "Vyléčit o tolik"),
+                    onResult: (n) =>
+                      update((cur) => (cur.hitDiceUsed >= cur.level ? cur : { ...cur, ...applyHp(cur, "heal", Math.max(1, n)), hitDiceUsed: cur.hitDiceUsed + 1 })),
+                  });
+                }}
+              >
+                <Dices size={14} /> {tr("Spend a die", "Utratit kostku")}
+              </button>
+              <button
+                type="button"
+                className="btn-ghost ml-auto h-9 px-2.5 text-xs"
+                onClick={async () => {
+                  const ok = await confirmAction(tr("Long rest?", "Dlouhý odpočinek?"), {
+                    message: tr(
+                      "Full hit points, half of the hit dice back, all feature uses restored, death saves cleared.",
+                      "Plné životy, polovina kostek životů zpět, obnovená všechna použití schopností, vynulované záchrany před smrtí.",
+                    ),
+                    okLabel: tr("Rest", "Odpočinout si"),
+                  });
+                  if (ok) update((cur) => ({ ...cur, ...longRest(cur) }));
+                }}
+              >
+                <Moon size={14} /> {tr("Long rest", "Dlouhý odpočinek")}
+              </button>
+            </div>
           )}
           {d.hp <= 0 && (
             <div className="mt-2 flex flex-wrap items-center gap-x-3 rounded-lg bg-danger-soft px-2 py-1 text-sm">
@@ -374,6 +433,22 @@ export default function CharacterSheet({
       </div>
 
       {/* ------------------------------------------------ abilities */}
+      {pending.length > 0 && (
+        <button
+          type="button"
+          className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-warn bg-warn-soft px-3 py-2 text-left text-sm text-warn"
+          onClick={() => document.getElementById(`feat-${pending[0].id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+        >
+          <ArrowUpCircle size={18} className="shrink-0" />
+          <span className="flex-1">
+            {tr(
+              `Ability score improvement (level ${pending[0].level ?? 1}) – choose which abilities go up.`,
+              `Zvýšení vlastností (${pending[0].level ?? 1}. úroveň) – vyber, které vlastnosti se zvýší.`,
+            )}
+          </span>
+          <span className="shrink-0 font-semibold">{tr("Choose", "Vybrat")}</span>
+        </button>
+      )}
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
         {ABILITY_KEYS.map((a) => {
           const chk = abilityCheck(d, a);
@@ -386,9 +461,19 @@ export default function CharacterSheet({
               </div>
               <RollBtn info={chk} className="h-12 w-full text-2xl" />
               {editing ? (
-                <NumField value={d.abilities[a]} min={1} max={30} className="h-9 w-16 text-center" label={abilityName(a)} onChange={(v) => set({ abilities: { ...d.abilities, [a]: v ?? 10 } })} />
+                <>
+                  <NumField value={d.abilities[a]} min={1} max={30} className="h-9 w-16 text-center" label={abilityName(a)} onChange={(v) => set({ abilities: { ...d.abilities, [a]: v ?? 10 } })} />
+                  {scores[a] !== d.abilities[a] && <div className="text-[11px] text-accent">{tr(`→ ${scores[a]} with improvements`, `→ ${scores[a]} se zvýšením`)}</div>}
+                </>
               ) : (
-                <div className="text-sm tabular-nums text-muted">{d.abilities[a]}</div>
+                <div className="text-sm tabular-nums text-muted">
+                  {scores[a]}
+                  {scores[a] !== d.abilities[a] && (
+                    <span className="ml-1 text-[11px] font-semibold text-accent" title={tr("from ability score improvements", "ze zvýšení vlastností")}>
+                      ({signed(scores[a] - d.abilities[a])})
+                    </span>
+                  )}
+                </div>
               )}
               <div className="mt-1 flex w-full items-center justify-center gap-1 border-t border-line pt-1.5">
                 <ProfDot
@@ -578,7 +663,7 @@ export default function CharacterSheet({
                   const on = featureOn(d, f);
                   const roll = featureRoll(d, f);
                   return (
-                  <li key={f.id} className={clsx("flex items-start gap-1 px-2 py-1.5", locked && "opacity-60")}>
+                  <li key={f.id} id={`feat-${f.id}`} className={clsx("flex scroll-mt-20 flex-wrap items-start gap-1 px-2 py-1.5", locked && "opacity-60")}>
                     <button
                         type="button"
                         role="switch"
@@ -620,6 +705,13 @@ export default function CharacterSheet({
                         max={Math.min(f.uses.max, 6)}
                         label={tr("Uses left", "Zbývá použití")}
                         onChange={(left) => set({ features: d.features.map((x) => (x.id === f.id && x.uses ? { ...x, uses: { ...x.uses, used: x.uses.max - left } } : x)) })}
+                      />
+                    )}
+                    {f.asi && (
+                      <AsiPicker
+                        picks={f.asi}
+                        pending={!locked && f.active && f.asi.some((a) => !a)}
+                        onChange={(asi) => set({ features: d.features.map((x) => (x.id === f.id ? { ...x, asi } : x)) })}
                       />
                     )}
                   </li>
@@ -788,6 +880,7 @@ export default function CharacterSheet({
           onApply={(kind, n) => update((cur) => ({ ...cur, ...applyHp(cur, kind, n) }))}
         />
       )}
+      {dlg?.kind === "levelup" && <LevelUpDialog sheet={d} onClose={() => setDlg(null)} onConfirm={(next) => update(() => next)} />}
       {dlg?.kind === "money" && <MoneyDialog total={d.coins} onClose={() => setDlg(null)} onApply={(coins) => update((cur) => ({ ...cur, coins: Math.max(0, coins) }))} />}
       {dlg?.kind === "item" && (
         <ItemDialog
