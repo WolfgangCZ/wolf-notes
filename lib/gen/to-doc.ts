@@ -12,6 +12,7 @@ import { ABILITY_LABELS, abilityMod, roleLabel } from "./statblocks";
 import { splitDice } from "./text";
 import { ABILITY_KEYS, type GenLine, type GenResult, type Npc, type NpcAction, settingLang } from "./types";
 import { formatValue, formatWeight, type Item } from "./items";
+import { placeTitle, type Town } from "./towns";
 import { tr } from "@/lib/i18n";
 
 // ------------------------------------------------------------------ tiny builders
@@ -282,4 +283,72 @@ export function itemToText(item: Item): string {
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+// ------------------------------------------------------------------ towns
+
+export const townLabels = () => ({
+  size: tr("Size", "Velikost"),
+  population: tr("Population", "Obyvatel"),
+  lord: tr("Ruler", "Vrchnost"),
+  character: tr("Atmosphere", "Ráz"),
+  economy: tr("Livelihood", "Obživa"),
+  places: tr("Places (numbers on the map)", "Místa (čísla na mapce)"),
+  people: tr("Notable people", "Důležití lidé"),
+  problems: tr("Trouble & hooks", "Potíže a háčky"),
+  notes: tr("Notes", "Poznámky"),
+  map: tr("Map", "Mapka"),
+});
+
+export function townFeatureLabels(town: Town): string[] {
+  const f = town.features;
+  return [
+    f.walls ? tr("walls", "hradby") : "",
+    f.castle ? tr("castle", "hrad / tvrz") : "",
+    f.monastery ? tr("monastery", "klášter") : "",
+    f.river ? tr("river", "řeka") : "",
+    f.mining ? tr("mines", "doly") : "",
+  ].filter(Boolean);
+}
+
+export function townSubtitle(town: Town): string {
+  return [town.sizeLabel, `${town.population.toLocaleString(uiLang() === "cs" ? "cs-CZ" : "en-US")} ${tr("people", "obyvatel")}`, ...townFeatureLabels(town)].join(" · ");
+}
+
+/** `imagePath` = uploaded map image (bucket "images"). */
+export function townToDoc(town: Town, imagePath?: string): JSONContent {
+  const L = townLabels();
+  const out: JSONContent[] = [p(i(townSubtitle(town)))];
+  if (imagePath) out.push({ type: "image", attrs: { path: imagePath, alt: `${L.map}: ${town.name}` } });
+  out.push(field(L.lord, town.lord), field(L.character, town.character), field(L.economy, town.economy));
+  out.push(h(2, L.places), {
+    type: "orderedList",
+    attrs: { start: 1 },
+    content: town.places.map((pl) => ({ type: "listItem", content: [p(b(placeTitle(pl, town.setting)), " – ", pl.text)] })),
+  });
+  if (town.people.length) out.push(h(2, L.people), bullets(...town.people.map((x) => [b(`${x.role}: `), x.name])));
+  if (town.problems.length) out.push(h(2, L.problems), bullets(...town.problems.map((x) => [x])));
+  if (town.notes) out.push(field(L.notes, town.notes));
+  return doc(...out);
+}
+
+export function townToText(town: Town): string {
+  const L = townLabels();
+  return [
+    town.name,
+    townSubtitle(town),
+    `${L.lord}: ${town.lord}`,
+    `${L.character}: ${town.character}`,
+    `${L.economy}: ${town.economy}`,
+    "",
+    `${L.places}:`,
+    ...town.places.map((pl) => `${pl.n}. ${placeTitle(pl, town.setting)} – ${pl.text}`),
+    "",
+    `${L.people}:`,
+    ...town.people.map((x) => `- ${x.role}: ${x.name}`),
+    "",
+    `${L.problems}:`,
+    ...town.problems.map((x) => `- ${x}`),
+    town.notes ? `\n${L.notes}: ${town.notes}` : "",
+  ].join("\n");
 }

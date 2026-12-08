@@ -1,0 +1,137 @@
+{
+  "$doc": "Důležití lidé sídla. role = funkce (ženský tvar za lomítkem „rychtář/rychtářka“ se použije u žen), origin = stav (id z npc/origins.json) pro jméno, gender = m/f/any, sizes = jen pro tyto velikosti.",
+  "items": [
+    {
+      "role": "rychtář",
+      "origin": "poddani",
+      "gender": "m",
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    },
+    {
+      "role": "purkmistr",
+      "origin": "mestane",
+      "gender": "m",
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "role": "královský rychtář",
+      "origin": "rytirstvo",
+      "gender": "m",
+      "sizes": [
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "role": "farář",
+      "origin": "duchovenstvo",
+      "gender": "m"
+    },
+    {
+      "role": "krčmář/krčmářka",
+      "origin": "poddani",
+      "gender": "any"
+    },
+    {
+      "role": "mlynář/mlynářka",
+      "origin": "poddani",
+      "gender": "any"
+    },
+    {
+      "role": "kovář",
+      "origin": "poddani",
+      "gender": "m"
+    },
+    {
+      "role": "porodní bába",
+      "origin": "poddani",
+      "gender": "f"
+    },
+    {
+      "role": "lazebník/lazebnice",
+      "origin": "mestane",
+      "gender": "any",
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "role": "cechmistr",
+      "origin": "mestane",
+      "gender": "m",
+      "sizes": [
+        "mesto",
+        "hornicke",
+        "mestecko"
+      ]
+    },
+    {
+      "role": "bohatá vdova a lichvářka",
+      "origin": "mestane",
+      "gender": "f",
+      "sizes": [
+        "mestecko",
+        "mesto"
+      ]
+    },
+    {
+      "role": "urburéř (královský úředník)",
+      "origin": "nemci",
+      "gender": "m",
+      "sizes": [
+        "hornicke"
+      ]
+    },
+    {
+      "role": "hutman",
+      "origin": "haviri",
+      "gender": "m",
+      "sizes": [
+        "hornicke"
+      ]
+    },
+    {
+      "role": "kat",
+      "origin": "mestane",
+      "gender": "m",
+      "sizes": [
+        "mesto",
+        "mestecko"
+      ]
+    },
+    {
+      "role": "převor kláštera",
+      "origin": "duchovenstvo",
+      "gender": "m"
+    },
+    {
+      "role": "kořenářka",
+      "origin": "poddani",
+      "gender": "f",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "role": "mýtný",
+      "origin": "mestane",
+      "gender": "m"
+    },
+    {
+      "role": "purkrabí z hradu",
+      "origin": "rytirstvo",
+      "gender": "m"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$doc": "Settlement sizes. pop range, houses on the map, walls/castle/monastery/river probabilities, places [min, max], village = green instead of square.",
+  "items": [
+    {
+      "id": "hamlet",
+      "label": "Hamlet",
+      "pop": [
+        20,
+        100
+      ],
+      "houses": [
+        10,
+        18
+      ],
+      "walls": 0,
+      "castle": 0.1,
+      "monastery": 0.05,
+      "river": 0.5,
+      "places": [
+        3,
+        5
+      ],
+      "village": true,
+      "weight": 2
+    },
+    {
+      "id": "village",
+      "label": "Village",
+      "pop": [
+        100,
+        600
+      ],
+      "houses": [
+        20,
+        36
+      ],
+      "walls": 0,
+      "castle": 0.2,
+      "monastery": 0.1,
+      "river": 0.6,
+      "places": [
+        4,
+        6
+      ],
+      "village": true,
+      "weight": 3
+    },
+    {
+      "id": "town",
+      "label": "Town",
+      "pop": [
+        800,
+        4000
+      ],
+      "houses": [
+        50,
+        80
+      ],
+      "walls": 0.7,
+      "castle": 0.5,
+      "monastery": 0.4,
+      "river": 0.7,
+      "places": [
+        6,
+        8
+      ],
+      "weight": 3
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "pop": [
+        5000,
+        20000
+      ],
+      "houses": [
+        100,
+        150
+      ],
+      "walls": 1,
+      "castle": 0.7,
+      "monastery": 0.8,
+      "river": 0.8,
+      "places": [
+        8,
+        10
+      ],
+      "weight": 1
+    }
+  ]
+}

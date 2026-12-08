@@ -1,0 +1,68 @@
+{
+  "$doc": "Obživa sídla. sizes = jen pro tyto velikosti.",
+  "items": [
+    {
+      "text": "Žije z polí a dobytka; o žních tu nikdo nemá čas.",
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Rybníky a výlov – kapr jde až do Prahy.",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "text": "Tkalci a soukeníci; plátno se prodává na trzích v kraji.",
+      "sizes": [
+        "mestecko",
+        "mesto"
+      ]
+    },
+    {
+      "text": "Pivo – městečko má právo várky a krčmy v okolí musí brát jen jeho pivo.",
+      "sizes": [
+        "mestecko",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Obchod na zemské stezce: povozníci, celnice a výměna peněz.",
+      "sizes": [
+        "mestecko",
+        "mesto"
+      ]
+    },
+    {
+      "text": "Stříbro z dolů; všechno ostatní se dováží a je předražené.",
+      "sizes": [
+        "hornicke"
+      ]
+    },
+    {
+      "text": "Dřevo a vory po řece; plavci jsou tu králi.",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "text": "Řemesla všeho druhu – cechy drží ceny i pořádek.",
+      "sizes": [
+        "mesto"
+      ]
+    },
+    {
+      "text": "Sklárna v lesích nad vsí dává práci i pohromu: kácí se celé stráně.",
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    }
+  ]
+}

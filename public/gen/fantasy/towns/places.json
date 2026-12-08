@@ -1,0 +1,176 @@
+{
+  "$doc": "Places (numbered on the map). where = center, square, church, castle, monastery, gate, river, edge, outside, street. name = tavern | shop:<kind>.",
+  "items": [
+    {
+      "kind": "square",
+      "label": "Market square",
+      "where": "square",
+      "texts": [
+        "A fountain, a pillory and a dozen stalls.",
+        "Cobbled square ringed by guild houses."
+      ],
+      "sizes": [
+        "town",
+        "city"
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "green",
+      "label": "Village green",
+      "where": "square",
+      "texts": [
+        "A grassy green with a well and an old oak.",
+        "Dusty green where the children play."
+      ],
+      "sizes": [
+        "hamlet",
+        "village"
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "church",
+      "label": "Temple",
+      "where": "church",
+      "texts": [
+        "A stone temple whose priest knows every secret.",
+        "A small shrine with a leaking roof."
+      ],
+      "weight": 50
+    },
+    {
+      "kind": "castle",
+      "label": "Keep",
+      "where": "castle",
+      "texts": [
+        "A grim keep on a rock above the river.",
+        "A fortified manor with a dry moat."
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "monastery",
+      "label": "Monastery",
+      "where": "monastery",
+      "texts": [
+        "Monks brew the best ale in the land.",
+        "A cloister of scholars with a forbidden library."
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "gate",
+      "label": "Gate",
+      "where": "gate",
+      "texts": [
+        "Guards take bribes in coin or ale.",
+        "A heavy gate that hasn't closed in years."
+      ],
+      "sizes": [
+        "town",
+        "city"
+      ],
+      "weight": 3
+    },
+    {
+      "kind": "tavern",
+      "label": "Tavern",
+      "where": "street",
+      "texts": [
+        "Loud, cheap and full of mercenaries.",
+        "Quiet inn with good beds and nosy owners."
+      ],
+      "name": "tavern",
+      "weight": 4,
+      "unique": false
+    },
+    {
+      "kind": "mill",
+      "label": "Mill",
+      "where": "river",
+      "texts": [
+        "The miller is rumored to deal with fey.",
+        "An old watermill that groans at night."
+      ],
+      "weight": 3
+    },
+    {
+      "kind": "smithy",
+      "label": "Smithy",
+      "where": "edge",
+      "texts": [
+        "The smith also pulls teeth.",
+        "Forges arms for the lord's men."
+      ],
+      "weight": 2
+    },
+    {
+      "kind": "shop",
+      "label": "Shop",
+      "where": "street",
+      "texts": [
+        "Sells a bit of everything at twice the price.",
+        "A pawnshop that asks no questions."
+      ],
+      "name": "shop:general",
+      "unique": false
+    },
+    {
+      "kind": "guild",
+      "label": "Guildhall",
+      "where": "square",
+      "texts": [
+        "Where the real decisions are made.",
+        "The weavers' hall, richer than the temple."
+      ],
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "kind": "wizard",
+      "label": "Wizard's tower",
+      "where": "edge",
+      "texts": [
+        "Nobody has seen the wizard in a month.",
+        "A crooked tower that hums at night."
+      ],
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "kind": "gallows",
+      "label": "Gallows hill",
+      "where": "outside",
+      "texts": [
+        "Crows are always well fed here."
+      ],
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "kind": "ford",
+      "label": "Bridge",
+      "where": "river",
+      "texts": [
+        "A toll bridge with a grumpy troll – of the human kind."
+      ],
+      "weight": 2
+    },
+    {
+      "kind": "cemetery",
+      "label": "Graveyard",
+      "where": "edge",
+      "texts": [
+        "Fresh graves keep being disturbed.",
+        "An ossuary full of patterned bones."
+      ]
+    }
+  ]
+}

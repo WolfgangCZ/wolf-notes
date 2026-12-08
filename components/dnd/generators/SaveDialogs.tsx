@@ -33,7 +33,8 @@ export function SavePageDialog({
   role = "info",
 }: {
   initialTitle: string;
-  build: () => JSONContent;
+  /** Page content; may be async (e.g. uploads a map image first). */
+  build: () => JSONContent | Promise<JSONContent>;
   onClose: () => void;
   onSaved?: (pageId: string) => void;
   /** Campaign section the result belongs to. */
@@ -101,7 +102,7 @@ export function SavePageDialog({
     if ((!inCampaign && !sectionId) || busy) return;
     setBusy(true);
     try {
-      const content = build();
+      const content = await build();
       const secId = inCampaign ? await ensureCampaignSection(target, role) : sectionId;
       // fills the derived columns right away so the page is searchable / tagged before its first edit
       const pageId = await createFilledPage(secId, title.trim() || initialTitle, content);

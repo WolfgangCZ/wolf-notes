@@ -1,0 +1,113 @@
+{
+  "$doc": "Velikosti sídel. pop = rozmezí obyvatel, houses = počet domů na mapce, walls / castle / monastery / river = pravděpodobnost (0–1), places = kolik míst popsat [od, do], village = true → ves (náves místo náměstí, jméno vsi), weight = četnost.",
+  "items": [
+    {
+      "id": "ves",
+      "label": "Ves",
+      "pop": [
+        40,
+        200
+      ],
+      "houses": [
+        14,
+        24
+      ],
+      "walls": 0,
+      "castle": 0.2,
+      "monastery": 0.05,
+      "river": 0.5,
+      "places": [
+        4,
+        6
+      ],
+      "village": true,
+      "weight": 3
+    },
+    {
+      "id": "trhova-ves",
+      "label": "Trhová ves",
+      "pop": [
+        150,
+        500
+      ],
+      "houses": [
+        26,
+        40
+      ],
+      "walls": 0,
+      "castle": 0.3,
+      "monastery": 0.1,
+      "river": 0.6,
+      "places": [
+        5,
+        7
+      ],
+      "village": true,
+      "weight": 2
+    },
+    {
+      "id": "mestecko",
+      "label": "Poddanské městečko",
+      "pop": [
+        400,
+        1200
+      ],
+      "houses": [
+        45,
+        70
+      ],
+      "walls": 0.6,
+      "castle": 0.5,
+      "monastery": 0.3,
+      "river": 0.7,
+      "places": [
+        6,
+        8
+      ],
+      "weight": 3
+    },
+    {
+      "id": "mesto",
+      "label": "Královské město",
+      "pop": [
+        1500,
+        6000
+      ],
+      "houses": [
+        90,
+        140
+      ],
+      "walls": 1,
+      "castle": 0.5,
+      "monastery": 0.8,
+      "river": 0.8,
+      "places": [
+        8,
+        10
+      ],
+      "weight": 2
+    },
+    {
+      "id": "hornicke",
+      "label": "Horní město",
+      "pop": [
+        1000,
+        5000
+      ],
+      "houses": [
+        70,
+        110
+      ],
+      "walls": 0.7,
+      "castle": 0.3,
+      "monastery": 0.4,
+      "river": 0.6,
+      "places": [
+        7,
+        9
+      ],
+      "mining": true,
+      "weight": 1
+    }
+  ]
+}

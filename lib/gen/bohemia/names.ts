@@ -241,13 +241,18 @@ export function createBohemiaNames(d: GenData) {
 
   function bohemiaTownName(): string {
     if (chance(0.6)) return pick(REAL_TOWNS);
+    return bohemiaInventedTownName();
+  }
+
+  /** Invented town name (never a real town) – for generated towns. */
+  function bohemiaInventedTownName(): string {
     const r = rnd();
     if (r < 0.4) return `${pick(INV_M_ADJ)} ${pick(INV_M_NOUN)}`;
     if (r < 0.6) return pick(INV_F);
     return `${pick(INV_ROOT)} nad ${pick(RIVER_INSTR)}`;
   }
 
-  return { bohemiaName, bohemiaTavernName, bohemiaShopName, bohemiaVillageName, bohemiaTownName };
+  return { bohemiaName, bohemiaTavernName, bohemiaShopName, bohemiaVillageName, bohemiaTownName, bohemiaInventedTownName };
 }
 
 export type BohemiaNames = ReturnType<typeof createBohemiaNames>;

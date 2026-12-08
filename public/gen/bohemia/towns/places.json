@@ -1,0 +1,335 @@
+{
+  "$doc": "Místa v sídle (očíslují se na mapce). kind = druh (square, church, castle, monastery, gate, mill, tavern, shop…), label = název, where = kde na mapce (center, square, edge, gate, river, outside, castle, monastery, street), texts = popisy (náhodně jeden), sizes = jen pro tyto velikosti, name = jak pojmenovat (tavern = jméno krčmy, shop:<druh> = jméno krámu), unique = false → může být víckrát.",
+  "items": [
+    {
+      "kind": "square",
+      "label": "Náměstí (rynek)",
+      "where": "square",
+      "texts": [
+        "Podloubí s kupeckými krámy, uprostřed pranýř a kašna.",
+        "Na rynku stojí radnice s věží; ve trhové dny je tu plno stánků.",
+        "Svažité náměstí, v dešti se mění v potok bláta."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "green",
+      "label": "Náves",
+      "where": "square",
+      "texts": [
+        "Travnatá náves s rybníčkem, husami a lípou.",
+        "Náves s kapličkou a studnou, kde se schází celá ves.",
+        "Prašná náves, na které se v neděli tancuje."
+      ],
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "church",
+      "label": "Farní kostel",
+      "where": "church",
+      "texts": [
+        "Kamenný kostel s věží; farář je přísný a vybírá desátky do haléře.",
+        "Dřevěný kostelík s malovaným stropem – nejstarší stavba v okolí.",
+        "Gotický kostel, který se staví už třicet let a pořád nemá střechu nad lodí.",
+        "Kostel se hřbitovem obehnaným zdí – v noci tu prý chodí světla."
+      ],
+      "weight": 50
+    },
+    {
+      "kind": "castle",
+      "label": "Hrad / tvrz",
+      "where": "castle",
+      "texts": [
+        "Kamenný hrad na skále, odkud je vidět celé údolí.",
+        "Tvrz s příkopem a dřevěným mostem; víc statek než pevnost.",
+        "Hrad s novou věží, kterou pán staví z peněz poddaných."
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "monastery",
+      "label": "Klášter",
+      "where": "monastery",
+      "texts": [
+        "Cisterciácký klášter s rozsáhlými rybníky a zahradami.",
+        "Minoritský klášter u hradeb; bratři kážou na rynku proti lichvě.",
+        "Klášter jeptišek, kam posílají dcery bohatí měšťané."
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "gate",
+      "label": "Městská brána",
+      "where": "gate",
+      "texts": [
+        "Brána s mýtnicí; strážný bere úplatky v grošech i ve slivovici.",
+        "Hranolová brána s padací mříží, která se už léta nespouští.",
+        "Brána, na které visí hlava posledního lapky jako výstraha."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ],
+      "weight": 3
+    },
+    {
+      "kind": "tavern",
+      "label": "Krčma",
+      "where": "street",
+      "texts": [
+        "Hlučná krčma, kde se scházejí povozníci a žoldnéři.",
+        "Malá šenkovna, kde mají nejlepší pivo v kraji a nejhorší jídlo.",
+        "Krčma, kde se tajně hraje v kostky o velké peníze.",
+        "Hostinec s ustájením pro koně, kde nocují kupci."
+      ],
+      "name": "tavern",
+      "weight": 4,
+      "unique": false
+    },
+    {
+      "kind": "mill",
+      "label": "Mlýn",
+      "where": "river",
+      "texts": [
+        "Mlýn na náhonu; mlynář je prý ve spolku s čertem – nebo aspoň s rychtářem.",
+        "Starý mlýn, kde se v noci ozývá klepání.",
+        "Mlýn s pilou, kde se řeže dřevo na vory."
+      ],
+      "weight": 3
+    },
+    {
+      "kind": "smithy",
+      "label": "Kovárna",
+      "where": "edge",
+      "texts": [
+        "Kovárna u cesty, kde se kovají koně i zbraně.",
+        "Kovář je zároveň zvěrolékař a trhá zuby."
+      ],
+      "weight": 2
+    },
+    {
+      "kind": "brewery",
+      "label": "Pivovar / sladovna",
+      "where": "street",
+      "texts": [
+        "Měšťanský pivovar, kde se vaří podle práva várky.",
+        "Sladovna, z níž je cítit celé město."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "trhova-ves"
+      ],
+      "weight": 2
+    },
+    {
+      "kind": "bath",
+      "label": "Lázně",
+      "where": "river",
+      "texts": [
+        "Lázně u řeky; lazebník pouští žilou a ví všechno o všech.",
+        "Lázně se špatnou pověstí, kam chodí i šlechtici."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ],
+      "weight": 2
+    },
+    {
+      "kind": "hospital",
+      "label": "Špitál",
+      "where": "edge",
+      "texts": [
+        "Špitál pro chudé a nemocné, který vedou křižovníci.",
+        "Malý špitál za hradbami, kam se nikdo nechce dostat."
+      ],
+      "sizes": [
+        "mesto",
+        "mestecko"
+      ]
+    },
+    {
+      "kind": "townhall",
+      "label": "Radnice",
+      "where": "square",
+      "texts": [
+        "Radnice s mučírnou ve sklepě a archivem privilegií v truhle.",
+        "Dům rychtáře, kde se soudí spory a vybírají pokuty."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ],
+      "weight": 3
+    },
+    {
+      "kind": "rychta",
+      "label": "Rychta",
+      "where": "square",
+      "texts": [
+        "Rychta, kde rychtář soudí drobné spory a vybírá úroky pro pána.",
+        "Selský statek rychtáře – největší ve vsi."
+      ],
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ],
+      "weight": 3
+    },
+    {
+      "kind": "market",
+      "label": "Tržiště",
+      "where": "street",
+      "texts": [
+        "Dobytčí trh za městem; v trhový den smrdí celé okolí.",
+        "Solný trh, kam jezdí povozníci od Pasova."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "trhova-ves"
+      ]
+    },
+    {
+      "kind": "shop-kupec",
+      "label": "Kupecký krám",
+      "where": "street",
+      "texts": [
+        "Krám s látkami a kořením; kupec půjčuje i na úrok.",
+        "Krám se železným zbožím, kde se dá sehnat skoro cokoli."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke",
+        "trhova-ves"
+      ],
+      "name": "shop:kupec",
+      "unique": false
+    },
+    {
+      "kind": "jewish",
+      "label": "Židovská obec",
+      "where": "edge",
+      "texts": [
+        "Několik domů kolem synagogy; obec platí králi zvláštní daň.",
+        "Židovská ulička s branou, která se na noc zavírá."
+      ],
+      "sizes": [
+        "mesto"
+      ]
+    },
+    {
+      "kind": "guild",
+      "label": "Cechovní dům",
+      "where": "square",
+      "texts": [
+        "Dům soukeníků, kde se rozhoduje víc než na radnici.",
+        "Cechovní dům řezníků; mají vlastní zbroj a vlastní pravidla."
+      ],
+      "sizes": [
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "kind": "mine",
+      "label": "Šachty a hutě",
+      "where": "outside",
+      "texts": [
+        "Šachty na stráni nad městem; v noci hoří ohně hutí.",
+        "Opuštěná štola, ze které prý vychází podivné zvuky."
+      ],
+      "sizes": [
+        "hornicke"
+      ],
+      "weight": 99
+    },
+    {
+      "kind": "gallows",
+      "label": "Šibenice",
+      "where": "outside",
+      "texts": [
+        "Šibenice na kopci u cesty; vrány tu mají vždycky co jíst.",
+        "Popraviště za branou, kam nikdo nechodí po setmění."
+      ],
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "kind": "pond",
+      "label": "Rybník",
+      "where": "outside",
+      "texts": [
+        "Rybník s hrází a stavidlem; hlídá ho porybný.",
+        "Zarostlý rybník, kde se prý utopila mlynářova dcera."
+      ],
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "kind": "ford",
+      "label": "Brod / most",
+      "where": "river",
+      "texts": [
+        "Brod, kde se vybírá mýto a kde se často topí vozy.",
+        "Dřevěný most, který na jaře pokaždé odnese voda."
+      ],
+      "weight": 2
+    },
+    {
+      "kind": "cemetery",
+      "label": "Hřbitov",
+      "where": "edge",
+      "texts": [
+        "Hřbitov s kostnicí, kde se kosti skládají do vzorů.",
+        "Malý hřbitov u kostela; hrobník je podivín."
+      ]
+    },
+    {
+      "kind": "executioner",
+      "label": "Katovna",
+      "where": "edge",
+      "texts": [
+        "Dům kata za hradbami; kat je také ranhojič a lidé k němu chodí potají.",
+        "Katovna s pověstí – kat prý umí léčit i zaklínat."
+      ],
+      "sizes": [
+        "mesto",
+        "mestecko"
+      ]
+    },
+    {
+      "kind": "shrine",
+      "label": "Boží muka",
+      "where": "outside",
+      "texts": [
+        "Kamenná boží muka na rozcestí, kde se poutníci modlí.",
+        "Smírčí kříž u cesty – připomíná vraždu, o které se nemluví."
+      ],
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    }
+  ]
+}

@@ -20,6 +20,10 @@ export interface SettingRuntime {
   placeName: () => string;
   /** A random tavern name. */
   innName: () => string;
+  /** Town name (Bohemia: invented, not a real town, when `invented`). */
+  townName: (invented?: boolean) => string;
+  villageName: () => string;
+  shopName: (kind: string) => string;
 }
 
 const runtimes: Partial<Record<GenSetting, SettingRuntime>> = {};
@@ -35,6 +39,9 @@ export function buildRuntime(data: GenData): SettingRuntime {
       generators: createBohemiaGenerators(data, names, pack),
       placeName: () => (Math.random() < 0.6 ? names.bohemiaVillageName() : names.bohemiaTownName()),
       innName: names.bohemiaTavernName,
+      townName: (invented) => (invented ? names.bohemiaInventedTownName() : names.bohemiaTownName()),
+      villageName: names.bohemiaVillageName,
+      shopName: names.bohemiaShopName,
     };
   }
   const names = createFantasyNames(data);
@@ -46,6 +53,9 @@ export function buildRuntime(data: GenData): SettingRuntime {
     generators: createFantasyGenerators(data, names, pack),
     placeName: names.townName,
     innName: names.tavernName,
+    townName: () => names.townName(),
+    villageName: () => names.townName(),
+    shopName: names.shopName,
   };
 }
 

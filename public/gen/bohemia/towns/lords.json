@@ -1,0 +1,70 @@
+{
+  "$doc": "Vrchnost sídla. {lord} = jméno pána / paní (vyšší šlechta), {knight} = jméno rytíře, {abbot} = jméno opata. sizes = jen pro tyto velikosti.",
+  "items": [
+    {
+      "text": "Patří pánu {lord}, který sídlí na hradě nad údolím a do města jezdí jen pro peníze.",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "text": "Patří rytíři {knight}; jeho tvrz stojí na kraji vsi a je víc dluhů než kamene.",
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Ves patří klášteru – úroky vybírá převor a mniši bedlivě hlídají každou kopu.",
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Královské město: spravuje ho rada konšelů a královský rychtář, král je daleko a jeho komora blízko.",
+      "sizes": [
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "text": "Městečko dostalo od pána {lord} privilegium na trh a várku piva – a pán si to nechává dobře platit.",
+      "sizes": [
+        "mestecko",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Panství je zastavené: skutečný pán {lord} dluží věřitelům a ti tu vládnou místo něj.",
+      "sizes": [
+        "mestecko",
+        "ves",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Patří klášteru, ale na okolní lesy si dělá nárok i pán {lord} – spor se vleče už léta.",
+      "sizes": [
+        "mestecko",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Horní město pod správou královského urburéře; o všem rozhoduje stříbro.",
+      "sizes": [
+        "hornicke"
+      ]
+    },
+    {
+      "text": "Vdova po pánovi, paní {lady}, drží panství pevněji než kdy její muž.",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    }
+  ]
+}

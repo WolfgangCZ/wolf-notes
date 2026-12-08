@@ -1,0 +1,34 @@
+{
+  "$doc": "One-line atmosphere.",
+  "items": [
+    {
+      "text": "Muddy lanes, wary eyes and geese everywhere."
+    },
+    {
+      "text": "Bustling on market day, dead quiet otherwise.",
+      "sizes": [
+        "village",
+        "town"
+      ]
+    },
+    {
+      "text": "Loud, smoky and smelly – tanners by the river, butchers by the gate.",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "text": "Proud and rich: stone houses, silk-clad merchants, beggars at every gate.",
+      "sizes": [
+        "city"
+      ]
+    },
+    {
+      "text": "Half burned last winter and still rebuilding."
+    },
+    {
+      "text": "Pious – bells ring every hour."
+    }
+  ]
+}

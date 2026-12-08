@@ -1,0 +1,43 @@
+{
+  "$doc": "How it lives.",
+  "items": [
+    {
+      "text": "Farming and herds.",
+      "sizes": [
+        "hamlet",
+        "village"
+      ]
+    },
+    {
+      "text": "Fishing and river trade."
+    },
+    {
+      "text": "Wool and weaving.",
+      "sizes": [
+        "village",
+        "town"
+      ]
+    },
+    {
+      "text": "A silver mine in the hills.",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "text": "Caravans on the king's road.",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "text": "Timber and charcoal.",
+      "sizes": [
+        "hamlet",
+        "village"
+      ]
+    }
+  ]
+}

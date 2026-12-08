@@ -1,0 +1,61 @@
+{
+  "$doc": "Notable people. role (female form after a slash), origin = ancestry id for the name, gender m/f/any.",
+  "items": [
+    {
+      "role": "mayor",
+      "origin": "human",
+      "gender": "any",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "role": "reeve",
+      "origin": "human",
+      "gender": "any",
+      "sizes": [
+        "hamlet",
+        "village"
+      ]
+    },
+    {
+      "role": "priest/priestess",
+      "origin": "human",
+      "gender": "any"
+    },
+    {
+      "role": "innkeeper",
+      "origin": "any",
+      "gender": "any"
+    },
+    {
+      "role": "smith",
+      "origin": "dwarf",
+      "gender": "any"
+    },
+    {
+      "role": "guild master",
+      "origin": "any",
+      "gender": "any",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "role": "captain of the watch",
+      "origin": "human",
+      "gender": "any",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "role": "herbalist",
+      "origin": "any",
+      "gender": "any"
+    }
+  ]
+}

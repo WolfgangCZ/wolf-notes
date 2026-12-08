@@ -1,0 +1,73 @@
+{
+  "$doc": "Ráz sídla – jedna věta o atmosféře. sizes = jen pro tyto velikosti.",
+  "items": [
+    {
+      "text": "Bláto po kotníky, husy na návsi a nedůvěra ke všem cizím.",
+      "sizes": [
+        "ves",
+        "trhova-ves"
+      ]
+    },
+    {
+      "text": "Klidné místo, kde se každý zná a každý o každém něco ví.",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "text": "Ve dnech trhu se tu nedá hnout, jindy je mrtvo jako po moru.",
+      "sizes": [
+        "trhova-ves",
+        "mestecko"
+      ]
+    },
+    {
+      "text": "Hlučné a páchnoucí – koželuhové u řeky, řezníci u brány, všude kouř.",
+      "sizes": [
+        "mestecko",
+        "mesto",
+        "hornicke"
+      ]
+    },
+    {
+      "text": "Bohaté a pyšné: kamenné domy na rynku, měšťané v sametu a žebráci v bráně.",
+      "sizes": [
+        "mesto"
+      ]
+    },
+    {
+      "text": "Zchudlé po požáru – půlka domů je ještě ohořelá."
+    },
+    {
+      "text": "Horečné a neklidné: přicházejí havíři z celé země, spory se řeší nožem.",
+      "sizes": [
+        "hornicke"
+      ]
+    },
+    {
+      "text": "Zbožné: zvony z kostela i kláštera zvoní snad každou hodinu.",
+      "sizes": [
+        "mestecko",
+        "mesto"
+      ]
+    },
+    {
+      "text": "Napjaté – Němci z rady a čeští řemeslníci se nemají v lásce.",
+      "sizes": [
+        "mesto",
+        "hornicke",
+        "mestecko"
+      ]
+    },
+    {
+      "text": "Ospalé, rybníky kolem a vůně ryb a rákosu.",
+      "sizes": [
+        "ves",
+        "trhova-ves",
+        "mestecko"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Tabulky generátorů (postavy a rychlé tabulky)
+# Tabulky generátorů (postavy, předměty, sídla a rychlé tabulky)
 
 Veškerý obsah generátorů na stránce **Generátory** (postavy, krčmy, krámy, klepy, kořist, setkání, počasí, zakázky, popisy míst)
 je v JSON souborech v této složce. Kód v `lib/gen/` obsahuje jen logiku – texty se upravují tady.
@@ -204,6 +204,13 @@ Soubor, který v `index.json` není, se nenačte (`check:gen` na to upozorní).
 | `items/properties.json` | records | 33 | Zvláštní vlastnosti bez magie (krvácení, vyvážení, vzhled pro Přesvědčování / Zastrašování…). tone, priceMult, cats/tags/qualities = kde se smí objevit. |
 | `items/looks.json` | records | 30 | Vzhled a detaily (cats = kategorie). |
 | `items/histories.json` | records | 20 | Původ předmětu; rodové tvary `{|a|o}` podle rodu předmětu. |
+| `towns/sizes.json` | records | 5 | Velikosti sídel: pop, houses, šance na hradby / hrad / klášter / řeku, places = kolik míst, village, mining. |
+| `towns/lords.json` | records | 9 | Vrchnost; `{lord}` `{lady}` `{knight}` `{abbot}` se nahradí jménem. sizes = jen pro tyto velikosti. |
+| `towns/character.json` | records | 10 | Ráz sídla. |
+| `towns/economy.json` | records | 9 | Obživa. |
+| `towns/places.json` | records | 25 | Místa očíslovaná na mapce: kind, label, where (kde na mapce), texts, name (tavern / shop:<druh>), weight ≥ 50 = vždy, unique. |
+| `towns/people.json` | records | 18 | Významní lidé: role `muž/žena`, origin (původ pro jméno), gender. |
+| `towns/problems.json` | strings | 18 | Potíže a háčky pro družinu. |
 
 ## Seznam tabulek – Fantasy (`fantasy/`)
 
@@ -278,5 +285,12 @@ Soubor, který v `index.json` není, se nenačte (`check:gen` na to upozorní).
 | `items/properties.json` | records | 22 | Special properties incl. magic (tone „magic“). |
 | `items/looks.json` | records | 20 | Looks. |
 | `items/histories.json` | records | 16 | Item stories. |
+| `towns/sizes.json` | records | 4 | Settlement sizes (see Bohemia). |
+| `towns/lords.json` | records | 6 | Who rules it. |
+| `towns/character.json` | records | 6 | Atmosphere. |
+| `towns/economy.json` | records | 6 | Livelihood. |
+| `towns/places.json` | records | 15 | Numbered places on the sketch map. |
+| `towns/people.json` | records | 8 | Notable people. |
+| `towns/problems.json` | strings | 10 | Trouble / hooks. |
 
 Počty položek odpovídají stavu při vytvoření tohoto souboru; aktuální přehled vypíše `npm run check:gen`.

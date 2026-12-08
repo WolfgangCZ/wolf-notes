@@ -1,0 +1,44 @@
+{
+  "$doc": "Who rules. {lord}, {knight}, {lady} = generated names.",
+  "items": [
+    {
+      "text": "Ruled by Lord {lord} from the keep on the hill.",
+      "sizes": [
+        "village",
+        "town"
+      ]
+    },
+    {
+      "text": "A council of guild masters governs; the baron is far away.",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    },
+    {
+      "text": "Sir {knight} holds it as a fief and sees it as a burden.",
+      "sizes": [
+        "hamlet",
+        "village"
+      ]
+    },
+    {
+      "text": "Lady {lady} rules with an iron hand and a long memory."
+    },
+    {
+      "text": "The temple owns the land and the abbot collects the taxes.",
+      "sizes": [
+        "hamlet",
+        "village",
+        "town"
+      ]
+    },
+    {
+      "text": "Nobody, officially – the thieves' guild keeps order.",
+      "sizes": [
+        "town",
+        "city"
+      ]
+    }
+  ]
+}

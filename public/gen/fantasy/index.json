@@ -506,6 +506,89 @@
         "text": "string",
         "cats": "string[]?"
       }
+    },
+    {
+      "id": "towns.sizes",
+      "file": "towns/sizes.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "pop": "number[]",
+        "houses": "number[]",
+        "walls": "number",
+        "castle": "number",
+        "monastery": "number",
+        "river": "number",
+        "places": "number[]",
+        "village": "boolean?",
+        "mining": "boolean?",
+        "weight": "number"
+      }
+    },
+    {
+      "id": "towns.lords",
+      "file": "towns/lords.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "sizes": "string[]?"
+      },
+      "placeholders": [
+        "lord",
+        "lady",
+        "knight",
+        "abbot"
+      ]
+    },
+    {
+      "id": "towns.character",
+      "file": "towns/character.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "sizes": "string[]?"
+      }
+    },
+    {
+      "id": "towns.economy",
+      "file": "towns/economy.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "sizes": "string[]?"
+      }
+    },
+    {
+      "id": "towns.places",
+      "file": "towns/places.json",
+      "schema": "records",
+      "fields": {
+        "kind": "string",
+        "label": "string",
+        "where": "enum:square|church|castle|monastery|gate|river|edge|outside|street",
+        "texts": "string[]",
+        "sizes": "string[]?",
+        "name": "string?",
+        "weight": "number?",
+        "unique": "boolean?"
+      }
+    },
+    {
+      "id": "towns.people",
+      "file": "towns/people.json",
+      "schema": "records",
+      "fields": {
+        "role": "string",
+        "origin": "string",
+        "gender": "enum:m|f|any",
+        "sizes": "string[]?"
+      }
+    },
+    {
+      "id": "towns.problems",
+      "file": "towns/problems.json",
+      "schema": "strings"
     }
   ]
 }
