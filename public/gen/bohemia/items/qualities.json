@@ -1,5 +1,5 @@
 {
-  "$doc": "Kvalita zpracování. adj = přídavné jméno do názvu {m|f|n} (prázdné = nepřidává se), label = popis, priceMult = násobek ceny, weight = četnost, tone = good / bad / neutral (ovlivňuje, jaké vlastnosti padají).",
+  "$doc": "Kvalita zpracování. adj = přídavné jméno do názvu {m|f|n} (prázdné = nepřidává se), label = popis, priceMult = násobek ceny, weight = četnost, tone = good / bad / neutral (ovlivňuje, jaké vlastnosti padají). bonus = u zbraní k útoku i zranění (−1 chatrná … +3 dílo proslulého mistra).",
   "items": [
     {
       "id": "poor",
@@ -7,7 +7,8 @@
       "label": "chatrná, opotřebovaná práce",
       "priceMult": 0.4,
       "weight": 2,
-      "tone": "bad"
+      "tone": "bad",
+      "bonus": -1
     },
     {
       "id": "common",
@@ -15,7 +16,8 @@
       "label": "běžná práce",
       "priceMult": 1,
       "weight": 6,
-      "tone": "neutral"
+      "tone": "neutral",
+      "bonus": 0
     },
     {
       "id": "fine",
@@ -23,7 +25,8 @@
       "label": "pečlivá práce",
       "priceMult": 2,
       "weight": 3,
-      "tone": "good"
+      "tone": "good",
+      "bonus": 1
     },
     {
       "id": "masterwork",
@@ -31,7 +34,17 @@
       "label": "mistrovská práce",
       "priceMult": 4,
       "weight": 1,
-      "tone": "good"
+      "tone": "good",
+      "bonus": 2
+    },
+    {
+      "id": "famed",
+      "adj": "{proslulý|proslulá|proslulé}",
+      "label": "dílo proslulého mistra",
+      "priceMult": 8,
+      "weight": 0.4,
+      "tone": "good",
+      "bonus": 3
     },
     {
       "id": "ornate",
@@ -39,7 +52,8 @@
       "label": "bohatě zdobená",
       "priceMult": 3,
       "weight": 1.5,
-      "tone": "good"
+      "tone": "good",
+      "bonus": 1
     }
   ]
 }

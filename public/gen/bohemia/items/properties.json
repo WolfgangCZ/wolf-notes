@@ -1,5 +1,5 @@
 {
-  "$doc": "Zvláštní vlastnosti (bez magie). text = herní účinek (kostky 1d4 …), tone = good / bad / social, priceMult = násobek ceny, cats = jen pro tyto kategorie, tags = jen pro typy s některou z těchto značek, qualities = jen při této kvalitě.",
+  "$doc": "Zvláštní vlastnosti (bez magie). text = herní účinek (kostky 1d4 …), tone = good / bad / social, priceMult = násobek ceny, cats = jen pro tyto kategorie, tags = jen pro typy s některou z těchto značek, qualities = jen při této kvalitě. mods = účinky na deníku postavy: on = attack / damage / ac / init / save / save.dex / check / check.cha / skill.persuasion …, v = +1 / -1 / 1d4 / adv / dis, when = jen v situaci (nabídne se zvlášť).",
   "items": [
     {
       "name": "Zubaté ostří",
@@ -9,6 +9,13 @@
       "tags": [
         "edge",
         "blade"
+      ],
+      "mods": [
+        {
+          "on": "damage",
+          "v": "1d4",
+          "when": "krvácení – na začátku tahu cíle"
+        }
       ]
     },
     {
@@ -18,6 +25,12 @@
       "priceMult": 1.8,
       "cats": [
         "weapon"
+      ],
+      "mods": [
+        {
+          "on": "attack",
+          "v": "+1"
+        }
       ]
     },
     {
@@ -28,6 +41,12 @@
       "tags": [
         "blade",
         "edge"
+      ],
+      "mods": [
+        {
+          "on": "damage",
+          "v": "+1"
+        }
       ]
     },
     {
@@ -47,6 +66,13 @@
       "tags": [
         "pole",
         "edge"
+      ],
+      "mods": [
+        {
+          "on": "check",
+          "v": "adv",
+          "when": "odzbrojení nebo stržení z koně"
+        }
       ]
     },
     {
@@ -74,6 +100,12 @@
       "priceMult": 1.5,
       "tags": [
         "bow"
+      ],
+      "mods": [
+        {
+          "on": "damage",
+          "v": "+2"
+        }
       ]
     },
     {
@@ -83,6 +115,13 @@
       "priceMult": 1.2,
       "tags": [
         "small"
+      ],
+      "mods": [
+        {
+          "on": "skill.sleight",
+          "v": "adv",
+          "when": "když ji ukrýváš na těle"
+        }
       ]
     },
     {
@@ -93,6 +132,12 @@
       "tags": [
         "blade",
         "edge"
+      ],
+      "mods": [
+        {
+          "on": "damage",
+          "v": "-1"
+        }
       ]
     },
     {
@@ -131,6 +176,13 @@
         "fine",
         "masterwork",
         "ornate"
+      ],
+      "mods": [
+        {
+          "on": "skill.persuasion",
+          "v": "adv",
+          "when": "vůči šlechtě a bohatým měšťanům"
+        }
       ]
     },
     {
@@ -145,6 +197,17 @@
       "qualities": [
         "poor",
         "common"
+      ],
+      "mods": [
+        {
+          "on": "skill.intimidation",
+          "v": "adv"
+        },
+        {
+          "on": "skill.persuasion",
+          "v": "dis",
+          "when": "vůči duchovním a měšťanům"
+        }
       ]
     },
     {
@@ -158,6 +221,18 @@
         "armor",
         "weapon",
         "document"
+      ],
+      "mods": [
+        {
+          "on": "skill.persuasion",
+          "v": "+2",
+          "when": "vůči poddaným"
+        },
+        {
+          "on": "skill.intimidation",
+          "v": "+2",
+          "when": "vůči poddaným"
+        }
       ]
     },
     {
@@ -170,6 +245,17 @@
       ],
       "qualities": [
         "poor"
+      ],
+      "mods": [
+        {
+          "on": "skill.persuasion",
+          "v": "dis"
+        },
+        {
+          "on": "skill.deception",
+          "v": "adv",
+          "when": "když se vydáváš za žebráka nebo poutníka"
+        }
       ]
     },
     {
@@ -179,6 +265,18 @@
       "priceMult": 1,
       "cats": [
         "clothing"
+      ],
+      "mods": [
+        {
+          "on": "skill.intimidation",
+          "v": "adv",
+          "when": "vůči venkovanům"
+        },
+        {
+          "on": "skill.persuasion",
+          "v": "dis",
+          "when": "u dvora"
+        }
       ]
     },
     {
@@ -188,6 +286,13 @@
       "priceMult": 1.2,
       "cats": [
         "clothing"
+      ],
+      "mods": [
+        {
+          "on": "skill.stealth",
+          "v": "adv",
+          "when": "ve městě a v davu"
+        }
       ]
     },
     {
@@ -197,6 +302,13 @@
       "priceMult": 1.3,
       "tags": [
         "warm"
+      ],
+      "mods": [
+        {
+          "on": "save",
+          "v": "adv",
+          "when": "proti chladu a mrazu"
+        }
       ]
     },
     {
@@ -224,6 +336,12 @@
       "priceMult": 1.5,
       "tags": [
         "shield"
+      ],
+      "mods": [
+        {
+          "on": "ac",
+          "v": "+1"
+        }
       ]
     },
     {
@@ -233,6 +351,16 @@
       "priceMult": 0.5,
       "tags": [
         "metal"
+      ],
+      "mods": [
+        {
+          "on": "skill.stealth",
+          "v": "dis"
+        },
+        {
+          "on": "ac",
+          "v": "-1"
+        }
       ]
     },
     {
@@ -242,6 +370,13 @@
       "priceMult": 2,
       "cats": [
         "tool"
+      ],
+      "mods": [
+        {
+          "on": "check",
+          "v": "+2",
+          "when": "s tímto náčiním"
+        }
       ]
     },
     {
@@ -263,6 +398,13 @@
       "priceMult": 2,
       "cats": [
         "faith"
+      ],
+      "mods": [
+        {
+          "on": "save",
+          "v": "1d4",
+          "when": "proti strachu, 1× za dlouhý odpočinek"
+        }
       ]
     },
     {
@@ -281,6 +423,13 @@
       "priceMult": 3,
       "cats": [
         "document"
+      ],
+      "mods": [
+        {
+          "on": "skill.persuasion",
+          "v": "adv",
+          "when": "vůči strážím a úředníkům, kteří pečeť znají"
+        }
       ]
     },
     {
@@ -299,6 +448,13 @@
       "priceMult": 4,
       "tags": [
         "dice"
+      ],
+      "mods": [
+        {
+          "on": "check",
+          "v": "adv",
+          "when": "hazardní hry"
+        }
       ]
     },
     {
@@ -329,6 +485,18 @@
         "jewelry",
         "weapon",
         "curio"
+      ],
+      "mods": [
+        {
+          "on": "skill.persuasion",
+          "v": "dis",
+          "when": "vůči pověrčivým"
+        },
+        {
+          "on": "skill.intimidation",
+          "v": "adv",
+          "when": "vůči pověrčivým"
+        }
       ]
     }
   ]

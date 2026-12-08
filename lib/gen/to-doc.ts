@@ -11,7 +11,7 @@ import { signed } from "./random";
 import { ABILITY_LABELS, abilityMod, roleLabel } from "./statblocks";
 import { splitDice } from "./text";
 import { ABILITY_KEYS, type GenLine, type GenResult, type Npc, type NpcAction, settingLang } from "./types";
-import { formatValue, formatWeight, type Item } from "./items";
+import { craftBonusText, formatValue, formatWeight, type Item } from "./items";
 import { placeTitle, type Town } from "./towns";
 import { tr } from "@/lib/i18n";
 
@@ -253,7 +253,8 @@ export function itemSubtitle(item: Item): string {
 export function itemToDoc(item: Item): JSONContent {
   const L = itemLabels();
   const out: JSONContent[] = [p(i(itemSubtitle(item)))];
-  if (item.stats) out.push(field(L.stats, item.stats));
+  const stats = [item.stats, craftBonusText(item)].filter(Boolean).join("; ");
+  if (stats) out.push(field(L.stats, stats));
   if (item.property)
     out.push(
       callout(item.property.tone === "bad" ? "warning" : item.property.tone === "magic" ? "note" : "info", p(bi(`${item.property.name}. `), item.property.text)),
@@ -273,7 +274,7 @@ export function itemToText(item: Item): string {
   return [
     item.name,
     itemSubtitle(item),
-    item.stats ? `${L.stats}: ${item.stats}` : "",
+    item.stats || craftBonusText(item) ? `${L.stats}: ${[item.stats, craftBonusText(item)].filter(Boolean).join("; ")}` : "",
     item.property ? `${item.property.name}. ${item.property.text}` : "",
     `${L.material}: ${item.materialLabel}`,
     `${L.quality}: ${item.qualityLabel}`,

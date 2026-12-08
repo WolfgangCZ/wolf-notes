@@ -489,7 +489,8 @@
         "label": "string",
         "priceMult": "number",
         "weight": "number",
-        "tone": "enum:good|bad|neutral"
+        "tone": "enum:good|bad|neutral",
+        "bonus": "number?"
       }
     },
     {
@@ -503,7 +504,8 @@
         "priceMult": "number",
         "cats": "string[]?",
         "tags": "string[]?",
-        "qualities": "string[]?"
+        "qualities": "string[]?",
+        "mods": { "type": "object[]?", "fields": { "on": "string", "v": "string", "when": "string?" } }
       }
     },
     {

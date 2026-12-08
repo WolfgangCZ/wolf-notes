@@ -40,6 +40,7 @@ const TABLES = [
   ["pages", "id"],
   ["page_versions", "id"],
   ["encounters", "id"],
+  ["characters", "id"],
   ["combatant_presets", "id"],
   ["user_settings", "user_id"],
 ];

@@ -19,6 +19,7 @@ import {
   Sparkles,
   Trash2,
   User,
+  UserRound,
 } from "lucide-react";
 import { useState } from "react";
 import { Menu } from "@/components/ui/Menu";
@@ -44,6 +45,7 @@ export interface RowActions {
   deathSave: (id: string, kind: "success" | "fail", count: number) => void;
   savePreset: (id: string) => void;
   openPage: (pageId: string) => void;
+  openCharacter: (id: string) => void;
 }
 
 const healthLabel = (s: HealthState): string =>
@@ -396,6 +398,12 @@ export default function CombatantRow({
                 label: c.isPlayer ? tr("Save to party", "Uložit do družiny") : tr("Save to monsters", "Uložit mezi nestvůry"),
                 icon: <BookmarkPlus />,
                 onSelect: () => act.savePreset(c.id),
+              },
+              {
+                label: tr("Open character sheet", "Otevřít deník postavy"),
+                icon: <UserRound />,
+                onSelect: () => c.characterId && act.openCharacter(c.characterId),
+                hidden: !c.characterId,
               },
               {
                 label: tr("Open linked page", "Otevřít propojenou stránku"),

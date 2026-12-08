@@ -261,8 +261,10 @@ export default function Sidebar({
       <nav className="space-y-0.5 px-2">
         {navItem(href.home(), <Home />, tr("Home", "Domů"), route.kind === "home")}
         {navItem(href.search(), <Search />, tr("Search", "Hledat"), route.kind === "search" || route.kind === "tag")}
+        {navItem(href.campaign(), <Crown />, tr("Campaign", "Kampaň"), route.kind === "campaign")}
         {navItem(href.encounters(), <Swords />, tr("Combat tracker", "Boj (iniciativa)"), route.kind === "encounters" || route.kind === "encounter")}
         {navItem(href.generators(), <Sparkles />, tr("NPCs & generators", "Postavy a generátory"), route.kind === "generators")}
+        {navItem(href.characters(), <UserRound />, tr("Character sheets", "Deníky postav"), route.kind === "characters" || route.kind === "character")}
         {navItem(href.music(), <Music />, tr("Music", "Hudba"), route.kind === "music")}
       </nav>
 

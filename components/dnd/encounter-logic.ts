@@ -47,6 +47,7 @@ export function normalizeCombatant(raw: Partial<Combatant>): Combatant {
     deathSaves: raw.deathSaves,
     notes: raw.notes,
     pageId: raw.pageId ?? null,
+    characterId: raw.characterId ?? null,
     color: raw.color ?? null,
   };
 }

@@ -41,12 +41,22 @@ interface QualityDef {
   priceMult: number;
   weight: number;
   tone: "good" | "bad" | "neutral";
+  /** Weapons: craftsmanship bonus to attack and damage rolls (−1 … +3). */
+  bonus?: number;
 }
+/** Rule effect of a property on a character sheet (see lib/character.ts `Mod`). */
+export interface PropertyMod {
+  on: string;
+  v: string;
+  when?: string;
+}
+
 interface PropertyDef {
   name: string;
   text: string;
   tone: PropertyTone;
   priceMult: number;
+  mods?: PropertyMod[];
   cats?: string[];
   tags?: string[];
   qualities?: string[];
@@ -60,6 +70,8 @@ export interface ItemProperty {
   name: string;
   text: string;
   tone: PropertyTone;
+  /** Modifiers it gives on a character sheet. */
+  mods?: PropertyMod[];
 }
 
 export interface Item {
@@ -86,6 +98,8 @@ export interface Item {
   value: number;
   /** kg (Bohemia) / lb (fantasy). */
   weight: number | null;
+  /** Weapons: craftsmanship bonus to attack and damage rolls (from the quality, −1 … +3). */
+  bonus?: number;
   notes?: string;
 }
 
@@ -139,6 +153,8 @@ export function agree(text: string, g: ItemGender): string {
 const fits = (def: { cats?: string[] }, cat: string) => !def.cats?.length || def.cats.includes(cat);
 
 // ------------------------------------------------------------------ pieces
+
+const propOf = (p: PropertyDef): ItemProperty => ({ name: p.name, text: p.text, tone: p.tone, ...(p.mods?.length ? { mods: p.mods } : {}) });
 
 function propertyFor(t: ReturnType<typeof tables>, type: TypeDef, quality: QualityDef, want: ItemOptions["property"], avoid?: string, rng?: Rng): PropertyDef | null {
   if (want === "none") return null;
@@ -201,6 +217,7 @@ function finish(item: Item): Item {
     ...item,
     name: item.customName ? item.name : autoName(item.setting, item.type, item.gender, m, q),
     value: priceOf(type, m, q, prop ?? (item.property ? { priceMult: 1 } : null)),
+    bonus: item.category === "weapon" ? (q?.bonus ?? 0) : 0,
   };
 }
 
@@ -233,7 +250,7 @@ export function generateItem(opts: ItemOptions): Item {
     materialLabel: m?.label ?? "—",
     quality: q.id,
     qualityLabel: q.label,
-    property: prop ? { name: prop.name, text: prop.text, tone: prop.tone } : null,
+    property: prop ? propOf(prop) : null,
     look: textFor(t.looks, cat.id, type.g, undefined, rng),
     history: textFor(t.histories, cat.id, type.g, undefined, rng),
     stats: type.stats ?? "",
@@ -282,7 +299,7 @@ export function rerollItemField(item: Item, field: ItemField, opts: Omit<ItemOpt
     case "property": {
       if (!type) return item;
       const p = propertyFor(t, type, q, opts.property && opts.property !== "none" ? opts.property : "any", item.property?.name ?? "\u0000", rng);
-      return finish({ ...item, property: p ? { name: p.name, text: p.text, tone: p.tone } : item.property });
+      return finish({ ...item, property: p ? propOf(p) : item.property });
     }
     case "look":
       return { ...item, look: textFor(t.looks, item.category, item.gender, item.look, rng) };
@@ -311,6 +328,14 @@ export function renameItem(item: Item, name: string): Item {
 }
 
 // ------------------------------------------------------------------ display
+
+/** "+2 k útoku a zranění" for weapons with a craftsmanship bonus, else "". */
+export function craftBonusText(item: Item): string {
+  const b = item.bonus ?? 0;
+  if (!b || item.category !== "weapon") return "";
+  const n = b > 0 ? `+${b}` : `−${-b}`;
+  return item.setting === "bohemia" ? `${n} k útoku a zranění (zpracování)` : `${n} to attack and damage (craftsmanship)`;
+}
 
 /** 75 → "1 kopa 15 grošů"; 0.5 → "6 haléřů" (Bohemia); gold / silver / copper for fantasy. */
 export function formatValue(setting: GenSetting, v: number): string {

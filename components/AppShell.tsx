@@ -9,6 +9,9 @@ import RollHint from "@/components/dnd/RollHint";
 import EncountersView from "@/components/dnd/EncountersView";
 import EncounterTracker from "@/components/dnd/EncounterTracker";
 import GeneratorsView from "@/components/dnd/generators/GeneratorsView";
+import CampaignView from "@/components/campaign/CampaignView";
+import CharacterPage from "@/components/characters/CharacterPage";
+import CharactersView from "@/components/characters/CharactersView";
 import MiniPlayer from "@/components/music/MiniPlayer";
 import { MusicPickerHost } from "@/components/music/MusicPicker";
 import MusicView from "@/components/music/MusicView";
@@ -238,6 +241,12 @@ function View({ route }: { route: Route }) {
       return <GeneratorsView />;
     case "music":
       return <MusicView />;
+    case "campaign":
+      return <CampaignView key={route.id ?? ""} id={route.id} />;
+    case "characters":
+      return <CharactersView />;
+    case "character":
+      return <CharacterPage key={route.id} id={route.id} />;
   }
 }
 
@@ -277,6 +286,12 @@ function topBar(
       return { title: tr("NPCs & generators", "Postavy a generátory"), back: null };
     case "music":
       return { title: tr("Music", "Hudba"), back: null };
+    case "campaign":
+      return { title: tr("Campaign", "Kampaň"), back: null };
+    case "characters":
+      return { title: tr("Character sheets", "Deníky postav"), back: null };
+    case "character":
+      return { title: tr("Character sheet", "Deník postavy"), back: href.characters() };
     default:
       return { title: "Wolf Notes", back: null };
   }

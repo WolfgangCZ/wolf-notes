@@ -1,11 +1,14 @@
 "use client";
 
 import clsx from "clsx";
-import { Copy, FilePlus2, Gem, Pencil, Shuffle, Sparkles, Trash2, X } from "lucide-react";
+import { Copy, FilePlus2, Gem, Pencil, Shuffle, Sparkles, Trash2, UserRound, X } from "lucide-react";
+import { CharacterPickDialog } from "@/components/characters/CharacterPickDialog";
+import { giveItems } from "@/components/characters/api";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 import { confirmAction } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
 import {
+  craftBonusText,
   formatValue,
   formatWeight,
   generateItem,
@@ -23,6 +26,7 @@ import {
 } from "@/lib/gen/items";
 import { itemLabels, itemSubtitle, itemToDoc, itemToText } from "@/lib/gen/to-doc";
 import type { GenSetting } from "@/lib/gen/types";
+import { fromGenItem } from "@/lib/character";
 import { tr } from "@/lib/i18n";
 import { DiceText } from "./DiceText";
 import { FieldRow, LockButton, RerollButton, Select } from "./NpcCreator";
@@ -108,6 +112,7 @@ export default function ItemCreator({ setting }: { setting: GenSetting }) {
   const [quality, setQuality] = useState("any");
   const [prop, setProp] = useState<PropWant>("any");
   const [saving, setSaving] = useState(false);
+  const [giving, setGiving] = useState(false);
   const L = itemLabels();
   const opts: ItemOptions = { setting, category, quality, property: prop };
 
@@ -223,6 +228,9 @@ export default function ItemCreator({ setting }: { setting: GenSetting }) {
                 >
                   <Copy size={17} /> {tr("Copy", "Kopírovat")}
                 </button>
+                <button className="btn-outline col-span-2 h-11 text-sm" onClick={() => setGiving(true)}>
+                  <UserRound size={17} /> {tr("Give to a character", "Dát postavě")}
+                </button>
               </div>
             </section>
 
@@ -253,6 +261,9 @@ export default function ItemCreator({ setting }: { setting: GenSetting }) {
               {(item.stats || item.category === "weapon" || item.category === "armor") && (
                 <RichRow label={L.stats} value={item.stats} onCommit={(v) => patch({ stats: v })}>
                   {item.stats ? <DiceText text={item.stats} label={item.name} /> : <span className="text-faint">—</span>}
+                  {craftBonusText(item) && (
+                    <span className={clsx("chip ml-1.5 align-middle", (item.bonus ?? 0) < 0 ? "bg-warn-soft text-warn" : "bg-accent-soft text-accent")}>{craftBonusText(item)}</span>
+                  )}
                 </RichRow>
               )}
               {row("type", L.type, item.type, { multiline: false, onCommit: (v) => patch({ type: v }) })}
@@ -324,6 +335,22 @@ export default function ItemCreator({ setting }: { setting: GenSetting }) {
         )}
       </aside>
 
+      {item && giving && (
+        <CharacterPickDialog
+          title={tr("Give to a character", "Dát postavě")}
+          okLabel={tr("Give", "Dát")}
+          multiple={false}
+          onClose={() => setGiving(false)}
+          onPick={async ([row]) => {
+            try {
+              await giveItems(row.id, [fromGenItem(item)]);
+              toast(tr(`“${item.name}” added to ${row.name}'s inventory`, `„${item.name}“ přidáno do výbavy: ${row.name}`), "success");
+            } catch (e) {
+              toast(`${tr("Failed", "Nepodařilo se")}: ${(e as Error).message}`, "error");
+            }
+          }}
+        />
+      )}
       {item && saving && <SavePageDialog role="items" initialTitle={item.name} build={() => itemToDoc(item)} onClose={() => setSaving(false)} />}
     </div>
   );

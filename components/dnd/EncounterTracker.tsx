@@ -25,15 +25,21 @@ import {
   Swords,
   Timer,
   Undo2,
+  Crown,
+  UserRound,
   Users,
   X,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
-import { confirmAction } from "@/components/ui/Dialog";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CharacterPickDialog } from "@/components/characters/CharacterPickDialog";
+import { patchCharacter } from "@/components/characters/api";
+import { Dialog, confirmAction } from "@/components/ui/Dialog";
+import { useCampaigns } from "@/lib/campaign";
 import { Menu } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
+import { type CharacterRow, combatValues } from "@/lib/character";
 import { askRoll, d20 } from "@/lib/dice";
 import { locale, plural, tr } from "@/lib/i18n";
 import { href } from "@/lib/nav";
@@ -84,6 +90,8 @@ type DialogState =
   | { kind: "conc"; id: string }
   | { kind: "edit"; id: string }
   | { kind: "add" }
+  | { kind: "chars" }
+  | { kind: "campaign" }
   | null;
 
 interface Notice {
@@ -191,6 +199,46 @@ function LogPanel({ enc, onClear }: { enc: Encounter; onClear: () => void }) {
 }
 
 // ------------------------------------------------------------------ main
+
+function EncounterCampaignDialog({ value, onClose, onSave }: { value: string | null; onClose: () => void; onSave: (nb: string | null) => void }) {
+  const campaigns = useCampaigns();
+  const [v, setV] = useState(value ?? "");
+  return (
+    <Dialog
+      open
+      onClose={onClose}
+      title={tr("Campaign", "Kampaň")}
+      footer={
+        <>
+          <button className="btn-ghost" onClick={onClose}>
+            {tr("Cancel", "Zrušit")}
+          </button>
+          <button
+            className="btn-primary"
+            onClick={() => {
+              onSave(v || null);
+              onClose();
+            }}
+          >
+            {tr("Save", "Uložit")}
+          </button>
+        </>
+      }
+    >
+      <p className="mb-2 text-sm text-muted">
+        {tr("The encounter appears in the campaign overview; its characters are offered first.", "Střetnutí se zobrazí v přehledu kampaně a její postavy se nabídnou jako první.")}
+      </p>
+      <select className="input" value={v} onChange={(e) => setV(e.target.value)} aria-label={tr("Campaign", "Kampaň")}>
+        <option value="">{tr("No campaign", "Bez kampaně")}</option>
+        {campaigns.map((c) => (
+          <option key={c.id} value={c.id}>
+            {c.title}
+          </option>
+        ))}
+      </select>
+    </Dialog>
+  );
+}
 
 export default function EncounterTracker({ id }: { id: string }) {
   const router = useRouter();
@@ -331,6 +379,63 @@ export default function EncounterTracker({ id }: { id: string }) {
     if (d.saveAsPreset) void savePreset(items[0]);
   };
 
+  /** Bring character sheets in (or refresh AC / HP / initiative bonus of those already here). */
+  const addCharacters = (rows: CharacterRow[]) => {
+    if (!enc) return;
+    const fresh: Combatant[] = [];
+    let refreshed = 0;
+    update((e) => {
+      fresh.length = 0;
+      refreshed = 0;
+      let next = e;
+      for (const r of rows) {
+        const v = combatValues(r.data);
+        const here = next.combatants.find((c) => c.characterId === r.id);
+        if (here) {
+          next = patchCombatant(next, here.id, { name: r.name || here.name, ...v });
+          refreshed++;
+        } else
+          fresh.push(
+            makeCombatant({ name: r.name || tr("Character", "Postava"), isPlayer: true, characterId: r.id, initiative: null, conditions: [], ...v }),
+          );
+      }
+      if (fresh.length) next = log(addCombatants(next, fresh), tr(`Joined: ${fresh.map((c) => c.name).join(", ")}`, `Připojili se: ${fresh.map((c) => c.name).join(", ")}`));
+      return next;
+    });
+    if (fresh.length)
+      pushNotices([
+        tr(
+          `Tap the “?” boxes to enter initiative for ${fresh.map((c) => c.name).join(", ")}`,
+          `Klepnutím na políčka „?“ zadejte iniciativu: ${fresh.map((c) => c.name).join(", ")}`,
+        ),
+      ]);
+    if (refreshed) toast(tr(`Updated from sheets: ${refreshed}`, `Aktualizováno z deníků: ${refreshed}`), "success");
+  };
+
+  // HP changes of combatants linked to a character sheet are written back to the sheet.
+  const hpSeen = useRef(new Map<string, string>());
+  const hpTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    if (!enc) return;
+    for (const c of enc.combatants) {
+      if (!c.characterId || c.hp === null) continue;
+      const key = `${c.hp}|${c.tempHp}`;
+      const prev = hpSeen.current.get(c.characterId);
+      hpSeen.current.set(c.characterId, key);
+      if (prev === undefined || prev === key) continue;
+      const cid = c.characterId;
+      const patch = { hp: c.hp, tempHp: c.tempHp, ...(c.hp > 0 ? { deathSaves: { success: 0, fail: 0 } } : {}) };
+      clearTimeout(hpTimers.current.get(cid));
+      hpTimers.current.set(
+        cid,
+        setTimeout(() => {
+          hpTimers.current.delete(cid);
+          void patchCharacter(cid, patch).catch(() => undefined);
+        }, 400),
+      );
+    }
+  }, [enc]);
+
   const addParty = (players: CombatantPreset[]) => {
     if (!enc) return;
     const have = new Set(enc.combatants.map((c) => c.name.toLowerCase()));
@@ -433,6 +538,7 @@ export default function EncounterTracker({ id }: { id: string }) {
       if (c) void savePreset(c);
     },
     openPage: (pageId) => router.push(href.page(pageId)),
+    openCharacter: (cid) => router.push(href.character(cid)),
   };
 
   const applyHpAction = (cid: string, a: HpAction, n: number) => {
@@ -656,6 +762,8 @@ export default function EncounterTracker({ id }: { id: string }) {
               onSelect: () => addParty(presets.filter((p) => p.is_player)),
               hidden: !hasPlayersPreset,
             },
+            { label: tr("Add characters (sheets)", "Přidat postavy (deníky)"), icon: <UserRound />, onSelect: () => setDialog({ kind: "chars" }) },
+            { label: tr("Campaign…", "Kampaň…"), icon: <Crown />, onSelect: () => setDialog({ kind: "campaign" }) },
             { label: tr("Roll initiative for monsters", "Hodit iniciativu za nestvůry"), icon: <Dices />, onSelect: rollNpcInit, hidden: !hasMonsters },
             { label: tr("Reset rounds", "Vynulovat kola"), icon: <RotateCcw />, onSelect: doReset, hidden: !started },
             {
@@ -759,6 +867,9 @@ export default function EncounterTracker({ id }: { id: string }) {
                   <Users size={16} /> {tr("Party", "Družina")}
                 </button>
               )}
+              <button className="btn-outline h-10" onClick={() => setDialog({ kind: "chars" })}>
+                <UserRound size={16} /> {tr("Characters", "Postavy")}
+              </button>
               <span className="ml-auto text-xs text-faint">{tr("Sorted by initiative", "Seřazeno podle iniciativy")}</span>
             </div>
           )}
@@ -781,6 +892,9 @@ export default function EncounterTracker({ id }: { id: string }) {
                       <Users size={16} /> {tr("Add party", "Přidat družinu")}
                     </button>
                   )}
+                  <button className="btn-outline h-10" onClick={() => setDialog({ kind: "chars" })}>
+                    <UserRound size={16} /> {tr("Add characters", "Přidat postavy")}
+                  </button>
                 </div>
               )}
             </div>
@@ -941,6 +1055,30 @@ export default function EncounterTracker({ id }: { id: string }) {
               return next;
             })
           }
+        />
+      )}
+      {dialog?.kind === "campaign" && (
+        <EncounterCampaignDialog
+          value={enc.notebook_id ?? null}
+          onClose={() => setDialog(null)}
+          onSave={async (nb) => {
+            const { error: err } = await supabase().from("encounters").update({ notebook_id: nb }).eq("id", enc.id);
+            if (err) toast(err.message, "error");
+            else {
+              update((e) => ({ ...e, notebook_id: nb }));
+              toast(tr("Saved", "Uloženo"), "success");
+            }
+          }}
+        />
+      )}
+      {dialog?.kind === "chars" && (
+        <CharacterPickDialog
+          title={tr("Characters into the fight", "Postavy do boje")}
+          okLabel={tr("Add", "Přidat")}
+          already={enc.combatants.map((c) => c.characterId).filter((x): x is string => !!x)}
+          campaign={enc.notebook_id ?? null}
+          onClose={() => setDialog(null)}
+          onPick={addCharacters}
         />
       )}
       {dialog?.kind === "add" && (

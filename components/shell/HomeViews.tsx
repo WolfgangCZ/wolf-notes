@@ -161,6 +161,11 @@ export function NotebookView({ id }: { id: string }) {
         <span className="flex-1 text-sm text-muted lg:hidden">
           {plural(sections.length, ["section", "sections"], ["oddíl", "oddíly", "oddílů"])}
         </span>
+        {isCampaign(nb) && (
+          <Link href={href.campaign(nb.id)} className="btn-outline">
+            <Crown size={16} /> {tr("Overview", "Přehled")}
+          </Link>
+        )}
         <button className="btn-primary" onClick={newSection}>
           <FolderPlus size={16} /> {tr("Section", "Oddíl")}
         </button>

@@ -99,6 +99,8 @@ export interface Combatant {
   notes?: string;
   /** Optional link to a note page (NPC sheet, monster page). */
   pageId?: string | null;
+  /** Player character sheet (table characters): HP changes are written back to the sheet. */
+  characterId?: string | null;
   color?: string | null;
 }
 
@@ -112,6 +114,8 @@ export interface Encounter {
   id: string;
   user_id: string;
   page_id: string | null;
+  /** Campaign notebook the encounter belongs to (optional). */
+  notebook_id?: string | null;
   title: string;
   round: number;
   /** Index into the initiative-sorted combatant array whose turn it is. */

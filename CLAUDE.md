@@ -28,6 +28,11 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   `components/maps/`). Own picture (`kind: "image"`, path in bucket `images`) or real-world tiles (`kind: "geo"`);
   pins in shared unit coordinates. Historical layers = public ArcGIS export services (Jihočeský kraj, ČÚZK).
 - Campaigns: `notebooks.kind = 'campaign'`, `sections.role` (`lib/campaign.ts`); generators save via `SavePageDialog`.
+  Campaign panel `/campaign/<id>` (`components/campaign/`); `encounters.notebook_id` links an encounter to a campaign.
+- Character sheets: table `characters` (`data` = `CharacterData`, `lib/character.ts`: rules, modifiers, rolls;
+  templates in `lib/character-templates.ts`). Saves send changed top-level keys only (`patch_character` merges).
+  Share link `/share#<token>` (`app/share`, no login) goes only through the SECURITY DEFINER RPCs
+  `shared_character` / `shared_character_patch` – anon never gets table access. Combatants link via `characterId`.
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
   **Rule: the group rolls real dice.** Every roll button (stats, attacks, dice chips, initiative) calls
   `askRoll(formula, label, { onResult? })`: it shows "what to roll + what to add" (`<RollHint>`), and only rolls

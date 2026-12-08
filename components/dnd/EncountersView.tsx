@@ -274,6 +274,7 @@ export default function EncountersView() {
       .insert({
         title: `${src.title} ${tr("(copy)", "(kopie)")}`,
         page_id: src.page_id,
+        notebook_id: src.notebook_id ?? null,
         combatants,
         round: 1,
         turn: 0,

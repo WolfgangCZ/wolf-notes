@@ -24,7 +24,15 @@ A OneNote replacement with D&D tools, hosted online with automatic backups.
   - **Dice roller** (floating button, `Alt+R`): `2d6+3`, `1d20+5 adv`, `4d6kh3`, `1d6!` (exploding), history.
     Type `{1d20+5}` in a note to make a clickable dice chip.
   - **Campaigns** – a notebook of kind "campaign" with sections Info, Characters, Locations, Items, Sessions, Maps.
-    Generators save straight into the right section (*Save to campaign*).
+    Generators save straight into the right section (*Save to campaign*). The **Campaign** panel shows the overview
+    page, the last session, the campaign's characters (HP / AC), its encounters (a new one already has the
+    characters in it) and all sections and pages.
+  - **Character sheets** – abilities, saves, skills, HP, AC, attacks, inventory, features. Items and features carry
+    effects (+1 to hit, +1d4 damage, advantage on Persuasion, +2 vs nobles…) that change the offered rolls;
+    situational ones are offered as chips next to the roll. Custom skills and features. Templates: blank, Warrior and
+    Rogue (14th c.). **Share link**: the player opens `/share#…` and sees and edits only that one sheet, without
+    signing in. Characters join encounters with one tap; damage in the tracker is written back to the sheet.
+    Generated items can be given to a character (weapons get −1 … +3 from craftsmanship).
   - **Generators** (14th-century Bohemia or fantasy): characters (editable age, origin, stats; higher / lower
     nobility), items (no magic in Bohemia – effects like bleeding or a look that helps persuasion / intimidation),
     settlements (village … royal or mining town with a sketch map, places, people, trouble) and quick tables.

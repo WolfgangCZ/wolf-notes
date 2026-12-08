@@ -1,5 +1,5 @@
 {
-  "$doc": "Craftsmanship. adj = word put in the name (empty = none), priceMult, weight = frequency, tone = good / bad / neutral.",
+  "$doc": "Craftsmanship. adj = word put in the name (empty = none), priceMult, weight = frequency, tone = good / bad / neutral. bonus = weapons only: to attack and damage rolls (−1 shoddy … +3 renowned master).",
   "items": [
     {
       "id": "poor",
@@ -7,7 +7,8 @@
       "label": "shoddy, worn",
       "priceMult": 0.4,
       "weight": 2,
-      "tone": "bad"
+      "tone": "bad",
+      "bonus": -1
     },
     {
       "id": "common",
@@ -15,7 +16,8 @@
       "label": "common work",
       "priceMult": 1,
       "weight": 6,
-      "tone": "neutral"
+      "tone": "neutral",
+      "bonus": 0
     },
     {
       "id": "fine",
@@ -23,7 +25,8 @@
       "label": "careful work",
       "priceMult": 2,
       "weight": 3,
-      "tone": "good"
+      "tone": "good",
+      "bonus": 1
     },
     {
       "id": "masterwork",
@@ -31,7 +34,17 @@
       "label": "masterwork",
       "priceMult": 4,
       "weight": 1,
-      "tone": "good"
+      "tone": "good",
+      "bonus": 2
+    },
+    {
+      "id": "famed",
+      "adj": "renowned",
+      "label": "work of a renowned master",
+      "priceMult": 8,
+      "weight": 0.4,
+      "tone": "good",
+      "bonus": 3
     },
     {
       "id": "ornate",
@@ -39,7 +52,8 @@
       "label": "richly decorated",
       "priceMult": 3,
       "weight": 1.5,
-      "tone": "good"
+      "tone": "good",
+      "bonus": 1
     }
   ]
 }
