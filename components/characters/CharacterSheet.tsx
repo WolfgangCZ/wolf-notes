@@ -51,6 +51,7 @@ import {
   KIND_LABEL,
   NumField,
   SkillDialog,
+  attackFromItem,
   newAttack,
   newFeature,
   newItem,
@@ -498,17 +499,21 @@ export default function CharacterSheet({
                         type="button"
                         className="flex min-h-9 min-w-0 flex-1 basis-32 flex-col justify-center text-left"
                         onClick={() => {
-                          if (at.itemId) {
+                          if (at.customId) {
+                            const a = d.attacks.find((x) => x.id === at.customId);
+                            if (a) setDlg({ kind: "attack", attack: a, isNew: false });
+                          } else if (at.itemId) {
                             const it = d.items.find((i) => i.id === at.itemId);
                             if (it) setDlg({ kind: "item", item: it, isNew: false });
-                          } else {
-                            const a = d.attacks.find((x) => x.id === at.id);
-                            if (a) setDlg({ kind: "attack", attack: a, isNew: false });
                           }
                         }}
                       >
-                        <span className="truncate text-sm font-medium">{at.name}</span>
-                        {(at.type || at.text) && <span className="truncate text-xs text-muted">{[at.type, at.text].filter(Boolean).join(" · ")}</span>}
+                        <span className={clsx("truncate text-sm font-medium", at.unequipped && "text-muted")}>{at.name}</span>
+                        {(() => {
+                          const it = at.customId && at.itemId ? d.items.find((i) => i.id === at.itemId) : undefined;
+                          const sub = [it && it.name !== at.name ? `${tr("item:", "předmět:")} ${it.name}` : "", at.type, at.text].filter(Boolean).join(" · ");
+                          return sub && <span className="truncate text-xs text-muted">{sub}</span>;
+                        })()}
                       </button>
                       <RollBtn info={at.toHit} className="text-sm">
                         <span className="text-[10px] font-medium uppercase text-muted">{tr("hit", "útok")}</span> {bonusText(at.toHit.bonus)}
@@ -525,6 +530,15 @@ export default function CharacterSheet({
                         </RollBtn>
                       )}
                     </div>
+                    {at.unequipped && at.itemId && (
+                      <button
+                        type="button"
+                        className="chip mt-1 h-auto min-h-9 whitespace-normal border border-warn bg-warn-soft px-3 py-1 text-left text-warn"
+                        onClick={() => set({ items: d.items.map((x) => (x.id === at.itemId ? { ...x, equipped: true } : x)) })}
+                      >
+                        {tr("Item not equipped – its bonuses don't count. Take it in hand", "Předmět nenosí – jeho úpravy neplatí. Vzít do ruky")}
+                      </button>
+                    )}
                     <SitChips info={at.toHit} />
                     <SitChips info={{ situational: at.extraDamage }} standalone />
                   </li>
@@ -733,7 +747,24 @@ export default function CharacterSheet({
           sheet={d}
           onClose={() => setDlg(null)}
           onSave={(it) => update((cur) => ({ ...cur, items: upsert(cur.items, it) }))}
-          onDelete={dlg.isNew ? undefined : () => update((cur) => ({ ...cur, items: cur.items.filter((x) => x.id !== dlg.item.id) }))}
+          onDelete={
+            dlg.isNew
+              ? undefined
+              : () =>
+                  update((cur) => ({
+                    ...cur,
+                    items: cur.items.filter((x) => x.id !== dlg.item.id),
+                    attacks: cur.attacks.map((a) => (a.itemId === dlg.item.id ? { ...a, itemId: undefined } : a)),
+                  }))
+          }
+          onAddAttack={
+            dlg.isNew
+              ? undefined
+              : (it) => {
+                  update((cur) => ({ ...cur, items: upsert(cur.items, it) }));
+                  setDlg({ kind: "attack", attack: attackFromItem(it, d), isNew: true });
+                }
+          }
         />
       )}
       {dlg?.kind === "feature" && (
@@ -756,6 +787,7 @@ export default function CharacterSheet({
       {dlg?.kind === "attack" && (
         <AttackDialog
           attack={dlg.attack}
+          sheet={d}
           onClose={() => setDlg(null)}
           onSave={(a) => update((cur) => ({ ...cur, attacks: upsert(cur.attacks, a) }))}
           onDelete={dlg.isNew ? undefined : () => update((cur) => ({ ...cur, attacks: cur.attacks.filter((x) => x.id !== dlg.attack.id) }))}

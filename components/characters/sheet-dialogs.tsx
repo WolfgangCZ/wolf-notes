@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Swords, Trash2 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
 import { Dialog, confirmAction } from "@/components/ui/Dialog";
 import {
@@ -19,6 +19,7 @@ import {
   COINS,
   COIN_VALUE,
   type Coin,
+  abilityMod,
   abilityShort,
   coinName,
   coinShort,
@@ -281,14 +282,18 @@ export function ItemDialog({
   onClose,
   onSave,
   onDelete,
+  onAddAttack,
 }: {
   item: SheetItem;
   sheet: CharacterData;
   onClose: () => void;
   onSave: (i: SheetItem) => void;
   onDelete?: () => void;
+  /** Save the item and open a new attack done with it (existing items only). */
+  onAddAttack?: (i: SheetItem) => void;
 }) {
   const [it, setIt] = useState(item);
+  const linked = sheet.attacks.filter((a) => a.itemId === item.id);
   const p = (x: Partial<SheetItem>) => setIt((cur) => ({ ...cur, ...x }));
   const setKind = (kind: ItemKind) =>
     setIt((cur) => ({
@@ -398,6 +403,28 @@ export function ItemDialog({
         </Field>
       </div>
       <ModsEditor mods={it.mods} onChange={(mods) => p({ mods })} sheet={sheet} />
+      {onAddAttack && (
+        <div className="space-y-1.5 border-t border-line pt-3">
+          <div className="text-xs font-medium text-muted">{tr("Attacks with this item", "Útoky tímto předmětem")}</div>
+          {linked.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {linked.map((a) => (
+                <span key={a.id} className="chip">
+                  <Swords size={12} /> {a.name}
+                </span>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            className="btn-outline h-10 text-sm"
+            disabled={!it.mods.every((m) => isValidModValue(m.v) && m.v.trim())}
+            onClick={() => onAddAttack({ ...it, name: it.name.trim() || tr("Item", "Předmět") })}
+          >
+            <Plus size={15} /> {tr("Add an attack with it", "Přidat útok tímto předmětem")}
+          </button>
+        </div>
+      )}
     </EditDialog>
   );
 }
@@ -510,13 +537,52 @@ export function SkillDialog({ skill, onClose, onSave, onDelete }: { skill: Custo
 
 export const newAttack = (): CustomAttack => ({ id: uid(), name: "", ability: "str", prof: true, bonus: "", damage: "1d4", addMod: true, type: "", text: "" });
 
-export function AttackDialog({ attack, onClose, onSave, onDelete }: { attack: CustomAttack; onClose: () => void; onSave: (a: CustomAttack) => void; onDelete?: () => void }) {
+/** Attack values taken over from an item (a weapon's damage, ability, proficiency); for any other item just its name. */
+export function attackFromItem(it: SheetItem, d: CharacterData, base: CustomAttack = newAttack()): CustomAttack {
+  const w = it.weapon;
+  const finesse = abilityMod(d.abilities.dex) > abilityMod(d.abilities.str) ? "dex" : "str";
+  return {
+    ...base,
+    itemId: it.id,
+    name: base.name.trim() || it.name,
+    ...(w ? { damage: w.damage || base.damage, type: w.type || base.type, ability: w.ability === "finesse" ? finesse : w.ability, prof: w.prof } : {}),
+  };
+}
+
+export function AttackDialog({
+  attack,
+  sheet,
+  onClose,
+  onSave,
+  onDelete,
+}: {
+  attack: CustomAttack;
+  sheet: CharacterData;
+  onClose: () => void;
+  onSave: (a: CustomAttack) => void;
+  onDelete?: () => void;
+}) {
   const [a, setA] = useState(attack);
   const p = (x: Partial<CustomAttack>) => setA((cur) => ({ ...cur, ...x }));
   const bad = !!a.bonus.trim() && !isValidModValue(a.bonus);
+  const item = a.itemId ? sheet.items.find((i) => i.id === a.itemId) : undefined;
+  const pickItem = (id: string) => {
+    const it = sheet.items.find((i) => i.id === id);
+    setA((cur) => {
+      if (!it) {
+        const rest = { ...cur };
+        delete rest.itemId;
+        return rest;
+      }
+      // a fresh attack takes the item's values; an existing one keeps what the player typed
+      if (attack.name || attack.itemId) return { ...cur, itemId: it.id };
+      const prev = cur.itemId ? sheet.items.find((i) => i.id === cur.itemId) : undefined;
+      return attackFromItem(it, sheet, { ...cur, name: prev && cur.name === prev.name ? "" : cur.name });
+    });
+  };
   return (
     <EditDialog
-      title={attack.name || tr("New attack", "Nový útok")}
+      title={onDelete ? attack.name || tr("Attack", "Útok") : tr("New attack", "Nový útok")}
       onClose={onClose}
       onDelete={onDelete}
       onSave={() => onSave({ ...a, name: a.name.trim() || tr("Attack", "Útok") })}
@@ -525,6 +591,27 @@ export function AttackDialog({ attack, onClose, onSave, onDelete }: { attack: Cu
       <Field label={tr("Name", "Název")}>
         <input className="input" value={a.name} onChange={(e) => p({ name: e.target.value })} placeholder={tr("e.g. Unarmed strike, Fire bolt", "např. Úder pěstí, Ohnivý šíp")} autoFocus={!attack.name} />
       </Field>
+      <Field label={tr("Done with item", "Předmět, kterým útočí")}>
+        <select className="input" value={item?.id ?? ""} onChange={(e) => pickItem(e.target.value)}>
+          <option value="">{tr("— none (unarmed, spell…) —", "— žádný (beze zbraně, kouzlo…) —")}</option>
+          {sheet.items.map((it) => (
+            <option key={it.id} value={it.id}>
+              {it.name}
+              {it.weapon?.damage ? ` (${it.weapon.damage})` : ""}
+            </option>
+          ))}
+        </select>
+      </Field>
+      {item && (
+        <p className="-mt-1 text-xs text-muted">
+          {item.equipped
+            ? tr(
+                `The item's attack and damage modifiers apply to this attack.${item.weapon ? " Its automatic attack is replaced by this one." : ""}`,
+                `Úpravy útoku a zranění z předmětu platí pro tento útok.${item.weapon ? " Nahrazuje automatický útok zbraně." : ""}`,
+              )
+            : tr("The item is not equipped – its modifiers don't count until it is.", "Předmět postava nenosí – jeho úpravy platí, až ho vezme do ruky.")}
+        </p>
+      )}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         <Field label={tr("Ability", "Vlastnost")}>
           <AbilitySelect<AbilityKey | "none"> label={tr("Ability", "Vlastnost")} value={a.ability} onChange={(v) => p({ ability: v })} extra={[{ value: "none", label: tr("None", "Žádná") }]} />

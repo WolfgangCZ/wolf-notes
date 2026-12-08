@@ -91,6 +91,9 @@ export interface CustomAttack {
   addMod: boolean;
   type: string;
   text: string;
+  /** Done with this inventory item (set by the player): the item's attack / damage modifiers apply to it,
+   *  and only while the item is equipped. A weapon with a linked attack no longer gets its automatic one. */
+  itemId?: string;
 }
 
 export interface CharacterData {
@@ -352,6 +355,7 @@ export function normalizeCharacter(raw: unknown): CharacterData {
       addMod: a.addMod !== false,
       type: str(a.type),
       text: str(a.text),
+      ...(str(a.itemId) ? { itemId: str(a.itemId) } : {}),
     })),
     coins: int(raw.coins, 0, 0, 999_999_999),
     money: str(raw.money),
@@ -473,8 +477,9 @@ interface ActiveMod {
 
 function activeMods(d: CharacterData): ActiveMod[] {
   const out: ActiveMod[] = [];
+  const linked = new Set(d.attacks.map((a) => a.itemId));
   for (const it of d.items)
-    if (it.equipped) for (const mod of it.mods) out.push({ mod, source: it.name, weaponId: it.weapon ? it.id : undefined });
+    if (it.equipped) for (const mod of it.mods) out.push({ mod, source: it.name, weaponId: it.weapon || linked.has(it.id) ? it.id : undefined });
   for (const f of d.features) if (featureOn(d, f)) for (const mod of f.mods) out.push({ mod, source: f.name });
   return out;
 }
@@ -590,8 +595,12 @@ export const maxHp = (d: CharacterData) => d.maxHp + collect(d, ["hpmax"]).bonus
 export interface AttackInfo {
   id: string;
   name: string;
-  /** Item id for weapons. */
+  /** The item it is done with (a weapon, or the item a custom attack is linked to). */
   itemId?: string;
+  /** Id of the custom attack (absent for a weapon's automatic attack). */
+  customId?: string;
+  /** Linked item is not equipped – its modifiers don't count. */
+  unequipped?: boolean;
   toHit: RollInfo;
   damage: RollInfo | null;
   damage2: RollInfo | null;
@@ -632,14 +641,17 @@ function customAttack(d: CharacterData, a: CustomAttack): AttackInfo {
   const ctx = context(d);
   const m = a.ability === "none" ? 0 : ctx.mods[a.ability];
   const own = parseModValue(a.bonus, ctx) ?? emptyBonus();
-  const hit = collect(d, ["attack"]);
-  const dmg = collect(d, ["damage"]);
+  const it = a.itemId ? d.items.find((i) => i.id === a.itemId) : undefined;
+  const hit = collect(d, ["attack"], it?.id);
+  const dmg = collect(d, ["damage"], it?.id);
   const toHitBonus = addBonus(addBonus({ ...emptyBonus(), flat: m + (a.prof ? ctx.prof : 0) }, own), hit.bonus);
   const dmgBonus = addBonus({ ...emptyBonus(), flat: a.addMod ? m : 0 }, dmg.bonus);
   const dice = a.damage.replace(/\s+/g, "");
   return {
     id: a.id,
     name: a.name,
+    customId: a.id,
+    ...(it ? { itemId: it.id, ...(it.equipped ? {} : { unequipped: true }) } : {}),
     toHit: d20Roll(toHitBonus, hit.situational, `${a.name} – ${tr("attack", "útok")}`),
     damage: dice
       ? { bonus: dmgBonus, formula: formulaOf(dice, { ...dmgBonus, adv: false, dis: false }), situational: [], label: `${a.name} – ${tr("damage", "zranění")}` }
@@ -651,10 +663,11 @@ function customAttack(d: CharacterData, a: CustomAttack): AttackInfo {
   };
 }
 
-/** Attacks offered on the sheet: equipped weapons first, then custom attacks. */
+/** Attacks offered on the sheet: equipped weapons (unless the player linked own attacks to them), then custom attacks. */
 export function attacks(d: CharacterData): AttackInfo[] {
+  const linked = new Set(d.attacks.map((a) => a.itemId));
   return [
-    ...d.items.filter((i) => i.equipped && i.kind === "weapon" && i.weapon).map((i) => weaponAttack(d, i)),
+    ...d.items.filter((i) => i.equipped && i.kind === "weapon" && i.weapon && !linked.has(i.id)).map((i) => weaponAttack(d, i)),
     ...d.attacks.map((a) => customAttack(d, a)),
   ];
 }
