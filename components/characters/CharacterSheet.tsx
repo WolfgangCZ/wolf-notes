@@ -1,12 +1,14 @@
 "use client";
 
 import clsx from "clsx";
-import { Check as CheckIcon, Eye, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords } from "lucide-react";
+import { Check as CheckIcon, Eye, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2 } from "lucide-react";
+import { confirmAction } from "@/components/ui/Dialog";
 import { type ReactNode, useState } from "react";
 import { HpSheet } from "@/components/dnd/tracker-dialogs";
 import { makeCombatant } from "@/components/dnd/encounter-logic";
 import {
   ABILITY_KEYS,
+  type AbilityKey,
   type CharacterData,
   type CustomAttack,
   type CustomSkill,
@@ -38,6 +40,7 @@ import {
   situationalRoll,
   skillCheck,
   sortedSkills,
+  uid,
 } from "@/lib/character";
 import { askRoll } from "@/lib/dice";
 import { tr } from "@/lib/i18n";
@@ -164,12 +167,16 @@ function ProfDot({ level, onClick, label }: { level: ProfLevel; onClick?: () => 
   );
 }
 
-/** "adv" → "výhoda" for display. */
+const AB_WORD: Record<string, AbilityKey> = { str: "str", síl: "str", sil: "str", dex: "dex", obr: "dex", con: "con", odl: "con", int: "int", wis: "wis", mdr: "wis", cha: "cha" };
+
+/** "adv" → "výhoda", "+wis" → "+MDR", "level" → "úroveň" for display. */
 const modValueText = (v: string) =>
   v
     .replace(/(^|\s|\+)(adv|výh|vyh)(?=\s|$)/giu, `$1${tr("advantage", "výhoda")}`)
     .replace(/(^|\s|\+)(dis|nevýh|nevyh)(?=\s|$)/giu, `$1${tr("disadvantage", "nevýhoda")}`)
-    .replace(/(^|\s|\+|-)prof(?=\s|$)/gi, `$1${tr("prof.", "zdat.")}`);
+    .replace(/(^|\s|\+|-)prof(?=\s|$|[+-])/gi, `$1${tr("prof.", "zdat.")}`)
+    .replace(/(^|\s|\+|-)(level|lvl)(?=\s|$|[+-])/gi, `$1${tr("level", "úroveň")}`)
+    .replace(/(^|\s|\+|-)(str|síl|sil|dex|obr|con|odl|int|wis|mdr|cha)(?=\s|$|[+-])/giu, (_, pre: string, w: string) => `${pre}${abilityShort(AB_WORD[w.toLowerCase()])}`);
 
 function ModChips({ mods, sheet }: { mods: Mod[]; sheet: CharacterData }) {
   if (!mods.length) return null;
@@ -730,7 +737,48 @@ export default function CharacterSheet({
             aria-label={tr("Notes", "Poznámky")}
           />
         </Card>
+        {d.panels.map((pn) => {
+          const setPanel = (x: Partial<typeof pn>) => set({ panels: d.panels.map((p) => (p.id === pn.id ? { ...p, ...x } : p)) });
+          return (
+            <section key={pn.id} className="card overflow-hidden">
+              <div className="flex min-h-11 items-center gap-1 border-b border-line py-1 pl-3 pr-1">
+                <input
+                  className="min-h-9 min-w-0 flex-1 bg-transparent text-sm font-semibold outline-none placeholder:font-normal placeholder:text-faint"
+                  value={pn.title}
+                  onChange={(e) => setPanel({ title: e.target.value })}
+                  placeholder={tr("Panel name", "Název panelu")}
+                  aria-label={tr("Panel name", "Název panelu")}
+                  autoFocus={!pn.title && !pn.text}
+                />
+                <button
+                  type="button"
+                  className="icon-btn shrink-0 text-muted"
+                  aria-label={tr(`Delete panel ${pn.title}`, `Smazat panel ${pn.title}`)}
+                  onClick={async () => {
+                    if (pn.text.trim() && !(await confirmAction(tr("Delete this panel?", "Smazat tento panel?"), { message: pn.title, okLabel: tr("Delete", "Smazat"), danger: true }))) return;
+                    update((cur) => ({ ...cur, panels: cur.panels.filter((p) => p.id !== pn.id) }));
+                  }}
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+              <textarea
+                className="block min-h-28 w-full resize-y bg-transparent p-3 text-sm outline-none"
+                value={pn.text}
+                onChange={(e) => setPanel({ text: e.target.value })}
+                aria-label={pn.title || tr("Panel", "Panel")}
+              />
+            </section>
+          );
+        })}
       </div>
+      <button
+        type="button"
+        className="btn-outline h-10 w-full"
+        onClick={() => update((cur) => ({ ...cur, panels: [...cur.panels, { id: uid(), title: "", text: "" }] }))}
+      >
+        <Plus size={16} /> {tr("Own panel (allies, horse, debts…)", "Vlastní panel (spojenci, kůň, dluhy…)")}
+      </button>
 
       {/* ------------------------------------------------ dialogs */}
       {dlg?.kind === "hp" && (

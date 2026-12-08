@@ -130,6 +130,14 @@ export interface CharacterData {
   /** Proficiencies (armor, weapons, tools) and languages. */
   profs: string;
   notes: string;
+  /** The player's own text panels (next to Proficiencies and Notes). */
+  panels: NotePanel[];
+}
+
+export interface NotePanel {
+  id: string;
+  title: string;
+  text: string;
 }
 
 /** Row of the `characters` table. */
@@ -249,6 +257,7 @@ export function newCharacterData(): CharacterData {
     money: "",
     profs: "",
     notes: "",
+    panels: [],
   };
 }
 
@@ -361,6 +370,7 @@ export function normalizeCharacter(raw: unknown): CharacterData {
     money: str(raw.money),
     profs: str(raw.profs),
     notes: str(raw.notes),
+    panels: arr(raw.panels, (p) => ({ id: str(p.id) || uid(), title: str(p.title), text: str(p.text) })),
   };
 }
 
