@@ -7,11 +7,11 @@ const MAX_DIM = 2000;
 const QUALITY = 0.85;
 
 /** Downscale big photos and convert to WebP (keeps GIF/SVG as-is). */
-async function compress(file: File): Promise<Blob> {
+async function compress(file: File, maxDim = MAX_DIM): Promise<Blob> {
   if (/image\/(gif|svg\+xml)/.test(file.type)) return file;
   try {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, MAX_DIM / Math.max(bmp.width, bmp.height));
+    const scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
     const w = Math.round(bmp.width * scale);
     const h = Math.round(bmp.height * scale);
     const canvas = document.createElement("canvas");
@@ -34,11 +34,11 @@ const extFor = (type: string) =>
     type
   ] ?? "bin";
 
-/** Upload an image file; returns its storage path ("<uid>/<uuid>.<ext>"). */
-export async function uploadImage(file: File): Promise<string> {
+/** Upload an image file; returns its storage path ("<uid>/<uuid>.<ext>"). `maxDim`: longest side (maps use more). */
+export async function uploadImage(file: File, opts: { maxDim?: number } = {}): Promise<string> {
   const uid = await currentUserId();
   if (!uid) throw new Error("Not signed in");
-  const blob = await compress(file);
+  const blob = await compress(file, opts.maxDim);
   const type = blob.type || file.type || "image/png";
   const path = `${uid}/${crypto.randomUUID()}.${extFor(type)}`;
   const { error } = await supabase().storage.from(IMAGE_BUCKET).upload(path, blob, {

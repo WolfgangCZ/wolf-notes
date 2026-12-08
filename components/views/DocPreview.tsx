@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Dices, ImageIcon, Music } from "lucide-react";
+import { Dices, ImageIcon, Map as MapIcon, Music } from "lucide-react";
 import Link from "next/link";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { imageUrl } from "@/lib/images";
@@ -149,6 +149,19 @@ function Node({ node: n }: { node: JSONContent }): ReactNode {
       );
     case "statBlock":
       return <StatBlockPreview attrs={n.attrs ?? {}}>{kids}</StatBlockPreview>;
+    case "map": {
+      const pins = Array.isArray(n.attrs?.pins) ? (n.attrs.pins as { label?: string }[]) : [];
+      return (
+        <div className="my-2 rounded-lg border border-line bg-surface-2 px-3 py-2">
+          <div className="flex items-center gap-1.5 text-sm font-semibold">
+            <MapIcon size={15} className="text-muted" />
+            {str(n.attrs?.title) || tr("Map", "Mapa")}
+          </div>
+          {n.attrs?.kind === "image" && n.attrs?.path ? <PreviewImage path={str(n.attrs.path)} src="" alt={str(n.attrs?.title)} /> : null}
+          {pins.length > 0 && <p className="mt-1 text-sm text-muted">📍 {pins.map((p) => p.label || "?").join(" · ")}</p>}
+        </div>
+      );
+    }
     case "mention":
       return <span className="text-accent">@{str(n.attrs?.label ?? n.attrs?.id)}</span>;
     case "doc":

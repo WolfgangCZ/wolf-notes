@@ -24,6 +24,10 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   cache "wolf-audio" via Cache Storage), `player.ts` (`usePlayer`: one queue, engines "audio" + "yt"),
   `youtube.ts` (IFrame API; iframe lives in `<YouTubeDock>` mounted in `app/(app)/layout.tsx` outside `LangRoot`).
   UI in `components/music/`. Audio files are not in the nightly file backup (only their rows in pg_dump).
+- Maps: TipTap node `map` (`components/editor/nodes/MapBlock.tsx`, model + tile layers in `lib/maps.ts`, viewer
+  `components/maps/`). Own picture (`kind: "image"`, path in bucket `images`) or real-world tiles (`kind: "geo"`);
+  pins in shared unit coordinates. Historical layers = public ArcGIS export services (Jihočeský kraj, ČÚZK).
+- Campaigns: `notebooks.kind = 'campaign'`, `sections.role` (`lib/campaign.ts`); generators save via `SavePageDialog`.
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
   **Rule: the group rolls real dice.** Every roll button (stats, attacks, dice chips, initiative) calls
   `askRoll(formula, label, { onResult? })`: it shows "what to roll + what to add" (`<RollHint>`), and only rolls

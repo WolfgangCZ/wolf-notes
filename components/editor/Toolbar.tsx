@@ -27,6 +27,8 @@ import {
   ListOrdered,
   ListTodo,
   type LucideIcon,
+  Map as MapIcon,
+  MapPinned,
   Minus,
   Music,
   Plus,
@@ -47,6 +49,7 @@ import { type MenuEntry, MenuPopover } from "@/components/ui/Menu";
 import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink, insertDice, openPagePicker, todayText } from "./commands";
+import { insertGeoMap, insertImageMap } from "./nodes/MapBlock";
 import { insertMusic } from "./nodes/MusicChip";
 import { Floating } from "./Floating";
 import { highlightColors, textColors } from "./palette";
@@ -204,6 +207,8 @@ export function Toolbar({
       { label: tr("Callout", "Poznámkový box"), icon: <Info />, onSelect: () => c().setCallout("info").run() },
       { label: tr("Dice roll", "Hod kostkou"), icon: <Dices />, onSelect: () => void insertDice(editor) },
       { label: tr("Music", "Hudba"), icon: <Music />, onSelect: () => void insertMusic(editor) },
+      { label: tr("Map from a picture", "Mapa z obrázku"), icon: <MapIcon />, onSelect: () => insertImageMap(editor) },
+      { label: tr("Historical map", "Historická mapa"), icon: <MapPinned />, onSelect: () => insertGeoMap(editor) },
       { label: tr("Divider", "Oddělovač"), icon: <Minus />, onSelect: () => c().setHorizontalRule().run() },
       { label: tr("Today's date", "Dnešní datum"), icon: <Calendar />, onSelect: () => c().insertContent(todayText() + " ").run() },
     ],

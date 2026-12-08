@@ -18,8 +18,21 @@ A OneNote replacement with D&D tools, hosted online with automatic backups.
   - **Combat tracker** – initiative, round & turn counter, HP/temp HP with damage/heal pad, death saves,
     concentration DC, conditions with durations that tick down, hidden monsters + player view, undo, log,
     party presets, live sync between devices, keeps the screen awake.
+  - **Real dice first:** every roll button (stats, attacks, initiative, dice chips) shows *what to roll and what to
+    add* – the group rolls real dice; an optional field takes the result (e.g. initiative). Settings → Dice can
+    switch to digital rolls.
   - **Dice roller** (floating button, `Alt+R`): `2d6+3`, `1d20+5 adv`, `4d6kh3`, `1d6!` (exploding), history.
     Type `{1d20+5}` in a note to make a clickable dice chip.
+  - **Campaigns** – a notebook of kind "campaign" with sections Info, Characters, Locations, Items, Sessions, Maps.
+    Generators save straight into the right section (*Save to campaign*).
+  - **Generators** (14th-century Bohemia or fantasy): characters (editable age, origin, stats; higher / lower
+    nobility), items (no magic in Bohemia – effects like bleeding or a look that helps persuasion / intimidation),
+    settlements (village … royal or mining town with a sketch map, places, people, trouble) and quick tables.
+  - **Maps with pins** – type `/map` in a note: *Map from a picture* (your own map, uploaded in high resolution) or
+    *Historical map* (starts at Vyšší Brod): stable cadastre 1826–1843 and aerial photos 1950 for South Bohemia,
+    terrain relief without buildings for all of Czechia, today's OpenStreetMap underneath, place search. Pins have a
+    name, note, colour and an optional linked page; tap a map to open it full screen. (There are no real maps from
+    the 14th century – the cadastre and the relief are the closest look at the old landscape.)
   - **Music** – upload your own files (MP3, M4A/AAC, OGG, Opus, WAV, FLAC, WebM; max 50 MB each) or add
     YouTube links (no storage used). Playlists, tags (`#combat`, `#tavern`, `#forest`…) with one-tap filtering,
     shuffle/repeat, a mini player that keeps playing while you move around the app. Uploaded files are downloaded

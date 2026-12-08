@@ -10,6 +10,8 @@ import type { JSONContent } from "./types";
  *                                   `path` = storage path in bucket "images" ("<uid>/<uuid>.webp")
  *  - dice roll:                   { type: "diceRoll", attrs: { formula } }        (inline atom)
  *  - music button:                { type: "musicChip", attrs: { kind: "playlist"|"tag"|"track", ref, label } } (inline atom)
+ *  - map with pins:               { type: "map", attrs: { kind, title, path, pins: [{ label, note, pageId }], … } } (block atom,
+ *                                   see lib/maps.ts); `path` counts as an image, pin pages as links, title + pins as text
  *  - tags are plain text "#word" (letters, digits, - and _), detected from text.
  */
 export interface DocInfo {
@@ -30,6 +32,7 @@ const BLOCK_TYPES = new Set([
   "tableHeader",
   "callout",
   "statBlock",
+  "map",
 ]);
 
 const TAG_RE = /(?:^|[\s(])#([\p{L}\p{N}][\p{L}\p{N}_-]{0,40})/gu;
@@ -48,6 +51,15 @@ export function analyzeDoc(doc: JSONContent | null | undefined): DocInfo {
     } else if (n.type === "image") {
       const p = n.attrs?.path as string | undefined;
       if (p) images.add(p);
+    } else if (n.type === "map" && n.attrs) {
+      const a = n.attrs as { kind?: string; title?: string; path?: string | null; pins?: { label?: string; note?: string; pageId?: string | null }[] };
+      if (a.kind === "image" && a.path) images.add(a.path);
+      parts.push(String(a.title ?? ""));
+      for (const p of Array.isArray(a.pins) ? a.pins : []) {
+        parts.push("\n", String(p.label ?? ""));
+        if (p.note) parts.push(" ", String(p.note));
+        if (p.pageId) links.add(p.pageId);
+      }
     } else if (n.type === "musicChip") {
       // searchable, but a "#tag" chip must not become a page tag
       parts.push(`♪ ${String(n.attrs?.label ?? "").replace(/^#/, "")}`);

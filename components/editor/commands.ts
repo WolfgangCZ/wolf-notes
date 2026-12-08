@@ -17,6 +17,8 @@ import {
   ListOrdered,
   ListTodo,
   type LucideIcon,
+  Map as MapIcon,
+  MapPinned,
   Minus,
   Music,
   OctagonAlert,
@@ -32,6 +34,7 @@ import { locale, tr } from "@/lib/i18n";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { EditorBridge } from "./bridge";
 import { askDiceFormula } from "./nodes/DiceRoll";
+import { insertGeoMap, insertImageMap } from "./nodes/MapBlock";
 import { insertMusic } from "./nodes/MusicChip";
 import { PENDING_PREFIX } from "./nodes/PageLink";
 
@@ -190,6 +193,28 @@ export function slashItems(): SlashItem[] {
         void insertMusic(editor);
       },
       ["Play button for a playlist or tag", "Tlačítko pro playlist nebo štítek"],
+    ),
+    item(
+      "map-image",
+      ["Map from a picture", "Mapa z obrázku"],
+      "map pins own picture upload mapa spendliky vlastni obrazek",
+      MapIcon,
+      ({ editor, range }) => {
+        editor.chain().focus().deleteRange(range).run();
+        insertImageMap(editor);
+      },
+      ["Your own map with pins", "Vlastní mapa se špendlíky"],
+    ),
+    item(
+      "map-geo",
+      ["Historical map", "Historická mapa"],
+      "map pins historical old cadastre relief vysi brod mapa spendliky historicka stara katastr",
+      MapPinned,
+      ({ editor, range }) => {
+        editor.chain().focus().deleteRange(range).run();
+        insertGeoMap(editor);
+      },
+      ["Old maps of the area, with pins", "Staré mapy okolí se špendlíky"],
     ),
     item(
       "pagelink",

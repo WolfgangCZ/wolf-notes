@@ -24,6 +24,7 @@ import type { EditorBridge } from "./bridge";
 import { editLink } from "./commands";
 import { Callout } from "./nodes/Callout";
 import { DiceRoll } from "./nodes/DiceRoll";
+import { MapBlock } from "./nodes/MapBlock";
 import { MusicChip } from "./nodes/MusicChip";
 import { WolfImage } from "./nodes/Image";
 import { PageLink } from "./nodes/PageLink";
@@ -142,6 +143,7 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
     MusicChip,
     Callout,
     WolfImage,
+    MapBlock,
     Tags.configure({ bridge }),
     SlashCommand.configure({ bridge }),
     PageSuggest.configure({ bridge }),
