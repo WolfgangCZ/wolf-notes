@@ -298,8 +298,8 @@
       "name": "kat",
       "cat": "mesto",
       "roles": [
-        "thug",
-        "veteran"
+        "executioner",
+        "thug"
       ]
     },
     {
@@ -521,7 +521,8 @@
       "name": "myslivec",
       "cat": "cesty",
       "roles": [
-        "scout"
+        "scout",
+        "poacher"
       ]
     },
     {
@@ -666,7 +667,8 @@
       "cat": "dvur",
       "roles": [
         "knight",
-        "veteran"
+        "veteran",
+        "order-knight"
       ],
       "origins": [
         "panstvo",
@@ -692,7 +694,8 @@
       "roles": [
         "noble",
         "knight",
-        "veteran"
+        "veteran",
+        "war-captain"
       ],
       "origins": [
         "panstvo",
@@ -994,6 +997,7 @@
       "f": "flagelantka",
       "cat": "cirkev",
       "roles": [
+        "flagellant",
         "cultist"
       ]
     },
@@ -1057,7 +1061,8 @@
       "f": "vůdkyně lapků",
       "cat": "podsveti",
       "roles": [
-        "bandit-captain"
+        "bandit-captain",
+        "bandit-chief"
       ],
       "origins": [
         "lapkove",
@@ -1143,8 +1148,8 @@
       "gender": "m",
       "cat": "podsveti",
       "roles": [
-        "bandit-captain",
-        "knight"
+        "robber-knight",
+        "bandit-captain"
       ],
       "origins": [
         "panstvo",
@@ -1291,7 +1296,8 @@
       "cat": "valka",
       "roles": [
         "veteran",
-        "thug"
+        "thug",
+        "crossbowman"
       ]
     },
     {
@@ -1305,14 +1311,15 @@
       "name": "kušiník",
       "cat": "valka",
       "roles": [
-        "guard",
-        "scout"
+        "crossbowman",
+        "guard"
       ]
     },
     {
       "name": "mistr šermu",
       "cat": "valka",
       "roles": [
+        "sword-master",
         "gladiator"
       ]
     },
@@ -1344,8 +1351,8 @@
       "gender": "m",
       "cat": "valka",
       "roles": [
-        "knight",
-        "gladiator"
+        "tourney-champion",
+        "knight"
       ],
       "origins": [
         "panstvo",

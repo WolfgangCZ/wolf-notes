@@ -41,7 +41,21 @@ export type NpcRole =
   | "assassin"
   | "archmage"
   | "berserker"
-  | "bandit-captain";
+  | "bandit-captain"
+  | "flagellant"
+  | "crossbowman"
+  | "poacher"
+  | "executioner"
+  | "cuman-rider"
+  | "lithuanian"
+  | "bandit-chief"
+  | "robber-knight"
+  | "mercenary-captain"
+  | "sword-master"
+  | "order-knight"
+  | "tourney-champion"
+  | "war-captain"
+  | "kings-champion";
 
 export type AbilityKey = "str" | "dex" | "con" | "int" | "wis" | "cha";
 export type Abilities = Record<AbilityKey, number>;

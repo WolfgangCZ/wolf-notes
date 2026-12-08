@@ -39,7 +39,7 @@
         "f": "string?",
         "gender": "enum?:m|f",
         "cat": "string",
-        "roles": "enum[]:commoner|guard|bandit|thug|cultist|acolyte|priest|scout|spy|noble|veteran|knight|mage|gladiator|assassin|archmage|berserker|bandit-captain",
+        "roles": "enum[]:commoner|guard|bandit|thug|cultist|acolyte|priest|scout|spy|noble|veteran|knight|mage|gladiator|assassin|archmage|berserker|bandit-captain|flagellant|crossbowman|poacher|executioner|cuman-rider|lithuanian|bandit-chief|robber-knight|mercenary-captain|sword-master|order-knight|tourney-champion|war-captain|kings-champion",
         "origins": "string[]?"
       }
     },

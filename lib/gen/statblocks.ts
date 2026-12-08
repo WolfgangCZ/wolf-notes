@@ -93,6 +93,17 @@ interface RoleDef extends RoleVariant {
   actions: ActionDef[];
   /** Overrides for the low-magic Bohemia setting. */
   bohemia?: RoleVariant;
+  /** Only offered in these settings (default: all). */
+  settings?: GenSetting[];
+  /** Extra movement shown after the walking speed ("60 ft. on horseback"). */
+  speedExtra?: L;
+}
+
+/** "{dc:str}" → 8 + prof + STR mod, "{mod:str}" → "+3": numbers in texts follow the (jittered) scores. */
+export function statText(text: string, abilities: Abilities, prof: number): string {
+  return text
+    .replace(/\{dc:(str|dex|con|int|wis|cha)\}/g, (_, k: AbilityKey) => String(8 + prof + abilityMod(abilities[k])))
+    .replace(/\{mod:(str|dex|con|int|wis|cha)\}/g, (_, k: AbilityKey) => signed(abilityMod(abilities[k])));
 }
 
 const A = (str: number, dex: number, con: number, int: number, wis: number, cha: number): Abilities => ({
@@ -669,6 +680,350 @@ const ROLES: Record<NpcRole, RoleDef> = {
       ],
     },
   },
+
+  // ---------------------------------------------- believable 14th-century fighters (also offered as enemies)
+  "flagellant": {
+    settings: ["bohemia"],
+    label: { en: "Flagellant", cs: "Flagelant v extázi" },
+    cr: "1",
+    ac: 10,
+    acNote: { en: "bare back, rough habit", cs: "holá záda, hrubá kutna" },
+    hd: 6,
+    abilities: A(14, 10, 14, 8, 9, 12),
+    features: [
+      { en: "Self-Scourged. Can't be frightened; ignores the first level of exhaustion.", cs: "Sebetrýznitel. Nemůže být Vystrašený; ignoruje první stupeň vyčerpání." },
+      {
+        en: "Ecstasy of Pain. After it takes damage, its next attack before the end of its next turn has advantage.",
+        cs: "Extáze bolesti. Když utrpí zranění, má jeho příští útok do konce jeho dalšího tahu výhodu.",
+      },
+    ],
+    multiattack: { en: "Two scourge attacks.", cs: "Dvakrát udeří důtkami." },
+    actions: [{ name: { en: "Weighted scourge", cs: "Důtky s olůvky" }, kind: "melee", ability: "str", dice: "1d6", dmg: "slashing", range: reach }],
+  },
+  "crossbowman": {
+    label: { en: "Crossbowman with pavise", cs: "Kušiník s pavézou" },
+    cr: "1",
+    ac: 15,
+    acNote: { en: "brigandine", cs: "brigantina" },
+    hd: 5,
+    abilities: A(12, 14, 12, 10, 12, 10),
+    skills: [SK.perception],
+    perceptive: true,
+    features: [
+      {
+        en: "Pavise. Planting it takes an action; while behind it he has half cover (+2 AC and DEX saves).",
+        cs: "Pavéza. Postavit ji stojí akci; dokud stojí za ní, má poloviční kryt (+2 OČ a záchrany OBR).",
+      },
+      { en: "Heavy Crossbow. One shot per turn (loading).", cs: "Těžká kuše. Jeden výstřel za tah (napínání)." },
+    ],
+    actions: [
+      { name: { en: "Heavy crossbow", cs: "Těžká kuše" }, kind: "ranged", ability: "dex", dice: "1d10", dmg: "piercing", range: rng(100, 400) },
+      { name: { en: "Dagger", cs: "Dýka" }, kind: "melee", ability: "dex", dice: "1d4", dmg: "piercing", range: reach },
+    ],
+  },
+  "poacher": {
+    label: { en: "Poacher archer", cs: "Pytlák lučištník" },
+    cr: "1",
+    ac: 13,
+    acNote: { en: "leather jerkin", cs: "kožený kabátec" },
+    hd: 5,
+    abilities: A(11, 16, 12, 10, 14, 9),
+    skills: [SK.perception, { ...SK.stealth, expertise: true }, SK.survival],
+    perceptive: true,
+    features: [
+      {
+        en: "Knows the Woods. In forest he has advantage on Stealth and can't be tracked by normal means.",
+        cs: "Zná les. V lese má výhodu na Nenápadnost a běžně se nedá stopovat.",
+      },
+    ],
+    multiattack: { en: "Two longbow shots.", cs: "Dvakrát vystřelí z luku." },
+    actions: [
+      { name: { en: "Longbow", cs: "Dlouhý luk" }, kind: "ranged", ability: "dex", dice: "1d8", dmg: "piercing", range: rng(150, 600) },
+      { name: { en: "Hunting knife", cs: "Lovecký tesák" }, kind: "melee", ability: "dex", dice: "1d6", dmg: "slashing", range: reach },
+    ],
+  },
+  "executioner": {
+    label: { en: "Executioner", cs: "Kat" },
+    cr: "2",
+    ac: 12,
+    acNote: { en: "thick leather coat", cs: "silný kožený kabátec" },
+    hd: 8,
+    abilities: A(17, 10, 14, 9, 11, 8),
+    skills: [SK.intimidation, SK.medicine],
+    features: [
+      {
+        en: "Sure Stroke. Against a prone, grappled or restrained creature his attacks score a critical hit on 19–20.",
+        cs: "Rána jistá. Proti Ležícímu, Uchopenému nebo Zadrženému tvoru dává kritický zásah na 19–20.",
+      },
+      { en: "Untouchable. Ordinary people avoid touching him; nobody in a crowd will help him or stop him.", cs: "Nečistý. Lidé se ho štítí; nikdo z davu mu nepomůže, ale ani ho nezastaví." },
+    ],
+    multiattack: { en: "Two attacks with the sword or the chain.", cs: "Dvakrát zaútočí mečem nebo řetězem." },
+    actions: [
+      { name: { en: "Executioner's sword", cs: "Popravčí meč" }, kind: "melee", ability: "str", dice: "2d6", dmg: "slashing", range: reach },
+      {
+        name: { en: "Chain", cs: "Řetěz" },
+        kind: "melee",
+        ability: "str",
+        dice: "1d6",
+        dmg: "bludgeoning",
+        range: { en: "reach 10 ft.", cs: "dosah 3 m" },
+        text: { en: "the target is grappled (escape DC {dc:str})", cs: "cíl je Uchopený (vyproštění SO {dc:str})" },
+      },
+    ],
+  },
+  "cuman-rider": {
+    settings: ["bohemia"],
+    label: { en: "Cuman horse archer", cs: "Kumánský jezdec" },
+    cr: "2",
+    ac: 13,
+    acNote: { en: "leather lamellar", cs: "kožený šupinový pancíř" },
+    hd: 6,
+    speedExtra: { en: "60 ft. on horseback", cs: "18 m na koni" },
+    abilities: A(12, 16, 12, 10, 13, 10),
+    skills: [SK.perception, SK.survival],
+    perceptive: true,
+    features: [
+      {
+        en: "Born in the Saddle. Mounted, he shoots without penalty while moving, and opportunity attacks against him have disadvantage.",
+        cs: "Zrozen v sedle. Na koni střílí v pohybu bez postihu a příležitostné útoky proti němu mají nevýhodu.",
+      },
+      { en: "Feigned Flight. If he moves away and then turns to shoot in the same turn, that shot has advantage.", cs: "Předstíraný útěk. Když v tahu ustoupí a pak se otočí ke střelbě, má tento výstřel výhodu." },
+    ],
+    multiattack: { en: "Two bow shots, or two sabre attacks.", cs: "Dvakrát vystřelí, nebo dvakrát sekne šavlí." },
+    actions: [
+      { name: { en: "Recurve bow", cs: "Reflexní luk" }, kind: "ranged", ability: "dex", dice: "1d6", dmg: "piercing", range: rng(80, 320) },
+      { name: { en: "Sabre", cs: "Šavle" }, kind: "melee", ability: "dex", dice: "1d8", dmg: "slashing", range: reach },
+    ],
+  },
+  "lithuanian": {
+    settings: ["bohemia"],
+    label: { en: "Lithuanian pagan warrior", cs: "Litevský pohanský válečník" },
+    cr: "2",
+    ac: 14,
+    acNote: { en: "fur and hide, round shield", cs: "kožich a kůže, kulatý štít" },
+    hd: 7,
+    abilities: A(16, 12, 15, 9, 12, 9),
+    skills: [SK.athletics, SK.survival],
+    features: [
+      { en: "Forest Warrior. Forest and swamp are not difficult terrain for him.", cs: "Lesní válečník. Les a bažina pro něj nejsou obtížný terén." },
+      { en: "Ancestors Watch. Advantage on saves against being frightened.", cs: "Předkové hledí. Výhoda na záchrany proti vystrašení." },
+    ],
+    multiattack: { en: "Two axe attacks, or two javelins.", cs: "Dvakrát sekne sekerou, nebo hodí dva oštěpy." },
+    actions: [
+      { name: { en: "Bearded axe", cs: "Bradatice" }, kind: "melee", ability: "str", dice: "1d8", dmg: "slashing", range: reach },
+      { name: { en: "Javelin", cs: "Sulice" }, kind: "ranged", ability: "str", dice: "1d6", dmg: "piercing", range: rng(30, 120) },
+    ],
+  },
+  "bandit-chief": {
+    label: { en: "Bandit chief", cs: "Náčelník lapků" },
+    cr: "3",
+    ac: 15,
+    acNote: { en: "brigandine", cs: "brigantina" },
+    hd: 10,
+    abilities: A(15, 16, 14, 13, 11, 14),
+    skills: [SK.athletics, SK.deception, SK.intimidation],
+    features: [
+      {
+        en: "Fear of the Chief. While he stands, bandits within 30 ft. of him can't be frightened.",
+        cs: "Strach z náčelníka. Dokud stojí, lapkové do 9 m od něj nemohou být Vystrašení.",
+      },
+    ],
+    multiattack: { en: "Two falchion attacks and one dagger attack.", cs: "Dvakrát sekne tesákem a jednou bodne dýkou." },
+    actions: [
+      { name: { en: "Falchion", cs: "Tesák" }, kind: "melee", ability: "dex", dice: "1d8", dmg: "slashing", range: reach },
+      { name: { en: "Dagger", cs: "Dýka" }, kind: "melee", ability: "dex", dice: "1d4", dmg: "piercing", range: { en: "reach 5 ft. or thrown 20/60 ft.", cs: "dosah 1,5 m nebo vrh 6/18 m" } },
+    ],
+    reactions: [parry(2)],
+  },
+  "robber-knight": {
+    label: { en: "Robber knight", cs: "Loupeživý rytíř" },
+    cr: "4",
+    ac: 18,
+    acNote: { en: "plate and mail", cs: "plát a kroužky" },
+    hd: 10,
+    speedExtra: { en: "60 ft. on horseback", cs: "18 m na koni" },
+    abilities: A(17, 11, 16, 11, 12, 15),
+    skills: [SK.athletics, SK.intimidation],
+    features: [
+      {
+        en: "Mounted Charge. If he rides at least 20 ft. straight and hits with the lance, +2d8 damage and the target makes a DC {dc:str} STR save or is knocked prone.",
+        cs: "Nájezd s kopím. Když se na koni rozjede aspoň 6 m přímo a zasáhne kopím, +2d8 zranění a cíl si hází záchranu SÍL SO {dc:str}, jinak je Ležící.",
+      },
+      {
+        en: "Retinue (bonus action). One of his men within 30 ft. may use its reaction to make one attack.",
+        cs: "Družina (bonusová akce). Jeden z jeho pacholků do 9 m může reakcí jednou zaútočit.",
+      },
+    ],
+    multiattack: { en: "Two longsword attacks, or one lance attack on horseback.", cs: "Dvakrát sekne mečem, nebo jednou udeří kopím z koně." },
+    actions: [
+      {
+        name: { en: "Longsword", cs: "Dlouhý meč" },
+        kind: "melee",
+        ability: "str",
+        dice: "1d8",
+        dmg: "slashing",
+        range: reach,
+        text: { en: "or 1d10{mod:str} two-handed", cs: "nebo 1d10{mod:str} obouručně" },
+      },
+      { name: { en: "Lance (mounted)", cs: "Kopí (z koně)" }, kind: "melee", ability: "str", dice: "1d12", dmg: "piercing", range: { en: "reach 10 ft.", cs: "dosah 3 m" } },
+    ],
+    reactions: [parry(2)],
+  },
+  "mercenary-captain": {
+    label: { en: "Mercenary captain", cs: "Žoldnéřský hejtman" },
+    cr: "5",
+    ac: 17,
+    acNote: { en: "brigandine, plate arms, shield", cs: "brigantina, plátové rukávy, štít" },
+    hd: 12,
+    abilities: A(18, 13, 16, 12, 14, 15),
+    skills: [SK.athletics, SK.intimidation, SK.insight],
+    features: [
+      { en: "Old Campaigner. Advantage on saves against being frightened; can't be surprised while awake.", cs: "Starý voják. Výhoda na záchrany proti vystrašení; vzhůru ho nelze zaskočit." },
+    ],
+    multiattack: { en: "Three attacks with the war axe or the halberd.", cs: "Třikrát zaútočí válečnou sekerou nebo sudlicí." },
+    actions: [
+      { name: { en: "War axe", cs: "Válečná sekera" }, kind: "melee", ability: "str", dice: "1d8", dmg: "slashing", range: reach },
+      { name: { en: "Halberd", cs: "Sudlice" }, kind: "melee", ability: "str", dice: "1d10", dmg: "slashing", range: { en: "reach 10 ft.", cs: "dosah 3 m" } },
+    ],
+    reactions: [
+      parry(3),
+      {
+        en: "Command. When an ally within 30 ft. misses, he shouts: the ally adds 1d6 to that roll.",
+        cs: "Povel. Když spojenec do 9 m mine, zařve na něj: spojenec si k hodu přičte 1d6.",
+      },
+    ],
+  },
+  "sword-master": {
+    label: { en: "Master of the long sword", cs: "Mistr dlouhého meče" },
+    cr: "6",
+    ac: 16,
+    acNote: { en: "gambeson, quick feet", cs: "prošívanice, rychlé nohy" },
+    hd: 13,
+    abilities: A(15, 18, 14, 13, 15, 12),
+    skills: [SK.acrobatics, SK.athletics, SK.insight],
+    features: [
+      {
+        en: "Guards. At the start of his turn he picks one: Roof (+2 to hit, −2 AC) or Plough (+2 AC, −2 to hit).",
+        cs: "Střehy. Na začátku tahu zvolí: Vom Tag (+2 k zásahu, −2 OČ), nebo Pflug (+2 OČ, −2 k zásahu).",
+      },
+      { en: "Reads the Blade. Opportunity attacks against him have disadvantage.", cs: "Čte čepel. Příležitostné útoky proti němu mají nevýhodu." },
+    ],
+    multiattack: { en: "Three long sword attacks.", cs: "Třikrát zaútočí dlouhým mečem." },
+    actions: [
+      {
+        name: { en: "Long sword (two-handed)", cs: "Dlouhý meč (obouručně)" },
+        kind: "melee",
+        ability: "dex",
+        dice: "1d10",
+        dmg: "slashing",
+        range: reach,
+        text: { en: "on a critical hit the target is also disarmed", cs: "při kritickém zásahu je cíl navíc odzbrojený" },
+      },
+    ],
+    reactions: [
+      parry(3),
+      {
+        en: "Strike of Wrath. When a creature within reach misses him with a melee attack, he attacks it once.",
+        cs: "Zornhau. Když ho tvor v dosahu mine útokem na blízko, jednou na něj zaútočí.",
+      },
+    ],
+  },
+  "order-knight": {
+    label: { en: "Knight of a military order", cs: "Řádový rytíř" },
+    cr: "7",
+    ac: 20,
+    acNote: { en: "full plate, shield with the cross", cs: "plná zbroj, štít s křížem" },
+    hd: 15,
+    abilities: A(18, 10, 16, 11, 14, 16),
+    skills: [SK.athletics, SK.religion, SK.intimidation],
+    features: [
+      { en: "Unshakeable Faith. Advantage on saves against being frightened or charmed.", cs: "Neochvějná víra. Výhoda na záchrany proti vystrašení a zmámení." },
+      { en: "Banner. Allies within 30 ft. that can see him get +1 to saving throws.", cs: "Korouhev. Spojenci do 9 m, kteří ho vidí, mají +1 k záchranným hodům." },
+    ],
+    multiattack: { en: "Three attacks with the sword or the war hammer.", cs: "Třikrát zaútočí mečem nebo válečným kladivem." },
+    actions: [
+      { name: { en: "Longsword", cs: "Meč" }, kind: "melee", ability: "str", dice: "1d8", dmg: "slashing", range: reach },
+      {
+        name: { en: "War hammer", cs: "Válečné kladivo" },
+        kind: "melee",
+        ability: "str",
+        dice: "1d8",
+        dmg: "bludgeoning",
+        range: reach,
+        text: { en: "against a target in plate armor +1d8", cs: "proti cíli v plátové zbroji +1d8" },
+      },
+    ],
+    reactions: [parry(3)],
+  },
+  "tourney-champion": {
+    label: { en: "Tournament champion", cs: "Turnajový šampion" },
+    cr: "8",
+    ac: 19,
+    acNote: { en: "jousting plate", cs: "kolbová zbroj" },
+    hd: 16,
+    speedExtra: { en: "60 ft. on horseback", cs: "18 m na koni" },
+    abilities: A(20, 12, 17, 11, 13, 16),
+    skills: [SK.athletics, SK.performance, SK.intimidation],
+    features: [
+      {
+        en: "Mounted Charge. If he rides at least 20 ft. straight and hits with the lance, +3d8 damage and the target makes a DC {dc:str} STR save or is unhorsed and knocked prone.",
+        cs: "Nájezd s kopím. Když se na koni rozjede aspoň 6 m přímo a zasáhne kopím, +3d8 zranění a cíl si hází záchranu SÍL SO {dc:str}, jinak je sražený z koně a Ležící.",
+      },
+      {
+        en: "Darling of the Crowd. When he knocks a foe prone or to 0 HP, he gains 10 temporary HP.",
+        cs: "Miláček davu. Když srazí soka na zem nebo na 0 životů, získá 10 dočasných životů.",
+      },
+    ],
+    multiattack: { en: "Three greatsword attacks, or one lance attack on horseback.", cs: "Třikrát sekne obouručním mečem, nebo jednou udeří kopím z koně." },
+    actions: [
+      { name: { en: "Greatsword", cs: "Obouruční meč" }, kind: "melee", ability: "str", dice: "2d6", dmg: "slashing", range: reach },
+      { name: { en: "Lance (mounted)", cs: "Kopí (z koně)" }, kind: "melee", ability: "str", dice: "1d12", dmg: "piercing", range: { en: "reach 10 ft.", cs: "dosah 3 m" } },
+    ],
+    reactions: [parry(3)],
+  },
+  "war-captain": {
+    label: { en: "Royal war captain", cs: "Zemský hejtman" },
+    cr: "9",
+    ac: 20,
+    acNote: { en: "full plate, shield", cs: "plná zbroj, štít" },
+    hd: 18,
+    abilities: A(19, 13, 17, 14, 15, 18),
+    skills: [SK.athletics, SK.insight, SK.intimidation, SK.persuasion],
+    features: [
+      { en: "Indomitable (2/day). Rerolls a failed saving throw.", cs: "Nezdolný (2× za den). Přehodí neúspěšný záchranný hod." },
+      {
+        en: "Battle Order (bonus action, recharge 5–6). Up to three allies within 60 ft. may use their reaction to attack once or move half their speed.",
+        cs: "Bitevní rozkaz (bonusová akce, obnovení 5–6). Až tři spojenci do 18 m mohou reakcí jednou zaútočit nebo se přesunout o polovinu rychlosti.",
+      },
+    ],
+    multiattack: { en: "Three longsword attacks.", cs: "Třikrát sekne mečem." },
+    actions: [
+      { name: { en: "Longsword", cs: "Meč" }, kind: "melee", ability: "str", dice: "1d8", dmg: "slashing", range: reach, text: { en: "+1d8 on a critical hit", cs: "+1d8 při kritickém zásahu" } },
+      { name: { en: "Mace (thrown back at a fleeing foe)", cs: "Palcát (hozený po prchajícím)" }, kind: "ranged", ability: "str", dice: "1d6", dmg: "bludgeoning", range: rng(20, 60) },
+    ],
+    reactions: [parry(4)],
+  },
+  "kings-champion": {
+    label: { en: "The king's champion", cs: "Proslulý rytíř (královský šampion)" },
+    cr: "10",
+    ac: 21,
+    acNote: { en: "masterwork plate, shield", cs: "mistrovská plátová zbroj, štít" },
+    hd: 20,
+    abilities: A(20, 14, 18, 12, 15, 17),
+    skills: [SK.athletics, SK.intimidation, SK.perception],
+    perceptive: true,
+    features: [
+      { en: "Indomitable (3/day). Rerolls a failed saving throw.", cs: "Nezdolný (3× za den). Přehodí neúspěšný záchranný hod." },
+      { en: "Second Wind (1/rest, bonus action). Regains 2d10+20 HP.", cs: "Druhý dech (1× za odpočinek, bonusová akce). Vyléčí si 2d10+20 životů." },
+      { en: "Fame. Commoners who recognise him must make a DC {dc:cha} WIS save to raise a hand against him.", cs: "Sláva. Prostí lidé, kteří ho poznají, si musí hodit záchranu MDR SO {dc:cha}, aby proti němu zvedli ruku." },
+    ],
+    multiattack: { en: "Four attacks with the longsword.", cs: "Čtyřikrát zaútočí mečem." },
+    actions: [
+      { name: { en: "Longsword", cs: "Meč" }, kind: "melee", ability: "str", dice: "1d8", dmg: "slashing", range: reach, text: { en: "+2d6 on a critical hit", cs: "+2d6 při kritickém zásahu" } },
+      { name: { en: "Shield bash", cs: "Úder štítem" }, kind: "melee", ability: "str", dice: "1d4", dmg: "bludgeoning", range: reach, text: { en: "the target makes a DC {dc:str} STR save or is knocked prone", cs: "cíl si hází záchranu SÍL SO {dc:str}, jinak je Ležící" } },
+    ],
+    reactions: [parry(4)],
+  },
 };
 
 export const XP: Record<string, number> = {
@@ -699,7 +1054,7 @@ export const ALL_ROLES = Object.keys(ROLES) as NpcRole[];
 
 /** Roles offered in a setting (Bohemia has no archmage). */
 export function rolesForSetting(setting: GenSetting): NpcRole[] {
-  return setting === "bohemia" ? ALL_ROLES.filter((r) => r !== "archmage") : ALL_ROLES;
+  return ALL_ROLES.filter((r) => (setting !== "bohemia" || r !== "archmage") && (!ROLES[r].settings || ROLES[r].settings.includes(setting)));
 }
 
 /** Role name ("Guard" / "Biřic"); a label, so it follows the app language by default. */
@@ -726,10 +1081,10 @@ export function buildAction(a: ActionDef, abilities: Abilities, prof: number, la
       saveAbility: ABILITY_LABELS[lang][a.save ?? "dex"],
       damage: a.dice,
       damageType: a.dmg ? DMG[a.dmg][lang] : undefined,
-      text: a.text?.[lang],
+      text: a.text ? statText(a.text[lang], abilities, prof) : undefined,
     };
   }
-  if (a.kind === "special") return { name, kind: "special", text: a.text?.[lang] ?? "" };
+  if (a.kind === "special") return { name, kind: "special", text: statText(a.text?.[lang] ?? "", abilities, prof) };
   const m = mod(a.ability ?? "str");
   const [cnt, sides] = (a.dice ?? "1d4").split("d").map(Number);
   return {
@@ -739,7 +1094,7 @@ export function buildAction(a: ActionDef, abilities: Abilities, prof: number, la
     damage: formula(cnt, sides, a.noDmgMod ? 0 : m),
     damageType: a.dmg ? DMG[a.dmg][lang] : undefined,
     range: a.range?.[lang],
-    text: a.text?.[lang],
+    text: a.text ? statText(a.text[lang], abilities, prof) : undefined,
   };
 }
 
@@ -774,7 +1129,8 @@ export function buildStats(role: NpcRole, origin: OriginDef, setting: GenSetting
   const hitDice = formula(def.hd, hdSize, def.hd * conMod);
 
   const ft = origin.speed ?? 30;
-  const speed = lang === "cs" ? `${fmtM(ft * 0.3)} m (${ft} stop)` : `${ft} ft.`;
+  const walk = lang === "cs" ? `${fmtM(ft * 0.3)} m (${ft} stop)` : `${ft} ft.`;
+  const speed = def.speedExtra ? `${walk}, ${def.speedExtra[lang]}` : walk;
 
   const actions: NpcAction[] = def.actions.map((a) => buildAction(a, abilities, prof, lang));
 
@@ -804,10 +1160,10 @@ export function buildStats(role: NpcRole, origin: OriginDef, setting: GenSetting
     skills: skills || undefined,
     senses,
     languages: origin.languages,
-    multiattack: v.multiattack?.[lang],
+    multiattack: v.multiattack ? statText(v.multiattack[lang], abilities, prof) : undefined,
     actions,
-    reactions: v.reactions?.map((r) => r[lang]),
-    features: [...(origin.features ?? []), ...(v.features ?? []).map((f) => f[lang])],
+    reactions: v.reactions?.map((r) => statText(r[lang], abilities, prof)),
+    features: [...(origin.features ?? []), ...(v.features ?? []).map((f) => statText(f[lang], abilities, prof))],
     spellcasting,
   };
 }
