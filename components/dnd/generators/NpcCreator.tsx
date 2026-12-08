@@ -27,11 +27,13 @@ import {
   renameNpc,
   rerollField,
   rerollUnlocked,
+  setNpcAge,
+  setNpcOrigin,
 } from "@/lib/gen/npc";
 import { signed } from "@/lib/gen/random";
 import { ABILITY_LABELS, abilityMod, buildStats, roleCr, roleLabel, rolesForSetting } from "@/lib/gen/statblocks";
 import { npcToDoc, npcToText } from "@/lib/gen/to-doc";
-import { ABILITY_KEYS, type Gender, type GenSetting, type Npc, type NpcAction, type NpcRole, settingLang } from "@/lib/gen/types";
+import { ABILITY_KEYS, type Gender, type GenSetting, type Npc, type NpcAction, type NpcRole, type NpcStats, settingLang } from "@/lib/gen/types";
 import { tr } from "@/lib/i18n";
 import { DiceChip, DiceText } from "./DiceText";
 import { AddToEncounterDialog, SavePageDialog } from "./SaveDialogs";
@@ -100,9 +102,18 @@ function FieldRow({
   onReroll,
   onCommit,
   tone,
+  editValue,
+  numeric,
+  choices,
 }: {
   label: string;
   value: string;
+  /** Text put in the editor (default: `value`). */
+  editValue?: string;
+  /** Edit as a number (age). */
+  numeric?: boolean;
+  /** Edit by picking one of these (commits the id). */
+  choices?: { id: string; label: string }[];
   sub?: ReactNode;
   chip?: ReactNode;
   multiline?: boolean;
@@ -119,7 +130,7 @@ function FieldRow({
     if (draft === null) return;
     const v = draft.trim();
     setDraft(null);
-    if (v && v !== value) onCommit?.(v);
+    if (v && v !== (editValue ?? value)) onCommit?.(v);
   };
   return (
     <div
@@ -135,7 +146,38 @@ function FieldRow({
           {chip}
         </div>
         {editing ? (
-          multiline ? (
+          choices ? (
+            <select
+              className="input mt-1"
+              value={draft}
+              autoFocus
+              onChange={(e) => {
+                setDraft(null);
+                if (e.target.value !== editValue) onCommit?.(e.target.value);
+              }}
+              onBlur={() => setDraft(null)}
+            >
+              {choices.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          ) : numeric ? (
+            <input
+              className="input mt-1 w-28"
+              value={draft}
+              autoFocus
+              inputMode="numeric"
+              onChange={(e) => setDraft(e.target.value.replace(/\D/g, "").slice(0, 3))}
+              onFocus={(e) => e.target.select()}
+              onBlur={commit}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setDraft(null);
+                if (e.key === "Enter") commit();
+              }}
+            />
+          ) : multiline ? (
             <textarea
               className="input mt-1 h-auto min-h-20 py-2 leading-snug"
               value={draft}
@@ -164,7 +206,7 @@ function FieldRow({
           <button
             type="button"
             disabled={!editable}
-            onClick={() => setDraft(value)}
+            onClick={() => setDraft(editValue ?? value)}
             className={clsx(
               "block w-full rounded-md text-left leading-snug text-fg [overflow-wrap:anywhere] disabled:cursor-default",
               editable && "-mx-1 px-1 hover:bg-surface-2",
@@ -218,12 +260,14 @@ function StatBlock({
   onLock,
   onReroll,
   onRole,
+  onStats,
 }: {
   npc: Npc;
   locked: boolean;
   onLock: () => void;
   onReroll: () => void;
   onRole: (r: NpcRole) => void;
+  onStats: (p: Partial<NpcStats>) => void;
 }) {
   const lang = uiLang();
   const L = DOC_LABELS[lang];
@@ -252,8 +296,8 @@ function StatBlock({
         </label>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {[
-            [L.ac, <span key="ac">{s.ac}</span>, s.acNote],
-            [L.hp, <span key="hp">{s.hp}</span>, <DiceChip key="hd" formula={s.hitDice} label={`${who}: ${L.hp}`} className="mx-0" />],
+            [L.ac, <NumEdit key="ac" value={s.ac} label={L.ac} onCommit={(v) => onStats({ ac: v })} />, s.acNote],
+            [L.hp, <NumEdit key="hp" value={s.hp} label={L.hp} onCommit={(v) => onStats({ hp: v })} />, <DiceChip key="hd" formula={s.hitDice} label={`${who}: ${L.hp}`} className="mx-0" />],
             [L.speed, <span key="sp" className="text-sm">{s.speed}</span>, null],
             [L.init, <DiceChip key="init" formula={`1d20${signed(s.initMod)}`} label={`${who}: ${L.init}`} className="mx-0" />, null],
             [L.cr, <span key="cr">{s.cr}</span>, `${s.xp} ${L.xp}`],
@@ -272,7 +316,13 @@ function StatBlock({
             return (
               <div key={k} className="flex flex-col items-center rounded-lg border border-line py-1.5">
                 <span className="text-[11px] font-semibold text-muted">{abl[k]}</span>
-                <span className="text-base font-bold tabular-nums">{s.abilities[k]}</span>
+                <NumEdit
+                  value={s.abilities[k]}
+                  label={abl[k]}
+                  max={30}
+                  className="text-base"
+                  onCommit={(v) => onStats({ abilities: { ...s.abilities, [k]: v }, ...(k === "dex" ? { initMod: abilityMod(v) } : {}) })}
+                />
                 <DiceChip formula={`1d20${signed(m)}`} label={`${who}: ${abl[k]}`} className="mx-0 min-h-9" />
               </div>
             );
@@ -544,8 +594,19 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
 
             <div className="grid gap-3 xl:grid-cols-2 xl:items-start">
               <section className="card overflow-hidden">
-                {row("origin", originLabelUi, npc.originLabel, { editable: false })}
-                {row("age", L.age, `${ageLabel(lang, npc.age.category, npc.gender)} (${yearsLabel(lang, npc.age.years)})`, { editable: false })}
+                {row("origin", originLabelUi, npc.originLabel, {
+                  editValue: npc.origin,
+                  choices: originsFor(setting),
+                  onCommit: (v) => update(setNpcOrigin(npc, v)),
+                })}
+                {row("age", L.age, `${ageLabel(lang, npc.age.category, npc.gender)} (${yearsLabel(lang, npc.age.years)})`, {
+                  editValue: String(npc.age.years),
+                  numeric: true,
+                  onCommit: (v) => {
+                    const n = parseInt(v, 10);
+                    if (n > 0) update(setNpcAge(npc, n));
+                  },
+                })}
                 {row("occupation", L.occupation, npc.occupation, { multiline: false, onCommit: (v) => patch({ occupation: v }) })}
                 {row("appearance", L.appearance, npc.appearance, { onCommit: (v) => patch({ appearance: v }) })}
                 {row("voice", L.voice, npc.voice, { onCommit: (v) => patch({ voice: v }) })}
@@ -580,6 +641,7 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
               onLock={() => toggle("stats")}
               onReroll={() => reroll("stats")}
               onRole={setRoleOf}
+              onStats={(p) => patch({ stats: { ...npc.stats, ...p } })}
             />
           </>
         )}
@@ -654,6 +716,42 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
         />
       )}
     </div>
+  );
+}
+
+/** Small tap-to-edit number (stat block values). */
+function NumEdit({ value, label, onCommit, max = 999, className }: { value: number; label: string; onCommit: (v: number) => void; max?: number; className?: string }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  if (draft !== null)
+    return (
+      <input
+        className={clsx("w-14 rounded-md border border-accent bg-surface text-center font-bold tabular-nums outline-none", className)}
+        value={draft}
+        autoFocus
+        inputMode="numeric"
+        aria-label={label}
+        onChange={(e) => setDraft(e.target.value.replace(/\D/g, "").slice(0, 3))}
+        onFocus={(e) => e.target.select()}
+        onBlur={() => {
+          const n = parseInt(draft, 10);
+          setDraft(null);
+          if (Number.isFinite(n) && n !== value) onCommit(Math.max(0, Math.min(max, n)));
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+          if (e.key === "Escape") setDraft(null);
+        }}
+      />
+    );
+  return (
+    <button
+      type="button"
+      onClick={() => setDraft(String(value))}
+      className={clsx("rounded-md px-1.5 font-bold tabular-nums hover:bg-surface-3", className)}
+      title={tr(`Tap to edit: ${label}`, `Klepni pro úpravu: ${label}`)}
+    >
+      {value}
+    </button>
   );
 }
 

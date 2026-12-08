@@ -657,7 +657,7 @@
         "knight"
       ],
       "origins": [
-        "slechta"
+        "rytirstvo"
       ]
     },
     {
@@ -669,7 +669,8 @@
         "veteran"
       ],
       "origins": [
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {
@@ -681,7 +682,7 @@
         "scout"
       ],
       "origins": [
-        "slechta",
+        "rytirstvo",
         "mestane"
       ]
     },
@@ -694,7 +695,8 @@
         "veteran"
       ],
       "origins": [
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {
@@ -705,7 +707,8 @@
         "veteran"
       ],
       "origins": [
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {
@@ -717,7 +720,8 @@
         "spy"
       ],
       "origins": [
-        "slechta",
+        "panstvo",
+        "rytirstvo",
         "cizinci"
       ]
     },
@@ -729,7 +733,8 @@
         "noble"
       ],
       "origins": [
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {
@@ -787,10 +792,80 @@
         "spy"
       ],
       "origins": [
-        "slechta",
+        "rytirstvo",
         "mestane",
         "nemci",
         "cizinci"
+      ]
+    },
+    {
+      "name": "pán na hradě",
+      "f": "paní na hradě",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "knight"
+      ],
+      "origins": [
+        "panstvo"
+      ]
+    },
+    {
+      "name": "mladý pán",
+      "f": "mladá paní",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "knight"
+      ],
+      "origins": [
+        "panstvo"
+      ]
+    },
+    {
+      "name": "zemský úředník",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "spy"
+      ],
+      "origins": [
+        "panstvo"
+      ]
+    },
+    {
+      "name": "královský rada",
+      "cat": "dvur",
+      "roles": [
+        "noble",
+        "spy"
+      ],
+      "origins": [
+        "panstvo"
+      ]
+    },
+    {
+      "name": "zeman",
+      "f": "zemanka",
+      "cat": "venkov",
+      "roles": [
+        "noble",
+        "guard"
+      ],
+      "origins": [
+        "rytirstvo"
+      ]
+    },
+    {
+      "name": "manský rytíř",
+      "gender": "m",
+      "cat": "valka",
+      "roles": [
+        "knight",
+        "veteran"
+      ],
+      "origins": [
+        "rytirstvo"
       ]
     },
     {
@@ -858,7 +933,8 @@
       ],
       "origins": [
         "duchovenstvo",
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {
@@ -985,7 +1061,7 @@
       ],
       "origins": [
         "lapkove",
-        "slechta",
+        "rytirstvo",
         "poddani"
       ]
     },
@@ -1071,7 +1147,8 @@
         "knight"
       ],
       "origins": [
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {
@@ -1271,7 +1348,8 @@
         "gladiator"
       ],
       "origins": [
-        "slechta"
+        "panstvo",
+        "rytirstvo"
       ]
     },
     {

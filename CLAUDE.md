@@ -25,6 +25,9 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   `youtube.ts` (IFrame API; iframe lives in `<YouTubeDock>` mounted in `app/(app)/layout.tsx` outside `LangRoot`).
   UI in `components/music/`. Audio files are not in the nightly file backup (only their rows in pg_dump).
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
+  **Rule: the group rolls real dice.** Every roll button (stats, attacks, dice chips, initiative) calls
+  `askRoll(formula, label, { onResult? })`: it shows "what to roll + what to add" (`<RollHint>`), and only rolls
+  digitally when Settings → Dice is "Digital". Never call `rollAndAnnounce` directly from a new roll button.
 
 ## Languages (EN + CS)
 - Every user-visible UI string goes through `tr("English", "Česky")` from `lib/i18n.ts`

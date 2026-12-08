@@ -422,3 +422,54 @@ export function rerollUnlocked(npc: Npc, locked: ReadonlySet<NpcField>, opts: Ge
 /** Origins of a setting for selects. */
 export const originsFor = (setting: GenSetting) => getPack(setting).origins.map((o) => ({ id: o.id, label: o.label }));
 export const occupationCategoriesFor = (setting: GenSetting) => getPack(setting).occupationCategories;
+
+// ------------------------------------------------------------------ manual edits
+
+const AGE_ORDER: AgeCategory[] = ["young", "adult", "middle", "old", "venerable"];
+
+/** Age category of `years` for an origin (closest range when it falls between / outside them). */
+export function ageCategoryFor(origin: OriginDef, years: number): AgeCategory {
+  let best: AgeCategory = "adult";
+  let dist = Infinity;
+  for (const cat of AGE_ORDER) {
+    const [a, b] = origin.ages[cat];
+    const d = years < a ? a - years : years > b ? years - b : 0;
+    if (d < dist) {
+      dist = d;
+      best = cat;
+    }
+  }
+  return best;
+}
+
+/** Set the age in years by hand (the category follows). */
+export function setNpcAge(npc: Npc, years: number): Npc {
+  const pack = getPack(npc.setting);
+  const origin = findOrigin(pack, npc.origin) ?? pack.origins[0];
+  const y = Math.max(1, Math.min(999, Math.round(years)));
+  return { ...npc, age: { category: ageCategoryFor(origin, y), years: y } };
+}
+
+/**
+ * Change the origin / estate by hand. Keeps the name, age and stats the user may have tuned;
+ * only the stat-block lines that come from the origin (type, senses, languages, traits) follow.
+ */
+export function setNpcOrigin(npc: Npc, originId: string): Npc {
+  const pack = getPack(npc.setting);
+  const o = findOrigin(pack, originId);
+  if (!o || o.id === npc.origin) return npc;
+  const prev = findOrigin(pack, npc.origin);
+  const gender = o.genders.includes(npc.gender) ? npc.gender : o.genders[0];
+  const oldFeatures = new Set(prev?.features ?? []);
+  const features = [...(o.features ?? []), ...npc.stats.features.filter((f) => !oldFeatures.has(f))];
+  const fresh = buildStats(npc.role, o, npc.setting);
+  return {
+    ...npc,
+    origin: o.id,
+    originLabel: o.label,
+    gender,
+    pronouns: pack.pronouns[gender],
+    age: { category: ageCategoryFor(o, npc.age.years), years: npc.age.years },
+    stats: { ...npc.stats, features, senses: fresh.senses, languages: fresh.languages },
+  };
+}

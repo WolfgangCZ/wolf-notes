@@ -34,7 +34,7 @@ import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/ui/Dialog";
 import { Menu } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
-import { d20, rollAndAnnounce } from "@/lib/dice";
+import { askRoll, d20 } from "@/lib/dice";
 import { locale, plural, tr } from "@/lib/i18n";
 import { href } from "@/lib/nav";
 import { supabase } from "@/lib/supabase";
@@ -54,6 +54,7 @@ import {
   log,
   makeCombatant,
   moveCombatant,
+  reorderCombatant,
   nextTurn,
   numberedNames,
   patchCombatant,
@@ -66,6 +67,7 @@ import {
 } from "./encounter-logic";
 import { type SyncStatus, useEncounterSync } from "./encounter-sync";
 import { useDiceOffset, useLocalBool, useTurnTimer, useWakeLock } from "./hooks";
+import { useDragReorder } from "./useDragReorder";
 import {
   type CombatantDraft,
   CombatantEditor,
@@ -364,8 +366,10 @@ export default function EncounterTracker({ id }: { id: string }) {
     rollInit: (cid) => {
       const c = find(cid);
       if (!c) return;
-      const r = rollAndAnnounce(`1d20${c.initMod >= 0 ? "+" : ""}${c.initMod}`, tr(`${c.name} initiative`, `${c.name} – iniciativa`));
-      if (r) update((e) => setInitiative(e, cid, r.total));
+      askRoll(`1d20${c.initMod >= 0 ? "+" : ""}${c.initMod}`, tr(`${c.name} – initiative`, `${c.name} – iniciativa`), {
+        onResult: (total) => update((e) => setInitiative(e, cid, total)),
+        resultLabel: tr("Set initiative", "Zapsat iniciativu"),
+      });
     },
     toggleHidden: (cid) => {
       const c = find(cid);
@@ -463,6 +467,19 @@ export default function EncounterTracker({ id }: { id: string }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [undo]);
+
+  // drag & drop reordering (DM view shows the full list, so indices match enc.combatants)
+  const dnd = useDragReorder(enc?.combatants.map((c) => c.id) ?? [], (cid, to) => {
+    const c = enc?.combatants.find((x) => x.id === cid);
+    if (!c) return;
+    update((e) => {
+      const r = reorderCombatant(e, cid, to);
+      const ini = r.initiative ?? "?";
+      return c.initiative === r.initiative
+        ? r.enc
+        : log(r.enc, tr(`${c.name} moved in the order (initiative ${ini})`, `${c.name} přesunut v pořadí (iniciativa ${ini})`));
+    });
+  });
 
   // ---------------------------------------------------------------- states without data
 
@@ -768,8 +785,8 @@ export default function EncounterTracker({ id }: { id: string }) {
               )}
             </div>
           ) : (
-            <ul className="space-y-2">
-              {visible.map((c) => (
+            <ul className="flex flex-col gap-2">
+              {visible.map((c, i) => (
                 <CombatantRow
                   key={c.id}
                   c={c}
@@ -778,6 +795,9 @@ export default function EncounterTracker({ id }: { id: string }) {
                   canUp={canMove(list, c.id, -1)}
                   canDown={canMove(list, c.id, 1)}
                   act={act}
+                  grip={!playerView && list.length > 1 ? dnd.handleProps(c.id) : undefined}
+                  style={dnd.rowStyle(c.id, i)}
+                  dragging={dnd.drag?.id === c.id}
                 />
               ))}
             </ul>

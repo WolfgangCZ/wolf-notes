@@ -45,13 +45,20 @@ export function createBohemiaNames(d: GenData) {
 
   const zPrep = (word: string) => (/^(s|z|š|ž|lh|vš|mst|sv|sm|st|sk|šk|zl|zd|kř)/i.test(word) ? "ze" : "z");
 
-  function noblePredicate(): string {
-    if (chance(0.55)) return pick(SIMPLE_PREDICATE);
+  /** Castle-like predicate ("z Černého Hrádku") – lords (panstvo). */
+  function castlePredicate(): string {
     const [am, af] = pick(ADJ_GEN);
     const fem = chance(0.5);
     const adj = fem ? af : am;
     const noun = pick(fem ? NOUN_GEN_F : NOUN_GEN_M);
     return `${zPrep(adj)} ${adj} ${noun}`;
+  }
+
+  /** Knights / vladykové (rytirstvo): mostly a village or small-seat predicate ("ze Lhoty"). */
+  function noblePredicate(kind: "high" | "low" | "any" = "any"): string {
+    if (kind === "high") return chance(0.85) ? castlePredicate() : pick(SIMPLE_PREDICATE);
+    if (kind === "low") return chance(0.8) ? pick(SIMPLE_PREDICATE) : castlePredicate();
+    return chance(0.55) ? pick(SIMPLE_PREDICATE) : castlePredicate();
   }
 
   // ------------------------------------------------------------------ other groups
@@ -101,9 +108,12 @@ export function createBohemiaNames(d: GenData) {
   function bohemiaName(originId: string, gender: Gender): string {
     const g: "m" | "f" = gender === "f" ? "f" : "m";
     switch (originId) {
+      case "panstvo":
+      case "rytirstvo":
       case "slechta": {
         const elder = g === "m" && chance(0.15) ? ` ${pick(d.l("names.noble", "elder"))}` : "";
-        return `${first(g)}${elder} ${noblePredicate()}`;
+        const kind = originId === "panstvo" ? "high" : originId === "rytirstvo" ? "low" : "any";
+        return `${first(g)}${elder} ${noblePredicate(kind)}`;
       }
       case "duchovenstvo": {
         if (g === "f") {

@@ -2,9 +2,9 @@
   "$doc": "Stavy / původ postav. ages = věkové rozmezí pro kategorie (young/adult/middle/old/venerable), weight = četnost, abilityBonus = bonusy k vlastnostem (str/dex/con/int/wis/cha), occupationBias = preferované kategorie povolání (váhy).",
   "items": [
     {
-      "id": "slechta",
-      "label": "Šlechta",
-      "weight": 6,
+      "id": "panstvo",
+      "label": "Vyšší šlechta (páni)",
+      "weight": 2,
       "genders": [
         "m",
         "f"
@@ -36,14 +36,59 @@
       },
       "creatureType": "Střední humanoid (člověk)",
       "features": [
-        "Urozený původ: výhoda na ověření Charismatu (Přesvědčování) vůči poddaným a měšťanům, kteří znají jeho rod."
+        "Panský stav: výhoda na ověření Charismatu (Přesvědčování nebo Zastrašování) vůči lidem nižšího stavu, kteří znají jeho rod. Na vlastním panství může svolat ozbrojenou družinu."
       ],
       "senses": "",
-      "languages": "čeština, němčina, trochu latiny",
+      "languages": "čeština, němčina, latina",
       "occupationBias": {
-        "dvur": 6,
-        "valka": 3,
+        "dvur": 8,
+        "valka": 2,
         "cirkev": 1
+      }
+    },
+    {
+      "id": "rytirstvo",
+      "label": "Nižší šlechta (rytíři a vladykové)",
+      "weight": 5,
+      "genders": [
+        "m",
+        "f"
+      ],
+      "ages": {
+        "young": [
+          14,
+          19
+        ],
+        "adult": [
+          20,
+          34
+        ],
+        "middle": [
+          35,
+          49
+        ],
+        "old": [
+          50,
+          64
+        ],
+        "venerable": [
+          65,
+          80
+        ]
+      },
+      "abilityBonus": {
+        "str": 1
+      },
+      "creatureType": "Střední humanoid (člověk)",
+      "features": [
+        "Rytířský stav: vychován ke zbrani i k dvorským mravům; výhoda na ověření Moudrosti (Vhled) při jednání s urozenými a jejich služebníky."
+      ],
+      "senses": "",
+      "languages": "čeština, trochu němčiny",
+      "occupationBias": {
+        "valka": 5,
+        "dvur": 4,
+        "venkov": 2
       }
     },
     {

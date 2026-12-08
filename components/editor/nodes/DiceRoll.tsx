@@ -7,7 +7,7 @@ import { Dices, Pencil } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { promptText } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
-import { isValidFormula, rollAndAnnounce } from "@/lib/dice";
+import { askRoll, getDiceMode, isValidFormula, rollAndAnnounce } from "@/lib/dice";
 import { tr } from "@/lib/i18n";
 import { useEditorUI } from "../bridge";
 import { useTap } from "../useTap";
@@ -107,6 +107,8 @@ function DiceView({ node, selected, editor, updateAttributes }: NodeViewProps) {
   }, []);
 
   const doRoll = () => {
+    // real dice (default): only show what to roll
+    if (getDiceMode() === "real") return askRoll(formula);
     const r = rollAndAnnounce(formula);
     if (!r) return;
     setFlash({ total: r.total, crit: r.crit, k: Date.now() });
@@ -130,7 +132,7 @@ function DiceView({ node, selected, editor, updateAttributes }: NodeViewProps) {
         contentEditable={false}
         suppressContentEditableWarning
         className={clsx("dice-chip", selected && "is-selected")}
-        title={`${tr("Roll", "Hodit")} ${formula}`}
+        title={getDiceMode() === "real" ? tr(`What to roll: ${formula}`, `Co hodit: ${formula}`) : `${tr("Roll", "Hodit")} ${formula}`}
         onPointerDown={tap.onPointerDown}
         onClick={tap.onClick}
         onDoubleClick={(e) => {

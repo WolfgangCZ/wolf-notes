@@ -106,6 +106,22 @@ export function moveCombatant(e: Encounter, id: string, dir: -1 | 1): Encounter 
   return withList(e, list);
 }
 
+/**
+ * Drag & drop: put `id` at index `to` (index in the list without it). The order must stay sorted by
+ * initiative, so the moved combatant takes the initiative of the one now above it (a tie, kept in the
+ * dropped order), or of the one below it when dropped at the top. Returns the new initiative.
+ */
+export function reorderCombatant(e: Encounter, id: string, to: number): { enc: Encounter; initiative: number | null } {
+  const c = e.combatants.find((x) => x.id === id);
+  if (!c) return { enc: e, initiative: null };
+  const rest = e.combatants.filter((x) => x.id !== id);
+  const at = Math.max(0, Math.min(to, rest.length));
+  const neighbour = at > 0 ? rest[at - 1] : rest[0];
+  const initiative = neighbour ? neighbour.initiative : c.initiative;
+  const list = [...rest.slice(0, at), { ...c, initiative }, ...rest.slice(at)];
+  return { enc: withList(e, list), initiative };
+}
+
 export function setInitiative(e: Encounter, id: string, initiative: number | null): Encounter {
   const c = e.combatants.find((x) => x.id === id);
   if (!c || c.initiative === initiative) return e;

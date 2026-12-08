@@ -10,6 +10,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  GripVertical,
   HeartPulse,
   Pencil,
   Plus,
@@ -253,6 +254,9 @@ export default function CombatantRow({
   canUp,
   canDown,
   act,
+  grip,
+  style,
+  dragging,
 }: {
   c: Combatant;
   active: boolean;
@@ -260,6 +264,10 @@ export default function CombatantRow({
   canUp: boolean;
   canDown: boolean;
   act: RowActions;
+  /** Props for the drag handle (DM view); omitted → no handle. */
+  grip?: React.HTMLAttributes<HTMLElement>;
+  style?: React.CSSProperties;
+  dragging?: boolean;
 }) {
   const page = usePage(c.pageId ?? null);
   const defeated = isDefeated(c);
@@ -271,8 +279,11 @@ export default function CombatantRow({
   return (
     <li
       data-combatant={c.id}
+      data-drag-id={c.id}
+      style={style}
       className={clsx(
         "card relative scroll-my-24 p-2.5 transition-[box-shadow,opacity] sm:p-3",
+        dragging && "select-none shadow-pop ring-2 ring-accent/60",
         active && "border-accent shadow-pop ring-2 ring-accent",
         defeated && !active && "opacity-50",
         c.hidden && dm && "border-dashed",
@@ -281,6 +292,18 @@ export default function CombatantRow({
     >
       {active && <span className="absolute -left-px bottom-3 top-3 w-1.5 rounded-r-full bg-accent" aria-hidden />}
       <div className="flex items-center gap-2">
+        {grip && (
+          <span
+            {...grip}
+            role="button"
+            tabIndex={-1}
+            className="-my-1 -ml-1.5 -mr-1 flex h-12 w-7 shrink-0 cursor-grab select-none items-center justify-center rounded-lg text-faint active:cursor-grabbing active:bg-surface-2 active:text-fg"
+            aria-label={tr("Drag to change the order", "Přetažením změníte pořadí")}
+            title={tr("Drag to change the order", "Přetažením změníte pořadí")}
+          >
+            <GripVertical size={18} />
+          </span>
+        )}
         <InitBox c={c} editable={dm} onCommit={(v) => act.setInit(c.id, v)} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">

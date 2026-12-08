@@ -4,6 +4,7 @@ import clsx from "clsx";
 import {
   Archive,
   Database,
+  Dices,
   Download,
   ExternalLink,
   History,
@@ -26,6 +27,7 @@ import { useTree } from "@/lib/store";
 import { signOutAndLeave, supabase, useAccount } from "@/lib/supabase";
 import { confirmAction } from "@/components/ui/Dialog";
 import { type ThemePref, getThemePref, setThemePref, subscribeThemePref } from "@/lib/theme";
+import { type DiceMode, getDiceMode, setDiceMode } from "@/lib/dice";
 import { ViewContainer, ViewHeader, tagCounts, useLivePages } from "./view-utils";
 import { type Lang, tr, useLang, useLangStore } from "@/lib/i18n";
 
@@ -56,6 +58,7 @@ export default function SettingsView() {
     <ViewContainer>
       <ViewHeader title={tr("Settings", "Nastavení")} icon={<Settings size={22} />} />
       <AppearanceCard />
+      <DiceCard />
       <ExportCard />
       <BackupsCard />
       <AccountCard />
@@ -140,6 +143,48 @@ function AppearanceCard() {
       </div>
       <p className="mt-2 text-xs text-muted">
         {tr("Your notes are never translated. Stored on this device only.", "Vaše poznámky se nikdy nepřekládají. Volba se ukládá jen v tomto zařízení.")}
+      </p>
+    </Card>
+  );
+}
+
+// ------------------------------------------------------------------ dice
+
+function DiceCard() {
+  const [mode, setMode] = useState<DiceMode>(getDiceMode);
+  const opts: { value: DiceMode; label: string }[] = [
+    { value: "real", label: tr("Real dice", "Skutečné kostky") },
+    { value: "digital", label: tr("Digital rolls", "Digitální hody") },
+  ];
+  return (
+    <Card icon={<Dices size={18} />} title={tr("Dice", "Kostky")}>
+      <div role="radiogroup" aria-label={tr("Dice", "Kostky")} className="grid grid-cols-2 gap-1 rounded-xl bg-surface-2 p-1">
+        {opts.map((o) => (
+          <button
+            key={o.value}
+            role="radio"
+            aria-checked={mode === o.value}
+            onClick={() => {
+              setDiceMode(o.value);
+              setMode(o.value);
+            }}
+            className={clsx(
+              "flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-colors",
+              mode === o.value ? "bg-surface text-fg shadow-pop ring-1 ring-line" : "text-muted hover:text-fg",
+            )}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted">
+        {mode === "real"
+          ? tr(
+              "Tapping a roll (stats, attacks, dice in notes, initiative) shows what to roll and what to add. The dice button still rolls digitally.",
+              "Klepnutí na hod (vlastnosti, útoky, kostky v poznámkách, iniciativa) jen ukáže, čím hodit a co přičíst. Tlačítko s kostkou dál hází digitálně.",
+            )
+          : tr("Tapping a roll rolls it in the app.", "Klepnutí na hod hodí přímo v aplikaci.")}{" "}
+        {tr("Stored on this device only.", "Ukládá se jen v tomto zařízení.")}
       </p>
     </Card>
   );

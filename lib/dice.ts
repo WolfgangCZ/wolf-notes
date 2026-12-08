@@ -179,3 +179,110 @@ export function rollAndAnnounce(formula: string, label?: string): RollResult | n
 
 /** d20 + mod helper for initiative */
 export const d20 = (mod = 0) => 1 + Math.floor(Math.random() * 20) + mod;
+
+// ------------------------------------------------------------------ real dice (default)
+//
+// The group rolls physical dice: tapping a formula anywhere (stat blocks, attacks, dice chips in notes,
+// initiative) shows "what to roll + what to add" instead of rolling. Settings can switch to digital rolls.
+
+export type DiceMode = "real" | "digital";
+const DICE_MODE_KEY = "wolf.dice";
+
+export function getDiceMode(): DiceMode {
+  try {
+    return localStorage.getItem(DICE_MODE_KEY) === "digital" ? "digital" : "real";
+  } catch {
+    return "real";
+  }
+}
+
+export function setDiceMode(m: DiceMode) {
+  try {
+    localStorage.setItem(DICE_MODE_KEY, m);
+  } catch {
+    /* private mode */
+  }
+}
+
+export interface RollPlan {
+  /** Formula in table notation: "1k20 + 4" (Czech) / "1d20 + 4". */
+  notation: string;
+  /** One line per instruction: "Hoď 2× k20, vezmi vyšší (výhoda)", "Přičti 4". */
+  steps: string[];
+  /** Sum of the plain numbers (+4, -1). */
+  mod: number;
+}
+
+/** Spell out a formula for rolling it with real dice. Throws DiceError for invalid formulas. */
+export function describeRoll(formula: string): RollPlan {
+  const r = roll(formula, undefined, () => 0);
+  const cs = tr("en", "cs") === "cs";
+  const die = (sides: number) => (cs ? `k${sides}` : `d${sides}`);
+  const steps: string[] = [];
+  const parts: string[] = [];
+  let mod = 0;
+  for (const t of r.terms) {
+    if (t.kind === "num") {
+      mod += t.sign * t.value;
+      continue;
+    }
+    const count = t.count;
+    let s = t.sign < 0 ? tr(`Roll ${count}× ${die(t.sides)} and subtract`, `Hoď ${count}× ${die(t.sides)} a odečti`) : count === 1 ? tr(`Roll ${die(t.sides)}`, `Hoď ${die(t.sides)}`) : tr(`Roll ${count}× ${die(t.sides)}`, `Hoď ${count}× ${die(t.sides)}`);
+    let part = `${t.sign < 0 ? "− " : parts.length ? "+ " : ""}${count}${die(t.sides)}`;
+    if (t.keep) {
+      const { mode, n } = t.keep;
+      if (count === 2 && n === 1 && t.sides === 20) {
+        s += mode === "h" ? tr(", take the higher (advantage)", ", vezmi vyšší (výhoda)") : tr(", take the lower (disadvantage)", ", vezmi nižší (nevýhoda)");
+        part += mode === "h" ? tr(" adv", " výh") : tr(" dis", " nevýh");
+      } else {
+        s += mode === "h" ? tr(`, keep the ${n} highest`, `, počítej ${n} nejvyšší`) : tr(`, keep the ${n} lowest`, `, počítej ${n} nejnižší`);
+        part += `k${mode}${n}`;
+      }
+    }
+    if (t.explode) {
+      s += tr(" (on the max roll again and add)", " (při maximu házej znovu a přičti)");
+      part += "!";
+    }
+    steps.push(s);
+    parts.push(part);
+  }
+  if (mod) {
+    steps.push(mod > 0 ? tr(`Add ${mod}`, `Přičti ${mod}`) : tr(`Subtract ${-mod}`, `Odečti ${-mod}`));
+    parts.push(mod > 0 ? `+ ${mod}` : `− ${-mod}`);
+  }
+  if (!steps.length) steps.push(tr("No dice – the value is fixed", "Bez kostek – hodnota je pevná"));
+  return { notation: parts.join(" ") || String(mod), steps, mod };
+}
+
+/** Global event for the "what to roll" popup (components/dnd/RollHint.tsx). */
+export const ROLL_HINT_EVENT = "wolf:roll-hint";
+
+export interface RollHintDetail {
+  formula: string;
+  label?: string;
+  plan: RollPlan;
+  /** When set, the popup asks for the rolled total and passes it here (e.g. initiative). */
+  onResult?: (total: number) => void;
+  resultLabel?: string;
+}
+
+/**
+ * Tap on a roll anywhere in the app: with real dice (default) show what to roll; in digital mode roll
+ * via the DiceRoller. `onResult` receives the total (typed in by the user with real dice).
+ */
+export function askRoll(formula: string, label?: string, opts: { onResult?: (total: number) => void; resultLabel?: string } = {}) {
+  if (typeof window === "undefined") return;
+  if (getDiceMode() === "digital") {
+    const r = rollAndAnnounce(formula, label);
+    if (r) opts.onResult?.(r.total);
+    return;
+  }
+  let plan: RollPlan;
+  try {
+    plan = describeRoll(formula);
+  } catch (e) {
+    window.dispatchEvent(new CustomEvent<RollEventDetail>(ROLL_EVENT, { detail: { error: (e as Error).message, formula } }));
+    return;
+  }
+  window.dispatchEvent(new CustomEvent<RollHintDetail>(ROLL_HINT_EVENT, { detail: { formula, label, plan, ...opts } }));
+}

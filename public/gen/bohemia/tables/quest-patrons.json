@@ -2,12 +2,12 @@
   "$doc": "Zadavatelé zakázek: origin = stav (pro vygenerování jména), gender = pohlaví (m/f), text = popis.",
   "items": [
     {
-      "origin": "slechta",
+      "origin": "rytirstvo",
       "gender": "m",
       "text": "starý vladyka, kterému dluží půl kraje"
     },
     {
-      "origin": "slechta",
+      "origin": "rytirstvo",
       "gender": "f",
       "text": "ovdovělá paní na tvrzi, která nedůvěřuje purkrabímu"
     },
@@ -64,7 +64,7 @@
       "text": "farář, kterému zmizela relikvie z oltáře"
     },
     {
-      "origin": "slechta",
+      "origin": "panstvo",
       "gender": "m",
       "text": "hejtman krajského hradu ve službách krále"
     },

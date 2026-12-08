@@ -2,9 +2,14 @@
   "$doc": "Jak se stav píše u jedné osoby (m/f), např. „šlechtic“ / „šlechtična“. origin = id z npc/origins.json.",
   "items": [
     {
-      "origin": "slechta",
-      "m": "šlechtic",
-      "f": "šlechtična"
+      "origin": "panstvo",
+      "m": "z panského rodu",
+      "f": "z panského rodu"
+    },
+    {
+      "origin": "rytirstvo",
+      "m": "z rytířského rodu",
+      "f": "z rytířského rodu"
     },
     {
       "origin": "duchovenstvo",

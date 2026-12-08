@@ -5,6 +5,7 @@ import { ArrowLeft, Loader2, Menu as MenuIcon, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import DiceRoller from "@/components/dnd/DiceRoller";
+import RollHint from "@/components/dnd/RollHint";
 import EncountersView from "@/components/dnd/EncountersView";
 import EncounterTracker from "@/components/dnd/EncounterTracker";
 import GeneratorsView from "@/components/dnd/generators/GeneratorsView";
@@ -202,6 +203,7 @@ export default function AppShell() {
 
       <QuickSwitcher open={switcher} onClose={() => setSwitcher(false)} />
       <DiceRoller />
+      <RollHint />
       <DialogHost />
       <MusicPickerHost />
       <ToastHost />

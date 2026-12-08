@@ -11,6 +11,7 @@ import {
   FileText,
   FolderInput,
   LayoutTemplate,
+  Pencil,
   Pin,
   PinOff,
   Plus,
@@ -22,7 +23,7 @@ import { getTemplates } from "@/lib/templates";
 import { href } from "@/lib/nav";
 import { pageTitle, useTree } from "@/lib/store";
 import type { PageMeta } from "@/lib/types";
-import { Dialog, confirmAction } from "@/components/ui/Dialog";
+import { Dialog, confirmAction, promptText } from "@/components/ui/Dialog";
 import { Menu, type MenuEntry } from "@/components/ui/Menu";
 import { toast } from "@/components/ui/toast";
 import { colorFor, moveInList, relTime } from "./colors";
@@ -222,7 +223,7 @@ export default function PageList({
             </span>
             <span className="text-xs text-faint">{relTime(p.updated_at)}</span>
           </button>
-          <Menu items={menuFor(p)} className="size-8 shrink-0 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100" />
+          <Menu items={menuFor(p)} className="size-9 shrink-0 lg:pointer-fine:size-8 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:focus:opacity-100" />
         </div>
         {kids && !isCollapsed && kids.map((k) => renderRow(k, depth + 1))}
       </div>
@@ -233,10 +234,21 @@ export default function PageList({
     <div className={clsx("flex h-full flex-col", className)}>
       <div className="flex items-center gap-2 px-3 pt-3 pb-2">
         <span className="h-5 w-1.5 shrink-0 rounded-full" style={{ background: colorFor(section.color, colorFor(notebook?.color, "#8b5cf6")) }} />
-        <div className="min-w-0 flex-1">
+        <button
+          type="button"
+          className="group/title -my-1 min-w-0 flex-1 rounded-lg px-1 py-1 text-left hover:bg-surface-2"
+          title={tr("Rename section", "Přejmenovat oddíl")}
+          onClick={async () => {
+            const t = await promptText(tr("Rename section", "Přejmenovat oddíl"), section.title);
+            if (t && t !== section.title) useTree.getState().updateSection(section.id, { title: t }).catch((e) => toast((e as Error).message, "error"));
+          }}
+        >
           <div className="truncate text-xs text-muted">{notebook?.title}</div>
-          <div className="truncate font-semibold">{section.title}</div>
-        </div>
+          <div className="flex items-center gap-1.5 font-semibold">
+            <span className="truncate">{section.title}</span>
+            <Pencil size={13} className="shrink-0 text-faint group-hover/title:text-muted" />
+          </div>
+        </button>
         <button className="icon-btn" title={tr("New page from template", "Nová stránka ze šablony")} aria-label={tr("New page from template", "Nová stránka ze šablony")} onClick={() => setTemplatesFor({ parentId: null })}>
           <LayoutTemplate size={18} />
         </button>

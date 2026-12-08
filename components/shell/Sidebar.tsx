@@ -267,7 +267,7 @@ export default function Sidebar({
                   <span className="size-3 shrink-0 rounded-sm" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
                   <span className="truncate">{nb.title}</span>
                 </button>
-                <Menu items={notebookMenu(nb, i)} className="size-8 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100" />
+                <Menu items={notebookMenu(nb, i)} className="size-9 lg:pointer-fine:size-8 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:focus:opacity-100" />
               </div>
               {open && (
                 <div className="ml-4 border-l border-line pl-2">
@@ -287,7 +287,7 @@ export default function Sidebar({
                           <span className={clsx("truncate", active && "font-medium")}>{sec.title}</span>
                           <span className="ml-auto pr-1 text-xs text-faint">{count || ""}</span>
                         </button>
-                        <Menu items={sectionMenu(sec, secs, j)} className="size-8 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100" />
+                        <Menu items={sectionMenu(sec, secs, j)} className="size-9 lg:pointer-fine:size-8 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:focus:opacity-100" />
                       </div>
                     );
                   })}
