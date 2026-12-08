@@ -25,6 +25,9 @@ const feat = (name: string, text: string, opts: Partial<Feature> = {}): Feature 
   ...opts,
 });
 
+/** Features in level order (stable: same-level features keep their order). */
+const byLevel = (fs: Feature[]): Feature[] => [...fs].sort((a, b) => (a.level ?? 1) - (b.level ?? 1));
+
 /** 14th c.: no magic → no Arcana; the group plays without Investigation too. */
 const BOHEMIA_HIDDEN: CharacterData["hiddenSkills"] = ["arcana", "investigation"];
 
@@ -44,7 +47,7 @@ function warrior(): Partial<CharacterData> {
     maxHp: 10,
     saves: ["str", "con"],
     profs: "Všechny zbroje a štíty, jednoduché i válečné zbraně.",
-    features: [
+    features: byLevel([
       feat("Bojový styl: Boj se dvěma zbraněmi", style, { active: false }),
       feat("Bojový styl: Boj s obouruční zbraní", `${style}\nKdyž při zranění obouruční zbraní padne 1 nebo 2, házej tou kostkou znovu.`, { active: false }),
       feat("Bojový styl: Obrana", `${style}\n+1 OČ, když máš na sobě zbroj.`, { active: false, mods: [mod("ac", "+1")] }),
@@ -65,7 +68,17 @@ function warrior(): Partial<CharacterData> {
       }),
       feat("Dokonalý kritický zásah", "Útoky zbraní působí kritický zásah i když hodíš 18–19.", { level: 15 }),
       feat("Přeživší", "Na začátku každého svého tahu si obnovíš 5 + odolnost, pokud máš méně než polovinu životů.", { level: 18, roll: "5+con" }),
-    ],
+      // the group's additions – all training, nothing magical
+      feat("Odhad soka", "Chvíli sleduješ postoj, úchop a nohy protivníka. Bonusovou akcí poznáš, jestli je v boji silnější, slabší, nebo zhruba stejný jako ty, a jakou zbraň umí nejlíp."),
+      feat("Sekáč", "Když útokem na blízko srazíš tvora na 0 životů, můžeš hned zaútočit na jiného tvora v dosahu (jednou za tah).", { level: 4 }),
+      feat("Štítová zeď", "Reakcí kryješ spojence vedle sebe, na kterého míří útok: dostane +2 OČ proti tomuto útoku. Musíš držet štít.", { level: 6 }),
+      feat("Železná kůže", "V těžké zbroji si od každého sečného, bodného a drtivého zranění odečteš 3.", { level: 8 }),
+      feat("Veterán", "Viděl jsi příliš mnoho bitev: nemůžeš být Vystrašený. Spojenci do 3 m od tebe mají +2 k záchranám proti strachu.", { level: 10 }),
+      feat("Odzbrojení a podražení", "Když zasáhneš útokem na blízko, můžeš místo části zranění (−1d6) cíl odzbrojit, nebo podrazit: cíl si hází záchranu SÍL nebo OBR (SO 8 + zdatnost + SÍL), jinak upustí zbraň, nebo je Ležící.", { level: 12 }),
+      feat("Tvrdá hlava", "Když tě zasáhne kritický zásah, můžeš z něj udělat obyčejný zásah. Jednou za den.", { level: 14, uses: { max: 1, used: 0 } }),
+      feat("Neúnavný", "Pochod ani noc beze spánku tě nevyčerpají. Při krátkém odpočinku si navíc vyléčíš životy podle hodu.", { level: 16, roll: "level" }),
+      feat("Pán bojiště", "Akční vlnu můžeš použít dvakrát za odpočinek (uprav maximum u Akční vlny).", { level: 19 }),
+    ]),
   };
 }
 
@@ -78,7 +91,7 @@ function rogue(): Partial<CharacterData> {
     maxHp: 8,
     saves: ["dex", "int"],
     profs: "Lehká zbroj; jednoduché zbraně; zlodějské náčiní.",
-    features: [
+    features: byLevel([
       feat(
         "Zákeřný útok",
         "Pokud zaútočíš na někoho na dálku a máš přitom výhodu na útok, nebo pokud je cíl zaneprázdněný bojem s někým jiným, přidáš si bonus k útoku.\nKostky zákeřného útoku upravte podle úrovně (v Upravit → účinek).",
@@ -97,7 +110,25 @@ function rogue(): Partial<CharacterData> {
         "Mine-li tvůj útok cíl v dosahu, můžeš změnit minutí na zásah. Nebo pokud neuspěješ v hodu na ověření vlastnosti, můžeš považovat hod k20 za 20. Jakmile použiješ tuto schopnost, můžeš ji použít znovu, až si krátce nebo důkladně odpočineš.",
         { level: 18, uses: { max: 1, used: 0 } },
       ),
-    ],
+      // the group's additions – all training, nothing magical
+      feat("Odbornost", "Vyber si dvě dovednosti, ve kterých jsi zdatný: přičítáš si u nich dvojnásobek zdatnosti (v Upravit klepni na tečku dvakrát)."),
+      feat("Zlodějská hantýrka", "Znáš tajnou řeč městských zlodějů a jejich značky křídou na zdech (tady se dá krást, tady kouše pes, tady udávají)."),
+      feat("Rychlé prsty", "Kapsářství, otevírání zámků a zneškodnění pasti zvládneš jako bonusovou akci.", { level: 4 }),
+      feat("Tisíc tváří", "Za minutu se převlékneš a změníš chůzi i řeč: poutník, kněz, kupec, pacholek.", {
+        level: 6,
+        mods: [mod("skill.deception", "adv", "v převleku za jiný stav")],
+      }),
+      feat("Kočičí krok", "Šplháš stejně rychle, jako chodíš, a skočíš dvakrát dál. Pád do 6 m ti nic neudělá.", { level: 8 }),
+      feat("Vrhač nožů", "Jedním útokem můžeš hodit dva nože (dýky) – každý hází na zásah zvlášť. Tasení nože tě nestojí nic.", { level: 10 }),
+      feat("Zahlazené stopy", "Kdo tě stopuje, má nevýhodu. V davu na trhu se ztratíš jako bonusovou akcí.", { level: 12 }),
+      feat("Bystrý sluch", "Víš, kde je každý schovaný nebo neviditelný tvor do 3 m od tebe, pokud neslyšíš jen ticho (nejsi Ohlušený).", { level: 14 }),
+      feat("Jed na čepeli", "Z bylin od kořenářky namícháš jed. Jednou za odpočinek přidá zásah čepelí jedové zranění.", {
+        level: 16,
+        uses: { max: 1, used: 0 },
+        mods: [mod("damage", "2d6", "jed na čepeli")],
+      }),
+      feat("Ve stínu města", "V každém větším městě najdeš překupníka a donašeče: prodá kořist, sežene zprávy i úkryt (za peníze nebo za službu).", { level: 19 }),
+    ]),
   };
 }
 
