@@ -101,6 +101,165 @@ function rogue(): Partial<CharacterData> {
   };
 }
 
+/**
+ * Monk without magic: a lay brother drilled in wrestling, staff and breath. Everything comes from training,
+ * pushed to the edge of the believable (catching arrows, falling from towers). Unarmed damage grows by level.
+ */
+function monk(): Partial<CharacterData> {
+  const noArmor = "Platí jen bez zbroje a bez štítu – když si zbroj oblékneš, schopnost vypni.";
+  return {
+    ...BOHEMIA_BASE(),
+    klass: "Mnich",
+    hitDice: "1d8",
+    hp: 8,
+    maxHp: 8,
+    saves: ["dex", "wis"],
+    profs: "Žádná zbroj ani štít; jednoduché zbraně, hůl, krátký meč, cep. Bylinkářské náčiní nebo jedno řemeslo z klášterní dílny.",
+    attacks: [
+      {
+        id: uid(),
+        name: "Úder pěstí, loktem, kolenem",
+        ability: "dex",
+        prof: true,
+        bonus: "",
+        damage: "1d6",
+        addMod: true,
+        type: "drtivé",
+        text: "Kostka roste s úrovní: 1k6 → 1k8 (4.) → 1k10 (8.) → 2k6 (12.) → 2k8 (16.) → 2k10 (20.). Uprav ji v útoku.",
+      },
+    ],
+    features: [
+      feat("Obrana bez zbroje", `K obrannému číslu si přičítáš opravu moudrosti – uhýbáš dřív, než protivník dokončí nápřah.\n${noArmor}`, {
+        mods: [mod("ac", "+wis")],
+      }),
+      feat(
+        "Klášterní zápas",
+        "Neozbrojené údery a mnišské zbraně (hůl, krátký meč, cep, dýka) můžeš vést obratností místo síly. Když v tahu zaútočíš, můžeš jako bonusovou akci přidat jeden neozbrojený úder navíc.",
+      ),
+      feat(
+        "Smršť úderů",
+        "Místo jednoho bonusového úderu jich zasadíš dva. Všechny tvé útoky v tomto tahu mají −2 (od 5. úrovně −1, od 9. úrovně žádný postih – pak účinek smaž).",
+        { mods: [mod("attack", "-2", "smršť úderů")] },
+      ),
+      feat(
+        "Úder do nervu",
+        "Po zásahu neozbrojeným úderem mířeným na krk, spánek nebo pod žebra: cíl si hází záchranný hod na odolnost (SO 8 + zdatnost + MDR), jinak je do konce tvého příštího tahu Omráčený. Použití za den = polovina úrovně, nejméně 1 (uprav maximum).",
+        { uses: { max: 1, used: 0 } },
+      ),
+      feat("Vyhýbání", "Při úspěšném záchranném hodu na obratnost proti plošnému zranění (pád trámů, salva šípů, výbuch prachu) neutrpíš žádné zranění.", { level: 2 }),
+      feat(
+        "Rychlé nohy",
+        "Bez zbroje se pohybuješ o 3 m rychleji (od 6. úrovně o 4,5 m, od 10. o 6 m, od 14. o 7,5 m, od 18. o 9 m). Uprav si rychlost.",
+        { level: 2 },
+      ),
+      feat(
+        "Chytání šípů",
+        "Reakcí srazíš nebo chytíš střelu, která tě zasáhla: zranění se sníží o hod níže. Klesne-li na 0, střelu držíš v ruce a můžeš ji hned hodit zpátky (jako útok, dostřel 6/18 m).",
+        { level: 3, roll: "1d10+dex+level" },
+      ),
+      feat("Klidná mysl", "Roky modliteb a mlčení: strach a zastrašování na tebe skoro neplatí.", {
+        level: 3,
+        mods: [mod("save", "+2", "proti strachu a zastrašení"), mod("save.wis", "adv", "proti strachu a zastrašení")],
+      }),
+      feat(
+        "Pomalý pád",
+        "Když padáš a máš na dosah stěnu, lano nebo větve, reakcí zbrzdíš pád: zranění z pádu se sníží o 5 × úroveň. Na 20. úrovni přežiješ seskok z věže katedrály bez škrábnutí.",
+        { level: 4 },
+      ),
+      feat("Útok navíc", "Můžeš jako akci zaútočit dvakrát.", { level: 5 }),
+      feat("Zocelené tělo", "Půsty, studená voda a byliny: nemoci tě neberou – ani mor. Proti jedům máš výhodu.", {
+        level: 5,
+        mods: [mod("save", "adv", "proti jedu a nemoci")],
+      }),
+      feat(`Výcvik těla I`, `+1 OČ. ${noArmor}`, { level: 5, mods: [mod("ac", "+1")] }),
+      feat(
+        "Hojení dechem",
+        "Minutu klidného dýchání a stažení svalů nad ranou: vyléčíš si životy podle hodu (2 × úroveň). Jednou za důkladný odpočinek.",
+        { level: 7, uses: { max: 1, used: 0 }, roll: "level+level" },
+      ),
+      feat("Dokonalé vyhýbání", "Vyhýbání platí i při neúspěchu: utrpíš jen poloviční zranění.", { level: 9 }),
+      feat(`Výcvik těla II`, `Další +1 OČ. ${noArmor}`, { level: 10, mods: [mod("ac", "+1")] }),
+      feat("Mithridatium", "Léta drobných dávek jedu: jedy ti už neublíží a nemůžeš být Otrávený.", { level: 11 }),
+      feat("Neochvějná duše", "Jsi zdatný ve všech záchranných hodech (zaškrtni je v Upravit). Jednou za den můžeš neúspěšný záchranný hod zopakovat.", {
+        level: 13,
+        uses: { max: 1, used: 0 },
+      }),
+      feat(
+        "Smrtící dotek",
+        "Úder přesně do srdce nebo šíje. Po zásahu neozbrojeným úderem si cíl hází záchranný hod na odolnost (SO 8 + zdatnost + MDR): při neúspěchu klesne na 0 životů, při úspěchu utrpí 5k10 drtivého zranění. Jen na tvory s tělem, jaké znáš. Jednou za důkladný odpočinek.",
+        { level: 15, uses: { max: 1, used: 0 } },
+      ),
+      feat(`Výcvik těla III`, `Další +1 OČ. ${noArmor}`, { level: 15, mods: [mod("ac", "+1")] }),
+      feat("Nestárnoucí tělo", "Stárneš pomalu a stáří ti nebere sílu ani obratnost. Lidé ti hádají o dvacet let méně.", { level: 17 }),
+      feat(`Výcvik těla IV`, `Další +1 OČ. ${noArmor}`, { level: 20, mods: [mod("ac", "+1")] }),
+      feat("Mistr řádu", "Zvyš si obratnost a moudrost o 4 (nejvýš na 24). Když hodíš iniciativu a nemáš žádné použití Úderu do nervu, jedno se ti vrátí.", {
+        level: 20,
+      }),
+    ],
+  };
+}
+
+/**
+ * Barbarian without magic: a borderland fighter (Šumava woods, Lithuanian or Cuman mercenary) whose rage is
+ * pure body and will. The Rage feature is switched off by default – tick it when the rage starts.
+ */
+function barbarian(): Partial<CharacterData> {
+  const rage = "během zuřivosti";
+  return {
+    ...BOHEMIA_BASE(),
+    klass: "Barbar",
+    hitDice: "1d12",
+    hp: 12,
+    maxHp: 12,
+    saves: ["str", "con"],
+    profs: "Lehká a střední zbroj, štíty; jednoduché i válečné zbraně.",
+    features: [
+      feat(
+        "Zuřivost",
+        "Bonusovou akcí propadneš zuřivosti na 1 minutu (zaškrtni, ať platí účinky): +2 ke zranění útoky na blízko silou (u střelby si ho odečti) (od 9. úrovně +3, od 16. +4 – uprav), výhoda na ověření a záchrany síly, sečné, bodné a drtivé zranění se ti snižuje na polovinu. Na začátku získáš dočasné životy podle hodu. Za zuřivosti nemůžeš soustředit se na nic jemného (číst, smlouvat). Použití za den: 2 (od 3. úrovně 3, od 6. 4, od 12. 5, od 17. 6).",
+        {
+          active: false,
+          uses: { max: 2, used: 0 },
+          roll: "level+con",
+          mods: [mod("damage", "+2"), mod("check.str", "adv"), mod("save.str", "adv")],
+        },
+      ),
+      feat("Obrana bez zbroje", "K obrannému číslu si přičítáš opravu odolnosti – kůže jako dubová kůra. Platí jen bez zbroje (štít smíš). Když si zbroj oblékneš, schopnost vypni.", {
+        mods: [mod("ac", "+con")],
+      }),
+      feat("Bezohledný útok", "První útok v tahu můžeš vést s výhodou. Do tvého příštího tahu ale mají výhodu i útoky proti tobě.", {
+        level: 2,
+        mods: [mod("attack", "adv", "bezohledný útok – útoky na tebe mají výhodu")],
+      }),
+      feat("Vycítění nebezpečí", "Tušíš propadlé prkno i kuši za oknem.", { level: 2, mods: [mod("save.dex", "adv", "proti nebezpečí, které vidíš")] }),
+      feat(
+        "Nikdy nezaskočen",
+        "Spíš s rukou na sekyře. Na iniciativu máš výhodu, a když tě přepadnou, můžeš v prvním kole jednat, pokud hned propadneš zuřivosti.",
+        { level: 3, mods: [mod("init", "adv")] },
+      ),
+      feat("Útok navíc", "Můžeš jako akci zaútočit dvakrát.", { level: 5 }),
+      feat("Rychlé nohy", "Bez těžké zbroje se pohybuješ o 3 m rychleji. Uprav si rychlost.", { level: 5 }),
+      feat(
+        "Bojový řev",
+        "Akcí zařveš tak, že se koně plaší: každý nepřítel do 9 m, který tě slyší, si hází záchranný hod na moudrost (SO 8 + zdatnost + CHA), jinak je do konce tvého příštího tahu Vystrašený. Jednou za krátký odpočinek.",
+        { level: 7, uses: { max: 1, used: 0 } },
+      ),
+      feat("Drtivý kritický zásah", "Při kritickém zásahu na blízko hoď o jednu kostku zranění zbraně víc (od 13. úrovně o dvě, od 17. o tři).", {
+        level: 9,
+      }),
+      feat(
+        "Neústupná zuřivost",
+        "Když za zuřivosti klesneš na 0 životů, hoď si záchranný hod na odolnost SO 10. Při úspěchu zůstaneš na 1 životě. Každé další použití před odpočinkem zvyšuje SO o 5.",
+        { level: 11 },
+      ),
+      feat("Nezlomná vůle", "Za zuřivosti tě nic nezlomí ani nepřemluví.", { level: 14, mods: [mod("save.wis", "+4", rage)] }),
+      feat("Neúnavná zuřivost", "Zuřivost končí jen tehdy, když chceš, nebo když upadneš do bezvědomí. Po ní nejsi vyčerpaný.", { level: 15 }),
+      feat("Nezdolná síla", "Když je výsledek tvého ověření síly menší než tvoje hodnota síly, použij místo něj hodnotu síly.", { level: 18 }),
+      feat("Živoucí legenda", "Zvyš si sílu a odolnost o 4 (nejvýš na 24). O tvých činech se zpívá od Šumavy po Krakov.", { level: 20 }),
+    ],
+  };
+}
+
 export function characterTemplates(): CharacterTemplate[] {
   return [
     {
@@ -120,6 +279,19 @@ export function characterTemplates(): CharacterTemplate[] {
       label: () => tr("Rogue (14th c.)", "Tulák (14. stol.)"),
       description: () => tr("Sneak Attack, Cunning Action, Uncanny Dodge… d8 hit dice.", "Zákeřný útok, Mazaná akce, Neuvěřitelné uhýbání… kostka životů k8."),
       build: rogue,
+    },
+    {
+      id: "bohemia-monk",
+      label: () => tr("Monk (14th c.)", "Mnich (14. stol.)"),
+      description: () =>
+        tr("No magic, only training: Flurry of Blows, nerve strike, catching arrows… d8 hit dice.", "Bez magie, jen výcvik: Smršť úderů, Úder do nervu, Chytání šípů… kostka životů k8."),
+      build: monk,
+    },
+    {
+      id: "bohemia-barbarian",
+      label: () => tr("Barbarian (14th c.)", "Barbar (14. stol.)"),
+      description: () => tr("Rage, Reckless Attack, War Cry, Relentless Rage… d12 hit dice.", "Zuřivost, Bezohledný útok, Bojový řev, Neústupná zuřivost… kostka životů k12."),
+      build: barbarian,
     },
   ];
 }
