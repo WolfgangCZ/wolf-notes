@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowUpCircle, Check as CheckIcon, Dices, Eye, Moon, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2 } from "lucide-react";
+import { ArrowUpCircle, Check as CheckIcon, ChevronDown, Dices, Eye, Moon, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2 } from "lucide-react";
 import { confirmAction } from "@/components/ui/Dialog";
 import { LevelUpDialog } from "./LevelUpDialog";
 import { type ReactNode, useState } from "react";
@@ -49,7 +49,7 @@ import {
   uid,
 } from "@/lib/character";
 import { askRoll } from "@/lib/dice";
-import { tr } from "@/lib/i18n";
+import { plural, tr } from "@/lib/i18n";
 import {
   AsiPicker,
   AttackDialog,
@@ -83,17 +83,77 @@ const upsert = <T extends { id: string }>(list: T[], x: T) => (list.some((y) => 
 
 // ------------------------------------------------------------------ small pieces
 
-function Card({ title, icon, action, children, className }: { title: string; icon?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
+function Card({
+  title,
+  icon,
+  action,
+  children,
+  className,
+  collapsed,
+  onToggle,
+  summary,
+}: {
+  title: string;
+  icon?: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  /** With onToggle the header folds the card; summary is shown while folded. */
+  collapsed?: boolean;
+  onToggle?: () => void;
+  summary?: string;
+}) {
+  const head = (
+    <>
+      {icon && <span className="shrink-0 text-muted [&>svg]:size-4">{icon}</span>}
+      <h2 className={clsx("shrink-0 text-sm font-semibold", !onToggle && "flex-1")}>{title}</h2>
+    </>
+  );
   return (
     <section className={clsx("card overflow-hidden", className)}>
-      <div className="flex min-h-11 items-center gap-2 border-b border-line px-3 py-1">
-        {icon && <span className="text-muted [&>svg]:size-4">{icon}</span>}
-        <h2 className="flex-1 text-sm font-semibold">{title}</h2>
+      <div className={clsx("flex min-h-11 items-center gap-2 px-3 py-1", !collapsed && "border-b border-line")}>
+        {onToggle ? (
+          <button type="button" className="flex min-h-9 min-w-0 flex-1 items-center gap-2 text-left" onClick={onToggle} aria-expanded={!collapsed}>
+            {head}
+            {collapsed && summary && <span className="min-w-0 truncate text-xs text-muted">{summary}</span>}
+            <ChevronDown size={16} className={clsx("ml-auto shrink-0 text-muted transition-transform", !collapsed && "rotate-180")} />
+          </button>
+        ) : (
+          head
+        )}
         {action}
       </div>
-      {children}
+      {!collapsed && children}
     </section>
   );
+}
+
+const FOLD_KEY = "wolf.sheet.folded";
+type Fold = { skills: boolean; features: boolean; higher: boolean };
+
+/** Folded cards, remembered on this device; phones start with the long cards folded. */
+function useFold(): [Fold, (k: keyof Fold, v?: boolean) => void] {
+  const [fold, setFold] = useState<Fold>(() => {
+    const phone = typeof window !== "undefined" && window.innerWidth < 768;
+    const def: Fold = { skills: phone, features: phone, higher: true };
+    try {
+      const raw = window.localStorage.getItem(FOLD_KEY);
+      return raw ? { ...def, ...(JSON.parse(raw) as Partial<Fold>) } : def;
+    } catch {
+      return def;
+    }
+  });
+  const toggle = (k: keyof Fold, v?: boolean) =>
+    setFold((cur) => {
+      const next = { ...cur, [k]: v ?? !cur[k] };
+      try {
+        window.localStorage.setItem(FOLD_KEY, JSON.stringify(next));
+      } catch {
+        /* private mode – just not remembered */
+      }
+      return next;
+    });
+  return [fold, toggle];
 }
 
 function advText(info: RollInfo) {
@@ -236,6 +296,7 @@ export default function CharacterSheet({
   toolbar?: ReactNode;
 }) {
   const [editing, setEditing] = useState(false);
+  const [fold, setFold] = useFold();
   const [dlg, setDlg] = useState<Dlg>(null);
   const set = (p: Partial<CharacterData>) => update((cur) => ({ ...cur, ...p }));
   const ctx = context(d);
@@ -243,6 +304,19 @@ export default function CharacterSheet({
   const max = maxHp(d);
   const init = initiative(d);
   const atks = attacks(d);
+  const higher = d.features.filter((f) => (f.level ?? 1) > d.level).length;
+  const reached = d.features.length - higher;
+  const featureSummary = [plural(reached, ["feature", "features"], ["schopnost", "schopnosti", "schopností"]), higher ? tr(`+${higher} at higher levels`, `+${higher} na vyšších úrovních`) : ""]
+    .filter(Boolean)
+    .join(" · ");
+  const skillSummary =
+    sortedSkills()
+      .filter(([id]) => (d.skills[id] ?? 0) > 0 && !d.hiddenSkills.includes(id))
+      .map(([id]) => {
+        const info = skillCheck(d, id);
+        return `${info.label.replace(/ \(.*\)$/, "")} ${bonusText(info.bonus)}`;
+      })
+      .join(", ") || tr("no proficient skills yet", "zatím bez zdatností");
   const hdLeft = hitDiceLeft(d);
   const scores = abilityScores(d);
   const pending = pendingAsi(d);
@@ -437,7 +511,10 @@ export default function CharacterSheet({
         <button
           type="button"
           className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-warn bg-warn-soft px-3 py-2 text-left text-sm text-warn"
-          onClick={() => document.getElementById(`feat-${pending[0].id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+          onClick={() => {
+            setFold("features", false);
+            setTimeout(() => document.getElementById(`feat-${pending[0].id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+          }}
         >
           <ArrowUpCircle size={18} className="shrink-0" />
           <span className="flex-1">
@@ -493,11 +570,14 @@ export default function CharacterSheet({
         })}
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-start">
         {/* ------------------------------------------------ skills */}
         <Card
           title={tr("Skills", "Dovednosti")}
           icon={<Sparkles />}
+          collapsed={fold.skills}
+          onToggle={() => setFold("skills")}
+          summary={skillSummary}
           action={
             <button type="button" className="btn-ghost h-9 text-sm" onClick={() => setDlg({ kind: "skill", skill: newSkill(), isNew: true })}>
               <Plus size={15} /> {tr("Own skill", "Vlastní")}
@@ -567,7 +647,7 @@ export default function CharacterSheet({
           </ul>
         </Card>
 
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           {/* ------------------------------------------------ attacks */}
           <Card
             title={tr("Attacks", "Útoky")}
@@ -643,6 +723,9 @@ export default function CharacterSheet({
           <Card
             title={tr("Features & traits", "Schopnosti a rysy")}
             icon={<Star />}
+            collapsed={fold.features}
+            onToggle={() => setFold("features")}
+            summary={featureSummary}
             action={
               <button type="button" className="btn-ghost h-9 text-sm" onClick={() => setDlg({ kind: "feature", feature: newFeature(), isNew: true })}>
                 <Plus size={15} /> {tr("Feature", "Schopnost")}
@@ -658,7 +741,7 @@ export default function CharacterSheet({
               </p>
             ) : (
               <ul className="divide-y divide-line">
-                {d.features.map((f) => {
+                {(fold.higher ? d.features.filter((f) => (f.level ?? 1) <= d.level) : d.features).map((f) => {
                   const locked = (f.level ?? 1) > d.level;
                   const on = featureOn(d, f);
                   const roll = featureRoll(d, f);
@@ -718,6 +801,14 @@ export default function CharacterSheet({
                   );
                 })}
               </ul>
+            )}
+            {higher > 0 && (
+              <button type="button" className="flex min-h-10 w-full items-center justify-center gap-1 border-t border-line text-sm text-muted hover:bg-surface-2" onClick={() => setFold("higher")} aria-expanded={!fold.higher}>
+                {fold.higher
+                  ? tr(`Show higher levels (${higher})`, `Zobrazit vyšší úrovně (${higher})`)
+                  : tr("Hide higher levels", "Skrýt vyšší úrovně")}
+                <ChevronDown size={15} className={clsx("transition-transform", !fold.higher && "rotate-180")} />
+              </button>
             )}
             {d.features.some((f) => f.uses && f.uses.used > 0) && (
               <div className="border-t border-line p-2">
