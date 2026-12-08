@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Dices, X } from "lucide-react";
+import { Dices } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ROLL_HINT_EVENT, type RollHintDetail } from "@/lib/dice";
 import { tr } from "@/lib/i18n";
@@ -9,13 +9,14 @@ import { tr } from "@/lib/i18n";
 const OFFSET = "calc(env(safe-area-inset-bottom) + var(--dice-offset, 0px) + var(--player-h, 0px))";
 
 /**
- * "What to roll" popup for real dice (see askRoll in lib/dice.ts). Stays open until closed or replaced
- * by the next tap, so it can be read while rolling. Optionally asks for the rolled total.
+ * "What to roll" popup for real dice (see askRoll in lib/dice.ts). Closes on a tap anywhere outside it
+ * (or Esc), or is replaced by the next roll, so it can be read while rolling. Optionally asks for the rolled total.
  */
 export default function RollHint() {
   const [hint, setHint] = useState<(RollHintDetail & { k: number }) | null>(null);
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const on = (ev: Event) => {
@@ -33,8 +34,16 @@ export default function RollHint() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setHint(null);
     };
+    // a tap / click anywhere outside the popup closes it (another roll button then opens its own hint)
+    const onDown = (e: PointerEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) setHint(null);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown, true);
+    };
   }, [hint]);
 
   if (!hint) return null;
@@ -53,6 +62,7 @@ export default function RollHint() {
   return (
     <div
       key={hint.k}
+      ref={boxRef}
       role="status"
       aria-live="polite"
       className={clsx(
@@ -69,9 +79,6 @@ export default function RollHint() {
           {hint.label && <div className="truncate text-xs font-medium text-muted">{hint.label}</div>}
           <div className="font-mono text-2xl font-bold leading-tight text-fg">{plan.notation}</div>
         </div>
-        <button className="icon-btn -mr-1 -mt-1 size-9 shrink-0" onClick={() => setHint(null)} aria-label={tr("Close", "Zavřít")}>
-          <X size={16} />
-        </button>
       </div>
       <ul className="mt-2 space-y-0.5 pl-11 text-sm text-fg">
         {plan.steps.map((s, i) => (
