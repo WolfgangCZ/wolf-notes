@@ -1,65 +1,15 @@
 {
-  "$doc": "Mince podle úrovně (band = id z loot-bands.json): hod count × d sides; unit = hal (haléře), gr (groše), kopa, hrivna (hřivny stříbra), zlaty (zlaté florény).",
+  "$doc": "Mince podle úrovně (band = id z loot-bands.json): hod count × d sides × mult; unit = br (bronzové), st (stříbrné), zl (zlaté), hrivna (hřivny stříbra = pruty, 1 hřivna = 6 zl). Herní kurz jako v deníku postavy: 1 zl = 10 st = 100 br.",
   "items": [
-    {
-      "band": "nd0-4",
-      "count": 4,
-      "sides": 6,
-      "unit": "hal"
-    },
-    {
-      "band": "nd0-4",
-      "count": 2,
-      "sides": 6,
-      "unit": "gr"
-    },
-    {
-      "band": "nd5-10",
-      "count": 4,
-      "sides": 10,
-      "unit": "gr"
-    },
-    {
-      "band": "nd5-10",
-      "count": 1,
-      "sides": 4,
-      "unit": "kopa"
-    },
-    {
-      "band": "nd11-16",
-      "count": 2,
-      "sides": 6,
-      "unit": "kopa"
-    },
-    {
-      "band": "nd11-16",
-      "count": 1,
-      "sides": 4,
-      "unit": "hrivna"
-    },
-    {
-      "band": "nd11-16",
-      "count": 2,
-      "sides": 6,
-      "unit": "zlaty"
-    },
-    {
-      "band": "nd17",
-      "count": 4,
-      "sides": 10,
-      "unit": "kopa"
-    },
-    {
-      "band": "nd17",
-      "count": 2,
-      "sides": 6,
-      "unit": "hrivna"
-    },
-    {
-      "band": "nd17",
-      "count": 3,
-      "sides": 6,
-      "unit": "zlaty"
-    }
+    { "band": "nd0-4", "count": 4, "sides": 6, "mult": 1, "unit": "br" },
+    { "band": "nd0-4", "count": 2, "sides": 6, "mult": 1, "unit": "st" },
+    { "band": "nd5-10", "count": 4, "sides": 10, "mult": 1, "unit": "st" },
+    { "band": "nd5-10", "count": 4, "sides": 6, "mult": 1, "unit": "zl" },
+    { "band": "nd11-16", "count": 2, "sides": 6, "mult": 5, "unit": "zl" },
+    { "band": "nd11-16", "count": 1, "sides": 4, "mult": 1, "unit": "hrivna" },
+    { "band": "nd11-16", "count": 2, "sides": 6, "mult": 1, "unit": "zl" },
+    { "band": "nd17", "count": 4, "sides": 10, "mult": 5, "unit": "zl" },
+    { "band": "nd17", "count": 2, "sides": 6, "mult": 1, "unit": "hrivna" },
+    { "band": "nd17", "count": 3, "sides": 6, "mult": 1, "unit": "zl" }
   ]
 }

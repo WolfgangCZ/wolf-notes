@@ -327,7 +327,8 @@
         "band": "string",
         "count": "number",
         "sides": "number",
-        "unit": "enum:hal|gr|kopa|hrivna|zlaty"
+        "mult": "number",
+        "unit": "enum:br|st|zl|hrivna"
       }
     },
     {

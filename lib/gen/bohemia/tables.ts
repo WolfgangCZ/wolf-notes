@@ -3,6 +3,7 @@
  * Rychlé tabulky pro Čechy 14. století (doba Jana Lucemburského, Karla IV. a Václava IV.).
  * Veškerý text je původní. Magie žádná nebo jen v pověrách a klepech.
  * Peníze (herní zjednodušení): 1 pražský groš (gr.) = 12 haléřů, 1 kopa = 60 gr., 1 hřivna stříbra ≈ 64 gr.
+ * Kořist počítá v mincích deníku postavy: 1 zl = 10 st = 100 br (1 gr. ≈ 1 st, hřivna = 6 zl).
  */
 import { chance, dice, pick, pickN, pickWeighted, rollRange, uid } from "@/lib/gen/random";
 import { resolveText } from "@/lib/gen/text";
@@ -47,7 +48,7 @@ interface Valuable {
 
 interface Band {
   label: string;
-  coins: [count: number, sides: number, unit: "hal" | "gr" | "kopa" | "hrivna" | "zlaty"][];
+  coins: [count: number, sides: number, mult: number, unit: "br" | "st" | "zl" | "hrivna"][];
   vals: Valuable[];
   valCount: [number, number];
   wonder: number;
@@ -105,9 +106,9 @@ export function createBohemiaGenerators(d: GenData, names: BohemiaNames, bohemia
           const band: Band = {
             label: b.label,
             coins: d
-              .r<{ band: string; count: number; sides: number; unit: Band["coins"][number][2] }>("tables.lootCoins")
+              .r<{ band: string; count: number; sides: number; mult?: number; unit: Band["coins"][number][3] }>("tables.lootCoins")
               .filter((c) => c.band === b.id)
-              .map((c) => [c.count, c.sides, c.unit]),
+              .map((c) => [c.count, c.sides, c.mult || 1, c.unit]),
             vals: vals.length ? vals : [{ t: "—", min: 0, max: 0 }],
             valCount: [b.valMin, b.valMax],
             wonder: b.wonder,
@@ -165,15 +166,6 @@ export function createBohemiaGenerators(d: GenData, names: BohemiaNames, bohemia
   function plural(n: number, one: string, few: string, many: string): string {
     const a = Math.abs(n);
     return a === 1 ? one : a >= 2 && a <= 4 ? few : many;
-  }
-
-  /** Amount in groše → "2 kopy 15 gr." / "45 gr." */
-  function money(gr: number): string {
-    const g = Math.max(0, Math.round(gr));
-    if (g < 60) return `${g} gr.`;
-    const k = Math.floor(g / 60);
-    const rest = g % 60;
-    return `${k} ${plural(k, "kopa", "kopy", "kop")}${rest ? ` ${rest} gr.` : ""}`;
   }
 
   /** Roll a plain "XdY+Z" / "N" formula. */
@@ -345,37 +337,47 @@ export function createBohemiaGenerators(d: GenData, names: BohemiaNames, bohemia
 
   const BANDS: Record<string, Band> = lootBands();
 
-  function coinLine(count: number, sides: number, unit: Band["coins"][number][2]): string {
-    const n = dice(count, sides);
-    const f = `${count}d${sides}`;
+  /** Bronze total → "12 zl 3 st 5 br" (the character sheet's purse: 1 zl = 10 st = 100 br). */
+  function coins(br: number): string {
+    const t = Math.max(0, Math.round(br));
+    const parts: [number, string][] = [
+      [Math.floor(t / 100), "zl"],
+      [Math.floor((t % 100) / 10), "st"],
+      [t % 10, "br"],
+    ];
+    return parts.filter(([n]) => n).map(([n, u]) => `${n} ${u}`).join(" ") || "0 br";
+  }
+
+  function coinLine(count: number, sides: number, mult: number, unit: Band["coins"][number][3]): string {
+    const n = dice(count, sides) * mult;
+    const f = `${count}d${sides}${mult > 1 ? ` × ${mult}` : ""}`;
     switch (unit) {
-      case "hal":
-        return `${f} haléřů → ${n} ${plural(n, "haléř", "haléře", "haléřů")}`;
-      case "gr":
-        return `${f} gr. → ${n} gr.`;
-      case "kopa":
-        return `${f} kop → ${n} ${plural(n, "kopa", "kopy", "kop")} (${n * 60} gr.)`;
+      case "br":
+        return `${f} bronzových → ${n} br`;
+      case "st":
+        return `${f} stříbrných → ${coins(n * 10)}`;
+      case "zl":
+        return `${f} zlatých → ${n} zl`;
       case "hrivna":
-        return `${f} hřiven stříbra (prutů) → ${n} ${plural(n, "hřivna", "hřivny", "hřiven")} (≈ ${money(n * 64)})`;
-      case "zlaty":
-        return `${f} zlatých florénů → ${n} ${plural(n, "zlatý", "zlaté", "zlatých")} (≈ ${money(n * 15)})`;
+        return `${f} hřiven stříbra (prutů) → ${n} ${plural(n, "hřivna", "hřivny", "hřiven")} (= ${n * 6} zl)`;
     }
   }
 
-  const valText = (v: Valuable) => `${v.t} (≈ ${money(rollRange(v.min, v.max))})`;
+  /** Valuables are priced in groše; the treasure counts 1 gr. ≈ 1 st. */
+  const valText = (v: Valuable) => `${v.t} (≈ ${coins(rollRange(v.min, v.max) * 10)})`;
 
   function genLoot(option?: string): GenResult {
     const id = option && BANDS[option] ? option : "nd0-4";
     const band = BANDS[id] ?? Object.values(BANDS)[0];
-    const coins = band.coins.map(([c, s, u]) => coinLine(c, s, u));
+    const coinLines = band.coins.map(([c, s, m, u]) => coinLine(c, s, m, u));
     const vals = pickN(band.vals, rollRange(band.valCount[0], band.valCount[1])).map(valText);
     if (band.extra.length && chance(0.5)) vals.push(valText(pick(band.extra)));
     const lines: GenLine[] = [
-      { label: "Mince", items: coins },
+      { label: "Mince", items: coinLines },
       { label: "Cennosti", items: vals },
     ];
     if (chance(band.wonder)) lines.push({ label: "Něco zvláštního", text: pick(WONDERS), tone: "info" });
-    lines.push({ label: "Poznámka", text: "1 gr. = 12 haléřů, 1 kopa = 60 gr., hřivna ≈ 64 gr., zlatý ≈ 15 gr. Ceny jsou herní." });
+    lines.push({ label: "Poznámka", text: "1 zl = 10 st = 100 br, hřivna stříbra = 6 zl. Herní zjednodušení, stejné jako v deníku postavy." });
     return result("loot", `Kořist — ${band.label}`, lines);
   }
 
