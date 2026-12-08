@@ -41,7 +41,7 @@ import { copyText, forgetNpc, readKey, RECENT_KEY, rememberNpc, useRecentNpcs } 
 
 // ------------------------------------------------------------------ small pieces
 
-function Select({
+export function Select({
   label,
   value,
   onChange,
@@ -66,7 +66,7 @@ function Select({
   );
 }
 
-function LockButton({ locked, onToggle, label }: { locked: boolean; onToggle: () => void; label: string }) {
+export function LockButton({ locked, onToggle, label }: { locked: boolean; onToggle: () => void; label: string }) {
   return (
     <button
       type="button"
@@ -81,7 +81,7 @@ function LockButton({ locked, onToggle, label }: { locked: boolean; onToggle: ()
   );
 }
 
-function RerollButton({ onClick, label, disabled }: { onClick: () => void; label: string; disabled?: boolean }) {
+export function RerollButton({ onClick, label, disabled }: { onClick: () => void; label: string; disabled?: boolean }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-label={tr(`Reroll: ${label}`, `Přehodit: ${label}`)} title={tr("Reroll", "Přehodit")} className="icon-btn size-10 shrink-0">
       <Dices size={17} />
@@ -90,7 +90,7 @@ function RerollButton({ onClick, label, disabled }: { onClick: () => void; label
 }
 
 /** One NPC field: label, tappable value (inline edit), reroll + lock. */
-function FieldRow({
+export function FieldRow({
   label,
   value,
   sub,
@@ -581,7 +581,7 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 <button className="btn-outline h-11 flex-col gap-0 px-1 text-xs sm:flex-row sm:gap-1.5 sm:text-sm" onClick={() => setDialog("save")}>
-                  <FilePlus2 size={17} /> <span className="truncate">{tr("Save as page", "Uložit jako stránku")}</span>
+                  <FilePlus2 size={17} /> <span className="truncate">{tr("Save to campaign", "Uložit do kampaně")}</span>
                 </button>
                 <button className="btn-outline h-11 flex-col gap-0 px-1 text-xs sm:flex-row sm:gap-1.5 sm:text-sm" onClick={() => setDialog("encounter")}>
                   <Swords size={17} /> <span className="truncate">{tr("Add to encounter", "Přidat do střetnutí")}</span>
@@ -696,6 +696,7 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
 
       {npc && dialog === "save" && (
         <SavePageDialog
+          role="characters"
           initialTitle={npc.name}
           build={() => npcToDoc(npc)}
           onClose={() => setDialog(null)}

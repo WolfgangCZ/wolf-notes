@@ -27,6 +27,7 @@ import type { GeneratorDef, GenKind, GenLine, GenResult, GenSetting } from "@/li
 import { DiceText } from "./DiceText";
 import { SavePageDialog } from "./SaveDialogs";
 import { tr } from "@/lib/i18n";
+import type { SectionRole } from "@/lib/types";
 import { copyText } from "./storage";
 
 const ICONS: Record<GenKind, LucideIcon> = {
@@ -43,6 +44,13 @@ const ICONS: Record<GenKind, LucideIcon> = {
 };
 
 const RANDOM = "";
+
+/** Campaign section a quick-table result is filed into. */
+function roleForKind(kind: GenKind): SectionRole {
+  if (kind === "tavern" || kind === "shop" || kind === "room") return "locations";
+  if (kind === "loot" || kind === "trinket") return "items";
+  return "info";
+}
 
 function runWith(def: GeneratorDef, option: string): GenResult {
   const values = def.option?.values ?? [];
@@ -215,7 +223,7 @@ export default function QuickTables({ setting }: { setting: GenSetting }) {
       </ul>
 
       {saving && current && (
-        <SavePageDialog initialTitle={current.result.title} build={() => generatorToDoc(current.result)} onClose={() => setSaving(false)} />
+        <SavePageDialog role={roleForKind(current.result.kind)} initialTitle={current.result.title} build={() => generatorToDoc(current.result)} onClose={() => setSaving(false)} />
       )}
     </div>
   );

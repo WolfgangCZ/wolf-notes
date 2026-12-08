@@ -1,19 +1,20 @@
 "use client";
 
 import clsx from "clsx";
-import { AlertTriangle, Castle, Loader2, RefreshCw, Sparkles, Table2, UserRound } from "lucide-react";
+import { AlertTriangle, Castle, Gem, Loader2, RefreshCw, Sparkles, Table2, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/toast";
 import { GenDataError } from "@/lib/gen/data";
 import { ensureSetting, hasRuntime, reloadSetting } from "@/lib/gen/runtime";
 import type { GenSetting } from "@/lib/gen/types";
 import { tr } from "@/lib/i18n";
+import ItemCreator from "./ItemCreator";
 import NpcCreator from "./NpcCreator";
 import QuickTables from "./QuickTables";
 import { useGenSetting, useLocalString } from "./storage";
 
-type Tab = "npc" | "tables";
-const isTab = (v: string): v is Tab => v === "npc" || v === "tables";
+type Tab = "npc" | "items" | "tables";
+const isTab = (v: string): v is Tab => v === "npc" || v === "items" || v === "tables";
 
 const settings = (): { id: GenSetting; label: string; icon: typeof Castle }[] => [
   { id: "bohemia", label: tr("Bohemia, 14th c.", "Čechy 14. stol."), icon: Castle },
@@ -22,7 +23,8 @@ const settings = (): { id: GenSetting; label: string; icon: typeof Castle }[] =>
 
 const tabs = (): { id: Tab; label: string; icon: typeof Castle }[] => [
   { id: "npc", label: tr("Character", "Postava"), icon: UserRound },
-  { id: "tables", label: tr("Quick tables", "Rychlé tabulky"), icon: Table2 },
+  { id: "items", label: tr("Item", "Předmět"), icon: Gem },
+  { id: "tables", label: tr("Tables", "Tabulky"), icon: Table2 },
 ];
 
 type LoadState = { setting: GenSetting; attempt: number; error?: { file?: string; message: string } };
@@ -151,6 +153,8 @@ export default function GeneratorsView() {
         <ErrorCard error={data.error} onRetry={data.retry} />
       ) : tab === "npc" ? (
         <NpcCreator key={setting} setting={setting} />
+      ) : tab === "items" ? (
+        <ItemCreator key={setting} setting={setting} />
       ) : (
         <QuickTables key={setting} setting={setting} />
       )}

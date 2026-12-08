@@ -1,0 +1,842 @@
+{
+  "$doc": "Typy předmětů. name = podstatné jméno, g = rod (m/f/n – podle něj se skloňují přídavná jména), cat = kategorie, price = základní cena v groších, materials = povolené materiály (id z materials.json), stats = herní hodnoty (kostky pište 1d6, aby šly hodit), weight = váha v kg, tags = značky, podle kterých se vybírají vlastnosti.",
+  "items": [
+    {
+      "name": "dýka",
+      "g": "f",
+      "cat": "weapon",
+      "price": 3,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "1d4 bodné; finesní, lehká, vrhací (dostřel 6/18 m)",
+      "weight": 0.5,
+      "tags": [
+        "blade",
+        "point",
+        "small"
+      ]
+    },
+    {
+      "name": "nůž",
+      "g": "m",
+      "cat": "weapon",
+      "price": 1,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "1d4 bodné; finesní, lehká",
+      "weight": 0.3,
+      "tags": [
+        "blade",
+        "small"
+      ]
+    },
+    {
+      "name": "tesák",
+      "g": "m",
+      "cat": "weapon",
+      "price": 8,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "1d6 sečné; finesní, lehká",
+      "weight": 1,
+      "tags": [
+        "blade",
+        "edge"
+      ]
+    },
+    {
+      "name": "meč",
+      "g": "m",
+      "cat": "weapon",
+      "price": 40,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "1d8 sečné (obouručně 1d10); univerzální",
+      "weight": 1.5,
+      "tags": [
+        "blade",
+        "edge",
+        "point"
+      ]
+    },
+    {
+      "name": "jedenapůlruční meč",
+      "g": "m",
+      "cat": "weapon",
+      "price": 70,
+      "materials": [
+        "ocel"
+      ],
+      "stats": "1d8 sečné (obouručně 1d10); univerzální",
+      "weight": 2,
+      "tags": [
+        "blade",
+        "edge",
+        "point"
+      ]
+    },
+    {
+      "name": "válečná sekera",
+      "g": "f",
+      "cat": "weapon",
+      "price": 10,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "1d8 sečné (obouručně 1d10); univerzální",
+      "weight": 2,
+      "tags": [
+        "edge"
+      ]
+    },
+    {
+      "name": "palcát",
+      "g": "m",
+      "cat": "weapon",
+      "price": 12,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "1d6 drtivé",
+      "weight": 2,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "řemdih",
+      "g": "m",
+      "cat": "weapon",
+      "price": 15,
+      "materials": [
+        "zelezo",
+        "ocel"
+      ],
+      "stats": "1d8 drtivé",
+      "weight": 1.5,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "válečný cep",
+      "g": "m",
+      "cat": "weapon",
+      "price": 3,
+      "materials": [
+        "jasan",
+        "dub"
+      ],
+      "stats": "1d6 drtivé; obouruční",
+      "weight": 2,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "kopí",
+      "g": "n",
+      "cat": "weapon",
+      "price": 4,
+      "materials": [
+        "jasan"
+      ],
+      "stats": "1d6 bodné (obouručně 1d8); vrhací (dostřel 6/18 m), univerzální",
+      "weight": 1.5,
+      "tags": [
+        "point",
+        "pole"
+      ]
+    },
+    {
+      "name": "sudlice",
+      "g": "f",
+      "cat": "weapon",
+      "price": 12,
+      "materials": [
+        "zelezo",
+        "ocel"
+      ],
+      "stats": "1d10 bodné; dlouhá zbraň, obouruční, těžká, dosah",
+      "weight": 3,
+      "tags": [
+        "point",
+        "pole",
+        "edge"
+      ]
+    },
+    {
+      "name": "kuše",
+      "g": "f",
+      "cat": "weapon",
+      "price": 60,
+      "materials": [
+        "tis",
+        "jasan"
+      ],
+      "stats": "1d8 bodné; munice (dostřel 24/96 m), nabíjení, obouruční",
+      "weight": 2.5,
+      "tags": [
+        "ranged",
+        "crossbow"
+      ]
+    },
+    {
+      "name": "luk",
+      "g": "m",
+      "cat": "weapon",
+      "price": 20,
+      "materials": [
+        "tis",
+        "jilm"
+      ],
+      "stats": "1d6 bodné; munice (dostřel 24/96 m), obouruční",
+      "weight": 1,
+      "tags": [
+        "ranged",
+        "bow"
+      ]
+    },
+    {
+      "name": "sekyrka",
+      "g": "f",
+      "cat": "weapon",
+      "price": 2,
+      "materials": [
+        "zelezo"
+      ],
+      "stats": "1d6 sečné; lehká, vrhací (dostřel 6/18 m)",
+      "weight": 1,
+      "tags": [
+        "edge",
+        "small"
+      ]
+    },
+    {
+      "name": "obušek",
+      "g": "m",
+      "cat": "weapon",
+      "price": 0.2,
+      "materials": [
+        "dub",
+        "jasan"
+      ],
+      "stats": "1d4 drtivé; lehká",
+      "weight": 1,
+      "tags": [
+        "blunt",
+        "small"
+      ]
+    },
+    {
+      "name": "prošívanice",
+      "g": "f",
+      "cat": "armor",
+      "price": 15,
+      "materials": [
+        "len",
+        "vlna"
+      ],
+      "stats": "lehká zbroj: OČ 11 + oprava Obr; nevýhoda na Nenápadnost",
+      "weight": 4,
+      "tags": [
+        "body"
+      ]
+    },
+    {
+      "name": "kožený kabátec",
+      "g": "m",
+      "cat": "armor",
+      "price": 20,
+      "materials": [
+        "kuze"
+      ],
+      "stats": "lehká zbroj: OČ 11 + oprava Obr",
+      "weight": 5,
+      "tags": [
+        "body"
+      ]
+    },
+    {
+      "name": "kroužková košile",
+      "g": "f",
+      "cat": "armor",
+      "price": 120,
+      "materials": [
+        "zelezo",
+        "ocel"
+      ],
+      "stats": "střední zbroj: OČ 13 + oprava Obr (max. 2)",
+      "weight": 10,
+      "tags": [
+        "body",
+        "metal"
+      ]
+    },
+    {
+      "name": "brigantina",
+      "g": "f",
+      "cat": "armor",
+      "price": 200,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "střední zbroj: OČ 14 + oprava Obr (max. 2)",
+      "weight": 9,
+      "tags": [
+        "body",
+        "metal"
+      ]
+    },
+    {
+      "name": "železný klobouk",
+      "g": "m",
+      "cat": "armor",
+      "price": 15,
+      "materials": [
+        "zelezo"
+      ],
+      "stats": "přilba: bez vlastního OČ",
+      "weight": 1.5,
+      "tags": [
+        "head",
+        "metal"
+      ]
+    },
+    {
+      "name": "štít",
+      "g": "m",
+      "cat": "armor",
+      "price": 10,
+      "materials": [
+        "dub",
+        "lipa"
+      ],
+      "stats": "štít: +2 OČ",
+      "weight": 3,
+      "tags": [
+        "shield"
+      ]
+    },
+    {
+      "name": "pavéza",
+      "g": "f",
+      "cat": "armor",
+      "price": 30,
+      "materials": [
+        "lipa",
+        "dub"
+      ],
+      "stats": "velký štít: +2 OČ, opřená o zem dává polokryt",
+      "weight": 7,
+      "tags": [
+        "shield"
+      ]
+    },
+    {
+      "name": "plášť",
+      "g": "m",
+      "cat": "clothing",
+      "price": 6,
+      "materials": [
+        "vlna",
+        "len",
+        "samet"
+      ],
+      "weight": 1.5,
+      "tags": [
+        "warm"
+      ]
+    },
+    {
+      "name": "kápě",
+      "g": "f",
+      "cat": "clothing",
+      "price": 2,
+      "materials": [
+        "vlna",
+        "len"
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "suknice",
+      "g": "f",
+      "cat": "clothing",
+      "price": 5,
+      "materials": [
+        "vlna",
+        "len",
+        "samet",
+        "hedvabi"
+      ],
+      "weight": 1
+    },
+    {
+      "name": "kožich",
+      "g": "m",
+      "cat": "clothing",
+      "price": 25,
+      "materials": [
+        "liska",
+        "vlci",
+        "kuze"
+      ],
+      "weight": 3,
+      "tags": [
+        "warm"
+      ]
+    },
+    {
+      "name": "opasek",
+      "g": "m",
+      "cat": "clothing",
+      "price": 2,
+      "materials": [
+        "kuze"
+      ],
+      "weight": 0.3
+    },
+    {
+      "name": "čepec",
+      "g": "m",
+      "cat": "clothing",
+      "price": 1,
+      "materials": [
+        "len",
+        "hedvabi"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "pár rukavic",
+      "g": "m",
+      "cat": "clothing",
+      "price": 3,
+      "materials": [
+        "kuze"
+      ],
+      "weight": 0.2
+    },
+    {
+      "name": "prsten",
+      "g": "m",
+      "cat": "jewelry",
+      "price": 6,
+      "materials": [
+        "stribro",
+        "zlato",
+        "mosaz",
+        "cin",
+        "kost"
+      ],
+      "weight": 0.02
+    },
+    {
+      "name": "pečetní prsten",
+      "g": "m",
+      "cat": "jewelry",
+      "price": 10,
+      "materials": [
+        "stribro",
+        "zlato",
+        "mosaz"
+      ],
+      "weight": 0.03
+    },
+    {
+      "name": "spona",
+      "g": "f",
+      "cat": "jewelry",
+      "price": 3,
+      "materials": [
+        "stribro",
+        "mosaz",
+        "cin",
+        "zlato"
+      ],
+      "weight": 0.05
+    },
+    {
+      "name": "náhrdelník",
+      "g": "m",
+      "cat": "jewelry",
+      "price": 8,
+      "materials": [
+        "stribro",
+        "zlato",
+        "jantar",
+        "kost"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "čelenka",
+      "g": "f",
+      "cat": "jewelry",
+      "price": 10,
+      "materials": [
+        "stribro",
+        "zlato",
+        "mosaz"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "náramek",
+      "g": "m",
+      "cat": "jewelry",
+      "price": 5,
+      "materials": [
+        "stribro",
+        "mosaz",
+        "zlato",
+        "kost"
+      ],
+      "weight": 0.05
+    },
+    {
+      "name": "sada paklíčů",
+      "g": "f",
+      "cat": "tool",
+      "price": 10,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "stats": "zlodějské náčiní: se zdatností přičti bonus k otevírání zámků",
+      "weight": 0.5
+    },
+    {
+      "name": "ranhojičská brašna",
+      "g": "f",
+      "cat": "tool",
+      "price": 12,
+      "materials": [
+        "kuze"
+      ],
+      "stats": "10 použití: stabilizuje umírajícího bez ověření Moudrosti (Medicína)",
+      "weight": 1.5
+    },
+    {
+      "name": "lucerna",
+      "g": "f",
+      "cat": "tool",
+      "price": 4,
+      "materials": [
+        "mosaz",
+        "zelezo",
+        "cin"
+      ],
+      "stats": "jasné světlo na 9 m, slabé na dalších 9 m; 6 hodin na lojovou svíci",
+      "weight": 1
+    },
+    {
+      "name": "zrcátko",
+      "g": "n",
+      "cat": "tool",
+      "price": 15,
+      "materials": [
+        "stribro",
+        "mosaz",
+        "sklo"
+      ],
+      "weight": 0.2
+    },
+    {
+      "name": "křesadlo",
+      "g": "n",
+      "cat": "tool",
+      "price": 0.5,
+      "materials": [
+        "ocel"
+      ],
+      "stats": "zapálí troud jako akce",
+      "weight": 0.1
+    },
+    {
+      "name": "kovářské kladivo",
+      "g": "n",
+      "cat": "tool",
+      "price": 2,
+      "materials": [
+        "zelezo"
+      ],
+      "weight": 1.5
+    },
+    {
+      "name": "dláto",
+      "g": "n",
+      "cat": "tool",
+      "price": 1,
+      "materials": [
+        "ocel",
+        "zelezo"
+      ],
+      "weight": 0.3
+    },
+    {
+      "name": "páteř (růženec)",
+      "g": "m",
+      "cat": "faith",
+      "price": 2,
+      "materials": [
+        "dub",
+        "kost",
+        "jantar",
+        "stribro"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "relikviář",
+      "g": "m",
+      "cat": "faith",
+      "price": 40,
+      "materials": [
+        "stribro",
+        "mosaz",
+        "zlato"
+      ],
+      "weight": 1
+    },
+    {
+      "name": "křížek",
+      "g": "m",
+      "cat": "faith",
+      "price": 2,
+      "materials": [
+        "dub",
+        "stribro",
+        "cin",
+        "kost"
+      ],
+      "weight": 0.05
+    },
+    {
+      "name": "poutní odznak",
+      "g": "m",
+      "cat": "faith",
+      "price": 0.5,
+      "materials": [
+        "cin",
+        "mosaz"
+      ],
+      "weight": 0.02
+    },
+    {
+      "name": "žaltář",
+      "g": "m",
+      "cat": "faith",
+      "price": 120,
+      "materials": [
+        "pergamen"
+      ],
+      "stats": "kniha žalmů; zručný písař ji prodá za dobrou cenu",
+      "weight": 2
+    },
+    {
+      "name": "listina",
+      "g": "f",
+      "cat": "document",
+      "price": 2,
+      "materials": [
+        "pergamen",
+        "papir"
+      ],
+      "weight": 0.05
+    },
+    {
+      "name": "glejt",
+      "g": "m",
+      "cat": "document",
+      "price": 10,
+      "materials": [
+        "pergamen"
+      ],
+      "stats": "průvodní list: zajišťuje bezpečný průchod tam, kde se uznává vydavatel",
+      "weight": 0.05
+    },
+    {
+      "name": "dlužní úpis",
+      "g": "m",
+      "cat": "document",
+      "price": 1,
+      "materials": [
+        "pergamen",
+        "papir"
+      ],
+      "weight": 0.02
+    },
+    {
+      "name": "kniha",
+      "g": "f",
+      "cat": "document",
+      "price": 80,
+      "materials": [
+        "pergamen",
+        "papir"
+      ],
+      "weight": 3
+    },
+    {
+      "name": "náčrt cest",
+      "g": "m",
+      "cat": "document",
+      "price": 20,
+      "materials": [
+        "pergamen",
+        "papir"
+      ],
+      "stats": "hrubá kresba cest a brodů v kraji",
+      "weight": 0.05
+    },
+    {
+      "name": "truhlice",
+      "g": "f",
+      "cat": "container",
+      "price": 10,
+      "materials": [
+        "dub",
+        "lipa"
+      ],
+      "stats": "pojme asi 30 kg věcí; zámek se SO 15",
+      "weight": 12
+    },
+    {
+      "name": "měšec",
+      "g": "m",
+      "cat": "container",
+      "price": 0.5,
+      "materials": [
+        "kuze",
+        "len"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "čutora",
+      "g": "f",
+      "cat": "container",
+      "price": 1,
+      "materials": [
+        "kuze",
+        "hlina",
+        "cin"
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "pohár",
+      "g": "m",
+      "cat": "container",
+      "price": 4,
+      "materials": [
+        "cin",
+        "stribro",
+        "sklo",
+        "dub",
+        "hlina"
+      ],
+      "weight": 0.3
+    },
+    {
+      "name": "skříňka",
+      "g": "f",
+      "cat": "container",
+      "price": 8,
+      "materials": [
+        "dub",
+        "lipa",
+        "kost"
+      ],
+      "weight": 1.5
+    },
+    {
+      "name": "sada hracích kostek",
+      "g": "f",
+      "cat": "curio",
+      "price": 0.5,
+      "materials": [
+        "kost",
+        "dub"
+      ],
+      "weight": 0.05,
+      "tags": [
+        "dice"
+      ]
+    },
+    {
+      "name": "vyřezávaná figurka",
+      "g": "f",
+      "cat": "curio",
+      "price": 1,
+      "materials": [
+        "lipa",
+        "kost",
+        "dub"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "píšťalka",
+      "g": "f",
+      "cat": "curio",
+      "price": 0.5,
+      "materials": [
+        "kost",
+        "lipa",
+        "cin"
+      ],
+      "weight": 0.05,
+      "tags": [
+        "whistle"
+      ]
+    },
+    {
+      "name": "hřeben",
+      "g": "m",
+      "cat": "curio",
+      "price": 1,
+      "materials": [
+        "kost",
+        "dub"
+      ],
+      "weight": 0.05
+    },
+    {
+      "name": "kus jantaru",
+      "g": "m",
+      "cat": "curio",
+      "price": 6,
+      "materials": [
+        "jantar"
+      ],
+      "weight": 0.05
+    },
+    {
+      "name": "píšťalka ve tvaru ptáčka",
+      "g": "f",
+      "cat": "curio",
+      "price": 0.2,
+      "materials": [
+        "hlina"
+      ],
+      "weight": 0.05,
+      "tags": [
+        "whistle"
+      ]
+    }
+  ]
+}

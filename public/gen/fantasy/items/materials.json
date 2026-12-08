@@ -1,0 +1,113 @@
+{
+  "$doc": "Materials. adj = adjective used in the item name, label = material name, priceMult = price multiplier.",
+  "items": [
+    {
+      "id": "steel",
+      "adj": "steel",
+      "label": "steel",
+      "priceMult": 1.2
+    },
+    {
+      "id": "iron",
+      "adj": "iron",
+      "label": "iron",
+      "priceMult": 0.8
+    },
+    {
+      "id": "mithral",
+      "adj": "mithral",
+      "label": "mithral",
+      "priceMult": 10
+    },
+    {
+      "id": "obsidian",
+      "adj": "obsidian",
+      "label": "obsidian",
+      "priceMult": 1.5
+    },
+    {
+      "id": "bone",
+      "adj": "bone",
+      "label": "bone",
+      "priceMult": 0.5
+    },
+    {
+      "id": "ash",
+      "adj": "ashwood",
+      "label": "ash wood",
+      "priceMult": 1
+    },
+    {
+      "id": "oak",
+      "adj": "oaken",
+      "label": "oak",
+      "priceMult": 1
+    },
+    {
+      "id": "yew",
+      "adj": "yew",
+      "label": "yew",
+      "priceMult": 1.3
+    },
+    {
+      "id": "leather",
+      "adj": "leather",
+      "label": "leather",
+      "priceMult": 1
+    },
+    {
+      "id": "wool",
+      "adj": "woolen",
+      "label": "wool",
+      "priceMult": 1
+    },
+    {
+      "id": "silk",
+      "adj": "silk",
+      "label": "silk",
+      "priceMult": 6
+    },
+    {
+      "id": "fur",
+      "adj": "fur-lined",
+      "label": "fur",
+      "priceMult": 2
+    },
+    {
+      "id": "silver",
+      "adj": "silver",
+      "label": "silver",
+      "priceMult": 3
+    },
+    {
+      "id": "gold",
+      "adj": "gold",
+      "label": "gold",
+      "priceMult": 12
+    },
+    {
+      "id": "brass",
+      "adj": "brass",
+      "label": "brass",
+      "priceMult": 0.8
+    },
+    {
+      "id": "vellum",
+      "adj": "vellum",
+      "label": "vellum",
+      "priceMult": 1
+    },
+    {
+      "id": "paper",
+      "adj": "paper",
+      "label": "paper",
+      "priceMult": 0.7
+    },
+    {
+      "id": "glass",
+      "adj": "glass",
+      "label": "glass",
+      "priceMult": 2
+    }
+  ]
+}

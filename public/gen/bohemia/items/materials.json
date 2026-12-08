@@ -1,0 +1,149 @@
+{
+  "$doc": "Materiály. adj = přídavné jméno ve třech rodech {mužský|ženský|střední}, label = název materiálu, priceMult = násobek ceny.",
+  "items": [
+    {
+      "id": "ocel",
+      "adj": "{ocelový|ocelová|ocelové}",
+      "label": "ocel",
+      "priceMult": 1.2
+    },
+    {
+      "id": "zelezo",
+      "adj": "{železný|železná|železné}",
+      "label": "železo",
+      "priceMult": 0.8
+    },
+    {
+      "id": "tis",
+      "adj": "{tisový|tisová|tisové}",
+      "label": "tisové dřevo",
+      "priceMult": 1.3
+    },
+    {
+      "id": "jilm",
+      "adj": "{jilmový|jilmová|jilmové}",
+      "label": "jilmové dřevo",
+      "priceMult": 0.8
+    },
+    {
+      "id": "jasan",
+      "adj": "{jasanový|jasanová|jasanové}",
+      "label": "jasanové dřevo",
+      "priceMult": 1
+    },
+    {
+      "id": "dub",
+      "adj": "{dubový|dubová|dubové}",
+      "label": "dubové dřevo",
+      "priceMult": 1
+    },
+    {
+      "id": "lipa",
+      "adj": "{lipový|lipová|lipové}",
+      "label": "lipové dřevo",
+      "priceMult": 0.8
+    },
+    {
+      "id": "kuze",
+      "adj": "{kožený|kožená|kožené}",
+      "label": "kůže",
+      "priceMult": 1
+    },
+    {
+      "id": "vlna",
+      "adj": "{vlněný|vlněná|vlněné}",
+      "label": "vlna",
+      "priceMult": 1
+    },
+    {
+      "id": "len",
+      "adj": "{lněný|lněná|lněné}",
+      "label": "len",
+      "priceMult": 0.8
+    },
+    {
+      "id": "samet",
+      "adj": "{sametový|sametová|sametové}",
+      "label": "samet",
+      "priceMult": 5
+    },
+    {
+      "id": "hedvabi",
+      "adj": "{hedvábný|hedvábná|hedvábné}",
+      "label": "hedvábí",
+      "priceMult": 8
+    },
+    {
+      "id": "liska",
+      "adj": "{liščí|liščí|liščí}",
+      "label": "liščí kožešina",
+      "priceMult": 2
+    },
+    {
+      "id": "vlci",
+      "adj": "{vlčí|vlčí|vlčí}",
+      "label": "vlčí kožešina",
+      "priceMult": 1.5
+    },
+    {
+      "id": "stribro",
+      "adj": "{stříbrný|stříbrná|stříbrné}",
+      "label": "stříbro",
+      "priceMult": 3
+    },
+    {
+      "id": "zlato",
+      "adj": "{zlatý|zlatá|zlaté}",
+      "label": "zlato",
+      "priceMult": 12
+    },
+    {
+      "id": "mosaz",
+      "adj": "{mosazný|mosazná|mosazné}",
+      "label": "mosaz",
+      "priceMult": 0.8
+    },
+    {
+      "id": "cin",
+      "adj": "{cínový|cínová|cínové}",
+      "label": "cín",
+      "priceMult": 0.6
+    },
+    {
+      "id": "kost",
+      "adj": "{kostěný|kostěná|kostěné}",
+      "label": "kost",
+      "priceMult": 0.5
+    },
+    {
+      "id": "jantar",
+      "adj": "{jantarový|jantarová|jantarové}",
+      "label": "jantar",
+      "priceMult": 2
+    },
+    {
+      "id": "pergamen",
+      "adj": "{pergamenový|pergamenová|pergamenové}",
+      "label": "pergamen",
+      "priceMult": 1
+    },
+    {
+      "id": "papir",
+      "adj": "{papírový|papírová|papírové}",
+      "label": "papír",
+      "priceMult": 0.7
+    },
+    {
+      "id": "hlina",
+      "adj": "{hliněný|hliněná|hliněné}",
+      "label": "pálená hlína",
+      "priceMult": 0.3
+    },
+    {
+      "id": "sklo",
+      "adj": "{skleněný|skleněná|skleněné}",
+      "label": "sklo",
+      "priceMult": 4
+    }
+  ]
+}

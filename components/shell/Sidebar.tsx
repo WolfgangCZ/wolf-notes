@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import {
   BookPlus,
+  Crown,
   ChevronRight,
   Home,
   Palette,
@@ -31,6 +32,7 @@ import { toast } from "@/components/ui/toast";
 import { itemColors, colorFor, moveInList } from "./colors";
 import { tr } from "@/lib/i18n";
 import { useAccount } from "@/lib/supabase";
+import { convertToCampaign, createCampaign, endCampaign, isCampaign } from "@/lib/campaign";
 
 const EXPANDED_KEY = "wolf.expandedNotebooks";
 
@@ -85,6 +87,21 @@ export default function Sidebar({
     onNavigate?.();
   };
 
+  async function newCampaign() {
+    const title = await promptText(tr("New campaign", "Nová kampaň"), "", {
+      placeholder: tr("e.g. The Rosenberg Inheritance", "např. Dědictví pánů z Rožmberka"),
+      okLabel: tr("Create", "Vytvořit"),
+    });
+    if (!title) return;
+    try {
+      const { notebookId, pageId } = await createCampaign(title);
+      setExpanded(new Set(expanded).add(notebookId));
+      go(href.page(pageId));
+    } catch (e) {
+      toast((e as Error).message, "error");
+    }
+  }
+
   async function newNotebook() {
     const title = await promptText(tr("New notebook", "Nový sešit"), "", { placeholder: tr("e.g. Curse of Strahd", "např. Prokletí Strahdovo"), okLabel: tr("Create", "Vytvořit") });
     if (!title) return;
@@ -128,6 +145,23 @@ export default function Sidebar({
       },
     },
     { label: tr("Color…", "Barva…"), icon: <Palette />, onSelect: () => pickColor((c) => useTree.getState().updateNotebook(nb.id, { color: c })) },
+    isCampaign(nb)
+      ? {
+          label: tr("Turn into a plain notebook", "Změnit na obyčejný sešit"),
+          icon: <BookPlus />,
+          onSelect: () => endCampaign(nb).catch((e) => toast(e.message, "error")),
+        }
+      : {
+          label: tr("Make it a campaign", "Udělat z něj kampaň"),
+          icon: <Crown />,
+          onSelect: () =>
+            convertToCampaign(nb)
+              .then(() => {
+                setExpanded(new Set(expanded).add(nb.id));
+                toast(tr("It's a campaign now – sections for characters, locations, items… were added.", "Teď je to kampaň – přibyly oddíly pro postavy, lokace, předměty…"), "success");
+              })
+              .catch((e) => toast(e.message, "error")),
+        },
     { label: tr("Move up", "Posunout nahoru"), icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(notebooks, nb, -1, useTree.getState().updateNotebook) },
     { label: tr("Move down", "Posunout dolů"), icon: <ArrowDown />, disabled: i === notebooks.length - 1, onSelect: () => swap(notebooks, nb, 1, useTree.getState().updateNotebook) },
     "separator",
@@ -234,7 +268,10 @@ export default function Sidebar({
 
       <div className="mt-4 flex items-center px-4 pb-1">
         <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-faint">{tr("Notebooks", "Sešity")}</span>
-        <button className="icon-btn size-8" onClick={newNotebook} title={tr("New notebook", "Nový sešit")} aria-label={tr("New notebook", "Nový sešit")}>
+        <button className="icon-btn size-9" onClick={newCampaign} title={tr("New campaign", "Nová kampaň")} aria-label={tr("New campaign", "Nová kampaň")}>
+          <Crown size={16} />
+        </button>
+        <button className="icon-btn size-9" onClick={newNotebook} title={tr("New notebook", "Nový sešit")} aria-label={tr("New notebook", "Nový sešit")}>
           <BookPlus size={16} />
         </button>
       </div>
@@ -264,7 +301,11 @@ export default function Sidebar({
                   <ChevronRight size={16} className={clsx("transition-transform", open && "rotate-90")} />
                 </button>
                 <button className="flex h-full min-w-0 flex-1 items-center gap-2 text-left text-sm font-medium" onClick={() => { toggle(nb.id); if (!open) go(href.notebook(nb.id)); }}>
-                  <span className="size-3 shrink-0 rounded-sm" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
+                  {isCampaign(nb) ? (
+                    <Crown size={14} className="shrink-0" style={{ color: colorFor(nb.color, "#8b5cf6") }} aria-label={tr("Campaign", "Kampaň")} />
+                  ) : (
+                    <span className="size-3 shrink-0 rounded-sm" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
+                  )}
                   <span className="truncate">{nb.title}</span>
                 </button>
                 <Menu items={notebookMenu(nb, i)} className="size-9 lg:pointer-fine:size-8 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:focus:opacity-100" />

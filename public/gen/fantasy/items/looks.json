@@ -1,0 +1,112 @@
+{
+  "$doc": "Looks and details. cats = only for these categories (none = any).",
+  "items": [
+    {
+      "text": "A wolf's head is carved into the grip.",
+      "cats": [
+        "weapon",
+        "tool"
+      ]
+    },
+    {
+      "text": "The blade bears a smith's mark shaped like a crescent moon.",
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "text": "Its grip is wrapped in faded red cord.",
+      "cats": [
+        "weapon",
+        "tool"
+      ]
+    },
+    {
+      "text": "A chip of green glass is set in the pommel.",
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "text": "Tally marks are cut into the haft.",
+      "cats": [
+        "weapon",
+        "armor"
+      ]
+    },
+    {
+      "text": "A half-flaked coat of arms is painted on it.",
+      "cats": [
+        "armor"
+      ]
+    },
+    {
+      "text": "The lining is far finer than the outside suggests.",
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "It smells of pipe smoke and horses.",
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "An inscription inside reads: 'Till the stars fall'.",
+      "cats": [
+        "jewelry"
+      ]
+    },
+    {
+      "text": "The stone is cloudy but glows red in firelight.",
+      "cats": [
+        "jewelry",
+        "faith"
+      ]
+    },
+    {
+      "text": "Marginal notes in a second, shakier hand fill the pages.",
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "text": "The wax seal is broken but still legible.",
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "text": "The lock is shaped like a lion's head.",
+      "cats": [
+        "container"
+      ]
+    },
+    {
+      "text": "A name is scratched into the bottom, half rubbed away.",
+      "cats": [
+        "container",
+        "curio"
+      ]
+    },
+    {
+      "text": "It is worn smooth, as if carried for years."
+    },
+    {
+      "text": "It is lighter than it looks."
+    },
+    {
+      "text": "Someone cleaned and oiled it recently."
+    },
+    {
+      "text": "Dried mud clings to it, as if it was dug up."
+    },
+    {
+      "text": "Tiny elvish letters run along one edge."
+    },
+    {
+      "text": "It hums faintly when held near running water."
+    }
+  ]
+}

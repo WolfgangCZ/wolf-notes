@@ -1,0 +1,136 @@
+{
+  "$doc": "Původ a příběh. text může používat rodové tvary {mužský|ženský|střední} podle rodu předmětu, např. „Patřil{|a|o}“ nebo „{ho|ji|je}“. cats = jen pro tyto kategorie.",
+  "items": [
+    {
+      "text": "Patřil{|a|o} rytíři, který nepřežil bitvu u Kresčaku; jeho rod {ho|ji|je} dodnes hledá.",
+      "cats": [
+        "weapon",
+        "armor",
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Byl{|a|o} ukraden{|a|o} z kostela v Kutné Hoře – farář slíbil odměnu za navrácení.",
+      "cats": [
+        "faith",
+        "container",
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Vyhrál{|a|o} se v kostkách v krčmě U Zeleného věnce; poražený přísahal pomstu.",
+      "cats": [
+        "weapon",
+        "jewelry",
+        "curio"
+      ]
+    },
+    {
+      "text": "Nalezen{|a|o} u mrtvého poutníka u brodu, spolu se dvěma groši a kusem chleba."
+    },
+    {
+      "text": "Vykoval{|a|o} {ho|ji|je} mistr, který prý pracoval pro královský dvůr – nebo to aspoň tvrdil prodavač.",
+      "cats": [
+        "weapon",
+        "armor",
+        "tool"
+      ]
+    },
+    {
+      "text": "Dar ženicha nevěstě; svatba se nakonec nekonala.",
+      "cats": [
+        "jewelry",
+        "clothing"
+      ]
+    },
+    {
+      "text": "Leží v rodině tři generace a nikdo už neví, odkud se vzal{|a|o}."
+    },
+    {
+      "text": "Získal{|a|o} se jako kořist od lapků z lesů pod Šumavou.",
+      "cats": [
+        "weapon",
+        "armor",
+        "container"
+      ]
+    },
+    {
+      "text": "Zástava za dluh u židovského věřitele – lhůta k vyplacení už vypršela."
+    },
+    {
+      "text": "Kus výbavy z kláštera, který vyplenili žoldnéři; mniši by {ho|ji|je} rádi zpět.",
+      "cats": [
+        "faith",
+        "document",
+        "container"
+      ]
+    },
+    {
+      "text": "Prý {ho|ji|je} požehnal biskup – svědek tomu ovšem žádný není.",
+      "cats": [
+        "faith",
+        "weapon"
+      ]
+    },
+    {
+      "text": "Přivezl{|a|o} {ho|ji|je} kupec z Benátek spolu s kořením a hedvábím.",
+      "cats": [
+        "jewelry",
+        "clothing",
+        "container",
+        "curio"
+      ]
+    },
+    {
+      "text": "Patřil{|a|o} lapkovi, kterého oběsili na šibenici za městem; kat {ho|ji|je} prodal{|a|o} na trhu.",
+      "cats": [
+        "weapon",
+        "clothing",
+        "curio"
+      ]
+    },
+    {
+      "text": "Rodinná památka, kterou majitel musel prodat, aby zaplatil úrok vrchnosti."
+    },
+    {
+      "text": "Městský písař {ho|ji|je} potají vynesl z radnice.",
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "text": "Vyorán{|a|o} na poli u staré tvrze, kde prý kdysi stál pohanský háj.",
+      "cats": [
+        "curio",
+        "jewelry",
+        "weapon"
+      ]
+    },
+    {
+      "text": "Dar od pána z hradu za věrnou službu; kdo {ho|ji|je} nosí, je pánovým člověkem.",
+      "cats": [
+        "jewelry",
+        "weapon",
+        "clothing"
+      ]
+    },
+    {
+      "text": "Ukovan{ý|á|é} z oceli z hutí na Hořovicku, dodnes bez rzi.",
+      "cats": [
+        "weapon",
+        "tool"
+      ]
+    },
+    {
+      "text": "Patřil{|a|o} poustevníkovi z lesů u Vyššího Brodu; prý s {ním|ní|ním} mluvil k ptákům.",
+      "cats": [
+        "faith",
+        "curio",
+        "tool"
+      ]
+    },
+    {
+      "text": "Nikdo neví, komu patřil{|a|o} – ale dva cizinci se po {něm|ní|něm} už vyptávali."
+    }
+  ]
+}

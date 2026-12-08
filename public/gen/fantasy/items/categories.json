@@ -1,0 +1,50 @@
+{
+  "$doc": "Item categories. id = code used by types and properties, label = menu label, weight = how often a random category is picked.",
+  "items": [
+    {
+      "id": "weapon",
+      "label": "Weapon",
+      "weight": 5
+    },
+    {
+      "id": "armor",
+      "label": "Armor & shield",
+      "weight": 2
+    },
+    {
+      "id": "clothing",
+      "label": "Clothing",
+      "weight": 2
+    },
+    {
+      "id": "jewelry",
+      "label": "Jewelry",
+      "weight": 2
+    },
+    {
+      "id": "tool",
+      "label": "Tool & gear",
+      "weight": 2
+    },
+    {
+      "id": "faith",
+      "label": "Holy item",
+      "weight": 1
+    },
+    {
+      "id": "document",
+      "label": "Book & scroll",
+      "weight": 1
+    },
+    {
+      "id": "container",
+      "label": "Container",
+      "weight": 1
+    },
+    {
+      "id": "curio",
+      "label": "Curio",
+      "weight": 2
+    }
+  ]
+}

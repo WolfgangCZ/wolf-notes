@@ -56,6 +56,8 @@ export const useGenSetting = () => useLocalString<GenSetting>(SETTING_KEY, "bohe
 // ------------------------------------------------------------------ last used section
 
 export const SECTION_KEY = "wolf.gen.section";
+/** Last campaign notebook used for saving (or "other"). */
+export const CAMPAIGN_KEY = "wolf.gen.campaign";
 
 // ------------------------------------------------------------------ recent NPCs
 
@@ -98,6 +100,33 @@ export function forgetNpc(id: string) {
 
 export function clearRecentNpcs() {
   writeKey(RECENT_KEY, JSON.stringify([]));
+}
+
+// ------------------------------------------------------------------ generic recent lists (items, towns)
+
+/** A "last 20 on this device" list in localStorage, e.g. generated items or towns. */
+export function recentStore<T extends { id: string; setting: GenSetting }>(key: string, valid: (x: T) => boolean, max = 20) {
+  const empty: T[] = [];
+  let memo: { raw: string | null; list: T[] } = { raw: null, list: empty };
+  const parse = (raw: string | null): T[] => {
+    if (raw === memo.raw) return memo.list;
+    let list = empty;
+    try {
+      const arr = raw ? (JSON.parse(raw) as T[]) : [];
+      list = Array.isArray(arr) ? arr.filter((x) => x && typeof x.id === "string" && valid(x)) : empty;
+    } catch {
+      list = empty;
+    }
+    memo = { raw, list };
+    return list;
+  };
+  return {
+    key,
+    read: () => parse(readKey(key)),
+    use: () => useSyncExternalStore(subscribe, () => parse(readKey(key)), () => empty),
+    remember: (x: T) => writeKey(key, JSON.stringify([x, ...parse(readKey(key)).filter((y) => y.id !== x.id)].slice(0, max))),
+    forget: (id: string) => writeKey(key, JSON.stringify(parse(readKey(key)).filter((y) => y.id !== id))),
+  };
 }
 
 export async function copyText(text: string): Promise<boolean> {

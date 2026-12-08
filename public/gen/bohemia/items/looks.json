@@ -1,0 +1,189 @@
+{
+  "$doc": "Vzhled a detaily. text = věta (rodově neutrální), cats = jen pro tyto kategorie (bez cats = pro všechny).",
+  "items": [
+    {
+      "text": "Na rukojeti je vyrytý kanec.",
+      "cats": [
+        "weapon",
+        "tool"
+      ]
+    },
+    {
+      "text": "Čepel nese kovářskou značku ve tvaru půlměsíce.",
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "text": "Rukojeť je ovinutá vybledlou červenou šňůrou.",
+      "cats": [
+        "weapon",
+        "tool"
+      ]
+    },
+    {
+      "text": "Na hlavici je vsazený kousek zeleného skla.",
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "text": "Ostří má na jednom místě vrub, jako by se střetlo s kamenem.",
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "text": "Někdo do dřeva vyřezal několik zářezů – počet zabitých?",
+      "cats": [
+        "weapon",
+        "armor"
+      ]
+    },
+    {
+      "text": "Na okraji je namalovaný erb, napůl oprýskaný.",
+      "cats": [
+        "armor"
+      ]
+    },
+    {
+      "text": "Kožené řemení je nové, kov pod ním starý.",
+      "cats": [
+        "armor",
+        "weapon"
+      ]
+    },
+    {
+      "text": "Uvnitř je všitý kousek modlitby na proužku pergamenu.",
+      "cats": [
+        "armor",
+        "clothing"
+      ]
+    },
+    {
+      "text": "Lem je vyšitý drobnými lipovými lístky.",
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Barva je vybledlá sluncem, jen pod opaskem zůstala sytě modrá.",
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Podšívka je z drahé látky, než by vnějšek napovídal.",
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Je cítit kouřem z krčmy a koňským potem.",
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "text": "Uvnitř je vyrytý nápis po latinsku: AMOR VINCIT.",
+      "cats": [
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Kámen je zakalený, ale v ohni září do ruda.",
+      "cats": [
+        "jewelry",
+        "faith"
+      ]
+    },
+    {
+      "text": "Je tak drobný, že by se vešel dítěti na palec.",
+      "cats": [
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Na rubu je pečeť s orlicí, ale bez koruny.",
+      "cats": [
+        "jewelry",
+        "document"
+      ]
+    },
+    {
+      "text": "Pergamen je ohořelý v rohu a voní voskem.",
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "text": "Písmo je úhledné, klášterní; iniciály jsou zdobené zlatem.",
+      "cats": [
+        "document",
+        "faith"
+      ]
+    },
+    {
+      "text": "Na okraji jsou poznámky jinou rukou, česky.",
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "text": "Visí na něm zbytek pečeti z červeného vosku.",
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "text": "Uvnitř je kousek kosti zabalený v hedvábí.",
+      "cats": [
+        "faith"
+      ]
+    },
+    {
+      "text": "Je ohlazený od tisíců modliteb.",
+      "cats": [
+        "faith",
+        "curio"
+      ]
+    },
+    {
+      "text": "Zámek má tvar lví hlavy.",
+      "cats": [
+        "container"
+      ]
+    },
+    {
+      "text": "Na víku je vypálený znak cechu.",
+      "cats": [
+        "container",
+        "tool"
+      ]
+    },
+    {
+      "text": "Na dně je vyškrábané jméno, napůl setřené.",
+      "cats": [
+        "container",
+        "curio"
+      ]
+    },
+    {
+      "text": "Je ohlazený a teplý v dlani, jako by ho někdo nosil celé roky.",
+      "cats": [
+        "curio",
+        "faith",
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Je menší a lehčí, než by člověk čekal."
+    },
+    {
+      "text": "Někdo na něj nedávno pečlivě dbal – je vyčištěný a naolejovaný."
+    },
+    {
+      "text": "Nese stopy hlíny, jako by ležel v zemi."
+    }
+  ]
+}

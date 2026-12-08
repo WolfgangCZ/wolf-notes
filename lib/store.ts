@@ -21,8 +21,8 @@ interface TreeState {
   loadTree: () => Promise<void>;
   setSaveState: (s: SaveState) => void;
 
-  createNotebook: (title?: string) => Promise<Notebook>;
-  createSection: (notebookId: string, title?: string) => Promise<Section>;
+  createNotebook: (title?: string, extra?: Partial<Pick<Notebook, "kind" | "color">>) => Promise<Notebook>;
+  createSection: (notebookId: string, title?: string, extra?: Partial<Pick<Section, "role" | "color">>) => Promise<Section>;
   createPage: (
     sectionId: string,
     opts?: { title?: string; parentId?: string | null; content?: JSONContent; icon?: string | null },
@@ -86,11 +86,11 @@ export const useTree = create<TreeState>((set, get) => ({
     }
   },
 
-  createNotebook: async (title = tr("New notebook", "Nový sešit")) => {
+  createNotebook: async (title = tr("New notebook", "Nový sešit"), extra = {}) => {
     const row = check(
       await supabase()
         .from("notebooks")
-        .insert({ title, position: nextPos(get().notebooks) })
+        .insert({ title, position: nextPos(get().notebooks), ...extra })
         .select("*")
         .single(),
     ) as Notebook;
@@ -98,12 +98,12 @@ export const useTree = create<TreeState>((set, get) => ({
     return row;
   },
 
-  createSection: async (notebookId, title = tr("New section", "Nový oddíl")) => {
+  createSection: async (notebookId, title = tr("New section", "Nový oddíl"), extra = {}) => {
     const siblings = get().sections.filter((s) => s.notebook_id === notebookId);
     const row = check(
       await supabase()
         .from("sections")
-        .insert({ notebook_id: notebookId, title, position: nextPos(siblings) })
+        .insert({ notebook_id: notebookId, title, position: nextPos(siblings), ...extra })
         .select("*")
         .single(),
     ) as Section;

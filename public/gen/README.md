@@ -197,6 +197,13 @@ Soubor, který v `index.json` není, se nenačte (`check:gen` na to upozorní).
 | `tables/quest-rewards.json` | strings | 16 | Odměny. |
 | `tables/room-kinds.json` | records | 5 | Druhy míst pro popis (výběr v menu). |
 | `tables/room-details.json` | lists | 114 | Detaily míst. |
+| `items/categories.json` | records | 9 | Kategorie předmětů (id, label, weight). |
+| `items/types.json` | records | 63 | Typy předmětů: name, g = rod (m/f/n), cat, price v groších, materials, stats (herní hodnoty), weight v kg, tags. |
+| `items/materials.json` | records | 24 | Materiály: adj ve třech rodech `{ocelový\|ocelová\|ocelové}`, priceMult. |
+| `items/qualities.json` | records | 5 | Zpracování: adj do názvu, priceMult, weight, tone (good/bad/neutral). |
+| `items/properties.json` | records | 33 | Zvláštní vlastnosti bez magie (krvácení, vyvážení, vzhled pro Přesvědčování / Zastrašování…). tone, priceMult, cats/tags/qualities = kde se smí objevit. |
+| `items/looks.json` | records | 30 | Vzhled a detaily (cats = kategorie). |
+| `items/histories.json` | records | 20 | Původ předmětu; rodové tvary `{|a|o}` podle rodu předmětu. |
 
 ## Seznam tabulek – Fantasy (`fantasy/`)
 
@@ -264,5 +271,12 @@ Soubor, který v `index.json` není, se nenačte (`check:gen` na to upozorní).
 | `tables/room-sounds.json` | strings | 12 | Zvuky. |
 | `tables/room-smells.json` | strings | 12 | Pachy. |
 | `tables/room-details.json` | lists | 84 | Detaily místností: key = „<id místnosti>.sights\|features\|hazards“. |
+| `items/categories.json` | records | 9 | Item categories. |
+| `items/types.json` | records | 42 | Item types: price in gp, weight in lb, stats, tags. |
+| `items/materials.json` | records | 18 | Materials (adj, priceMult). |
+| `items/qualities.json` | records | 5 | Craftsmanship. |
+| `items/properties.json` | records | 22 | Special properties incl. magic (tone „magic“). |
+| `items/looks.json` | records | 20 | Looks. |
+| `items/histories.json` | records | 16 | Item stories. |
 
 Počty položek odpovídají stavu při vytvoření tohoto souboru; aktuální přehled vypíše `npm run check:gen`.

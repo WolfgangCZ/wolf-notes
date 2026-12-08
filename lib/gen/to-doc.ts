@@ -11,6 +11,8 @@ import { signed } from "./random";
 import { ABILITY_LABELS, abilityMod, roleLabel } from "./statblocks";
 import { splitDice } from "./text";
 import { ABILITY_KEYS, type GenLine, type GenResult, type Npc, type NpcAction, settingLang } from "./types";
+import { formatValue, formatWeight, type Item } from "./items";
+import { tr } from "@/lib/i18n";
 
 // ------------------------------------------------------------------ tiny builders
 
@@ -224,4 +226,60 @@ export function generatorToText(result: GenResult): string {
     for (const it of l.items ?? []) lines.push(`• ${it}`);
   }
   return lines.join("\n").trim();
+}
+
+// ------------------------------------------------------------------ items
+
+export const itemLabels = () => ({
+  category: tr("Category", "Kategorie"),
+  type: tr("Type", "Typ"),
+  material: tr("Material", "Materiál"),
+  quality: tr("Craftsmanship", "Zpracování"),
+  property: tr("Special property", "Zvláštní vlastnost"),
+  look: tr("Looks", "Vzhled"),
+  history: tr("Story", "Původ"),
+  stats: tr("Rules", "Herní hodnoty"),
+  value: tr("Value", "Cena"),
+  weight: tr("Weight", "Váha"),
+  notes: tr("Notes", "Poznámky"),
+});
+
+export function itemSubtitle(item: Item): string {
+  const L = itemLabels();
+  return [item.categoryLabel, `${L.value} ${formatValue(item.setting, item.value)}`, formatWeight(item.setting, item.weight)].filter(Boolean).join(" · ");
+}
+
+export function itemToDoc(item: Item): JSONContent {
+  const L = itemLabels();
+  const out: JSONContent[] = [p(i(itemSubtitle(item)))];
+  if (item.stats) out.push(field(L.stats, item.stats));
+  if (item.property)
+    out.push(
+      callout(item.property.tone === "bad" ? "warning" : item.property.tone === "magic" ? "note" : "info", p(bi(`${item.property.name}. `), item.property.text)),
+    );
+  out.push(
+    field(L.material, item.materialLabel),
+    field(L.quality, item.qualityLabel),
+    field(L.look, item.look),
+    field(L.history, item.history),
+  );
+  if (item.notes) out.push(field(L.notes, item.notes));
+  return doc(...out);
+}
+
+export function itemToText(item: Item): string {
+  const L = itemLabels();
+  return [
+    item.name,
+    itemSubtitle(item),
+    item.stats ? `${L.stats}: ${item.stats}` : "",
+    item.property ? `${item.property.name}. ${item.property.text}` : "",
+    `${L.material}: ${item.materialLabel}`,
+    `${L.quality}: ${item.qualityLabel}`,
+    `${L.look}: ${item.look}`,
+    `${L.history}: ${item.history}`,
+    item.notes ? `${L.notes}: ${item.notes}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 }

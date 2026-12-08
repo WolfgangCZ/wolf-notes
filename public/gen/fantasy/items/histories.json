@@ -1,0 +1,113 @@
+{
+  "$doc": "Origin and story. cats = only for these categories.",
+  "items": [
+    {
+      "text": "It belonged to a knight who fell at the Siege of Varlow; her family still searches for it.",
+      "cats": [
+        "weapon",
+        "armor",
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Stolen from a temple in the capital – the priests offer a reward.",
+      "cats": [
+        "faith",
+        "container",
+        "jewelry"
+      ]
+    },
+    {
+      "text": "Won in a dice game at the Gilded Goose; the loser swore revenge.",
+      "cats": [
+        "weapon",
+        "jewelry",
+        "curio"
+      ]
+    },
+    {
+      "text": "Found on a dead traveler at a ford, with two silver pieces and a heel of bread."
+    },
+    {
+      "text": "Forged by a dwarven smith who claims to have worked for kings.",
+      "cats": [
+        "weapon",
+        "armor",
+        "tool"
+      ]
+    },
+    {
+      "text": "A wedding gift; the wedding never happened.",
+      "cats": [
+        "jewelry",
+        "clothing"
+      ]
+    },
+    {
+      "text": "It has been in one family for three generations and nobody remembers where it came from."
+    },
+    {
+      "text": "Taken as loot from bandits in the Thornwood.",
+      "cats": [
+        "weapon",
+        "armor",
+        "container"
+      ]
+    },
+    {
+      "text": "Pawned for a debt – the redemption date has passed."
+    },
+    {
+      "text": "From a monastery sacked by mercenaries; the monks want it back.",
+      "cats": [
+        "faith",
+        "document",
+        "container"
+      ]
+    },
+    {
+      "text": "Brought by a merchant from across the sea with spices and silk.",
+      "cats": [
+        "jewelry",
+        "clothing",
+        "curio"
+      ]
+    },
+    {
+      "text": "It belonged to a hanged highwayman; the hangman sold it at market.",
+      "cats": [
+        "weapon",
+        "clothing",
+        "curio"
+      ]
+    },
+    {
+      "text": "Ploughed up in a field near an old standing stone.",
+      "cats": [
+        "curio",
+        "jewelry",
+        "weapon"
+      ]
+    },
+    {
+      "text": "A lord's gift for loyal service; whoever carries it is known as the lord's man.",
+      "cats": [
+        "jewelry",
+        "weapon",
+        "clothing"
+      ]
+    },
+    {
+      "text": "Nobody knows who owned it – but two strangers have already asked about it."
+    },
+    {
+      "text": "Recovered from a wizard's tower after the wizard vanished.",
+      "cats": [
+        "curio",
+        "document",
+        "jewelry",
+        "faith"
+      ]
+    }
+  ]
+}

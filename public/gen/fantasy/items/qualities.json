@@ -1,0 +1,45 @@
+{
+  "$doc": "Craftsmanship. adj = word put in the name (empty = none), priceMult, weight = frequency, tone = good / bad / neutral.",
+  "items": [
+    {
+      "id": "poor",
+      "adj": "battered",
+      "label": "shoddy, worn",
+      "priceMult": 0.4,
+      "weight": 2,
+      "tone": "bad"
+    },
+    {
+      "id": "common",
+      "adj": "",
+      "label": "common work",
+      "priceMult": 1,
+      "weight": 6,
+      "tone": "neutral"
+    },
+    {
+      "id": "fine",
+      "adj": "fine",
+      "label": "careful work",
+      "priceMult": 2,
+      "weight": 3,
+      "tone": "good"
+    },
+    {
+      "id": "masterwork",
+      "adj": "masterwork",
+      "label": "masterwork",
+      "priceMult": 4,
+      "weight": 1,
+      "tone": "good"
+    },
+    {
+      "id": "ornate",
+      "adj": "ornate",
+      "label": "richly decorated",
+      "priceMult": 3,
+      "weight": 1.5,
+      "tone": "good"
+    }
+  ]
+}

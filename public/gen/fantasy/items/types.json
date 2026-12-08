@@ -1,0 +1,573 @@
+{
+  "$doc": "Item types. name = noun, cat = category, price = base price in gold pieces, materials = allowed material ids, stats = rules text (write dice as 1d6 so they are tappable), weight in lb, tags pick matching properties.",
+  "items": [
+    {
+      "name": "dagger",
+      "g": "n",
+      "cat": "weapon",
+      "price": 2,
+      "materials": [
+        "steel",
+        "iron",
+        "bone",
+        "obsidian"
+      ],
+      "stats": "1d4 piercing; finesse, light, thrown (20/60)",
+      "weight": 1,
+      "tags": [
+        "blade",
+        "point",
+        "small"
+      ]
+    },
+    {
+      "name": "shortsword",
+      "g": "n",
+      "cat": "weapon",
+      "price": 10,
+      "materials": [
+        "steel",
+        "iron"
+      ],
+      "stats": "1d6 piercing; finesse, light",
+      "weight": 2,
+      "tags": [
+        "blade",
+        "point"
+      ]
+    },
+    {
+      "name": "longsword",
+      "g": "n",
+      "cat": "weapon",
+      "price": 15,
+      "materials": [
+        "steel",
+        "iron"
+      ],
+      "stats": "1d8 slashing (1d10 two-handed); versatile",
+      "weight": 3,
+      "tags": [
+        "blade",
+        "edge"
+      ]
+    },
+    {
+      "name": "greatsword",
+      "g": "n",
+      "cat": "weapon",
+      "price": 50,
+      "materials": [
+        "steel"
+      ],
+      "stats": "2d6 slashing; heavy, two-handed",
+      "weight": 6,
+      "tags": [
+        "blade",
+        "edge"
+      ]
+    },
+    {
+      "name": "battleaxe",
+      "g": "n",
+      "cat": "weapon",
+      "price": 10,
+      "materials": [
+        "steel",
+        "iron"
+      ],
+      "stats": "1d8 slashing (1d10 two-handed); versatile",
+      "weight": 4,
+      "tags": [
+        "edge"
+      ]
+    },
+    {
+      "name": "warhammer",
+      "g": "n",
+      "cat": "weapon",
+      "price": 15,
+      "materials": [
+        "steel",
+        "iron"
+      ],
+      "stats": "1d8 bludgeoning (1d10 two-handed); versatile",
+      "weight": 2,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "mace",
+      "g": "n",
+      "cat": "weapon",
+      "price": 5,
+      "materials": [
+        "iron",
+        "steel"
+      ],
+      "stats": "1d6 bludgeoning",
+      "weight": 4,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "spear",
+      "g": "n",
+      "cat": "weapon",
+      "price": 1,
+      "materials": [
+        "ash"
+      ],
+      "stats": "1d6 piercing (1d8 two-handed); thrown (20/60), versatile",
+      "weight": 3,
+      "tags": [
+        "point",
+        "pole"
+      ]
+    },
+    {
+      "name": "glaive",
+      "g": "n",
+      "cat": "weapon",
+      "price": 20,
+      "materials": [
+        "steel",
+        "iron"
+      ],
+      "stats": "1d10 slashing; heavy, reach, two-handed",
+      "weight": 6,
+      "tags": [
+        "edge",
+        "pole"
+      ]
+    },
+    {
+      "name": "longbow",
+      "g": "n",
+      "cat": "weapon",
+      "price": 50,
+      "materials": [
+        "yew",
+        "ash"
+      ],
+      "stats": "1d8 piercing; ammunition (150/600), heavy, two-handed",
+      "weight": 2,
+      "tags": [
+        "ranged",
+        "bow"
+      ]
+    },
+    {
+      "name": "light crossbow",
+      "g": "n",
+      "cat": "weapon",
+      "price": 25,
+      "materials": [
+        "ash",
+        "oak"
+      ],
+      "stats": "1d8 piercing; ammunition (80/320), loading, two-handed",
+      "weight": 5,
+      "tags": [
+        "ranged",
+        "crossbow"
+      ]
+    },
+    {
+      "name": "staff",
+      "g": "n",
+      "cat": "weapon",
+      "price": 0.2,
+      "materials": [
+        "oak",
+        "ash",
+        "bone"
+      ],
+      "stats": "1d6 bludgeoning (1d8 two-handed); versatile",
+      "weight": 4,
+      "tags": [
+        "blunt",
+        "focus"
+      ]
+    },
+    {
+      "name": "wand",
+      "g": "n",
+      "cat": "curio",
+      "price": 10,
+      "materials": [
+        "oak",
+        "bone",
+        "silver"
+      ],
+      "weight": 1,
+      "tags": [
+        "focus"
+      ]
+    },
+    {
+      "name": "leather armor",
+      "g": "n",
+      "cat": "armor",
+      "price": 10,
+      "materials": [
+        "leather"
+      ],
+      "stats": "light armor: AC 11 + Dex modifier",
+      "weight": 10,
+      "tags": [
+        "body"
+      ]
+    },
+    {
+      "name": "chain shirt",
+      "g": "n",
+      "cat": "armor",
+      "price": 50,
+      "materials": [
+        "steel",
+        "iron",
+        "mithral"
+      ],
+      "stats": "medium armor: AC 13 + Dex modifier (max 2)",
+      "weight": 20,
+      "tags": [
+        "body",
+        "metal"
+      ]
+    },
+    {
+      "name": "breastplate",
+      "g": "n",
+      "cat": "armor",
+      "price": 400,
+      "materials": [
+        "steel",
+        "mithral"
+      ],
+      "stats": "medium armor: AC 14 + Dex modifier (max 2)",
+      "weight": 20,
+      "tags": [
+        "body",
+        "metal"
+      ]
+    },
+    {
+      "name": "helm",
+      "g": "n",
+      "cat": "armor",
+      "price": 5,
+      "materials": [
+        "iron",
+        "steel"
+      ],
+      "weight": 3,
+      "tags": [
+        "metal"
+      ]
+    },
+    {
+      "name": "shield",
+      "g": "n",
+      "cat": "armor",
+      "price": 10,
+      "materials": [
+        "oak",
+        "steel"
+      ],
+      "stats": "shield: +2 AC",
+      "weight": 6,
+      "tags": [
+        "shield"
+      ]
+    },
+    {
+      "name": "cloak",
+      "g": "n",
+      "cat": "clothing",
+      "price": 1,
+      "materials": [
+        "wool",
+        "silk",
+        "fur"
+      ],
+      "weight": 4,
+      "tags": [
+        "warm"
+      ]
+    },
+    {
+      "name": "pair of boots",
+      "g": "n",
+      "cat": "clothing",
+      "price": 2,
+      "materials": [
+        "leather"
+      ],
+      "weight": 2
+    },
+    {
+      "name": "pair of gloves",
+      "g": "n",
+      "cat": "clothing",
+      "price": 1,
+      "materials": [
+        "leather",
+        "silk"
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "hat",
+      "g": "n",
+      "cat": "clothing",
+      "price": 1,
+      "materials": [
+        "wool",
+        "fur",
+        "silk"
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "belt",
+      "g": "n",
+      "cat": "clothing",
+      "price": 1,
+      "materials": [
+        "leather"
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "ring",
+      "g": "n",
+      "cat": "jewelry",
+      "price": 5,
+      "materials": [
+        "silver",
+        "gold",
+        "brass",
+        "bone"
+      ],
+      "weight": 0
+    },
+    {
+      "name": "amulet",
+      "g": "n",
+      "cat": "jewelry",
+      "price": 10,
+      "materials": [
+        "silver",
+        "gold",
+        "brass",
+        "obsidian"
+      ],
+      "weight": 0.2
+    },
+    {
+      "name": "circlet",
+      "g": "n",
+      "cat": "jewelry",
+      "price": 20,
+      "materials": [
+        "silver",
+        "gold"
+      ],
+      "weight": 0.5
+    },
+    {
+      "name": "brooch",
+      "g": "n",
+      "cat": "jewelry",
+      "price": 4,
+      "materials": [
+        "silver",
+        "brass",
+        "gold"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "thieves' tools",
+      "g": "n",
+      "cat": "tool",
+      "price": 25,
+      "materials": [
+        "steel"
+      ],
+      "stats": "proficiency lets you add your bonus to pick locks and disarm traps",
+      "weight": 1
+    },
+    {
+      "name": "lantern",
+      "g": "n",
+      "cat": "tool",
+      "price": 5,
+      "materials": [
+        "brass",
+        "iron"
+      ],
+      "stats": "bright light 30 ft., dim light 30 ft. more; 6 hours per flask of oil",
+      "weight": 2
+    },
+    {
+      "name": "spyglass",
+      "g": "n",
+      "cat": "tool",
+      "price": 1000,
+      "materials": [
+        "brass"
+      ],
+      "stats": "objects viewed are magnified to twice their size",
+      "weight": 1
+    },
+    {
+      "name": "healer's kit",
+      "g": "n",
+      "cat": "tool",
+      "price": 5,
+      "materials": [
+        "leather"
+      ],
+      "stats": "10 uses: stabilize a creature at 0 hit points without a check",
+      "weight": 3
+    },
+    {
+      "name": "holy symbol",
+      "g": "n",
+      "cat": "faith",
+      "price": 5,
+      "materials": [
+        "silver",
+        "gold",
+        "oak",
+        "bone"
+      ],
+      "stats": "spellcasting focus for clerics and paladins",
+      "weight": 1,
+      "tags": [
+        "focus"
+      ]
+    },
+    {
+      "name": "prayer book",
+      "g": "n",
+      "cat": "faith",
+      "price": 25,
+      "materials": [
+        "vellum"
+      ],
+      "weight": 2
+    },
+    {
+      "name": "scroll case",
+      "g": "n",
+      "cat": "document",
+      "price": 1,
+      "materials": [
+        "leather",
+        "bone",
+        "brass"
+      ],
+      "weight": 1
+    },
+    {
+      "name": "journal",
+      "g": "n",
+      "cat": "document",
+      "price": 25,
+      "materials": [
+        "vellum",
+        "paper"
+      ],
+      "weight": 2
+    },
+    {
+      "name": "map",
+      "g": "n",
+      "cat": "document",
+      "price": 15,
+      "materials": [
+        "vellum",
+        "paper"
+      ],
+      "weight": 0.1
+    },
+    {
+      "name": "chest",
+      "g": "n",
+      "cat": "container",
+      "price": 5,
+      "materials": [
+        "oak",
+        "iron"
+      ],
+      "stats": "holds 12 cubic feet; lock DC 15",
+      "weight": 25
+    },
+    {
+      "name": "pouch",
+      "g": "n",
+      "cat": "container",
+      "price": 0.5,
+      "materials": [
+        "leather",
+        "silk"
+      ],
+      "weight": 1
+    },
+    {
+      "name": "flask",
+      "g": "n",
+      "cat": "container",
+      "price": 0.2,
+      "materials": [
+        "glass",
+        "silver",
+        "brass"
+      ],
+      "weight": 1
+    },
+    {
+      "name": "music box",
+      "g": "n",
+      "cat": "curio",
+      "price": 30,
+      "materials": [
+        "brass",
+        "silver",
+        "oak"
+      ],
+      "weight": 1
+    },
+    {
+      "name": "set of bone dice",
+      "g": "n",
+      "cat": "curio",
+      "price": 0.1,
+      "materials": [
+        "bone"
+      ],
+      "weight": 0,
+      "tags": [
+        "dice"
+      ]
+    },
+    {
+      "name": "figurine",
+      "g": "n",
+      "cat": "curio",
+      "price": 5,
+      "materials": [
+        "oak",
+        "obsidian",
+        "silver",
+        "bone"
+      ],
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookPlus, Clock, FolderPlus, Music, Pin, Plus, Sparkles, Swords } from "lucide-react";
+import { BookPlus, Clock, Crown, FolderPlus, Music, Pin, Plus, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
@@ -12,6 +12,7 @@ import { colorFor, relTime } from "./colors";
 import PageList from "./PageList";
 import { useLivePages } from "@/components/views/view-utils";
 import { plural, tr } from "@/lib/i18n";
+import { createCampaign, isCampaign } from "@/lib/campaign";
 
 export function HomeView() {
   const router = useRouter();
@@ -20,6 +21,17 @@ export function HomeView() {
   const pages = useLivePages();
   const recent = useMemo(() => [...pages].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 12), [pages]);
   const pinned = useMemo(() => pages.filter((p) => p.pinned).slice(0, 12), [pages]);
+
+  async function newCampaign() {
+    const title = await promptText(tr("New campaign", "Nová kampaň"), "", { placeholder: tr("e.g. The Rosenberg Inheritance", "např. Dědictví pánů z Rožmberka"), okLabel: tr("Create", "Vytvořit") });
+    if (!title) return;
+    try {
+      const { pageId } = await createCampaign(title);
+      router.push(href.page(pageId));
+    } catch (e) {
+      toast((e as Error).message, "error");
+    }
+  }
 
   async function newNotebook() {
     const title = await promptText(tr("New notebook", "Nový sešit"), "", { placeholder: tr("e.g. Curse of Strahd", "např. Prokletí Strahdovo"), okLabel: tr("Create", "Vytvořit") });
@@ -45,7 +57,10 @@ export function HomeView() {
             <Link key={nb.id} href={href.notebook(nb.id)} className="card group overflow-hidden hover:border-accent">
               <div className="h-2" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
               <div className="p-3">
-                <div className="truncate font-semibold">{nb.title}</div>
+                <div className="flex items-center gap-1.5 font-semibold">
+                  {isCampaign(nb) && <Crown size={14} className="shrink-0 text-accent" aria-label={tr("Campaign", "Kampaň")} />}
+                  <span className="truncate">{nb.title}</span>
+                </div>
                 <div className="text-xs text-muted">
                   {plural(secs.length, ["section", "sections"], ["oddíl", "oddíly", "oddílů"])} · {plural(count, ["page", "pages"], ["stránka", "stránky", "stránek"])}
                 </div>
@@ -53,6 +68,9 @@ export function HomeView() {
             </Link>
           );
         })}
+        <button onClick={newCampaign} className="card flex min-h-[76px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:border-accent hover:text-accent">
+          <Crown size={18} /> {tr("New campaign", "Nová kampaň")}
+        </button>
         <button onClick={newNotebook} className="card flex min-h-[76px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:border-accent hover:text-accent">
           <BookPlus size={18} /> {tr("New notebook", "Nový sešit")}
         </button>

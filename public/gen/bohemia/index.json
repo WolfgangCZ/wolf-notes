@@ -442,6 +442,87 @@
       "id": "tables.roomDetails",
       "file": "tables/room-details.json",
       "schema": "lists"
+    },
+    {
+      "id": "items.categories",
+      "file": "items/categories.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "label": "string",
+        "weight": "number"
+      }
+    },
+    {
+      "id": "items.types",
+      "file": "items/types.json",
+      "schema": "records",
+      "fields": {
+        "name": "string",
+        "g": "enum:m|f|n",
+        "cat": "string",
+        "price": "number",
+        "materials": "string[]",
+        "stats": "string?",
+        "weight": "number?",
+        "tags": "string[]?"
+      }
+    },
+    {
+      "id": "items.materials",
+      "file": "items/materials.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "adj": "string",
+        "label": "string",
+        "priceMult": "number"
+      }
+    },
+    {
+      "id": "items.qualities",
+      "file": "items/qualities.json",
+      "schema": "records",
+      "fields": {
+        "id": "string",
+        "adj": "string?",
+        "label": "string",
+        "priceMult": "number",
+        "weight": "number",
+        "tone": "enum:good|bad|neutral"
+      }
+    },
+    {
+      "id": "items.properties",
+      "file": "items/properties.json",
+      "schema": "records",
+      "fields": {
+        "name": "string",
+        "text": "string",
+        "tone": "enum:good|bad|social|magic",
+        "priceMult": "number",
+        "cats": "string[]?",
+        "tags": "string[]?",
+        "qualities": "string[]?"
+      }
+    },
+    {
+      "id": "items.looks",
+      "file": "items/looks.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "cats": "string[]?"
+      }
+    },
+    {
+      "id": "items.histories",
+      "file": "items/histories.json",
+      "schema": "records",
+      "fields": {
+        "text": "string",
+        "cats": "string[]?"
+      }
     }
   ]
 }

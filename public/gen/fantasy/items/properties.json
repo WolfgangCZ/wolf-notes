@@ -1,0 +1,236 @@
+{
+  "$doc": "Special properties. tone = good / bad / social / magic, text = rules effect (dice as 1d4), cats / tags / qualities restrict where it can appear.",
+  "items": [
+    {
+      "name": "Serrated",
+      "text": "On a hit the target bleeds, taking 1d4 piercing damage at the start of each of its turns until someone uses an action to bind the wound (DC 10 Wisdom (Medicine)) or it receives any healing.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "edge",
+        "blade"
+      ]
+    },
+    {
+      "name": "Balanced",
+      "text": "+1 to attack rolls with this weapon.",
+      "tone": "good",
+      "priceMult": 1.8,
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Tempered",
+      "text": "+1 to damage rolls; on a critical hit roll one extra damage die.",
+      "tone": "good",
+      "priceMult": 1.8,
+      "tags": [
+        "blade",
+        "edge",
+        "point"
+      ]
+    },
+    {
+      "name": "Crushing head",
+      "text": "On a critical hit, a Medium or smaller target is knocked prone.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "Dull",
+      "text": "−1 to damage rolls until someone sharpens it.",
+      "tone": "bad",
+      "priceMult": 0.6,
+      "tags": [
+        "blade",
+        "edge"
+      ]
+    },
+    {
+      "name": "Loose grip",
+      "text": "On a natural 1 on an attack roll, the weapon slips from your hand and lands 5 feet away.",
+      "tone": "bad",
+      "priceMult": 0.6,
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Dazzling",
+      "text": "Advantage on Charisma (Persuasion) checks against nobles and wealthy merchants who can see it.",
+      "tone": "social",
+      "priceMult": 1.5,
+      "cats": [
+        "clothing",
+        "jewelry",
+        "weapon",
+        "armor"
+      ],
+      "qualities": [
+        "fine",
+        "masterwork",
+        "ornate"
+      ]
+    },
+    {
+      "name": "Grisly",
+      "text": "Old blood and notches: advantage on Charisma (Intimidation) checks, disadvantage on Persuasion against clergy and townsfolk.",
+      "tone": "social",
+      "priceMult": 1,
+      "cats": [
+        "weapon",
+        "armor"
+      ],
+      "qualities": [
+        "poor",
+        "common"
+      ]
+    },
+    {
+      "name": "Ragged and reeking",
+      "text": "Disadvantage on Persuasion; advantage on Deception when posing as a beggar or pilgrim.",
+      "tone": "social",
+      "priceMult": 0.5,
+      "cats": [
+        "clothing"
+      ],
+      "qualities": [
+        "poor"
+      ]
+    },
+    {
+      "name": "Quiet cut",
+      "text": "The armor doesn't impose disadvantage on Stealth.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "body"
+      ]
+    },
+    {
+      "name": "Hidden compartment",
+      "text": "Holds a small object; finding it takes a DC 15 Wisdom (Perception) check.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "cats": [
+        "container",
+        "clothing",
+        "tool",
+        "faith"
+      ]
+    },
+    {
+      "name": "Masterful tools",
+      "text": "+2 to checks made with these tools.",
+      "tone": "good",
+      "priceMult": 2,
+      "cats": [
+        "tool"
+      ]
+    },
+    {
+      "name": "Loaded dice",
+      "text": "Advantage on gambling checks; a DC 14 Wisdom (Perception) check reveals the cheat.",
+      "tone": "social",
+      "priceMult": 4,
+      "tags": [
+        "dice"
+      ]
+    },
+    {
+      "name": "Ember rune",
+      "text": "Magic: the weapon deals an extra 1d6 fire damage on a hit and sheds dim light in a 10-foot radius while drawn.",
+      "tone": "magic",
+      "priceMult": 20,
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Frostbitten edge",
+      "text": "Magic: on a hit the target takes an extra 1d4 cold damage and its speed drops by 10 feet until the start of your next turn.",
+      "tone": "magic",
+      "priceMult": 20,
+      "tags": [
+        "edge",
+        "blade",
+        "point"
+      ]
+    },
+    {
+      "name": "Warding sigil",
+      "text": "Magic: +1 to AC while you wear or carry it.",
+      "tone": "magic",
+      "priceMult": 30,
+      "cats": [
+        "armor",
+        "jewelry"
+      ]
+    },
+    {
+      "name": "Whispering stone",
+      "text": "Magic: once per day, speak a word into it and the holder of its twin hears it, wherever they are on the same plane.",
+      "tone": "magic",
+      "priceMult": 15,
+      "cats": [
+        "jewelry",
+        "curio"
+      ]
+    },
+    {
+      "name": "Feather-light",
+      "text": "Magic: it weighs nothing, and once per day the wearer can fall as if under feather fall.",
+      "tone": "magic",
+      "priceMult": 25,
+      "cats": [
+        "clothing",
+        "jewelry"
+      ]
+    },
+    {
+      "name": "Mending thread",
+      "text": "Magic: torn or broken, it repairs itself over the next hour.",
+      "tone": "magic",
+      "priceMult": 5,
+      "cats": [
+        "clothing",
+        "container",
+        "tool"
+      ]
+    },
+    {
+      "name": "Lightning sense",
+      "text": "Magic: you can't be surprised while you are conscious and holding it.",
+      "tone": "magic",
+      "priceMult": 40,
+      "cats": [
+        "weapon",
+        "jewelry"
+      ]
+    },
+    {
+      "name": "Cursed whispers",
+      "text": "Magic (cursed): it murmurs at night; the owner has disadvantage on saves against exhaustion from lack of sleep until rid of it.",
+      "tone": "bad",
+      "priceMult": 0.2,
+      "cats": [
+        "jewelry",
+        "curio",
+        "weapon"
+      ]
+    },
+    {
+      "name": "Spell focus",
+      "text": "Magic: +1 to spell attack rolls made through it.",
+      "tone": "magic",
+      "priceMult": 30,
+      "tags": [
+        "focus"
+      ]
+    }
+  ]
+}

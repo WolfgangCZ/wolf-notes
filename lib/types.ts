@@ -14,11 +14,15 @@ export interface Notebook {
   title: string;
   color: string | null;
   icon: string | null;
+  /** "campaign" for campaign notebooks (lib/campaign.ts), else null. */
+  kind?: "campaign" | null;
   position: number;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
 }
+
+export type SectionRole = "info" | "characters" | "locations" | "items" | "sessions" | "maps";
 
 export interface Section {
   id: string;
@@ -26,6 +30,8 @@ export interface Section {
   notebook_id: string;
   title: string;
   color: string | null;
+  /** Campaign section role (lib/campaign.ts): what the generators file here. */
+  role?: SectionRole | null;
   position: number;
   created_at: string;
   updated_at: string;

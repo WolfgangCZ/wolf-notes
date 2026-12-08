@@ -1,19 +1,19 @@
 "use client";
 
 import clsx from "clsx";
-import { Check, ExternalLink, FilePlus2, FolderPlus, Loader2, Minus, Plus, Swords } from "lucide-react";
+import { Check, Crown, ExternalLink, FilePlus2, FolderPlus, Loader2, Minus, Plus, Swords } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Dialog, promptText } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
-import { analyzeDoc } from "@/lib/doc-utils";
+import { createCampaign, createFilledPage, ensureCampaignSection, roleTitle, useCampaigns } from "@/lib/campaign";
 import { href } from "@/lib/nav";
 import { useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import { plural, tr } from "@/lib/i18n";
-import type { Encounter, JSONContent } from "@/lib/types";
+import type { Encounter, JSONContent, SectionRole } from "@/lib/types";
 import { addCombatants, makeCombatant, normalizeEncounter, numberedNames } from "../encounter-logic";
-import { readKey, SECTION_KEY, writeKey } from "./storage";
+import { CAMPAIGN_KEY, readKey, SECTION_KEY, writeKey } from "./storage";
 
 function Label({ children }: { children: ReactNode }) {
   return <span className="mb-1 block text-xs font-medium text-muted">{children}</span>;
@@ -22,25 +22,48 @@ function Label({ children }: { children: ReactNode }) {
 // ------------------------------------------------------------------ save as page
 
 /**
- * Pick notebook + section, then create a page with the given content and open it.
- * Defaults to the last used section ("wolf.gen.section").
+ * Save a generated result as a page: into a campaign (its section for `role`: characters, locations,
+ * items, …) or anywhere (notebook + section). Defaults to the last used campaign / section.
  */
 export function SavePageDialog({
   initialTitle,
   build,
   onClose,
   onSaved,
+  role = "info",
 }: {
   initialTitle: string;
   build: () => JSONContent;
   onClose: () => void;
   onSaved?: (pageId: string) => void;
+  /** Campaign section the result belongs to. */
+  role?: SectionRole;
 }) {
   const router = useRouter();
   const notebooks = useTree((s) => s.notebooks);
   const sections = useTree((s) => s.sections);
+  const campaigns = useCampaigns();
   const [title, setTitle] = useState(initialTitle);
   const [busy, setBusy] = useState(false);
+  /** campaign notebook id, or "other" = pick notebook + section */
+  const [target, setTarget] = useState<string>(() => {
+    const list = useTree.getState().notebooks.filter((n) => n.kind === "campaign");
+    const last = readKey(CAMPAIGN_KEY);
+    if (last === "other") return "other";
+    return list.find((n) => n.id === last)?.id ?? list[0]?.id ?? "other";
+  });
+  const inCampaign = target !== "other" && campaigns.some((c) => c.id === target);
+
+  const newCampaign = async () => {
+    const t = await promptText(tr("New campaign", "Nová kampaň"), "", { okLabel: tr("Create", "Vytvořit") });
+    if (!t) return;
+    try {
+      const { notebookId } = await createCampaign(t);
+      setTarget(notebookId);
+    } catch (e) {
+      toast(tr(`Could not create: ${(e as Error).message}`, `Nepodařilo se vytvořit: ${(e as Error).message}`), "error");
+    }
+  };
   const [sectionId, setSectionId] = useState<string>(() => {
     const last = readKey(SECTION_KEY);
     const all = useTree.getState().sections;
@@ -75,22 +98,24 @@ export function SavePageDialog({
   };
 
   const save = async () => {
-    if (!sectionId || busy) return;
+    if ((!inCampaign && !sectionId) || busy) return;
     setBusy(true);
     try {
       const content = build();
-      const page = await useTree.getState().createPage(sectionId, { title: title.trim() || initialTitle, content });
-      // fill the derived columns right away so the page is searchable / tagged before its first edit
-      const info = analyzeDoc(content);
-      await supabase()
-        .from("pages")
-        .update({ content_text: info.text, link_ids: info.linkIds, tags: info.tags, image_paths: info.imagePaths })
-        .eq("id", page.id);
-      writeKey(SECTION_KEY, sectionId);
-      onSaved?.(page.id);
-      toast(tr("Saved as a page", "Uloženo jako stránka"), "success");
+      const secId = inCampaign ? await ensureCampaignSection(target, role) : sectionId;
+      // fills the derived columns right away so the page is searchable / tagged before its first edit
+      const pageId = await createFilledPage(secId, title.trim() || initialTitle, content);
+      writeKey(CAMPAIGN_KEY, inCampaign ? target : "other");
+      if (!inCampaign) writeKey(SECTION_KEY, sectionId);
+      onSaved?.(pageId);
+      toast(
+        inCampaign
+          ? tr(`Saved to ${campaigns.find((c) => c.id === target)?.title} › ${roleTitle(role)}`, `Uloženo do kampaně ${campaigns.find((c) => c.id === target)?.title} › ${roleTitle(role)}`)
+          : tr("Saved as a page", "Uloženo jako stránka"),
+        "success",
+      );
       onClose();
-      router.push(href.page(page.id));
+      router.push(href.page(pageId));
     } catch (e) {
       toast(tr(`Saving failed: ${(e as Error).message}`, `Uložení selhalo: ${(e as Error).message}`), "error");
       setBusy(false);
@@ -107,7 +132,7 @@ export function SavePageDialog({
           <button className="btn-ghost h-10" onClick={onClose}>
             {tr("Cancel", "Zrušit")}
           </button>
-          <button className="btn-primary h-10" onClick={() => void save()} disabled={!sectionId || busy}>
+          <button className="btn-primary h-10" onClick={() => void save()} disabled={(!inCampaign && !sectionId) || busy}>
             {busy ? <Loader2 size={16} className="animate-spin" /> : <FilePlus2 size={16} />} {tr("Save", "Uložit")}
           </button>
         </>
@@ -124,7 +149,44 @@ export function SavePageDialog({
           <Label>{tr("Page title", "Název stránky")}</Label>
           <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} />
         </label>
-        {notebooks.length > 0 && (
+        <div>
+          <Label>{tr("Save to", "Uložit do")}</Label>
+          <div className="flex flex-wrap gap-1.5">
+            {campaigns.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setTarget(c.id)}
+                className={clsx(
+                  "inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-sm",
+                  target === c.id ? "border-accent bg-accent-soft font-medium text-accent" : "border-line hover:bg-surface-2",
+                )}
+              >
+                <Crown size={14} className="shrink-0" />
+                <span className="max-w-48 truncate">{c.title}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setTarget("other")}
+              className={clsx(
+                "inline-flex min-h-10 items-center rounded-lg border px-3 text-sm",
+                !inCampaign ? "border-accent bg-accent-soft font-medium text-accent" : "border-line hover:bg-surface-2",
+              )}
+            >
+              {tr("Another notebook…", "Jiný sešit…")}
+            </button>
+            <button type="button" onClick={() => void newCampaign()} className="inline-flex min-h-10 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:bg-surface-2 hover:text-fg">
+              <Plus size={14} /> {tr("New campaign", "Nová kampaň")}
+            </button>
+          </div>
+          {inCampaign && (
+            <p className="mt-1.5 text-xs text-muted">
+              {tr("Section:", "Oddíl:")} <b>{roleTitle(role)}</b>
+            </p>
+          )}
+        </div>
+        {!inCampaign && notebooks.length > 0 && (
           <label className="block">
             <Label>{tr("Notebook", "Sešit")}</Label>
             <select className="input" value={notebookId} onChange={(e) => chooseNotebook(e.target.value)}>
@@ -136,6 +198,7 @@ export function SavePageDialog({
             </select>
           </label>
         )}
+        {!inCampaign && (
         <div>
           <Label>{tr("Section", "Sekce")}</Label>
           {nbSections.length > 0 ? (
@@ -164,6 +227,7 @@ export function SavePageDialog({
             <FolderPlus size={16} /> {notebooks.length ? tr("New section…", "Nová sekce…") : tr("New notebook and section…", "Nový sešit a sekce…")}
           </button>
         </div>
+        )}
         <button type="submit" hidden />
       </form>
     </Dialog>

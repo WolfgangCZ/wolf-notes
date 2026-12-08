@@ -1,0 +1,45 @@
+{
+  "$doc": "Kvalita zpracování. adj = přídavné jméno do názvu {m|f|n} (prázdné = nepřidává se), label = popis, priceMult = násobek ceny, weight = četnost, tone = good / bad / neutral (ovlivňuje, jaké vlastnosti padají).",
+  "items": [
+    {
+      "id": "poor",
+      "adj": "{omšelý|omšelá|omšelé}",
+      "label": "chatrná, opotřebovaná práce",
+      "priceMult": 0.4,
+      "weight": 2,
+      "tone": "bad"
+    },
+    {
+      "id": "common",
+      "adj": "",
+      "label": "běžná práce",
+      "priceMult": 1,
+      "weight": 6,
+      "tone": "neutral"
+    },
+    {
+      "id": "fine",
+      "adj": "{kvalitní|kvalitní|kvalitní}",
+      "label": "pečlivá práce",
+      "priceMult": 2,
+      "weight": 3,
+      "tone": "good"
+    },
+    {
+      "id": "masterwork",
+      "adj": "{mistrovský|mistrovská|mistrovské}",
+      "label": "mistrovská práce",
+      "priceMult": 4,
+      "weight": 1,
+      "tone": "good"
+    },
+    {
+      "id": "ornate",
+      "adj": "{zdobený|zdobená|zdobené}",
+      "label": "bohatě zdobená",
+      "priceMult": 3,
+      "weight": 1.5,
+      "tone": "good"
+    }
+  ]
+}

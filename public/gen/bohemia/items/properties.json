@@ -1,0 +1,335 @@
+{
+  "$doc": "Zvláštní vlastnosti (bez magie). text = herní účinek (kostky 1d4 …), tone = good / bad / social, priceMult = násobek ceny, cats = jen pro tyto kategorie, tags = jen pro typy s některou z těchto značek, qualities = jen při této kvalitě.",
+  "items": [
+    {
+      "name": "Zubaté ostří",
+      "text": "Při zásahu cíl krvácí: na začátku každého svého tahu utrží 1d4 bodných zranění. Krvácení zastaví ověření Moudrosti (Medicína) se SO 10 (akce) nebo jakékoli léčení.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "edge",
+        "blade"
+      ]
+    },
+    {
+      "name": "Vyvážená",
+      "text": "+1 k hodům na útok touto zbraní.",
+      "tone": "good",
+      "priceMult": 1.8,
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Kalená ocel",
+      "text": "+1 ke zranění. Při kritickém zásahu hoď o jednu kostku zranění navíc.",
+      "tone": "good",
+      "priceMult": 1.8,
+      "tags": [
+        "blade",
+        "edge"
+      ]
+    },
+    {
+      "name": "Těžká hlavice",
+      "text": "Při kritickém zásahu je cíl (nejvýš Střední velikosti) sražen k zemi a je Ležící.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "blunt"
+      ]
+    },
+    {
+      "name": "Hák na čepeli",
+      "text": "Výhoda na ověření, když se pokoušíš soupeře odzbrojit nebo strhnout z koně.",
+      "tone": "good",
+      "priceMult": 1.3,
+      "tags": [
+        "pole",
+        "edge"
+      ]
+    },
+    {
+      "name": "Dlouhá násada",
+      "text": "Dosah zbraně se zvětší o 1,5 m, ale útoky na blízko proti cíli vedle tebe mají nevýhodu.",
+      "tone": "good",
+      "priceMult": 1.2,
+      "tags": [
+        "pole"
+      ]
+    },
+    {
+      "name": "Rychlý napínák",
+      "text": "Kuše ztrácí vlastnost nabíjení.",
+      "tone": "good",
+      "priceMult": 2,
+      "tags": [
+        "crossbow"
+      ]
+    },
+    {
+      "name": "Silný luk",
+      "text": "+2 ke zranění; bez Síly 13 máš při střelbě nevýhodu.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "bow"
+      ]
+    },
+    {
+      "name": "Snadno se schová",
+      "text": "Výhoda na ověření Obratnosti (Čachry), když ji ukrýváš na těle.",
+      "tone": "good",
+      "priceMult": 1.2,
+      "tags": [
+        "small"
+      ]
+    },
+    {
+      "name": "Tupé ostří",
+      "text": "−1 ke zranění, dokud ji někdo nenabrousí.",
+      "tone": "bad",
+      "priceMult": 0.6,
+      "tags": [
+        "blade",
+        "edge"
+      ]
+    },
+    {
+      "name": "Uvolněná rukojeť",
+      "text": "Když při útoku padne 1 na k20, zbraň vyklouzne z ruky a dopadne 1,5 m daleko.",
+      "tone": "bad",
+      "priceMult": 0.6,
+      "cats": [
+        "weapon"
+      ]
+    },
+    {
+      "name": "Rezavá",
+      "text": "Když při útoku padne 1 na k20, zbraň se zlomí.",
+      "tone": "bad",
+      "priceMult": 0.5,
+      "tags": [
+        "blade",
+        "edge",
+        "point",
+        "blunt"
+      ]
+    },
+    {
+      "name": "Okázalá nádhera",
+      "text": "Výhoda na ověření Charismatu (Přesvědčování) vůči šlechtě a bohatým měšťanům, kteří ji vidí.",
+      "tone": "social",
+      "priceMult": 1.5,
+      "cats": [
+        "clothing",
+        "jewelry",
+        "weapon",
+        "armor"
+      ],
+      "qualities": [
+        "fine",
+        "masterwork",
+        "ornate"
+      ]
+    },
+    {
+      "name": "Hrůzný vzhled",
+      "text": "Zčernalá krev a zuby po ranách: výhoda na ověření Charismatu (Zastrašování), ale nevýhoda na Přesvědčování vůči duchovním a měšťanům.",
+      "tone": "social",
+      "priceMult": 1,
+      "cats": [
+        "weapon",
+        "armor"
+      ],
+      "qualities": [
+        "poor",
+        "common"
+      ]
+    },
+    {
+      "name": "Znak mocného rodu",
+      "text": "Kdo znak pozná, jedná s nositelem opatrně: +2 k Přesvědčování i Zastrašování vůči poddaným. Nepřátelé rodu ho ovšem poznají také.",
+      "tone": "social",
+      "priceMult": 2,
+      "cats": [
+        "jewelry",
+        "clothing",
+        "armor",
+        "weapon",
+        "document"
+      ]
+    },
+    {
+      "name": "Odraný a páchnoucí",
+      "text": "Nevýhoda na Přesvědčování; výhoda na Klamání, když se nositel vydává za žebráka nebo poutníka.",
+      "tone": "social",
+      "priceMult": 0.5,
+      "cats": [
+        "clothing"
+      ],
+      "qualities": [
+        "poor"
+      ]
+    },
+    {
+      "name": "Výhrůžný střih",
+      "text": "Tmavé barvy a vlčí kožešina: výhoda na Zastrašování vůči venkovanům, nevýhoda na Přesvědčování u dvora.",
+      "tone": "social",
+      "priceMult": 1,
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "name": "Nenápadný střih",
+      "text": "Výhoda na ověření Obratnosti (Nenápadnost) ve městě a v davu.",
+      "tone": "good",
+      "priceMult": 1.2,
+      "cats": [
+        "clothing"
+      ]
+    },
+    {
+      "name": "Hřejivý",
+      "text": "Výhoda na záchranné hody proti následkům chladu a mrazu.",
+      "tone": "good",
+      "priceMult": 1.3,
+      "tags": [
+        "warm"
+      ]
+    },
+    {
+      "name": "Lehčí střih",
+      "text": "Zbroj nezpůsobuje nevýhodu na Nenápadnost.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "body"
+      ]
+    },
+    {
+      "name": "Pevné nýty",
+      "text": "Jednou za krátký odpočinek můžeš reakcí snížit zranění z jednoho zásahu o 1d6.",
+      "tone": "good",
+      "priceMult": 2,
+      "tags": [
+        "body"
+      ]
+    },
+    {
+      "name": "Zpevněný okraj",
+      "text": "+1 OČ navíc, ale štít je dvakrát těžší.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "tags": [
+        "shield"
+      ]
+    },
+    {
+      "name": "Prohnutý plát",
+      "text": "Zbroj tlačí a vrže: nevýhoda na Nenápadnost a −1 k OČ, dokud ji neopraví kovář.",
+      "tone": "bad",
+      "priceMult": 0.5,
+      "tags": [
+        "metal"
+      ]
+    },
+    {
+      "name": "Mistrovské náčiní",
+      "text": "+2 k ověřením s tímto náčiním.",
+      "tone": "good",
+      "priceMult": 2,
+      "cats": [
+        "tool"
+      ]
+    },
+    {
+      "name": "Skrytá přihrádka",
+      "text": "Ukrývá malý předmět (dopis, prsten, jed); najde ji jen ověření Moudrosti (Vnímání) se SO 15.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "cats": [
+        "container",
+        "faith",
+        "tool",
+        "clothing"
+      ]
+    },
+    {
+      "name": "Víra nositele",
+      "text": "Kdo věří v jeho moc, může si jednou za dlouhý odpočinek přičíst 1d4 k záchrannému hodu proti strachu.",
+      "tone": "good",
+      "priceMult": 2,
+      "cats": [
+        "faith"
+      ]
+    },
+    {
+      "name": "Pochybný původ",
+      "text": "Znalec (Inteligence (Náboženství) SO 13) pozná, že ostatky jsou falešné; prodat to duchovnímu je riskantní.",
+      "tone": "bad",
+      "priceMult": 0.3,
+      "cats": [
+        "faith"
+      ]
+    },
+    {
+      "name": "Pravá pečeť",
+      "text": "Výhoda na Přesvědčování vůči strážím a úředníkům, kteří pečeť znají.",
+      "tone": "social",
+      "priceMult": 3,
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "name": "Šifrovaný text",
+      "text": "Přečíst jde jen s klíčem, nebo po hodině práce a ověření Inteligence se SO 15.",
+      "tone": "good",
+      "priceMult": 1.5,
+      "cats": [
+        "document"
+      ]
+    },
+    {
+      "name": "Falešné kostky",
+      "text": "Výhoda na ověření při hazardních hrách; kdo je prohlédne (Moudrost (Vnímání) SO 14), pozná podvod.",
+      "tone": "social",
+      "priceMult": 4,
+      "tags": [
+        "dice"
+      ]
+    },
+    {
+      "name": "Pronikavý tón",
+      "text": "Hvizd je slyšet na půl míle; dobrý k přivolání psa nebo k domluvenému znamení.",
+      "tone": "good",
+      "priceMult": 2,
+      "tags": [
+        "whistle"
+      ]
+    },
+    {
+      "name": "Vzácný kámen",
+      "text": "Vsazený kámen se dá vylomit a prodat zvlášť.",
+      "tone": "good",
+      "priceMult": 3,
+      "cats": [
+        "jewelry",
+        "faith"
+      ]
+    },
+    {
+      "name": "Pověst neštěstí",
+      "text": "Lidé věří, že nositeli nosí smůlu: nevýhoda na Přesvědčování vůči pověrčivým, výhoda na Zastrašování vůči nim.",
+      "tone": "social",
+      "priceMult": 0.8,
+      "cats": [
+        "jewelry",
+        "weapon",
+        "curio"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$doc": "Kategorie předmětů. id = kód (používají ho typy a vlastnosti), label = název v nabídce, weight = jak často padne při náhodné kategorii.",
+  "items": [
+    {
+      "id": "weapon",
+      "label": "Zbraň",
+      "weight": 5
+    },
+    {
+      "id": "armor",
+      "label": "Zbroj a štít",
+      "weight": 2
+    },
+    {
+      "id": "clothing",
+      "label": "Oděv",
+      "weight": 3
+    },
+    {
+      "id": "jewelry",
+      "label": "Šperk",
+      "weight": 2
+    },
+    {
+      "id": "tool",
+      "label": "Nástroj a náčiní",
+      "weight": 2
+    },
+    {
+      "id": "faith",
+      "label": "Víra a relikvie",
+      "weight": 1
+    },
+    {
+      "id": "document",
+      "label": "Listina a kniha",
+      "weight": 1
+    },
+    {
+      "id": "container",
+      "label": "Nádoba a schránka",
+      "weight": 1
+    },
+    {
+      "id": "curio",
+      "label": "Drobnost",
+      "weight": 2
+    }
+  ]
+}
