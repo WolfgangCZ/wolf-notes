@@ -21,7 +21,7 @@ import {
   settingLang,
 } from "./types";
 
-type L = { en: string; cs: string };
+export type L = { en: string; cs: string };
 
 export const ABILITY_LABELS: Record<Lang, Record<AbilityKey, string>> = {
   en: { str: "STR", dex: "DEX", con: "CON", int: "INT", wis: "WIS", cha: "CHA" },
@@ -30,7 +30,7 @@ export const ABILITY_LABELS: Record<Lang, Record<AbilityKey, string>> = {
 
 export const abilityMod = (score: number) => Math.floor((score - 10) / 2);
 
-const DMG: Record<string, L> = {
+export const DMG: Record<string, L> = {
   slashing: { en: "slashing", cs: "sečné" },
   piercing: { en: "piercing", cs: "bodné" },
   bludgeoning: { en: "bludgeoning", cs: "drtivé" },
@@ -42,14 +42,14 @@ const DMG: Record<string, L> = {
   force: { en: "force", cs: "silové" },
 };
 
-const reach: L = { en: "reach 5 ft.", cs: "dosah 1,5 m" };
-const rng = (a: number, b: number): L => ({
+export const reach: L = { en: "reach 5 ft.", cs: "dosah 1,5 m" };
+export const rng = (a: number, b: number): L => ({
   en: `range ${a}/${b} ft.`,
   cs: `dostřel ${fmtM(a * 0.3)}/${fmtM(b * 0.3)} m`,
 });
-const fmtM = (m: number) => (Number.isInteger(m) ? String(m) : m.toFixed(1).replace(".", ","));
+export const fmtM = (m: number) => (Number.isInteger(m) ? String(m) : m.toFixed(1).replace(".", ","));
 
-interface ActionDef {
+export interface ActionDef {
   name: L;
   kind: NpcAction["kind"];
   /** attack / damage ability (melee & ranged) */
@@ -65,7 +65,7 @@ interface ActionDef {
   text?: L;
 }
 
-interface SkillDef {
+export interface SkillDef {
   name: L;
   ability: AbilityKey;
   expertise?: boolean;
@@ -104,7 +104,7 @@ const A = (str: number, dex: number, con: number, int: number, wis: number, cha:
   cha,
 });
 
-const SK = {
+export const SK = {
   perception: { name: { en: "Perception", cs: "Vnímání" }, ability: "wis" },
   stealth: { name: { en: "Stealth", cs: "Nenápadnost" }, ability: "dex" },
   athletics: { name: { en: "Athletics", cs: "Atletika" }, ability: "str" },
@@ -124,7 +124,7 @@ const SK = {
   performance: { name: { en: "Performance", cs: "Vystupování" }, ability: "cha" },
 } satisfies Record<string, SkillDef>;
 
-const parry = (n: number): L => ({
+export const parry = (n: number): L => ({
   en: `Parry. Adds +${n} to AC against one melee attack that would hit; needs a weapon in hand and must see the attacker.`,
   cs: `Kryt. Přičte +${n} k OČ proti jednomu útoku na blízko, který by zasáhl; musí držet zbraň a vidět útočníka.`,
 });
@@ -671,7 +671,7 @@ const ROLES: Record<NpcRole, RoleDef> = {
   },
 };
 
-const XP: Record<string, number> = {
+export const XP: Record<string, number> = {
   "0": 10,
   "1/8": 25,
   "1/4": 50,
@@ -713,6 +713,36 @@ export function roleCr(role: NpcRole, setting: GenSetting): string {
   return (setting === "bohemia" ? def.bohemia?.cr : undefined) ?? def.cr;
 }
 
+/** One action line: to-hit and damage from the ability scores + proficiency. */
+export function buildAction(a: ActionDef, abilities: Abilities, prof: number, lang: Lang): NpcAction {
+  const mod = (k: AbilityKey) => abilityMod(abilities[k]);
+  const name = a.name[lang];
+  if (a.kind === "save") {
+    const dc = 8 + prof + mod(a.dcAbility ?? "wis");
+    return {
+      name,
+      kind: "save",
+      saveDc: dc,
+      saveAbility: ABILITY_LABELS[lang][a.save ?? "dex"],
+      damage: a.dice,
+      damageType: a.dmg ? DMG[a.dmg][lang] : undefined,
+      text: a.text?.[lang],
+    };
+  }
+  if (a.kind === "special") return { name, kind: "special", text: a.text?.[lang] ?? "" };
+  const m = mod(a.ability ?? "str");
+  const [cnt, sides] = (a.dice ?? "1d4").split("d").map(Number);
+  return {
+    name,
+    kind: a.kind,
+    toHit: `1d20${signed(prof + m)}`,
+    damage: formula(cnt, sides, a.noDmgMod ? 0 : m),
+    damageType: a.dmg ? DMG[a.dmg][lang] : undefined,
+    range: a.range?.[lang],
+    text: a.text?.[lang],
+  };
+}
+
 const fill = (s: string, dc: number, atk: number) => s.replace("{dc}", String(dc)).replace("{atk}", String(atk));
 
 /**
@@ -746,36 +776,7 @@ export function buildStats(role: NpcRole, origin: OriginDef, setting: GenSetting
   const ft = origin.speed ?? 30;
   const speed = lang === "cs" ? `${fmtM(ft * 0.3)} m (${ft} stop)` : `${ft} ft.`;
 
-  const abl = ABILITY_LABELS[lang];
-  const actions: NpcAction[] = def.actions.map((a) => {
-    const name = a.name[lang];
-    if (a.kind === "save") {
-      const dcAb = a.dcAbility ?? "wis";
-      const dc = 8 + prof + mod(dcAb);
-      return {
-        name,
-        kind: "save",
-        saveDc: dc,
-        saveAbility: abl[a.save ?? "dex"],
-        damage: a.dice,
-        damageType: a.dmg ? DMG[a.dmg][lang] : undefined,
-        text: a.text?.[lang],
-      };
-    }
-    if (a.kind === "special") return { name, kind: "special", text: a.text?.[lang] ?? "" };
-    const ab = a.ability ?? "str";
-    const m = mod(ab);
-    const [cnt, sides] = (a.dice ?? "1d4").split("d").map(Number);
-    return {
-      name,
-      kind: a.kind,
-      toHit: `1d20${signed(prof + m)}`,
-      damage: formula(cnt, sides, a.noDmgMod ? 0 : m),
-      damageType: a.dmg ? DMG[a.dmg][lang] : undefined,
-      range: a.range?.[lang],
-      text: a.text?.[lang],
-    };
-  });
+  const actions: NpcAction[] = def.actions.map((a) => buildAction(a, abilities, prof, lang));
 
   const pp = 10 + mod("wis") + (def.perceptive ? prof : 0);
   const sensesPrefix = origin.senses ? `${origin.senses}, ` : "";

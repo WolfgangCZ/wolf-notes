@@ -1,21 +1,22 @@
 "use client";
 
 import clsx from "clsx";
-import { AlertTriangle, Castle, Gem, Landmark, Loader2, RefreshCw, Sparkles, Table2, UserRound } from "lucide-react";
+import { AlertTriangle, Castle, Gem, Landmark, Loader2, RefreshCw, Skull, Sparkles, Table2, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "@/components/ui/toast";
 import { GenDataError } from "@/lib/gen/data";
 import { ensureSetting, hasRuntime, reloadSetting } from "@/lib/gen/runtime";
 import type { GenSetting } from "@/lib/gen/types";
 import { tr } from "@/lib/i18n";
+import EnemyCreator from "./EnemyCreator";
 import ItemCreator from "./ItemCreator";
 import NpcCreator from "./NpcCreator";
 import QuickTables from "./QuickTables";
 import TownCreator from "./TownCreator";
 import { useGenSetting, useLocalString } from "./storage";
 
-type Tab = "npc" | "items" | "towns" | "tables";
-const isTab = (v: string): v is Tab => v === "npc" || v === "items" || v === "towns" || v === "tables";
+type Tab = "npc" | "enemies" | "items" | "towns" | "tables";
+const isTab = (v: string): v is Tab => v === "npc" || v === "enemies" || v === "items" || v === "towns" || v === "tables";
 
 const settings = (): { id: GenSetting; label: string; icon: typeof Castle }[] => [
   { id: "bohemia", label: tr("Bohemia, 14th c.", "Čechy 14. stol."), icon: Castle },
@@ -24,6 +25,7 @@ const settings = (): { id: GenSetting; label: string; icon: typeof Castle }[] =>
 
 const tabs = (): { id: Tab; label: string; icon: typeof Castle }[] => [
   { id: "npc", label: tr("Character", "Postava"), icon: UserRound },
+  { id: "enemies", label: tr("Enemy", "Nepřítel"), icon: Skull },
   { id: "items", label: tr("Item", "Předmět"), icon: Gem },
   { id: "towns", label: tr("Town", "Sídlo"), icon: Landmark },
   { id: "tables", label: tr("Tables", "Tabulky"), icon: Table2 },
@@ -104,7 +106,7 @@ function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div role="tablist" aria-label={label} className={clsx("min-w-0 rounded-xl border border-line bg-surface p-0.5", items.length > 3 ? "grid grid-cols-2 sm:flex" : "flex")}>
+    <div role="tablist" aria-label={label} className={clsx("min-w-0 rounded-xl border border-line bg-surface p-0.5", items.length > 4 ? "grid grid-cols-3 sm:flex" : items.length > 3 ? "grid grid-cols-2 sm:flex" : "flex")}>
       {items.map((it) => {
         const Icon = it.icon;
         const active = it.id === value;
@@ -155,6 +157,8 @@ export default function GeneratorsView() {
         <ErrorCard error={data.error} onRetry={data.retry} />
       ) : tab === "npc" ? (
         <NpcCreator key={setting} setting={setting} />
+      ) : tab === "enemies" ? (
+        <EnemyCreator key={setting} setting={setting} />
       ) : tab === "items" ? (
         <ItemCreator key={setting} setting={setting} />
       ) : tab === "towns" ? (

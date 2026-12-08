@@ -271,8 +271,6 @@ function StatBlock({
 }) {
   const lang = uiLang();
   const L = DOC_LABELS[lang];
-  const s = npc.stats;
-  const abl = ABILITY_LABELS[lang];
   const cr = tr("CR", "ND");
   const who = npc.name;
   const roles = rolesForSetting(npc.setting);
@@ -294,6 +292,19 @@ function StatBlock({
             ))}
           </select>
         </label>
+        <StatBody stats={npc.stats} setting={npc.setting} who={who} onStats={onStats} />
+      </div>
+    </section>
+  );
+}
+
+/** The stat block itself (numbers editable by tap); shared with the enemy generator. */
+export function StatBody({ stats: s, setting, who, onStats }: { stats: NpcStats; setting: GenSetting; who: string; onStats: (p: Partial<NpcStats>) => void }) {
+  const lang = uiLang();
+  const L = DOC_LABELS[lang];
+  const abl = ABILITY_LABELS[lang];
+  return (
+    <>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
           {[
             [L.ac, <NumEdit key="ac" value={s.ac} label={L.ac} onCommit={(v) => onStats({ ac: v })} />, s.acNote],
@@ -367,7 +378,7 @@ function StatBlock({
               </li>
             )}
             {s.actions.map((a, i) => (
-              <ActionLine key={i} a={a} lang={settingLang(npc.setting)} who={who} />
+              <ActionLine key={i} a={a} lang={settingLang(setting)} who={who} />
             ))}
           </ul>
         </div>
@@ -376,13 +387,14 @@ function StatBlock({
             <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{L.reactions}</h4>
             <ul className="space-y-1 leading-relaxed">
               {s.reactions.map((r, i) => (
-                <li key={i}>{r}</li>
+                <li key={i}>
+                  <DiceText text={r} label={who} />
+                </li>
               ))}
             </ul>
           </div>
         )}
-      </div>
-    </section>
+    </>
   );
 }
 

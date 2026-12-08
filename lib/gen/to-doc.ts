@@ -10,7 +10,8 @@ import { getPack } from "./npc";
 import { signed } from "./random";
 import { ABILITY_LABELS, abilityMod, roleLabel } from "./statblocks";
 import { splitDice } from "./text";
-import { ABILITY_KEYS, type GenLine, type GenResult, type Npc, type NpcAction, settingLang } from "./types";
+import { ABILITY_KEYS, type GenLine, type GenResult, type GenSetting, type Npc, type NpcAction, type NpcStats, settingLang } from "./types";
+import type { Enemy } from "./enemies";
 import { craftBonusText, formatValue, formatWeight, type Item } from "./items";
 import { placeTitle, type Town } from "./towns";
 import { tr } from "@/lib/i18n";
@@ -95,7 +96,6 @@ export function npcToDoc(npc: Npc): JSONContent {
   const L = DOC_LABELS[lang];
   const s = npc.stats;
   const origin = getPack(npc.setting).origins.find((o) => o.id === npc.origin);
-  const abl = ABILITY_LABELS[lang];
   const lean = LEAN_LABELS[lang][npc.ideal.lean];
 
   const content: JSONContent[] = [
@@ -124,6 +124,18 @@ export function npcToDoc(npc: Npc): JSONContent {
     callout("info", p(b(`${L.hook}: `), npc.hook)),
     callout("danger", p(b(`${L.secret}: `), npc.secret)),
     h(2, L.stats),
+    ...statsToDoc(s, npc.setting),
+  ];
+  content.push(h(2, L.notes), p(npc.notes ?? ""), h(2, L.interactions), p(i(L.sessionPlaceholder)));
+  return doc(...content);
+}
+
+/** Stat block as document blocks (shared by NPCs and enemies). */
+export function statsToDoc(s: NpcStats, setting: GenSetting): JSONContent[] {
+  const lang = uiLang();
+  const L = DOC_LABELS[lang];
+  const abl = ABILITY_LABELS[lang];
+  const content: JSONContent[] = [
     table([
       [L.ac, L.hp, L.speed, L.init, L.cr, L.prof],
       [
@@ -147,10 +159,9 @@ export function npcToDoc(npc: Npc): JSONContent {
   if (s.spellcasting) content.push(namedPara(s.spellcasting));
   content.push(h(3, L.actions));
   if (s.multiattack) content.push(p(bi(`${L.multiattack}. `), s.multiattack));
-  content.push(...s.actions.map((a) => p(...actionInline(a, settingLang(npc.setting)))));
+  content.push(...s.actions.map((a) => p(...actionInline(a, settingLang(setting)))));
   if (s.reactions?.length) content.push(h(3, L.reactions), ...s.reactions.map(namedPara));
-  content.push(h(2, L.notes), p(npc.notes ?? ""), h(2, L.interactions), p(i(L.sessionPlaceholder)));
-  return doc(...content);
+  return content;
 }
 
 function actionText(a: NpcAction, lang: "cs" | "en"): string {
@@ -165,7 +176,6 @@ export function npcToText(npc: Npc): string {
   const lang = uiLang();
   const L = DOC_LABELS[lang];
   const s = npc.stats;
-  const abl = ABILITY_LABELS[lang];
   const lines = [
     npc.name,
     npcSubtitle(npc),
@@ -182,7 +192,19 @@ export function npcToText(npc: Npc): string {
     `${L.hook}: ${npc.hook}`,
     `${L.secret}: ${npc.secret}`,
     "",
-    `${roleLabel(npc.role, npc.setting)} — ${L.ac} ${s.ac} (${s.acNote}), ${L.hp} ${s.hp} (${s.hitDice}), ${L.speed} ${s.speed}, ${L.cr} ${s.cr}`,
+    `${roleLabel(npc.role, npc.setting)} — ${statsText(s, npc.setting)}`,
+  ];
+  if (npc.notes) lines.push("", npc.notes);
+  return lines.join("\n");
+}
+
+/** Stat block as plain text (shared by NPCs and enemies); starts with "AC …, HP …". */
+export function statsText(s: NpcStats, setting: GenSetting): string {
+  const lang = uiLang();
+  const L = DOC_LABELS[lang];
+  const abl = ABILITY_LABELS[lang];
+  const lines = [
+    `${L.ac} ${s.ac} (${s.acNote}), ${L.hp} ${s.hp} (${s.hitDice}), ${L.speed} ${s.speed}, ${L.cr} ${s.cr} (${s.xp} ${L.xp})`,
     ABILITY_KEYS.map((k) => `${abl[k]} ${s.abilities[k]} (${signed(abilityMod(s.abilities[k]))})`).join("  "),
   ];
   if (s.skills) lines.push(`${L.skills}: ${s.skills}`);
@@ -190,10 +212,24 @@ export function npcToText(npc: Npc): string {
   for (const f of s.features) lines.push(f);
   if (s.spellcasting) lines.push(s.spellcasting);
   if (s.multiattack) lines.push(`${L.multiattack}: ${s.multiattack}`);
-  for (const a of s.actions) lines.push(actionText(a, settingLang(npc.setting)));
+  for (const a of s.actions) lines.push(actionText(a, settingLang(setting)));
   for (const r of s.reactions ?? []) lines.push(r);
-  if (npc.notes) lines.push("", npc.notes);
   return lines.join("\n");
+}
+
+// ------------------------------------------------------------------ enemies
+
+export const enemySubtitle = (e: Enemy) => `${e.type} · ${tr("CR", "ND")} ${e.stats.cr} (${e.stats.xp} ${DOC_LABELS[uiLang()].xp})`;
+
+export function enemyToDoc(e: Enemy): JSONContent {
+  const content: JSONContent[] = [p(i(enemySubtitle(e)))];
+  if (e.group) content.push(callout("note", p(b(`${tr("Usually", "Obvykle")}: `), e.group)));
+  content.push(...statsToDoc(e.stats, e.setting));
+  return doc(...content);
+}
+
+export function enemyToText(e: Enemy): string {
+  return [e.name, enemySubtitle(e), ...(e.group ? [`${tr("Usually", "Obvykle")}: ${e.group}`] : []), "", statsText(e.stats, e.setting)].join("\n");
 }
 
 // ------------------------------------------------------------------ generator results
