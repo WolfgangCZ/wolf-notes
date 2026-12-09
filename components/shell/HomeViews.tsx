@@ -1,6 +1,6 @@
 "use client";
 
-import { BookPlus, Clock, Crown, FolderPlus, Music, Pin, Plus, Sparkles, Swords } from "lucide-react";
+import { BookPlus, Clock, Crown, Dices, FolderPlus, Music, NotebookText, Pin, Plus, Sparkles, Swords } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
@@ -49,8 +49,38 @@ export function HomeView() {
     <div className="mx-auto w-full max-w-3xl px-4 py-6 md:px-8 md:py-10">
       <h1 className="mb-6 text-2xl font-bold">{tr("Welcome back", "Vítejte zpět")}</h1>
 
+      <h2 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-faint">
+        <NotebookText size={14} /> {tr("Notes", "Poznámky")}
+      </h2>
       <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {notebooks.map((nb) => {
+        {notebooks.filter((nb) => !isCampaign(nb)).map((nb) => {
+          const secs = sections.filter((s) => s.notebook_id === nb.id);
+          const count = pages.filter((p) => secs.some((s) => s.id === p.section_id)).length;
+          return (
+            <Link key={nb.id} href={href.notebook(nb.id)} className="card group overflow-hidden hover:border-accent">
+              <div className="h-2" style={{ background: colorFor(nb.color, "#8b5cf6") }} />
+              <div className="p-3">
+                <div className="flex items-center gap-1.5 font-semibold">
+                  {isCampaign(nb) && <Crown size={14} className="shrink-0 text-accent" aria-label={tr("Campaign", "Kampaň")} />}
+                  <span className="truncate">{nb.title}</span>
+                </div>
+                <div className="text-xs text-muted">
+                  {plural(secs.length, ["section", "sections"], ["oddíl", "oddíly", "oddílů"])} · {plural(count, ["page", "pages"], ["stránka", "stránky", "stránek"])}
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+        <button onClick={newNotebook} className="card flex min-h-[76px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:border-accent hover:text-accent">
+          <BookPlus size={18} /> {tr("New notebook", "Nový sešit")}
+        </button>
+      </div>
+
+      <h2 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-faint">
+        <Dices size={14} /> D&amp;D
+      </h2>
+      <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {notebooks.filter((nb) => isCampaign(nb)).map((nb) => {
           const secs = sections.filter((s) => s.notebook_id === nb.id);
           const count = pages.filter((p) => secs.some((s) => s.id === p.section_id)).length;
           return (
@@ -70,9 +100,6 @@ export function HomeView() {
         })}
         <button onClick={newCampaign} className="card flex min-h-[76px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:border-accent hover:text-accent">
           <Crown size={18} /> {tr("New campaign", "Nová kampaň")}
-        </button>
-        <button onClick={newNotebook} className="card flex min-h-[76px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:border-accent hover:text-accent">
-          <BookPlus size={18} /> {tr("New notebook", "Nový sešit")}
         </button>
       </div>
 

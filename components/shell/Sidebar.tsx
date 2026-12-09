@@ -19,6 +19,8 @@ import {
   FolderPlus,
   UserRound,
   Music,
+  NotebookText,
+  Dices,
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -35,6 +37,28 @@ import { useAccount } from "@/lib/supabase";
 import { convertToCampaign, createCampaign, endCampaign, isCampaign } from "@/lib/campaign";
 
 const EXPANDED_KEY = "wolf.expandedNotebooks";
+const PANEL_KEY = "wolf.sidebarPanel";
+type Panel = "notes" | "dnd";
+
+/** Routes that belong to one panel; the rest (home, search, trash, settings) keep the last chosen panel. */
+function panelFor(route: Route, activeNotebook: Notebook | undefined): Panel | null {
+  switch (route.kind) {
+    case "campaign":
+    case "encounters":
+    case "encounter":
+    case "generators":
+    case "characters":
+    case "character":
+    case "music":
+      return "dnd";
+    case "notebook":
+    case "section":
+    case "page":
+      return activeNotebook ? (isCampaign(activeNotebook) ? "dnd" : "notes") : null;
+    default:
+      return null;
+  }
+}
 
 function loadExpanded(): Set<string> {
   try {
@@ -62,6 +86,29 @@ export default function Sidebar({
   const sections = useTree((s) => s.sections);
   const pages = useTree((s) => s.pages);
   const [expanded, setExpanded] = useState<Set<string>>(() => (typeof window === "undefined" ? new Set() : loadExpanded()));
+  const [panel, setPanelState] = useState<Panel>(() => {
+    try {
+      return localStorage.getItem(PANEL_KEY) === "dnd" ? "dnd" : "notes";
+    } catch {
+      return "notes";
+    }
+  });
+  const setPanel = (p: Panel) => {
+    setPanelState(p);
+    try {
+      localStorage.setItem(PANEL_KEY, p);
+    } catch {}
+  };
+  // Follow the route: opening a campaign page or a D&D tool switches to the D&D panel, a plain notebook to Notes.
+  const routePanel = panelFor(route, notebooks.find((n) => n.id === activeNotebookId));
+  const [prevRoutePanel, setPrevRoutePanel] = useState<Panel | null>(null);
+  if (routePanel !== prevRoutePanel) {
+    setPrevRoutePanel(routePanel);
+    if (routePanel && routePanel !== panel) setPanel(routePanel);
+  }
+  const plain = notebooks.filter((n) => !isCampaign(n));
+  const campaigns = notebooks.filter((n) => isCampaign(n));
+  const shown = panel === "dnd" ? campaigns : plain;
 
   // Auto-expand the active notebook
   const [prevActive, setPrevActive] = useState<string | null>(null);
@@ -134,7 +181,7 @@ export default function Sidebar({
     update: (id: string, p: { position: number }) => Promise<void>,
   ) => moveInList(list, item.id, dir, update).catch((e) => toast((e as Error).message, "error"));
 
-  const notebookMenu = (nb: Notebook, i: number): MenuEntry[] => [
+  const notebookMenu = (nb: Notebook, i: number, list: Notebook[]): MenuEntry[] => [
     { label: tr("New section", "Nový oddíl"), icon: <FolderPlus />, onSelect: () => newSection(nb) },
     {
       label: tr("Rename", "Přejmenovat"),
@@ -149,7 +196,10 @@ export default function Sidebar({
       ? {
           label: tr("Turn into a plain notebook", "Změnit na obyčejný sešit"),
           icon: <BookPlus />,
-          onSelect: () => endCampaign(nb).catch((e) => toast(e.message, "error")),
+          onSelect: () =>
+            endCampaign(nb)
+              .then(() => setPanel("notes"))
+              .catch((e) => toast(e.message, "error")),
         }
       : {
           label: tr("Make it a campaign", "Udělat z něj kampaň"),
@@ -158,12 +208,13 @@ export default function Sidebar({
             convertToCampaign(nb)
               .then(() => {
                 setExpanded(new Set(expanded).add(nb.id));
+                setPanel("dnd");
                 toast(tr("It's a campaign now – sections for characters, locations, items… were added.", "Teď je to kampaň – přibyly oddíly pro postavy, lokace, předměty…"), "success");
               })
               .catch((e) => toast(e.message, "error")),
         },
-    { label: tr("Move up", "Posunout nahoru"), icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(notebooks, nb, -1, useTree.getState().updateNotebook) },
-    { label: tr("Move down", "Posunout dolů"), icon: <ArrowDown />, disabled: i === notebooks.length - 1, onSelect: () => swap(notebooks, nb, 1, useTree.getState().updateNotebook) },
+    { label: tr("Move up", "Posunout nahoru"), icon: <ArrowUp />, disabled: i === 0, onSelect: () => swap(list, nb, -1, useTree.getState().updateNotebook) },
+    { label: tr("Move down", "Posunout dolů"), icon: <ArrowDown />, disabled: i === list.length - 1, onSelect: () => swap(list, nb, 1, useTree.getState().updateNotebook) },
     "separator",
     {
       label: tr("Delete notebook", "Smazat sešit"),
@@ -258,33 +309,68 @@ export default function Sidebar({
         <kbd className="hidden text-xs lg:inline">Ctrl K</kbd>
       </button>
 
-      <nav className="space-y-0.5 px-2">
-        {navItem(href.home(), <Home />, tr("Home", "Domů"), route.kind === "home")}
-        {navItem(href.search(), <Search />, tr("Search", "Hledat"), route.kind === "search" || route.kind === "tag")}
-        {navItem(href.campaign(), <Crown />, tr("Campaign", "Kampaň"), route.kind === "campaign")}
-        {navItem(href.encounters(), <Swords />, tr("Combat tracker", "Boj (iniciativa)"), route.kind === "encounters" || route.kind === "encounter")}
-        {navItem(href.generators(), <Sparkles />, tr("NPCs & generators", "Postavy a generátory"), route.kind === "generators")}
-        {navItem(href.characters(), <UserRound />, tr("Character sheets", "Deníky postav"), route.kind === "characters" || route.kind === "character")}
-        {navItem(href.music(), <Music />, tr("Music", "Hudba"), route.kind === "music")}
-      </nav>
-
-      <div className="mt-4 flex items-center px-4 pb-1">
-        <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-faint">{tr("Notebooks", "Sešity")}</span>
-        <button className="icon-btn size-9" onClick={newCampaign} title={tr("New campaign", "Nová kampaň")} aria-label={tr("New campaign", "Nová kampaň")}>
-          <Crown size={16} />
-        </button>
-        <button className="icon-btn size-9" onClick={newNotebook} title={tr("New notebook", "Nový sešit")} aria-label={tr("New notebook", "Nový sešit")}>
-          <BookPlus size={16} />
-        </button>
+      <div role="tablist" aria-label={tr("Panel", "Panel")} className="mx-3 mb-2 grid grid-cols-2 gap-1 rounded-lg bg-surface-2 p-1">
+        {(
+          [
+            ["notes", <NotebookText key="i" size={16} />, tr("Notes", "Poznámky")],
+            ["dnd", <Dices key="i" size={16} />, "D&D"],
+          ] as const
+        ).map(([id, icon, label]) => (
+          <button
+            key={id}
+            role="tab"
+            aria-selected={panel === id}
+            onClick={() => setPanel(id)}
+            className={clsx(
+              "flex h-9 items-center justify-center gap-1.5 rounded-md text-sm font-medium",
+              panel === id ? "bg-surface text-fg shadow-sm" : "text-muted hover:text-fg",
+            )}
+          >
+            {icon} {label}
+          </button>
+        ))}
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
-        {notebooks.length === 0 && (
-          <button onClick={newNotebook} className="btn-outline mt-2 w-full">
-            <Plus size={16} /> {tr("Create your first notebook", "Vytvořte svůj první sešit")}
-          </button>
+        {panel === "notes" ? (
+          <nav className="space-y-0.5">
+            {navItem(href.home(), <Home />, tr("Home", "Domů"), route.kind === "home")}
+            {navItem(href.search(), <Search />, tr("Search", "Hledat"), route.kind === "search" || route.kind === "tag")}
+          </nav>
+        ) : (
+          <nav className="space-y-0.5">
+            {navItem(href.campaign(), <Crown />, tr("Campaign", "Kampaň"), route.kind === "campaign")}
+            {navItem(href.encounters(), <Swords />, tr("Combat tracker", "Boj (iniciativa)"), route.kind === "encounters" || route.kind === "encounter")}
+            {navItem(href.generators(), <Sparkles />, tr("NPCs & generators", "Postavy a generátory"), route.kind === "generators")}
+            {navItem(href.characters(), <UserRound />, tr("Character sheets", "Deníky postav"), route.kind === "characters" || route.kind === "character")}
+            {navItem(href.music(), <Music />, tr("Music", "Hudba"), route.kind === "music")}
+          </nav>
         )}
-        {notebooks.map((nb, i) => {
+
+        <div className="mt-4 flex items-center pl-2 pb-1">
+          <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-faint">{panel === "dnd" ? tr("Campaigns", "Kampaně") : tr("Notebooks", "Sešity")}</span>
+          {panel === "dnd" ? (
+            <button className="icon-btn size-9" onClick={newCampaign} title={tr("New campaign", "Nová kampaň")} aria-label={tr("New campaign", "Nová kampaň")}>
+              <Plus size={16} />
+            </button>
+          ) : (
+            <button className="icon-btn size-9" onClick={newNotebook} title={tr("New notebook", "Nový sešit")} aria-label={tr("New notebook", "Nový sešit")}>
+              <BookPlus size={16} />
+            </button>
+          )}
+        </div>
+
+        {shown.length === 0 &&
+          (panel === "dnd" ? (
+            <button onClick={newCampaign} className="btn-outline mt-2 w-full">
+              <Crown size={16} /> {tr("Start a campaign", "Založit kampaň")}
+            </button>
+          ) : (
+            <button onClick={newNotebook} className="btn-outline mt-2 w-full">
+              <Plus size={16} /> {plain.length === notebooks.length ? tr("Create your first notebook", "Vytvořte svůj první sešit") : tr("New notebook", "Nový sešit")}
+            </button>
+          ))}
+        {shown.map((nb, i) => {
           const secs = sections.filter((s) => s.notebook_id === nb.id);
           const open = expanded.has(nb.id);
           return (
@@ -310,7 +396,7 @@ export default function Sidebar({
                   )}
                   <span className="truncate">{nb.title}</span>
                 </button>
-                <Menu items={notebookMenu(nb, i)} className="size-9 lg:pointer-fine:size-8 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:focus:opacity-100" />
+                <Menu items={notebookMenu(nb, i, shown)} className="size-9 lg:pointer-fine:size-8 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:focus:opacity-100" />
               </div>
               {open && (
                 <div className="ml-4 border-l border-line pl-2">
