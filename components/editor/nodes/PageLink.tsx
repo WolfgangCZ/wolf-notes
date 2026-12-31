@@ -24,7 +24,8 @@ declare module "@tiptap/core" {
 
 /**
  * Cross reference to another page: inline atom `{ type: "pageLink", attrs: { pageId, label } }`.
- * `label` is the title at insert time (fallback); the view always shows the current title.
+ * `label` is the title at insert time (fallback); the view shows the current title – unless `text` is set:
+ * then the link reads as that word inside the sentence ("zařve osel" → page "Osel Barnabáš"), without the icon.
  */
 export const PageLink = Node.create({
   name: "pageLink",
@@ -46,6 +47,11 @@ export const PageLink = Node.create({
         parseHTML: (el) => el.getAttribute("data-label") ?? el.textContent ?? "",
         renderHTML: (a) => ({ "data-label": a.label }),
       },
+      text: {
+        default: null,
+        parseHTML: (el) => el.getAttribute("data-text") || null,
+        renderHTML: (a) => (a.text ? { "data-text": a.text } : {}),
+      },
     };
   },
 
@@ -57,12 +63,12 @@ export const PageLink = Node.create({
     return [
       "a",
       mergeAttributes({ "data-page-link": "", href: href.page(String(node.attrs.pageId ?? "")), class: "page-link" }, HTMLAttributes),
-      String(node.attrs.label || tr("Untitled", "Bez názvu")),
+      String(node.attrs.text || node.attrs.label || tr("Untitled", "Bez názvu")),
     ];
   },
 
   renderText({ node }) {
-    return String(node.attrs.label || tr("Untitled", "Bez názvu"));
+    return String(node.attrs.text || node.attrs.label || tr("Untitled", "Bez názvu"));
   },
 
   addCommands() {
@@ -91,6 +97,7 @@ function PageLinkView({ node, selected }: NodeViewProps) {
   const pending = pageId.startsWith(PENDING_PREFIX);
   const missing = !pending && (!pageId || (loaded && !page));
   const title = page ? pageTitle(page) : label || tr("Untitled", "Bez názvu");
+  const text = node.attrs.text ? String(node.attrs.text) : "";
   const url = href.page(pageId);
   const tap = useTap((m) => {
     if (m.ctrlKey || m.metaKey || m.shiftKey) {
@@ -119,8 +126,8 @@ function PageLinkView({ node, selected }: NodeViewProps) {
           }
         }}
       >
-        {pending ? <Loader size={13} className="animate-spin" /> : <FileText size={13} />}
-        <span className="page-link-text">{title}</span>
+        {pending ? <Loader size={13} className="animate-spin" /> : !text && <FileText size={13} />}
+        <span className="page-link-text">{text || title}</span>
         {missing && <span className="page-link-missing">{tr("missing page", "chybějící stránka")}</span>}
       </a>
     </NodeViewWrapper>

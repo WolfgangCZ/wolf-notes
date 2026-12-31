@@ -5,7 +5,8 @@ import type { JSONContent } from "./types";
  * pages.content_text / link_ids / tags / image_paths.
  *
  * Node conventions (the editor MUST produce these):
- *  - page link (cross reference): { type: "pageLink", attrs: { pageId, label } }   (inline atom)
+ *  - page link (cross reference): { type: "pageLink", attrs: { pageId, label, text? } }   (inline atom);
+ *                                   `text` = the word shown in the sentence instead of the page title
  *  - image:                       { type: "image", attrs: { path, src?, alt, width? } }
  *                                   `path` = storage path in bucket "images" ("<uid>/<uuid>.webp")
  *  - dice roll:                   { type: "diceRoll", attrs: { formula } }        (inline atom)
@@ -49,7 +50,7 @@ export function analyzeDoc(doc: JSONContent | null | undefined): DocInfo {
     else if (n.type === "pageLink") {
       const id = n.attrs?.pageId as string | undefined;
       if (id) links.add(id);
-      parts.push(String(n.attrs?.label ?? ""));
+      parts.push(String(n.attrs?.text || n.attrs?.label || ""));
     } else if (n.type === "image") {
       const p = n.attrs?.path as string | undefined;
       if (p) images.add(p);
