@@ -1065,3 +1065,79 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------ clocks (countdown / progress) */
+.wolf-editor .wolf-clock {
+  margin: 0.75em 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  user-select: none;
+}
+.wolf-editor .wolf-clock.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.wolf-editor .wolf-clock.is-full {
+  border-color: var(--danger);
+}
+.wolf-editor .wolf-clock-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+}
+.wolf-editor .wolf-clock-icon {
+  flex: none;
+  color: var(--accent);
+}
+.wolf-editor .wolf-clock.is-full .wolf-clock-icon,
+.wolf-editor .wolf-clock.is-full .wolf-clock-count {
+  color: var(--danger);
+}
+.wolf-editor .wolf-clock-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.wolf-editor .wolf-clock-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.wolf-editor .wolf-clock-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wolf-editor .wolf-clock-segments {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.wolf-editor .wolf-clock-seg {
+  flex: 1 1 1.5rem;
+  min-width: 1.5rem;
+  height: 2.25rem;
+  border: 2px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.wolf-editor .wolf-clock-seg:disabled {
+  cursor: default;
+}
+.wolf-editor .wolf-clock-seg.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.wolf-editor .wolf-clock.is-full .wolf-clock-seg.is-on {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+.wolf-editor .wolf-clock-size {
+  display: flex;
+  flex: none;
+}

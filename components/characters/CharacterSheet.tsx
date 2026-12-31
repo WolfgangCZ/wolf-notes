@@ -1,8 +1,9 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowUpCircle, Check as CheckIcon, ChevronDown, Dices, Eye, Moon, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2 } from "lucide-react";
+import { ArrowUpCircle, Check as CheckIcon, ChevronDown, Dices, Eye, Gauge, Minus, Moon, EyeOff, Heart, Pencil, Plus, Shield, Skull, Sparkles, Star, Swords, Trash2, Wand2 } from "lucide-react";
 import { confirmAction } from "@/components/ui/Dialog";
+import { CreateCharacterDialog } from "./CreateCharacterDialog";
 import { LevelUpDialog } from "./LevelUpDialog";
 import { type ReactNode, useState } from "react";
 import { HpSheet } from "@/components/dnd/tracker-dialogs";
@@ -11,6 +12,7 @@ import {
   ABILITY_KEYS,
   type AbilityKey,
   type CharacterData,
+  type Counter,
   type CustomAttack,
   type CustomSkill,
   type Feature,
@@ -48,12 +50,14 @@ import {
   sortedSkills,
   uid,
 } from "@/lib/character";
+import { counterPresets } from "@/lib/character-creation";
 import { askRoll } from "@/lib/dice";
 import { plural, tr } from "@/lib/i18n";
 import {
   AsiPicker,
   AttackDialog,
   CoinChips,
+  CounterDialog,
   MoneyDialog,
   FeatureDialog,
   Field,
@@ -63,6 +67,7 @@ import {
   SkillDialog,
   attackFromItem,
   newAttack,
+  newCounter,
   newFeature,
   newItem,
   newSkill,
@@ -77,6 +82,8 @@ type Dlg =
   | { kind: "hp" }
   | { kind: "money" }
   | { kind: "levelup" }
+  | { kind: "create" }
+  | { kind: "counter"; counter: Counter; isNew: boolean }
   | null;
 
 const upsert = <T extends { id: string }>(list: T[], x: T) => (list.some((y) => y.id === x.id) ? list.map((y) => (y.id === x.id ? x : y)) : [...list, x]);
@@ -339,6 +346,9 @@ export default function CharacterSheet({
                       <ArrowUpCircle size={15} /> {tr("Level up", "Nová úroveň")}
                     </button>
                   )}
+                  <button type="button" className="inline-flex h-9 items-center gap-1 rounded-lg px-1 text-xs font-medium text-accent hover:bg-accent-soft" onClick={() => setDlg({ kind: "create" })}>
+                    <Wand2 size={15} /> {tr("Create character", "Tvorba postavy")}
+                  </button>
                 </div>
                 {d.player && <p className="text-xs text-faint">{tr("Player", "Hráč")}: {d.player}</p>}
               </>
@@ -825,6 +835,63 @@ export default function CharacterSheet({
         </div>
       </div>
 
+      {/* ------------------------------------------------ counters */}
+      <Card
+        title={tr("Counters", "Počítadla")}
+        icon={<Gauge />}
+        action={
+          <button type="button" className="btn-ghost h-9 text-sm" onClick={() => setDlg({ kind: "counter", counter: newCounter(), isNew: true })}>
+            <Plus size={15} /> {tr("Counter", "Počítadlo")}
+          </button>
+        }
+      >
+        {d.counters.length === 0 ? (
+          <div className="space-y-2 px-3 py-3">
+            <p className="text-sm text-muted">
+              {tr(
+                "Things that go up and down and change your rolls for every point: drunkenness, hangover, exhaustion…",
+                "Věci, které stoupají a klesají a za každý bod mění tvoje hody: opilost, kocovina, vyčerpání…",
+              )}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {counterPresets().map((c) => (
+                <button key={c.name} type="button" className="btn-outline h-9 text-sm" onClick={() => update((cur) => ({ ...cur, counters: [...cur.counters, { ...c, id: uid() }] }))}>
+                  <Plus size={14} /> {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <ul className="divide-y divide-line">
+            {d.counters.map((c) => {
+              const step = (by: number) => update((cur) => ({ ...cur, counters: cur.counters.map((x) => (x.id === c.id ? { ...x, value: Math.max(0, Math.min(x.max, x.value + by)) } : x)) }));
+              return (
+                <li key={c.id} className="flex flex-wrap items-center gap-1 px-2 py-1.5">
+                  <button type="button" className="min-h-9 min-w-0 flex-1 basis-40 py-1 text-left" onClick={() => setDlg({ kind: "counter", counter: c, isNew: false })}>
+                    <div className={clsx("text-sm font-medium", !c.value && "text-muted")}>{c.name}</div>
+                    {c.text && <div className="line-clamp-2 text-xs text-muted">{c.text}</div>}
+                    {c.mods.length > 0 && <div className="text-[11px] text-faint">{tr("for every point:", "za každý bod:")}</div>}
+                    <ModChips mods={c.mods} sheet={d} />
+                  </button>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button type="button" className="icon-btn border border-line" disabled={c.value <= 0} onClick={() => step(-1)} aria-label={tr(`${c.name}: one less`, `${c.name}: ubrat`)}>
+                      <Minus size={16} />
+                    </button>
+                    <span className={clsx("w-12 text-center text-lg font-bold tabular-nums", c.value >= c.max ? "text-danger" : c.value ? "text-warn" : "text-muted")}>
+                      {c.value}
+                      <span className="text-xs font-normal text-muted">/{c.max}</span>
+                    </span>
+                    <button type="button" className="icon-btn border border-line" disabled={c.value >= c.max} onClick={() => step(1)} aria-label={tr(`${c.name}: one more`, `${c.name}: přidat`)}>
+                      <Plus size={16} />
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
       {/* ------------------------------------------------ inventory */}
       <Card
         title={tr("Inventory", "Výbava")}
@@ -972,6 +1039,26 @@ export default function CharacterSheet({
         />
       )}
       {dlg?.kind === "levelup" && <LevelUpDialog sheet={d} onClose={() => setDlg(null)} onConfirm={(next) => update(() => next)} />}
+      {dlg?.kind === "create" && (
+        <CreateCharacterDialog
+          sheet={d}
+          name={name}
+          onClose={() => setDlg(null)}
+          onConfirm={(next, n) => {
+            update(() => next);
+            if (n && n !== name) onName(n);
+          }}
+        />
+      )}
+      {dlg?.kind === "counter" && (
+        <CounterDialog
+          counter={dlg.counter}
+          sheet={d}
+          onClose={() => setDlg(null)}
+          onSave={(c) => update((cur) => ({ ...cur, counters: upsert(cur.counters, c) }))}
+          onDelete={dlg.isNew ? undefined : () => update((cur) => ({ ...cur, counters: cur.counters.filter((x) => x.id !== dlg.counter.id) }))}
+        />
+      )}
       {dlg?.kind === "money" && <MoneyDialog total={d.coins} onClose={() => setDlg(null)} onApply={(coins) => update((cur) => ({ ...cur, coins: Math.max(0, coins) }))} />}
       {dlg?.kind === "item" && (
         <ItemDialog

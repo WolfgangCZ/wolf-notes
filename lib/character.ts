@@ -99,6 +99,19 @@ export interface CustomAttack {
   itemId?: string;
 }
 
+/**
+ * A counter the player ticks up and down (Drunkenness, Hangover, Exhaustion, Reputation…).
+ * Its modifiers count once per point: "Hangover 2" with "check −1" gives −2 to all checks.
+ */
+export interface Counter {
+  id: string;
+  name: string;
+  value: number;
+  max: number;
+  text: string;
+  mods: Mod[];
+}
+
 export interface CharacterData {
   v: 1;
   player: string;
@@ -138,6 +151,8 @@ export interface CharacterData {
   notes: string;
   /** The player's own text panels (next to Proficiencies and Notes). */
   panels: NotePanel[];
+  /** Counters with effects per point (drunkenness, hangover…). */
+  counters: Counter[];
 }
 
 export interface NotePanel {
@@ -265,6 +280,7 @@ export function newCharacterData(): CharacterData {
     profs: "",
     notes: "",
     panels: [],
+    counters: [],
   };
 }
 
@@ -380,6 +396,10 @@ export function normalizeCharacter(raw: unknown): CharacterData {
     profs: str(raw.profs),
     notes: str(raw.notes),
     panels: arr(raw.panels, (p) => ({ id: str(p.id) || uid(), title: str(p.title), text: str(p.text) })),
+    counters: arr(raw.counters, (c) => {
+      const max = int(c.max, 5, 1, 99);
+      return { id: str(c.id) || uid(), name: str(c.name), value: int(c.value, 0, 0, max), max, text: str(c.text), mods: arr(c.mods, cleanMod) };
+    }),
   };
 }
 
@@ -512,6 +532,8 @@ interface ActiveMod {
   source: string;
   /** Set for modifiers of a weapon item (its attack / damage modifiers only count for that weapon). */
   weaponId?: string;
+  /** Counter modifiers count once per point. */
+  times?: number;
 }
 
 function activeMods(d: CharacterData): ActiveMod[] {
@@ -520,6 +542,7 @@ function activeMods(d: CharacterData): ActiveMod[] {
   for (const it of d.items)
     if (it.equipped) for (const mod of it.mods) out.push({ mod, source: it.name, weaponId: it.weapon || linked.has(it.id) ? it.id : undefined });
   for (const f of d.features) if (featureOn(d, f)) for (const mod of f.mods) out.push({ mod, source: f.name });
+  for (const c of d.counters) if (c.value > 0) for (const mod of c.mods) out.push({ mod, source: `${c.name} ${c.value}`, times: c.value });
   return out;
 }
 
@@ -531,8 +554,10 @@ export function collect(d: CharacterData, targets: string[], weaponId?: string):
   for (const am of activeMods(d)) {
     if (!targets.includes(am.mod.on)) continue;
     if ((am.mod.on === "attack" || am.mod.on === "damage") && am.weaponId && am.weaponId !== weaponId) continue;
-    const b = parseModValue(am.mod.v, ctx);
-    if (!b) continue;
+    const one = parseModValue(am.mod.v, ctx);
+    if (!one) continue;
+    const n = am.times ?? 1;
+    const b: Bonus = n === 1 ? one : { ...one, flat: one.flat * n, dice: Array.from({ length: n }, () => one.dice).flat() };
     if (am.mod.when?.trim()) {
       const parts = [bonusText(b, false), b.adv ? tr("adv.", "výhoda") : "", b.dis ? tr("dis.", "nevýhoda") : ""].filter(Boolean);
       situational.push({ id: am.mod.id, when: am.mod.when.trim(), source: am.source, bonus: b, text: parts.join(" ") });

@@ -23,6 +23,7 @@ import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink } from "./commands";
 import { Callout } from "./nodes/Callout";
+import { Clock } from "./nodes/Clock";
 import { DiceRoll } from "./nodes/DiceRoll";
 import { MapBlock } from "./nodes/MapBlock";
 import { MusicChip } from "./nodes/MusicChip";
@@ -144,6 +145,7 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
     Callout,
     WolfImage,
     MapBlock,
+    Clock,
     Tags.configure({ bridge }),
     SlashCommand.configure({ bridge }),
     PageSuggest.configure({ bridge }),

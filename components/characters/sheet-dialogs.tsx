@@ -8,6 +8,7 @@ import {
   ABILITY_KEYS,
   type AbilityKey,
   type CharacterData,
+  type Counter,
   type CustomAttack,
   type CustomSkill,
   type Feature,
@@ -493,6 +494,52 @@ export function FeatureDialog({
         )}
       </div>
       <ModsEditor mods={f.mods} onChange={(mods) => p({ mods })} sheet={sheet} />
+    </EditDialog>
+  );
+}
+
+// ------------------------------------------------------------------ counter
+
+export const newCounter = (): Counter => ({ id: uid(), name: "", value: 0, max: 5, text: "", mods: [] });
+
+export function CounterDialog({
+  counter,
+  sheet,
+  onClose,
+  onSave,
+  onDelete,
+}: {
+  counter: Counter;
+  sheet: CharacterData;
+  onClose: () => void;
+  onSave: (c: Counter) => void;
+  onDelete?: () => void;
+}) {
+  const [c, setC] = useState(counter);
+  const p = (x: Partial<Counter>) => setC((cur) => ({ ...cur, ...x }));
+  return (
+    <EditDialog
+      title={counter.name || tr("New counter", "Nové počítadlo")}
+      onClose={onClose}
+      onDelete={onDelete}
+      onSave={() => onSave({ ...c, name: c.name.trim() || tr("Counter", "Počítadlo"), value: Math.min(c.value, c.max) })}
+      canSave={c.mods.every((m) => isValidModValue(m.v) && m.v.trim())}
+    >
+      <div className="grid grid-cols-3 gap-2">
+        <Field label={tr("Name", "Název")} className="col-span-2">
+          <input className="input" value={c.name} onChange={(e) => p({ name: e.target.value })} placeholder={tr("Drunkenness, Hangover, Reputation…", "Opilost, Kocovina, Pověst…")} autoFocus={!counter.name} />
+        </Field>
+        <Field label={tr("Maximum", "Maximum")}>
+          <NumField value={c.max} min={1} max={99} label={tr("Maximum", "Maximum")} onChange={(v) => p({ max: v ?? 1 })} />
+        </Field>
+      </div>
+      <Field label={tr("Description", "Popis")}>
+        <textarea className="input min-h-20 py-2" value={c.text} onChange={(e) => p({ text: e.target.value })} />
+      </Field>
+      <p className="text-xs text-muted">
+        {tr("The effects below count once for every point of the counter (2 points of “−1 to checks” = −2).", "Účinky níže se počítají za každý bod počítadla (2 body s „−1 k ověřením“ = −2).")}
+      </p>
+      <ModsEditor mods={c.mods} onChange={(mods) => p({ mods })} sheet={sheet} />
     </EditDialog>
   );
 }

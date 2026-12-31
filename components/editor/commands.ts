@@ -11,6 +11,7 @@ import {
   Heading1,
   Heading2,
   Heading3,
+  Hourglass,
   ImagePlus,
   Info,
   List,
@@ -33,6 +34,7 @@ import { toast } from "@/components/ui/toast";
 import { locale, tr } from "@/lib/i18n";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { EditorBridge } from "./bridge";
+import { insertClock } from "./nodes/Clock";
 import { askDiceFormula } from "./nodes/DiceRoll";
 import { insertGeoMap, insertImageMap } from "./nodes/MapBlock";
 import { insertMusic } from "./nodes/MusicChip";
@@ -215,6 +217,17 @@ export function slashItems(): SlashItem[] {
         insertGeoMap(editor);
       },
       ["Old maps of the area, with pins", "Staré mapy okolí se špendlíky"],
+    ),
+    item(
+      "clock",
+      ["Clock", "Hodiny"],
+      "clock countdown progress timer tracker hodiny odpocet postup ukazatel",
+      Hourglass,
+      ({ editor, range }) => {
+        editor.chain().focus().deleteRange(range).run();
+        void insertClock(editor);
+      },
+      ["Countdown or progress in segments", "Odpočet nebo postup po dílcích"],
     ),
     item(
       "pagelink",
