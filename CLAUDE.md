@@ -28,11 +28,26 @@ Next.js 16 (App Router) + React 19 + Tailwind 4 + TipTap **v2.27.3** + Supabase 
   `components/maps/`). Own picture (`kind: "image"`, path in bucket `images`) or real-world tiles (`kind: "geo"`);
   pins in shared unit coordinates. Historical layers = public ArcGIS export services (Jihočeský kraj, ČÚZK).
 - Campaigns: `notebooks.kind = 'campaign'`, `sections.role` (`lib/campaign.ts`); generators save via `SavePageDialog`.
-  Campaign panel `/campaign/<id>` (`components/campaign/`); `encounters.notebook_id` links an encounter to a campaign.
+  Campaign panel `/campaign/<id>[/npc|/items]` (`components/campaign/`); `encounters.notebook_id` links an encounter to a campaign.
+- Campaign cards (`pages.card`, `lib/campaign-cards.ts`, UI `components/campaign/CampaignEntries.tsx`): NPCs and items
+  stay ordinary pages in the `characters` / `items` sections (links, search, editor keep working); the card is the
+  structured part – NPC `{ sub, combat: { ac, hp, init, note } }` (one tap into an encounter), item
+  `{ sub, stats, value, dm, sheet, owner, sheetItemId }`. Handing an item over moves a copy between the characters'
+  inventories. **`dm` (game master's note) and the page text never go to a character sheet – only `sheet`.**
+  Generators pass `card` to `SavePageDialog`.
+- Battle sketch: TipTap node `battlemap` (`components/editor/nodes/BattleMap.tsx`, tiles in `lib/battlemap.ts`):
+  one character per square (`#` wall, `.` floor, `D` door, `T` table, `1`–`9` numbered spots…), drawn as SVG.
 - Character sheets: table `characters` (`data` = `CharacterData`, `lib/character.ts`: rules, modifiers, rolls;
   templates in `lib/character-templates.ts`). Saves send changed top-level keys only (`patch_character` merges).
   Share link `/share#<token>` (`app/share`, no login) goes only through the SECURITY DEFINER RPCs
   `shared_character` / `shared_character_patch` – anon never gets table access. Combatants link via `characterId`.
+- Game master's log (`character_log`, `supabase/migrations/0010_character_log.sql`, `lib/character-log.ts`): a trigger on
+  `characters` records every change of a sheet with who made it (`share` = player through the link, `owner`).
+  Shown only to the signed-in owner (`components/characters/CharacterLog.tsx`) – never render it in the shared sheet.
+- Personal agent API (`supabase/migrations/0009_agent_api.sql`, PC app plan `tools/wolf-agent/PLAN.md`): a program on
+  the user's PC calls `agent_*` SECURITY DEFINER RPCs with a personal token (Settings → Personal agent, `lib/agent.ts`;
+  only the sha256 hash is stored). **Insert-only by design: never add an RPC that updates or deletes user content.**
+  Scopes `read` / `write`, write rate limit, every write logged in `agent_activity`.
 - Dice: `lib/dice.ts` (`roll`, `rollAndAnnounce` → dispatches `wolf:roll` window event shown by the DiceRoller).
   **Rule: the group rolls real dice.** Every roll button (stats, attacks, dice chips, initiative) calls
   `askRoll(formula, label, { onResult? })`: it shows "what to roll + what to add" (`<RollHint>`), and only rolls
