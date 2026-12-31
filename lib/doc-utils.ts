@@ -13,6 +13,7 @@ import type { JSONContent } from "./types";
  *  - music button:                { type: "musicChip", attrs: { kind: "playlist"|"tag"|"track", ref, label } } (inline atom)
  *  - map with pins:               { type: "map", attrs: { kind, title, path, pins: [{ label, note, pageId }], … } } (block atom,
  *                                   see lib/maps.ts); `path` counts as an image, pin pages as links, title + pins as text
+ *  - battlemap (battle sketch on a square grid): { type: "battlemap", attrs: { title, rows, note } }  (block atom, lib/battlemap.ts)
  *  - clock (countdown / progress): { type: "clock", attrs: { title, size, filled } }  (block atom); the title is searchable
  *  - tags are plain text "#word" (letters, digits, - and _), detected from text.
  */
@@ -36,6 +37,7 @@ const BLOCK_TYPES = new Set([
   "statBlock",
   "map",
   "clock",
+  "battlemap",
 ]);
 
 const TAG_RE = /(?:^|[\s(])#([\p{L}\p{N}][\p{L}\p{N}_-]{0,40})/gu;
@@ -63,6 +65,8 @@ export function analyzeDoc(doc: JSONContent | null | undefined): DocInfo {
         if (p.note) parts.push(" ", String(p.note));
         if (p.pageId) links.add(p.pageId);
       }
+    } else if (n.type === "battlemap") {
+      parts.push([n.attrs?.title, n.attrs?.note].filter(Boolean).join("\n"));
     } else if (n.type === "clock") {
       parts.push(`${String(n.attrs?.title ?? "")} ${Number(n.attrs?.filled) || 0}/${Number(n.attrs?.size) || 0}`);
     } else if (n.type === "musicChip") {

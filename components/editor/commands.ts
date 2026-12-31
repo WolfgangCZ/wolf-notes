@@ -11,6 +11,7 @@ import {
   Heading1,
   Heading2,
   Heading3,
+  Grid3x3,
   Hourglass,
   ImagePlus,
   Info,
@@ -34,6 +35,7 @@ import { toast } from "@/components/ui/toast";
 import { locale, tr } from "@/lib/i18n";
 import { pagePath, pageTitle, useTree } from "@/lib/store";
 import type { EditorBridge } from "./bridge";
+import { insertBattleMap } from "./nodes/BattleMap";
 import { insertClock } from "./nodes/Clock";
 import { askDiceFormula } from "./nodes/DiceRoll";
 import { insertGeoMap, insertImageMap } from "./nodes/MapBlock";
@@ -228,6 +230,17 @@ export function slashItems(): SlashItem[] {
         void insertClock(editor);
       },
       ["Countdown or progress in segments", "Odpočet nebo postup po dílcích"],
+    ),
+    item(
+      "battlemap",
+      ["Battle sketch", "Bojový plánek"],
+      "battle map sketch grid squares room tavern fight bojovy planek mapka ctverecky mistnost hospoda souboj",
+      Grid3x3,
+      ({ editor, range }) => {
+        editor.chain().focus().deleteRange(range).run();
+        void insertBattleMap(editor);
+      },
+      ["A room on a square grid, easy to redraw", "Místnost na čtverečkové síti, snadno se překreslí"],
     ),
     item(
       "pagelink",

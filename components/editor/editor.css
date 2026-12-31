@@ -1141,3 +1141,121 @@
   display: flex;
   flex: none;
 }
+
+/* ------------------------------------------------------------------ battle sketch (square grid) */
+.wolf-editor .wolf-bmap {
+  margin: 0.75em 0;
+  padding: 0.5rem 0.75rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  user-select: none;
+}
+.wolf-editor .wolf-bmap.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.wolf-editor .wolf-bmap-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+}
+.wolf-editor .wolf-bmap-icon {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.wolf-editor .wolf-bmap-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.wolf-editor .wolf-bmap-size {
+  font-size: 0.75rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.wolf-editor .wolf-bmap .icon-btn.is-on {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.wolf-editor .wolf-bmap-tools {
+  margin: 0.25rem 0 0.5rem;
+}
+.wolf-editor .wolf-bmap-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.wolf-editor .wolf-bmap-brush {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+}
+.wolf-editor .wolf-bmap-brush.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.wolf-editor .wolf-bmap-resize {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.wolf-editor .wolf-bmap-brushname {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--fg);
+}
+.wolf-editor .wolf-bmap-canvas {
+  overflow-x: auto;
+}
+.wolf-editor .wolf-bmap-svg {
+  display: block;
+  height: auto;
+  max-width: none;
+  min-width: min(100%, 16rem);
+}
+.wolf-editor .wolf-bmap-svg.is-painting {
+  touch-action: none;
+  cursor: crosshair;
+}
+.wolf-editor .wolf-bmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.wolf-editor .wolf-bmap-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.wolf-editor .wolf-bmap-scale {
+  margin-left: auto;
+  color: var(--faint);
+}
+.wolf-editor .wolf-bmap-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.wolf-editor .wolf-bmap-note > span {
+  flex: 1;
+  min-width: 0;
+}

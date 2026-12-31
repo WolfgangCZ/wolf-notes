@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { toast } from "@/components/ui/toast";
 import { type Enemy, type EnemyKind, buildEnemy, crValue, enemyOptions, randomEnemy } from "@/lib/gen/enemies";
 import { DOC_LABELS, uiLang } from "@/lib/gen/i18n";
-import { enemySubtitle, enemyToDoc, enemyToText } from "@/lib/gen/to-doc";
+import { actionsText, enemySubtitle, enemyToDoc, enemyToText } from "@/lib/gen/to-doc";
 import type { GenSetting } from "@/lib/gen/types";
 import { tr } from "@/lib/i18n";
 import { Select, StatBody } from "./NpcCreator";
@@ -173,6 +173,7 @@ export default function EnemyCreator({ setting }: { setting: GenSetting }) {
           role="characters"
           initialTitle={enemy.name}
           build={() => enemyToDoc(enemy)}
+          card={() => ({ kind: "npc", sub: enemySubtitle(enemy), combat: { ac: enemy.stats.ac, hp: enemy.stats.hp, init: enemy.stats.initMod, note: actionsText(enemy.stats, setting) } })}
           onClose={() => setDialog(null)}
           onSaved={(id) => setPageIds((m) => ({ ...m, [enemy.id]: id }))}
         />

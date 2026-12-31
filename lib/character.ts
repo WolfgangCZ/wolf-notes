@@ -299,6 +299,9 @@ const cleanMod = (m: Record<string, unknown>): Mod => ({
   ...(str(m.when) ? { when: str(m.when) } : {}),
 });
 
+/** Fill defaults of an inventory item (also used for items handed over from a campaign, lib/campaign-cards.ts). */
+export const normalizeSheetItem = (x: Record<string, unknown>): SheetItem => cleanItem(x);
+
 function cleanItem(x: Record<string, unknown>): SheetItem {
   const kind = (["weapon", "armor", "shield", "gear"] as const).includes(x.kind as ItemKind) ? (x.kind as ItemKind) : "gear";
   const w = isObj(x.weapon) ? x.weapon : null;

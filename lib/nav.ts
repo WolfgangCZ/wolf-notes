@@ -17,8 +17,11 @@ export type Route =
   | { kind: "generators" }
   | { kind: "music" }
   | { kind: "characters" }
-  | { kind: "campaign"; id: string | null }
+  | { kind: "campaign"; id: string | null; tab: CampaignTab }
   | { kind: "character"; id: string };
+
+/** Panels of a campaign: overview, its NPCs, its items. */
+export type CampaignTab = "overview" | "npc" | "items";
 
 export const href = {
   home: () => "/",
@@ -33,13 +36,13 @@ export const href = {
   encounter: (id: string) => `/encounters/${id}`,
   generators: () => "/generators",
   music: () => "/music",
-  campaign: (id?: string) => (id ? `/campaign/${id}` : "/campaign"),
+  campaign: (id?: string, tab?: CampaignTab) => (id ? `/campaign/${id}${tab && tab !== "overview" ? `/${tab}` : ""}` : "/campaign"),
   characters: () => "/characters",
   character: (id: string) => `/characters/${id}`,
 };
 
 export function parseRoute(pathname: string): Route {
-  const [a, b] = pathname.split("/").filter(Boolean);
+  const [a, b, c] = pathname.split("/").filter(Boolean);
   switch (a) {
     case "n":
       return b ? { kind: "notebook", id: b } : { kind: "home" };
@@ -60,7 +63,7 @@ export function parseRoute(pathname: string): Route {
     case "music":
       return { kind: "music" };
     case "campaign":
-      return { kind: "campaign", id: b ?? null };
+      return { kind: "campaign", id: b ?? null, tab: c === "npc" || c === "items" ? c : "overview" };
     case "characters":
       return b ? { kind: "character", id: b } : { kind: "characters" };
     case "encounters":

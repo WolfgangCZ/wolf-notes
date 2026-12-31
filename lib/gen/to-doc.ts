@@ -172,6 +172,10 @@ function actionText(a: NpcAction, lang: "cs" | "en"): string {
   return `${a.name}: ${a.text ?? ""}`;
 }
 
+/** Attacks as plain lines (campaign card of an NPC). */
+export const actionsText = (s: NpcStats, setting: GenSetting): string =>
+  [...(s.multiattack ? [`${DOC_LABELS[uiLang()].multiattack}: ${s.multiattack}`] : []), ...s.actions.map((a) => actionText(a, settingLang(setting)))].join("\n");
+
 export function npcToText(npc: Npc): string {
   const lang = uiLang();
   const L = DOC_LABELS[lang];

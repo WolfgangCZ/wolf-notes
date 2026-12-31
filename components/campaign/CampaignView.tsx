@@ -1,10 +1,11 @@
 "use client";
 
 import clsx from "clsx";
-import { BookOpen, ChevronRight, Crown, FileText, Heart, History, Link2, Loader2, Plus, ScrollText, Shield, Swords, UserRound } from "lucide-react";
+import { BookOpen, ChevronRight, Crown, FileText, Gem, Heart, History, Link2, Loader2, Plus, ScrollText, Shield, Swords, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import CampaignEntries from "./CampaignEntries";
 import CharacterLog from "@/components/characters/CharacterLog";
 import { NewCharacterDialog } from "@/components/characters/CharactersView";
 import { listCharacters } from "@/components/characters/api";
@@ -16,7 +17,7 @@ import { relTime } from "@/components/views/view-utils";
 import { createCampaign, useCampaigns } from "@/lib/campaign";
 import { type CharacterRow, armorClass, characterSubtitle, combatValues, maxHp } from "@/lib/character";
 import { plural, tr } from "@/lib/i18n";
-import { href } from "@/lib/nav";
+import { type CampaignTab, href } from "@/lib/nav";
 import { pageTitle, useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
 import type { Encounter } from "@/lib/types";
@@ -39,7 +40,7 @@ function Card({ title, icon, action, children, className }: { title: string; ico
 }
 
 /** /campaign: the last opened (or only) campaign, else a list. */
-export default function CampaignView({ id }: { id: string | null }) {
+export default function CampaignView({ id, tab = "overview" }: { id: string | null; tab?: CampaignTab }) {
   const campaigns = useCampaigns();
   const router = useRouter();
   const last = id ? null : readKey(LAST_KEY);
@@ -49,7 +50,7 @@ export default function CampaignView({ id }: { id: string | null }) {
     if (id && campaigns.some((c) => c.id === id)) writeKey(LAST_KEY, id);
   }, [id, campaigns]);
 
-  if (current && campaigns.some((c) => c.id === current)) return <CampaignPanel key={current} id={current} />;
+  if (current && campaigns.some((c) => c.id === current)) return <CampaignPanel key={current} id={current} tab={tab} />;
 
   const create = async () => {
     const title = await promptText(tr("New campaign", "Nová kampaň"), "", { placeholder: tr("Campaign name", "Název kampaně"), okLabel: tr("Create", "Vytvořit") });
@@ -82,7 +83,7 @@ export default function CampaignView({ id }: { id: string | null }) {
   );
 }
 
-function CampaignPanel({ id }: { id: string }) {
+function CampaignPanel({ id, tab }: { id: string; tab: CampaignTab }) {
   const router = useRouter();
   const campaigns = useCampaigns();
   const nb = campaigns.find((c) => c.id === id)!;
@@ -100,11 +101,15 @@ function CampaignPanel({ id }: { id: string }) {
   const [newChar, setNewChar] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  const reloadChars = useCallback(() => {
+    listCharacters()
+      .then((r) => setChars(r.filter((c) => c.notebook_id === id)))
+      .catch(() => setChars((cur) => cur ?? []));
+  }, [id]);
+
   useEffect(() => {
     let alive = true;
-    listCharacters()
-      .then((r) => alive && setChars(r.filter((c) => c.notebook_id === id)))
-      .catch(() => alive && setChars([]));
+    reloadChars();
     supabase()
       .from("encounters")
       .select("id,title,round,started,combatants,updated_at")
@@ -116,7 +121,7 @@ function CampaignPanel({ id }: { id: string }) {
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, reloadChars]);
 
   // overview = first page of the "Informace" section
   const infoSection = sections.find((s) => s.role === "info");
@@ -195,8 +200,30 @@ function CampaignPanel({ id }: { id: string }) {
         </Link>
       </div>
 
+      <div className="flex gap-1 rounded-xl bg-surface-2 p-1" role="tablist" aria-label={tr("Campaign panels", "Panely kampaně")}>
+        {(
+          [
+            ["overview", tr("Overview", "Přehled"), <ScrollText key="i" size={16} />],
+            ["npc", "NPC", <UserRound key="i" size={16} />],
+            ["items", tr("Items", "Předměty"), <Gem key="i" size={16} />],
+          ] as const
+        ).map(([t, label, icon]) => (
+          <Link
+            key={t}
+            href={href.campaign(id, t)}
+            role="tab"
+            aria-selected={tab === t}
+            className={clsx("flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg text-sm font-medium", tab === t ? "bg-surface text-fg shadow-sm" : "text-muted hover:text-fg")}
+          >
+            {icon} {label}
+          </Link>
+        ))}
+      </div>
+
+      {tab !== "overview" && <CampaignEntries key={tab} notebookId={id} kind={tab === "npc" ? "npc" : "item"} chars={chars ?? []} onCharsChanged={reloadChars} />}
+
       {/* phones: overview, characters, encounters, notebook; desktop: two columns */}
-      <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
+      <div className={clsx("grid gap-3 lg:grid-cols-2 lg:items-start", tab !== "overview" && "hidden")}>
         <div className="contents lg:block lg:space-y-3">
           {/* overview */}
           <Card title={tr("Overview", "Přehled")} icon={<ScrollText />} className="order-1 lg:order-none">

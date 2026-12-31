@@ -7,6 +7,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Dialog, promptText } from "@/components/ui/Dialog";
 import { toast } from "@/components/ui/toast";
 import { createCampaign, createFilledPage, ensureCampaignSection, roleTitle, useCampaigns } from "@/lib/campaign";
+import { type Card, saveCard } from "@/lib/campaign-cards";
 import { href } from "@/lib/nav";
 import { useTree } from "@/lib/store";
 import { supabase } from "@/lib/supabase";
@@ -31,6 +32,7 @@ export function SavePageDialog({
   onClose,
   onSaved,
   role = "info",
+  card,
 }: {
   initialTitle: string;
   /** Page content; may be async (e.g. uploads a map image first). */
@@ -39,6 +41,8 @@ export function SavePageDialog({
   onSaved?: (pageId: string) => void;
   /** Campaign section the result belongs to. */
   role?: SectionRole;
+  /** Campaign card of the page (NPC numbers, item rules) – shown in the campaign's NPC / Items panel. */
+  card?: () => Card;
 }) {
   const router = useRouter();
   const notebooks = useTree((s) => s.notebooks);
@@ -106,6 +110,7 @@ export function SavePageDialog({
       const secId = inCampaign ? await ensureCampaignSection(target, role) : sectionId;
       // fills the derived columns right away so the page is searchable / tagged before its first edit
       const pageId = await createFilledPage(secId, title.trim() || initialTitle, content);
+      if (card) await saveCard(pageId, card()).catch(() => {}); // the page is saved either way
       writeKey(CAMPAIGN_KEY, inCampaign ? target : "other");
       if (!inCampaign) writeKey(SECTION_KEY, sectionId);
       onSaved?.(pageId);

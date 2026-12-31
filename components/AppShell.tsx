@@ -242,7 +242,7 @@ function View({ route }: { route: Route }) {
     case "music":
       return <MusicView />;
     case "campaign":
-      return <CampaignView key={route.id ?? ""} id={route.id} />;
+      return <CampaignView key={route.id ?? ""} id={route.id} tab={route.tab} />;
     case "characters":
       return <CharactersView />;
     case "character":

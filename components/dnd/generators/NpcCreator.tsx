@@ -32,7 +32,7 @@ import {
 } from "@/lib/gen/npc";
 import { signed } from "@/lib/gen/random";
 import { ABILITY_LABELS, abilityMod, buildStats, roleCr, roleLabel, rolesForSetting } from "@/lib/gen/statblocks";
-import { npcToDoc, npcToText } from "@/lib/gen/to-doc";
+import { actionsText, npcToDoc, npcToText } from "@/lib/gen/to-doc";
 import { ABILITY_KEYS, type Gender, type GenSetting, type Npc, type NpcAction, type NpcRole, type NpcStats, settingLang } from "@/lib/gen/types";
 import { tr } from "@/lib/i18n";
 import { DiceChip, DiceText } from "./DiceText";
@@ -711,6 +711,7 @@ export default function NpcCreator({ setting }: { setting: GenSetting }) {
           role="characters"
           initialTitle={npc.name}
           build={() => npcToDoc(npc)}
+          card={() => ({ kind: "npc", sub: `${npc.occupation} · ${roleLabel(npc.role, setting)}`, combat: { ac: npc.stats.ac, hp: npc.stats.hp, init: npc.stats.initMod, note: actionsText(npc.stats, setting) } })}
           onClose={() => setDialog(null)}
           onSaved={(id) => setPageIds((m) => ({ ...m, [npc.id]: id }))}
         />

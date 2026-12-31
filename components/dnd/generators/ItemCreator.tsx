@@ -351,7 +351,12 @@ export default function ItemCreator({ setting }: { setting: GenSetting }) {
           }}
         />
       )}
-      {item && saving && <SavePageDialog role="items" initialTitle={item.name} build={() => itemToDoc(item)} onClose={() => setSaving(false)} />}
+      {item && saving && <SavePageDialog role="items" initialTitle={item.name} build={() => itemToDoc(item)}
+          card={() => {
+            const sheet = Object.fromEntries(Object.entries(fromGenItem(item)).filter(([k]) => k !== "id" && k !== "name"));
+            return { kind: "item", sub: `${item.categoryLabel} · ${item.qualityLabel}`, stats: [item.stats, craftBonusText(item)].filter(Boolean).join("; "), value: formatValue(item.setting, item.value), dm: item.history, sheet };
+          }}
+          onClose={() => setSaving(false)} />}
     </div>
   );
 }

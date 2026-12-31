@@ -22,6 +22,7 @@ import { StarterKit } from "@tiptap/starter-kit";
 import { tr } from "@/lib/i18n";
 import type { EditorBridge } from "./bridge";
 import { editLink } from "./commands";
+import { BattleMap } from "./nodes/BattleMap";
 import { Callout } from "./nodes/Callout";
 import { Clock } from "./nodes/Clock";
 import { DiceRoll } from "./nodes/DiceRoll";
@@ -146,6 +147,7 @@ export function editorExtensions(opts: { bridge: EditorBridge | null; placeholde
     WolfImage,
     MapBlock,
     Clock,
+    BattleMap,
     Tags.configure({ bridge }),
     SlashCommand.configure({ bridge }),
     PageSuggest.configure({ bridge }),
