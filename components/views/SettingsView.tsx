@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import {
   Archive,
+  Bot,
   Database,
   Dices,
   Download,
@@ -29,6 +30,7 @@ import { confirmAction } from "@/components/ui/Dialog";
 import { type ThemePref, getThemePref, setThemePref, subscribeThemePref } from "@/lib/theme";
 import { type DiceMode, getDiceMode, setDiceMode } from "@/lib/dice";
 import { ViewContainer, ViewHeader, tagCounts, useLivePages } from "./view-utils";
+import AgentPanel from "./AgentPanel";
 import { type Lang, tr, useLang, useLangStore } from "@/lib/i18n";
 
 // ------------------------------------------------------------------ external stores
@@ -61,6 +63,7 @@ export default function SettingsView() {
       <DiceCard />
       <ExportCard />
       <BackupsCard />
+      <AgentCard />
       <AccountCard />
       <InstallCard />
       <StorageCard />
@@ -297,6 +300,18 @@ function BackupsCard() {
           </li>
         ))}
       </ul>
+    </Card>
+  );
+}
+
+// ------------------------------------------------------------------ personal agent
+
+function AgentCard() {
+  const guest = useAccount((s) => s.guest);
+  if (guest) return null;
+  return (
+    <Card icon={<Bot size={18} />} title={tr("Personal agent", "Osobní agent")}>
+      <AgentPanel />
     </Card>
   );
 }
