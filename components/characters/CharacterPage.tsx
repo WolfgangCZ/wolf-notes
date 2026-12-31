@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, Link2, Loader2, RefreshCw, Trash2, Unlink } from "lucide-react";
+import { Copy, History, Link2, Loader2, RefreshCw, Trash2, Unlink } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -11,6 +11,7 @@ import { toast } from "@/components/ui/toast";
 import { useCampaigns } from "@/lib/campaign";
 import { tr } from "@/lib/i18n";
 import { href } from "@/lib/nav";
+import CharacterLog from "./CharacterLog";
 import CharacterSheet from "./CharacterSheet";
 import { SaveBadge } from "./SaveBadge";
 import { getCharacter, newShareToken, patchCharacter, shareUrl, updateCharacterRow } from "./api";
@@ -94,6 +95,7 @@ export default function CharacterPage({ id }: { id: string }) {
   const campaigns = useCampaigns();
   const [meta, setMeta] = useState<{ token: string | null; notebook: string | null } | null>(null);
   const [sharing, setSharing] = useState(false);
+  const [logOpen, setLogOpen] = useState(false);
 
   const backend = useMemo(
     () => ({
@@ -179,10 +181,19 @@ export default function CharacterPage({ id }: { id: string }) {
               <Link2 size={16} className={meta?.token ? "text-accent" : ""} />
               <span className="hidden sm:inline">{tr("Share", "Sdílet")}</span>
             </button>
+            <button type="button" className="btn-outline h-10 shrink-0" onClick={() => setLogOpen(true)} aria-label={tr("Change log", "Záznam změn")}>
+              <History size={16} />
+              <span className="hidden sm:inline">{tr("Log", "Záznam")}</span>
+            </button>
             <Menu items={[{ label: tr("Delete character", "Smazat postavu"), icon: <Trash2 />, danger: true, onSelect: () => void remove() }]} />
           </>
         }
       />
+      {logOpen && (
+        <Dialog open onClose={() => setLogOpen(false)} title={tr("Change log (only you see it)", "Záznam změn (vidíte jen vy)")} wide>
+          <CharacterLog ids={[id]} />
+        </Dialog>
+      )}
       {sharing && <ShareDialog id={id} initial={meta?.token ?? null} onClose={() => setSharing(false)} onChange={(t) => setMeta((m) => (m ? { ...m, token: t } : m))} />}
     </>
   );

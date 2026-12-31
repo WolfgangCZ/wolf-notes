@@ -1,10 +1,11 @@
 "use client";
 
 import clsx from "clsx";
-import { BookOpen, ChevronRight, Crown, FileText, Heart, Link2, Loader2, Plus, ScrollText, Shield, Swords, UserRound } from "lucide-react";
+import { BookOpen, ChevronRight, Crown, FileText, Heart, History, Link2, Loader2, Plus, ScrollText, Shield, Swords, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import CharacterLog from "@/components/characters/CharacterLog";
 import { NewCharacterDialog } from "@/components/characters/CharactersView";
 import { listCharacters } from "@/components/characters/api";
 import { makeCombatant } from "@/components/dnd/encounter-logic";
@@ -382,6 +383,13 @@ function CampaignPanel({ id }: { id: string }) {
               </ul>
             )}
           </Card>
+
+          {/* what the players changed on their sheets */}
+          {!!chars?.length && (
+            <Card title={tr("Sheet changes (only you see this)", "Změny v denících (vidíte jen vy)")} icon={<History />} className="order-5 lg:order-none">
+              <CharacterLog ids={chars.map((c) => c.id)} names={Object.fromEntries(chars.map((c) => [c.id, c.name]))} />
+            </Card>
+          )}
         </div>
       </div>
 
